@@ -2,7 +2,7 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dilly</title>
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dilly">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500;600;800&family=Noto+Sans+SC:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -1480,6 +1480,15 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wtest .wclose{position:absolute;z-index:3;top:14px;right:16px;background:none;border:0;color:#fff;opacity:.7;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}
 @media (max-width:860px){.frames{width:min(520px,100%);gap:24px 20px}.frames .frame{flex:0 0 calc(50% - 10px)}}
 @media (max-width:760px){.wtest .mon{min-height:calc(100% - 24px);max-height:calc(100% - 24px)}.wtest .mon .ans{grid-template-columns:1fr}}
+
+/* safe areas for the installed app (notch and home bar) */
+.wall::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(90deg,#FF7A1A,#F0359B);z-index:100;pointer-events:none}
+.wback,.lback{top:calc(env(safe-area-inset-top,0px) + clamp(14px,2.4vh,24px))!important}
+.wallin{padding-top:calc(env(safe-area-inset-top,0px) + max(76px,8vh))!important}
+@media (max-width:760px){
+  .side{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(2.5vh,14px))!important}
+  .lauth{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

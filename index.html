@@ -6,7 +6,7 @@
 <title>Dilly</title>
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FF7A1A">
+<meta name="theme-color" content="#FA6B42">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -452,7 +452,9 @@ function diveIn(){
   big.style.transform='translateZ(0) scale(1)';requestAnimationFrame(step);
 }
 function arm(){EV.forEach(e=>addEventListener(e,open,{passive:true}))}
+function setCanvas(top,bot){const h=document.documentElement;h.style.background=top+' linear-gradient(180deg,'+top+' 0%,'+top+' 50%,'+(bot||top)+' 50%,'+(bot||top)+' 100%) no-repeat fixed';let m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',top)}
 function replay(){
+  setCanvas('#FA6B42','#DE338A');
   endScene();hideAcct();hideCity();hideWall();opened=false;busy=false;
   stage.hidden=false;stage.className='stage';const bg=document.getElementById('big');if(bg)bg.style.cssText='';const am=document.getElementById('arm');if(am)am.setAttribute('transform','rotate(10 67.5 80)');void stage.offsetWidth;
   app.classList.remove('on','inside');track.innerHTML='';
@@ -1135,7 +1137,7 @@ const AUTH_T={
 const LOGO_SVG='<svg viewBox="2 5 94 82" aria-hidden="true"><defs><linearGradient id="lg_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#F0359B"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#lg_a)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#lg_a)" transform="rotate(10 67.5 80)"/></svg>';
 function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
- wall.style.backgroundColor=LANG_ROOMS[k].bg;
+ wall.style.backgroundColor=LANG_ROOMS[k].bg;setCanvas(matchMedia('(max-width:860px)').matches?'#6CCDF0':LANG_ROOMS[k].bg,LANG_ROOMS[k].bg);
  const room=document.createElement('div');room.className='lroom';room.id='lroom';room.dataset.k=k;
  room.innerHTML=`<div class="lpost"><img src="${f.querySelector('img').src}" alt="${esc(t.names[k])}"></div>
   <div class="lauth"><button class="wback lback" type="button">${esc(t.other)}</button><div class="lcard" id="lcard"></div></div>`;
@@ -1221,11 +1223,11 @@ function authIn(p){const a=aT();PROFILE=p;
   <div class="lbtns"><button class="lbtn sec" type="button" id="aOut">${esc(a.out)}</button></div>`);
  aOut.onclick=async()=>{await API.signOut();PROFILE=null;authGate()}}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
-function leaveLang(){const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'))}
+function leaveLang(){setCanvas('#ffffff');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'))}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
 const wall=document.createElement('section');wall.className='wall';wall.id='wall';wall.hidden=true;document.body.appendChild(wall);
-function hideWall(){wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
-function showWall(){
+function hideWall(){setCanvas('#FA6B42','#DE338A');wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
+function showWall(){setCanvas('#ffffff');
  const t=WALL_T[ui]||WALL_T.az;
  wall.innerHTML=`<button class="wback" id="wback" type="button">${esc(t.change)}</button><div class="wallin"><h1 class="wallq">${esc(t.q)}</h1><div class="frames">${WALL_LANGS.filter(x=>x[2]!==ui).map(([k,src])=>`<button class="frame" data-k="${k}" type="button"><span class="pf"><img src="${src}" alt="${esc(t.names[k])}" draggable="false"></span><span class="cap">${esc(t.names[k])}</span></button>`).join('')}</div></div>
   <div class="pick" id="wpick"><b></b><p></p><div class="row"></div></div>`;
@@ -1482,6 +1484,8 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 @media (max-width:760px){.wtest .mon{min-height:calc(100% - 24px);max-height:calc(100% - 24px)}.wtest .mon .ans{grid-template-columns:1fr}}
 
 /* safe areas for the installed app (notch and home bar) */
+html{background:#FA6B42 linear-gradient(180deg,#FA6B42 0%,#FA6B42 50%,#DE338A 50%,#DE338A 100%) no-repeat fixed;transition:background-color .6s ease}
+body{background:transparent!important}
 .wall::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(90deg,#FF7A1A,#F0359B);z-index:100;pointer-events:none}
 .wback,.lback{top:calc(env(safe-area-inset-top,0px) + clamp(14px,2.4vh,24px))!important}
 .wallin{padding-top:calc(env(safe-area-inset-top,0px) + max(76px,8vh))!important}

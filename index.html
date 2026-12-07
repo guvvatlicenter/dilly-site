@@ -453,13 +453,6 @@ function replay(){
   scrollTo(0,0);arm();
 }
 arm();
-let away=false;
-addEventListener('pagehide',()=>{away=true});
-addEventListener('pageshow',e=>{if(e.persisted||away){away=false;replay()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)away=true;else if(away){away=false;replay()}});
-addEventListener('resize',()=>{if(innerWidth<2||innerHeight<2)away=true;else if(away){away=false;replay()}});
-let lastF=performance.now();
-(function beat(t){if(t-lastF>1200&&opened)replay();lastF=t;requestAnimationFrame(beat)})(lastF);
 
 function enter(key,animate){
   if(!LANGS[key]||busy)return;

@@ -1781,7 +1781,7 @@ function wvTick(soft){try{WVAC=WVAC||new (window.AudioContext||window.webkitAudi
  const tick=(at,g)=>{const len=Math.floor(c.sampleRate*.006),b=c.createBuffer(1,len,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<len;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/len,6);
   const s=c.createBufferSource();s.buffer=b;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=5200+Math.random()*900;bp.Q.value=4;const v=c.createGain();v.gain.value=g;s.connect(bp);bp.connect(v);v.connect(hp);s.start(at);
   const o=c.createOscillator(),og=c.createGain();o.type='sine';o.frequency.value=2900+Math.random()*350;og.gain.setValueAtTime(g*.16,at);og.gain.exponentialRampToValueAtTime(.0001,at+.035);o.connect(og);og.connect(hp);o.start(at);o.stop(at+.04)};
- const T=[0,.075,.14,.2,.262,.33,.41,.505,.62];T.forEach((d,i)=>tick(t0+d,1-i/T.length*.55));}catch(e){}}
+ tick(t0,1);}catch(e){}}
 const WV={keys:[],sel:null,rot:0,pin:null,back:false,busy:false,auto:null,quiet:0,hover:false};
 const WV_AUTO=3600;
 function wvType(on,gap){const ts=[...wall.querySelectorAll('.wv-wm tspan')];if(!on)ts.reverse();ts.forEach((t,i)=>setTimeout(()=>t.classList.toggle('on',on),i*(gap||(on?95:45))))}
@@ -1843,7 +1843,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
  wall.querySelector('#wvNext').onclick=()=>wvStep(1);
  wall.querySelector('#wvPrev').onclick=()=>wvStep(-1);
  wall.querySelector('#wback').onclick=()=>wvBack();
- const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('800 40px Montserrat'),document.fonts.load('800 40px Inter')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
+ const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('800 40px Montserrat'),document.fonts.load('400 40px Inter')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
  let sx=null,sy=0;wv.addEventListener('touchstart',e=>{if(e.target.closest('.wv-copy button,.wv-top'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)wvStep(dx<0?1:-1)},{passive:true});
  WV.keys.forEach((k,n)=>{if(n<3)wvPreload(n)});
@@ -2161,7 +2161,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-logo svg{display:block;overflow:visible;height:var(--lh)}
 .wv-mk{width:calc(var(--lh)*94/82)}
 .wv-wm{width:calc(var(--lh)*124/82)}
-.wv-wm text{font:800 64px Inter,sans-serif;letter-spacing:-2.6px;fill:#fff}
+.wv-wm text{font:400 64px Inter,sans-serif;letter-spacing:-1.6px;fill:#fff}
 .wv-wm tspan{fill-opacity:0;transition:fill-opacity .16s ease}
 .wv-wm tspan.on{fill-opacity:1}
 .wv-logo.hold .wv-mk{visibility:hidden}

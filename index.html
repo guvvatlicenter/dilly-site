@@ -1512,6 +1512,162 @@ function hMicStop(ui2){cancelAnimationFrame(HS.raf);if(HS.stream){HS.stream.getT
  const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv','0');if(ui2){const t=HT[ui]||HT.az,b=document.getElementById('hMic');if(b){b.textContent=t.micOff;b.classList.remove('on')}}}
 function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}}
 function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);const b=r.querySelector('[data-w=my]');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
+
+const PLT={
+ az:{chT:'Səviyyəni müəyyən edək',chS:'Dərslərə hansı səviyyədən başlayacağını seç. Bu seçim bu hesabda bir dəfə edilir.',take:'Səviyyə imtahanı vermək istəyirəm',skip:'İmtahansız A1-dən başla',
+  skT:'Əminsən?',skS:'Səviyyə imtahanından imtina etsən, dərslərə A1 səviyyəsindən başlayacaqsan. Bu hesabda bunu sonradan dəyişmək mümkün olmayacaq və səviyyə imtahanını daha verə bilməyəcəksən.',skYes:'Bəli, A1-dən başlayıram',back:'Geri',
+  inT:'Səviyyə imtahanı haqqında',inS:'Bu imtahan sənin həqiqi biliyini ölçür. Bir neçə qrammatika sualı ilə səviyyə vermirik.',
+  parts:[['Danışıq','Ən vacib hissədir. Mikrofonla üç mövzuda danışırsan. Dili necə danışırsansa, səviyyən də ondan asılıdır.'],['Qrammatika və lüğət','Suallar asandan çətinə gedir. Düzgün cavab verdikcə suallar çətinləşir.'],['Oxu','Mətni oxuyub məna və məntiq suallarına cavab verirsən.'],['Yazı','Klaviatura ilə mövzu üzrə mətn yazırsan. Mətn köçürmək olmur.']],
+  rules:['İmtahan təxminən 60 dəqiqə çəkir. Sakit yer, mikrofon və klaviatura lazımdır.','İmtahanı yalnız seçdiyin gün və saatda aça bilərsən. Başlamaq üçün 30 dəqiqə vaxtın olur.','Hər hesab imtahanı yalnız bir dəfə verə bilər.','Başqa tabа keçmək, mətn köçürmək qeydə alınır.'],
+  cont:'Vaxt seç',scT:'İmtahan vaxtını seç',scS:'İmtahan yalnız bu vaxtda açılacaq. Başqa vaxt açmaq mümkün olmayacaq.',day:'Gün',time:'Saat',sel:'Seçdiyin vaxt',confirm:'Vaxtı təsdiqlə',badTime:'Gələcək bir vaxt seç',
+  bnT:'Səviyyə imtahanın',left:(h,m)=>h>0?`${h} saat ${m} dəqiqə qaldı`:`${m} dəqiqə qaldı`,change:'Vaxtı dəyiş',openT:'İmtahan açıqdır',openS:m=>`Başlamaq üçün ${m} dəqiqən qalıb`,start:'İmtahana başla',
+  missT:'İmtahan vaxtını buraxdın',missS:'Yeni vaxt seçə bilərsən.',newTime:'Yeni vaxt seç',progT:'İmtahan davam edir',resume:'Davam et',subT:'İmtahanın yoxlanılır',subS:'Danışıq və yazı hissələrin yoxlanılır. Nəticə burada görünəcək.',resT:'Səviyyən',
+  secs:['Qrammatika','Oxu','Yazı','Danışıq'],q:'Sual',next:'Növbəti',skipQ:'Bilmirəm',sec:'san',min:'dəq',read:'Mətni oxu və suallara cavab ver',
+  words:n=>`${n} söz`,minW:n=>`Ən azı ${n} söz`,noPaste:'Bu imtahanda mətn köçürmək olmur.',blur:'Diqqət: imtahan zamanı başqa tab və ya pəncərəyə keçdin. Bu qeydə alındı.',
+  spIntro:'Danışıq hissəsi. Hər tapşırıq üçün 20 saniyə hazırlıq vaxtın var, sonra danışmağa başlayırsan.',prep:'Hazırlıq',rec:'Danış',stop:'Bitirdim',micAsk:'Mikrofona icazə ver',micErr:'Mikrofon açılmadı. Brauzerin parametrlərindən mikrofona icazə ver.',
+  doneT:'İmtahan bitdi',doneS:'Cavabların qəbul olundu. Danışıq və yazı hissələri yoxlanılandan sonra səviyyən dashboard-da görünəcək.',toDash:'Dashboard-a qayıt',
+  err:{bad_time:'Bu vaxtı seçmək olmur. 30 gün ərzində gələcək bir vaxt seç.',already_chosen:'Bu hesabda seçim artıq edilib.',too_early:'İmtahan hələ açılmayıb.',missed:'İmtahan vaxtı keçib.',time_over:'İmtahan vaxtı bitdi.',too_many_reschedules:'Vaxtı artıq bir neçə dəfə dəyişmisən.'}},
+ ru:{chT:'Определим твой уровень',chS:'Выбери, с какого уровня начать уроки. Этот выбор делается в аккаунте один раз.',take:'Хочу пройти тест на уровень',skip:'Начать с A1 без теста',
+  skT:'Ты уверен(а)?',skS:'Если откажешься от теста, начнёшь с уровня A1. В этом аккаунте это нельзя будет изменить, и пройти тест позже будет невозможно.',skYes:'Да, начинаю с A1',back:'Назад',
+  inT:'О тесте на уровень',inS:'Этот тест измеряет твои реальные знания. Мы не ставим уровень по нескольким вопросам грамматики.',
+  parts:[['Говорение','Самая важная часть. Ты говоришь в микрофон на три темы. Твой уровень зависит от того, как ты говоришь.'],['Грамматика и лексика','Вопросы идут от простых к сложным и усложняются с каждым верным ответом.'],['Чтение','Ты читаешь текст и отвечаешь на вопросы на понимание и логику.'],['Письмо','Ты пишешь текст на тему с клавиатуры. Вставлять текст нельзя.']],
+  rules:['Тест длится около 60 минут. Нужны тихое место, микрофон и клавиатура.','Тест открывается только в выбранные день и время. На начало даётся 30 минут.','Каждый аккаунт может пройти тест только один раз.','Переход на другие вкладки и вставка текста фиксируются.'],
+  cont:'Выбрать время',scT:'Выбери время теста',scS:'Тест откроется только в это время. В другое время открыть его не получится.',day:'День',time:'Время',sel:'Выбранное время',confirm:'Подтвердить время',badTime:'Выбери время в будущем',
+  bnT:'Твой тест на уровень',left:(h,m)=>h>0?`осталось ${h} ч ${m} мин`:`осталось ${m} мин`,change:'Изменить время',openT:'Тест открыт',openS:m=>`На начало осталось ${m} мин`,start:'Начать тест',
+  missT:'Ты пропустил(а) время теста',missS:'Можно выбрать новое время.',newTime:'Выбрать новое время',progT:'Тест идёт',resume:'Продолжить',subT:'Тест проверяется',subS:'Части говорения и письма проверяются. Результат появится здесь.',resT:'Твой уровень',
+  secs:['Грамматика','Чтение','Письмо','Говорение'],q:'Вопрос',next:'Далее',skipQ:'Не знаю',sec:'с',min:'мин',read:'Прочитай текст и ответь на вопросы',
+  words:n=>`${n} слов`,minW:n=>`Минимум ${n} слов`,noPaste:'В этом тесте нельзя вставлять текст.',blur:'Внимание: во время теста ты переключился(лась) на другую вкладку. Это зафиксировано.',
+  spIntro:'Часть говорения. На подготовку к каждому заданию 20 секунд, потом начинай говорить.',prep:'Подготовка',rec:'Говори',stop:'Закончил(а)',micAsk:'Разрешить микрофон',micErr:'Микрофон не включился. Разреши доступ в настройках браузера.',
+  doneT:'Тест завершён',doneS:'Ответы приняты. Уровень появится на дашборде после проверки говорения и письма.',toDash:'Вернуться на дашборд',
+  err:{bad_time:'Это время выбрать нельзя. Выбери время в ближайшие 30 дней.',already_chosen:'В этом аккаунте выбор уже сделан.',too_early:'Тест ещё не открыт.',missed:'Время теста прошло.',time_over:'Время теста закончилось.',too_many_reschedules:'Ты уже несколько раз менял(а) время.'}},
+ en:{chT:'Let’s find your level',chS:'Choose where your lessons start. You make this choice once on this account.',take:'I want to take the placement test',skip:'Start from A1 without a test',
+  skT:'Are you sure?',skS:'If you skip the placement test, you start from A1. You cannot change this later on this account and you will not be able to take the test.',skYes:'Yes, start from A1',back:'Back',
+  inT:'About the placement test',inS:'This test measures what you really know. We don’t give a level from a few grammar questions.',
+  parts:[['Speaking','The most important part. You speak into the mic on three topics. Your level depends on how you speak.'],['Grammar and vocabulary','Questions go from easy to hard and get harder as you answer correctly.'],['Reading','You read a text and answer questions on meaning and logic.'],['Writing','You type a text on a topic. Pasting is not allowed.']],
+  rules:['The test takes about 60 minutes. You need a quiet place, a mic and a keyboard.','The test opens only on the day and time you choose. You have 30 minutes to start.','Each account can take the test only once.','Switching tabs and pasting text are recorded.'],
+  cont:'Choose a time',scT:'Choose your test time',scS:'The test opens only at this time. It cannot be opened at any other time.',day:'Day',time:'Time',sel:'Your time',confirm:'Confirm time',badTime:'Choose a time in the future',
+  bnT:'Your placement test',left:(h,m)=>h>0?`${h} h ${m} min left`:`${m} min left`,change:'Change time',openT:'The test is open',openS:m=>`${m} min left to start`,start:'Start the test',
+  missT:'You missed your test time',missS:'You can choose a new time.',newTime:'Choose a new time',progT:'Test in progress',resume:'Continue',subT:'Your test is being checked',subS:'Your speaking and writing are being checked. Your level will appear here.',resT:'Your level',
+  secs:['Grammar','Reading','Writing','Speaking'],q:'Question',next:'Next',skipQ:'I don’t know',sec:'s',min:'min',read:'Read the text and answer the questions',
+  words:n=>`${n} words`,minW:n=>`At least ${n} words`,noPaste:'Pasting is not allowed in this test.',blur:'Note: you switched to another tab during the test. This was recorded.',
+  spIntro:'Speaking. You get 20 seconds to prepare for each task, then you start speaking.',prep:'Prepare',rec:'Speak',stop:'I’m done',micAsk:'Allow microphone',micErr:'The microphone did not start. Allow it in your browser settings.',
+  doneT:'Test finished',doneS:'Your answers were received. Your level appears on the dashboard once speaking and writing are checked.',toDash:'Back to dashboard',
+  err:{bad_time:'You can’t choose this time. Pick a time within the next 30 days.',already_chosen:'This account has already made its choice.',too_early:'The test is not open yet.',missed:'The test time has passed.',time_over:'Test time is over.',too_many_reschedules:'You have already changed the time several times.'}}
+};
+const PL_WRITE=[null,['Write about yourself: your name, age, family and what you like.',40],['Write about your last weekend. What did you do and how did you feel?',60],['Do you prefer studying alone or with friends? Explain why, with examples.',100],['Some people say social media does more harm than good to young people. Do you agree? Give reasons.',150],['“Technology has made us more connected but lonelier.” Discuss this statement.',200]];
+const PL_SPEAK=[['Introduce yourself: your name, where you live, your family and your hobbies.',60],['Describe a day you will never forget. What happened and why was it special?',90],['Some people think children should start learning a foreign language at the age of three. What is your opinion? Give reasons.',90]];
+const PV_PL={gram:{1:[[9001,'He ___ my friend.',['is','are','am','be'],0],[9002,'We ___ in Baku.',['lives','live','living','is live'],1],[9003,'This is ___ apple.',['a','an','the','some'],1]],2:[[9011,'I ___ TV last night.',['watch','watched','watching','watches'],1],[9012,'She is ___ than me.',['tall','taller','tallest','more tall'],1],[9013,'They ___ to Paris next week.',['go','are going','went','gone'],1]]},
+ read:{1:[[9101,'Sam has a cat. The cat is black. Its name is Max. Max likes milk.','What colour is the cat?',['White','Black','Brown','Grey'],1],[9102,'','What does Max like?',['Fish','Milk','Bread','Water'],1]]}};
+Object.assign(PV,{
+ _pl(){const d=this._db(),me=this._me(),u=d.users[me];if(!u||!u.profile)throw new Error('no_profile');u.placement=u.placement||{};return {d,u}},
+ placement_status(a){const {u}=this._pl(),r=u.placement[a.p_lang];if(!r)return null;const now=Date.now(),at=r.scheduled_at?Date.parse(r.scheduled_at):0,w=r.window_min*6e4;
+  return {...r,now:new Date().toISOString(),missed:r.mode==='scheduled'&&now>at+w,open:r.mode==='scheduled'&&now>=at&&now<=at+w}},
+ placement_decline(a){const {d,u}=this._pl(),r=u.placement[a.p_lang];if(r&&!(r.mode==='scheduled'&&!r.started_at))throw new Error('already_chosen');u.placement[a.p_lang]={mode:'declined',level:'A1',window_min:30,reschedules:0,answers:{}};this._save(d);return this.placement_status(a)},
+ placement_schedule(a){const {d,u}=this._pl(),r=u.placement[a.p_lang],t=Date.parse(a.p_at);if(!(t>Date.now()+12e4&&t<Date.now()+30*864e5))throw new Error('bad_time');
+  if(!r)u.placement[a.p_lang]={mode:'scheduled',scheduled_at:a.p_at,window_min:30,reschedules:0,answers:{}};else if(r.mode==='scheduled'&&!r.started_at){if(r.reschedules>=3)throw new Error('too_many_reschedules');r.scheduled_at=a.p_at;r.reschedules++}else throw new Error('already_chosen');this._save(d);return this.placement_status(a)},
+ placement_start(a){const {d,u}=this._pl(),r=u.placement[a.p_lang];if(!r)throw new Error('not_scheduled');if(r.mode==='in_progress')return this.placement_status(a);if(r.mode!=='scheduled')throw new Error('not_available');
+  const at=Date.parse(r.scheduled_at);if(Date.now()<at)throw new Error('too_early');if(Date.now()>at+r.window_min*6e4)throw new Error('missed');r.mode='in_progress';r.started_at=new Date().toISOString();this._save(d);return this.placement_status(a)},
+ _live(a){const {d,u}=this._pl(),r=u.placement[a.p_lang];if(!r||r.mode!=='in_progress')throw new Error('not_in_progress');return {d,r}},
+ placement_question(a){const {r}=this._live(a);const it=((PV_PL[a.p_section]||{})[a.p_lvl]||[]).find(x=>!(x[0] in r.answers));if(!it)return null;
+  return a.p_section==='gram'?{id:it[0],lvl:a.p_lvl,payload:{q:it[1],o:it[2]}}:{id:it[0],lvl:a.p_lvl,payload:{...(it[1]?{t:it[1]}:{}),q:it[2],o:it[3]}}},
+ placement_answer(a){const {d,r}=this._live(a);if(a.p_item in r.answers)throw new Error('already_answered');let it=null;for(const s of Object.values(PV_PL))for(const l of Object.values(s))for(const x of l)if(x[0]===a.p_item)it=x;if(!it)throw new Error('bad_item');
+  const ok=a.p_choice===it[it.length-1];r.answers[a.p_item]=ok;this._save(d);return {correct:ok}},
+ placement_save(a){const {d,r}=this._live(a);r[a.p_key]=a.p_key==='integrity'?{...(r.integrity||{}),...a.p_data}:a.p_data;this._save(d);return null},
+ placement_submit(a){const {d,u}=this._pl(),r=u.placement[a.p_lang];if(!r||r.mode!=='in_progress')throw new Error('not_in_progress');r.mode='submitted';r.submitted_at=new Date().toISOString();this._save(d);return this.placement_status(a)}
+});
+const PL={st:null,lang:'english',timer:null};
+const plT=()=>PLT[ui]||PLT.az;
+function plErr(e){const m=String(e&&e.message||e);const t=plT();const k=Object.keys(t.err).find(x=>m.includes(x));return k?t.err[k]:m}
+function plFmt(iso){const d=new Date(iso);const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
+ return d.getDate()+' '+(M[d.getMonth()]||'')+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+async function plStatus(){try{PL.st=await API.rpc('placement_status',{p_lang:PL.lang})}catch(e){PL.st=PL.st||null}return PL.st}
+async function plGate(p){PL.lang=AU.k||'english';const st=await plStatus();if(st){showDash(p);return}plChoice()}
+function plChoice(){const t=plT();lcard(`<h2>${esc(t.chT)}</h2><p class="lsub">${esc(t.chS)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="plTake">${esc(t.take)}</button><button class="lbtn sec" type="button" id="plSkip">${esc(t.skip)}</button></div>`);
+ plTake.onclick=plInfo;plSkip.onclick=plSkipConfirm}
+function plSkipConfirm(){const t=plT();lcard(`<h2>${esc(t.skT)}</h2><p class="lsub">${esc(t.skS)}</p><p class="lerr" id="plE"></p><div class="lbtns"><button class="lbtn pri" type="button" id="plYes">${esc(t.skYes)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`);
+ plBack.onclick=plChoice;plYes.onclick=async()=>{plYes.disabled=true;try{PL.st=await API.rpc('placement_decline',{p_lang:PL.lang});showDash(PROFILE)}catch(e){plE.textContent=plErr(e);plYes.disabled=false}}}
+function plInfo(){const t=plT();lcard(`<h2>${esc(t.inT)}</h2><p class="lsub">${esc(t.inS)}</p><div class="plparts">${t.parts.map((x,i)=>`<div class="plpart${i===0?' main':''}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><ul class="plrules">${t.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="lbtns"><button class="lbtn pri" type="button" id="plCont">${esc(t.cont)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`);
+ plBack.onclick=plChoice;plCont.onclick=()=>plSchedule(false)}
+function plSchedule(fromDash){const t=plT();const now=new Date();const d0=new Date(now);const pad=n=>String(n).padStart(2,'0');const ymd=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());const max=new Date(now.getTime()+29*864e5);
+ const times=[];for(let h=7;h<24;h++)for(const m of [0,30])times.push(pad(h)+':'+pad(m));
+ const html=`<h2>${esc(t.scT)}</h2><p class="lsub">${esc(t.scS)}</p><div class="plsc"><label class="lf"><span>${esc(t.day)}</span><input type="date" id="plD" min="${ymd(d0)}" max="${ymd(max)}" value="${ymd(d0)}"></label><label class="lf"><span>${esc(t.time)}</span><select id="plH">${times.map(x=>`<option>${x}</option>`).join('')}</select></label></div><p class="plsel" id="plSel"></p><p class="lerr" id="plE"></p><div class="lbtns"><button class="lbtn pri" type="button" id="plOk">${esc(t.confirm)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`;
+ if(fromDash){plModal(html)}else lcard(html);
+ const nextSlot=times.find(x=>{const [h,m]=x.split(':');const c=new Date(now);c.setHours(+h,+m,0,0);return c.getTime()>now.getTime()+5*6e4});if(nextSlot)plH.value=nextSlot;else{const tm=new Date(now.getTime()+864e5);plD.value=ymd(tm);plH.value='18:00'}
+ const at=()=>{const [y,mo,da]=plD.value.split('-').map(Number);const [h,m]=plH.value.split(':').map(Number);return new Date(y,mo-1,da,h,m,0,0)};
+ const upd=()=>{const a=at();plSel.innerHTML=a.getTime()>Date.now()+2*6e4?`${esc(t.sel)}: <b>${esc(plFmt(a.toISOString()))}</b>`:`<span class="lerr">${esc(t.badTime)}</span>`};plD.onchange=upd;plH.onchange=upd;upd();
+ plBack.onclick=()=>{if(fromDash){plModalClose()}else plInfo()};
+ plOk.onclick=async()=>{const a=at();if(a.getTime()<=Date.now()+2*6e4){plE.textContent=t.badTime;return}plOk.disabled=true;
+  try{PL.st=await API.rpc('placement_schedule',{p_lang:PL.lang,p_at:a.toISOString()});if(fromDash){plModalClose();plBanner()}else showDash(PROFILE)}catch(e){plE.textContent=plErr(e);plOk.disabled=false}}}
+function plModal(html){let m=document.getElementById('plM');if(m)m.remove();m=document.createElement('div');m.className='hmodal';m.id='plM';m.innerHTML=`<div class="hmc plmc">${html}</div>`;document.body.appendChild(m)}
+function plModalClose(){const m=document.getElementById('plM');if(m)m.remove()}
+async function plBanner(){const box=document.getElementById('plBn');if(!box)return;PL.lang=AU.k||'english';const st=await plStatus();const t=plT();clearInterval(PL.timer);
+ const chip=document.querySelector('.dchips .dchip:not(.f)');if(chip&&st&&st.level)chip.innerHTML=`${esc(st.level)} <i>×</i>`;
+ if(!st||st.mode==='declined'){box.innerHTML='';box.hidden=true;return}box.hidden=false;
+ const render=()=>{const now=Date.now(),at=st.scheduled_at?new Date(st.scheduled_at).getTime():0,win=(st.window_min||30)*6e4;let h='';
+  if(st.mode==='scheduled'&&now<at){const mins=Math.max(1,Math.ceil((at-now)/6e4));h=`<small>${esc(t.bnT)}</small><b>${esc(plFmt(st.scheduled_at))}</b><span>${esc(t.left(Math.floor(mins/60),mins%60))}</span>${(st.reschedules||0)<3?`<button class="dbtn ghost" type="button" id="plChg">${esc(t.change)}</button>`:''}`}
+  else if(st.mode==='scheduled'&&now<=at+win){const mins=Math.max(1,Math.ceil((at+win-now)/6e4));h=`<small>${esc(t.bnT)}</small><b>${esc(t.openT)}</b><span>${esc(t.openS(mins))}</span><button class="dbtn plgo" type="button" id="plGo">${esc(t.start)}</button>`}
+  else if(st.mode==='scheduled'){h=`<small>${esc(t.bnT)}</small><b>${esc(t.missT)}</b><span>${esc(t.missS)}</span>${(st.reschedules||0)<3?`<button class="dbtn" type="button" id="plChg">${esc(t.newTime)}</button>`:''}`}
+  else if(st.mode==='in_progress'){h=`<small>${esc(t.bnT)}</small><b>${esc(t.progT)}</b><button class="dbtn plgo" type="button" id="plGo">${esc(t.resume)}</button>`}
+  else if(st.mode==='submitted'){h=`<small>${esc(t.bnT)}</small><b>${esc(t.subT)}</b><span>${esc(t.subS)}</span>`}
+  else if(st.mode==='scored'){h=`<small>${esc(t.resT)}</small><b class="pllvl">${esc(st.level||'')}</b>`}
+  box.innerHTML=h;const c=document.getElementById('plChg');if(c)c.onclick=()=>plSchedule(true);const g=document.getElementById('plGo');if(g)g.onclick=plExamStart};
+ render();if(st.mode==='scheduled')PL.timer=setInterval(()=>{if(!document.getElementById('plBn')){clearInterval(PL.timer);return}render()},20000)}
+
+/* exam */
+const EX={lvl:1,stage:0,asked:[],blur:0,paste:0,rec:null,chunks:[],files:[],tick:null};
+async function plExamStart(){const t=plT();try{PL.st=await API.rpc('placement_start',{p_lang:PL.lang})}catch(e){dToast(plErr(e));plBanner();return}
+ Object.assign(EX,{lvl:1,gram:{1:[0,0],2:[0,0],3:[0,0],4:[0,0],5:[0,0]},blur:0,paste:0,files:[],readLvl:1,readDone:[]});
+ let x=document.getElementById('exam');if(x)x.remove();x=document.createElement('section');x.id='exam';x.className='exam';document.body.appendChild(x);
+ try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+ document.addEventListener('visibilitychange',exBlur);exGram()}
+function exBlur(){if(!document.getElementById('exam'))return;if(document.hidden){EX.blur++;API.rpc('placement_save',{p_lang:PL.lang,p_key:'integrity',p_data:{blur:EX.blur,paste:EX.paste}}).catch(()=>{});setTimeout(()=>dToast(plT().blur),400)}}
+function exShell(sec,inner,timerSec){const t=plT(),x=document.getElementById('exam');clearInterval(EX.tick);
+ x.innerHTML=`<header class="exh"><div class="exsteps">${t.secs.map((s,i)=>`<span class="${i<sec?'done':i===sec?'on':''}">${esc(s)}</span>`).join('')}</div><b class="extm" id="exTm"></b></header><div class="exb">${inner}</div>`;
+ if(timerSec){let left=timerSec;const tm=document.getElementById('exTm');const f=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<=10)};f();EX.tick=setInterval(()=>{left--;f();if(left<=0){clearInterval(EX.tick);EX.onTimeout&&EX.onTimeout()}},1000)}}
+async function exGram(){const t=plT();let q;try{q=await API.rpc('placement_question',{p_lang:PL.lang,p_section:'gram',p_lvl:EX.lvl})}catch(e){return exFail(e)}
+ const [a,g]=EX.gram[EX.lvl];
+ if(!q||a>=4){if(g>=3&&EX.lvl<5){EX.lvl++;return exGram()}const passed=g>=3?EX.lvl:EX.lvl-1;EX.readLvl=Math.max(1,Math.min(5,passed||1));EX.writeLvl=Math.max(1,Math.min(5,passed||1));return exRead()}
+ const n=Object.values(EX.gram).reduce((s,v)=>s+v[0],0)+1;
+ exShell(0,`<p class="exq">${esc(t.q)} ${n}</p><h2 class="exqt">${esc(q.payload.q)}</h2><div class="exopts">${q.payload.o.map((o,i)=>`<button class="exo" data-c="${i}" type="button">${esc(o)}</button>`).join('')}</div><button class="exskip" type="button" data-c="-1">${esc(t.skipQ)}</button>`,45);
+ const answer=async c=>{document.querySelectorAll('#exam [data-c]').forEach(b=>b.disabled=true);clearInterval(EX.tick);let ok=false;try{const r=await API.rpc('placement_answer',{p_lang:PL.lang,p_item:q.id,p_choice:c});ok=r&&r.correct}catch(e){if(!String(e.message).includes('already'))return exFail(e)}
+  EX.gram[EX.lvl][0]++;if(ok)EX.gram[EX.lvl][1]++;
+  const [a2,g2]=EX.gram[EX.lvl];if(a2-g2>1){EX.gram[EX.lvl][0]=4}exGram()};
+ EX.onTimeout=()=>answer(-1);document.querySelectorAll('#exam [data-c]').forEach(b=>b.onclick=()=>answer(+b.dataset.c))}
+async function exRead(){const t=plT();const lvl=EX.readLvl;let text='',good=0,cnt=0;const deadline=Date.now()+6*60*1000;
+ const step=async()=>{let q;try{q=await API.rpc('placement_question',{p_lang:PL.lang,p_section:'read',p_lvl:lvl})}catch(e){return exFail(e)}
+  if(!q){if(!cnt)return exWrite();return afterRead()}
+  if(q.payload.t)text=q.payload.t;cnt++;
+  const left=Math.max(5,Math.round((deadline-Date.now())/1000));
+  exShell(1,`<p class="exq">${esc(t.read)}</p><div class="exread">${esc(text)}</div><h2 class="exqt sm">${esc(q.payload.q)}</h2><div class="exopts">${q.payload.o.map((o,k)=>`<button class="exo" data-c="${k}" type="button">${esc(o)}</button>`).join('')}</div>`,left);
+  const ans=async c=>{document.querySelectorAll('#exam [data-c]').forEach(x=>x.disabled=true);clearInterval(EX.tick);let ok=false;try{const r=await API.rpc('placement_answer',{p_lang:PL.lang,p_item:q.id,p_choice:c});ok=r&&r.correct}catch(e){}if(ok)good++;
+   if(c===-1){let n;try{while((n=await API.rpc('placement_question',{p_lang:PL.lang,p_section:'read',p_lvl:lvl})))await API.rpc('placement_answer',{p_lang:PL.lang,p_item:n.id,p_choice:-1})}catch(e){}return afterRead()}
+   step()};
+  EX.onTimeout=()=>ans(-1);document.querySelectorAll('#exam [data-c]').forEach(b=>b.onclick=()=>ans(+b.dataset.c))};
+ const afterRead=()=>{EX.readDone.push(lvl);if(cnt&&good===cnt&&lvl<5&&EX.readDone.length<2){EX.readLvl=lvl+1;EX.writeLvl=Math.max(EX.writeLvl||1,lvl+1);return exRead()}exWrite()};
+ step()}
+function exWrite(){const t=plT();const [prompt,minW]=PL_WRITE[EX.writeLvl||1];
+ exShell(2,`<p class="exq">${esc(t.minW(minW))}</p><h2 class="exqt sm">${esc(prompt)}</h2><textarea class="exta" id="exTa" spellcheck="false" autocomplete="off" autocorrect="off"></textarea><div class="exwbar"><span id="exWc">${esc(t.words(0))}</span><button class="lbtn pri exnext" type="button" id="exWn" disabled>${esc(t.next)}</button></div>`,15*60);
+ const ta=document.getElementById('exTa');const wc=()=>(ta.value.trim().match(/\S+/g)||[]).length;
+ const block=e=>{e.preventDefault();EX.paste++;dToast(t.noPaste)};['paste','drop'].forEach(ev=>ta.addEventListener(ev,block));ta.addEventListener('contextmenu',e=>e.preventDefault());
+ let keys=0;ta.addEventListener('keydown',()=>keys++);
+ ta.oninput=()=>{const n=wc();exWc.textContent=t.words(n);exWn.disabled=n<Math.ceil(minW*.6)};
+ const save=async()=>{try{await API.rpc('placement_save',{p_lang:PL.lang,p_key:'writing',p_data:{lvl:EX.writeLvl||1,prompt,text:ta.value,words:wc(),keys,paste_attempts:EX.paste}})}catch(e){}};
+ EX.onTimeout=async()=>{await save();exSpeakIntro()};exWn.onclick=async()=>{exWn.disabled=true;await save();exSpeakIntro()};ta.focus()}
+function exSpeakIntro(){const t=plT();exShell(3,`<h2 class="exqt sm">${esc(t.spIntro)}</h2><button class="lbtn pri exnext" type="button" id="exMic">${esc(t.micAsk)}</button><p class="lerr" id="exE"></p>`);
+ exMic.onclick=async()=>{try{EX.stream=await navigator.mediaDevices.getUserMedia({audio:true});exSpeak(0)}catch(e){exE.textContent=t.micErr}}}
+function exSpeak(n){const t=plT();if(n>=PL_SPEAK.length)return exFinish();const [prompt,max]=PL_SPEAK[n];
+ exShell(3,`<p class="exq">${n+1} / ${PL_SPEAK.length}</p><h2 class="exqt sm">${esc(prompt)}</h2><div class="exrec" id="exRec"><span class="exdot"></span><b id="exSt">${esc(t.prep)}</b></div><button class="lbtn pri exnext" type="button" id="exStop" disabled>${esc(t.stop)}</button>`,20);
+ EX.onTimeout=()=>{const mime=MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'';const rec=new MediaRecorder(EX.stream,mime?{mimeType:mime}:{});EX.chunks=[];const t0=Date.now();
+  rec.ondataavailable=e=>e.data.size&&EX.chunks.push(e.data);rec.onstop=async()=>{const blob=new Blob(EX.chunks,{type:rec.mimeType||'audio/webm'});const dur=Math.round((Date.now()-t0)/1000);const path=await exUpload(blob,n);EX.files.push({task:n,prompt,path,seconds:dur});exSpeak(n+1)};
+  rec.start();exRec.classList.add('on');exSt.textContent=t.rec;exStop.disabled=false;exShellTimer(max,()=>rec.state==='recording'&&rec.stop());exStop.onclick=()=>{exStop.disabled=true;if(rec.state==='recording')rec.stop()}}}
+function exShellTimer(sec,done){clearInterval(EX.tick);let left=sec;const tm=document.getElementById('exTm');const f=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<=10)};f();EX.tick=setInterval(()=>{left--;f();if(left<=0){clearInterval(EX.tick);done()}},1000)}
+async function exUpload(blob,n){try{if(API.mode!=='live')return 'preview/task'+n;const s=await API.session();const uid=s&&s.user&&s.user.id;if(!uid)return null;const path=`${uid}/${PL.lang}/task${n+1}.webm`;const {error}=await API.sb.storage.from('placement-audio').upload(path,blob,{upsert:true,contentType:blob.type||'audio/webm'});return error?null:path}catch(e){return null}}
+async function exFinish(){const t=plT();clearInterval(EX.tick);try{EX.stream&&EX.stream.getTracks().forEach(x=>x.stop())}catch(e){}
+ try{await API.rpc('placement_save',{p_lang:PL.lang,p_key:'speaking',p_data:{tasks:EX.files}});await API.rpc('placement_save',{p_lang:PL.lang,p_key:'integrity',p_data:{blur:EX.blur,paste:EX.paste}});PL.st=await API.rpc('placement_submit',{p_lang:PL.lang})}catch(e){}
+ document.removeEventListener('visibilitychange',exBlur);try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
+ exShell(4,`<h2 class="exqt">${esc(t.doneT)}</h2><p class="exdone">${esc(t.doneS)}</p><button class="lbtn pri exnext" type="button" id="exDash">${esc(t.toDash)}</button>`);
+ exDash.onclick=()=>{const x=document.getElementById('exam');if(x)x.remove();plBanner()}}
+function exFail(e){const t=plT();clearInterval(EX.tick);exShell(0,`<h2 class="exqt sm">${esc(plErr(e))}</h2><button class="lbtn pri exnext" type="button" id="exDash">${esc(t.toDash)}</button>`);exDash.onclick=()=>{const x=document.getElementById('exam');if(x)x.remove();plBanner()}}
 function showDash(p){
  const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
@@ -1527,7 +1683,7 @@ function showDash(p){
   <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
   <label class="dsearch"><input type="search" id="dQ" placeholder="${esc(t.search)}"><button type="button" aria-label="search">${DI.search}</button></label>
   <div class="dchips"><button class="dchip f" type="button" aria-label="filter">${DI.filter}</button><button class="dchip" type="button">${esc(t.lvl)} <i>×</i></button><button class="dchip" type="button">${esc(t.course)} <i>×</i></button></div>
-  <div class="dunit" id="dUnit"><h3>Unit 1. Hello!</h3><p>${esc(t.u1)}</p>
+  <div class="plbn" id="plBn" hidden></div><div class="dunit" id="dUnit"><h3>Unit 1. Hello!</h3><p>${esc(t.u1)}</p>
    <div class="dustats"><div class="dustat"><small>${esc(t.pages)}</small><b>12</b></div><div class="dustat"><small>${esc(t.videos)}</small><b>5</b></div></div>
    <div class="dprog"><i></i></div><div class="duimg"></div></div>
   <p class="dlab">${esc(t.next)}</p>
@@ -1561,7 +1717,7 @@ function showDash(p){
   dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
- dMsgs.scrollTop=1e6;dAvSync();
+ dMsgs.scrollTop=1e6;dAvSync();PL.lang=AU.k||'english';plBanner();
 }
 function dMsg(w,txt){return w==='me'?`<div class="dm me"><p>${esc(txt)}</p></div>`:`<div class="dm"><i>E</i><p>${esc(txt)}</p></div>`}
 function dList(){const t=DASH_T[ui]||DASH_T.az,el=document.getElementById('dList');if(!el)return;const src=[t.lv,t.lx,t.la][DS.tab];
@@ -1573,7 +1729,7 @@ function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getEle
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
 function hideDash(){if(typeof hideHall==='function')hideHall();dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
-function authIn(p){PROFILE=p;showDash(p)}
+function authIn(p){PROFILE=p;plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas('#ffffff');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'))}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
@@ -2098,6 +2254,61 @@ body{background:transparent!important}
 .dkw span{background:rgba(255,255,255,.75);border-radius:999px;padding:8px 14px;font-size:13px;color:#4f4853}
 .dkw b{font-weight:600;color:#26212b}
 @media (max-width:860px){.dmx{padding-left:0}}
+/* placement */
+.plparts{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}
+.plpart{background:#fff;border-radius:16px;padding:12px 14px}
+.plpart b{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
+.plpart span{font-size:13px;color:#5d5560;line-height:1.45}
+.plpart.main{background:linear-gradient(120deg,#FFE3D1,#FAD3E5)}
+.plrules{margin:0 0 16px;padding-left:18px;font-size:12.5px;color:#4f4853;line-height:1.55;display:flex;flex-direction:column;gap:4px}
+.plsc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plsc select,.plsc input{width:100%;box-sizing:border-box;border:1px solid #E2DAD4;border-radius:14px;padding:13px 12px;font:inherit;font-size:15px;background:#fff;color:#26212b;-webkit-appearance:none;appearance:none}
+.plsc .lf span{display:block;font-size:12px;color:#6f6873;margin-bottom:6px}
+.plsel{font-size:14px;margin:4px 0 6px}
+.plmc{width:min(460px,100%)}
+.plmc .lf input,.plmc .lf select{box-sizing:border-box;width:100%;border:1px solid #E2DAD4;border-radius:14px;padding:12px;font:inherit}
+.plmc .lf span{display:block;font-size:12px;color:#6f6873;margin-bottom:4px}
+.plmc .lbtns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.plbn{flex:none;border-radius:24px;padding:16px 18px;background:#26212b;color:#fff;display:flex;flex-direction:column;gap:4px}
+.plbn[hidden]{display:none}
+.plbn small{font-size:12px;opacity:.7}
+.plbn b{font-size:18px;font-weight:600}
+.plbn span{font-size:13px;opacity:.85}
+.plbn .dbtn{margin-top:8px;background:#fff;color:#26212b!important}
+.plbn .dbtn.ghost{background:rgba(255,255,255,.14);color:#fff!important}
+.plbn .plgo{background:linear-gradient(120deg,#FF7A1A,#F0359B);color:#fff!important}
+.pllvl{font-size:30px!important}
+.exam{position:fixed;inset:0;z-index:96;background:#FBF8F5;color:#26212b;font-family:Lexend,Inter,system-ui,sans-serif;overflow:auto}
+.exam button{font:inherit}
+.exh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px;background:rgba(251,248,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.exsteps{display:flex;gap:6px;flex-wrap:wrap}
+.exsteps span{font-size:12px;padding:7px 12px;border-radius:999px;background:#F2EDE9;color:#8a8290}
+.exsteps span.on{background:#26212b;color:#fff}
+.exsteps span.done{background:#FFE3D1;color:#7a4a2a}
+.extm{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;min-width:60px;text-align:right}
+.extm.low{color:#F0359B}
+.exb{max-width:760px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 60px}
+.exq{font-size:13px;color:#6f6873;margin:0 0 8px}
+.exqt{font-size:clamp(22px,2.6vw,30px);font-weight:600;line-height:1.3;margin:0 0 22px}
+.exqt.sm{font-size:clamp(18px,2vw,22px)}
+.exopts{display:grid;gap:10px}
+.exo{text-align:left;border:1px solid #E6DED8;background:#fff;border-radius:18px;padding:16px 18px;font-size:16px;cursor:pointer;color:#26212b;transition:border-color .15s,transform .1s}
+.exo:hover{border-color:#F0359B}
+.exo:active{transform:scale(.99)}
+.exo:disabled{opacity:.6}
+.exskip{margin-top:14px;border:0;background:none;color:#8a8290;font-size:13px;cursor:pointer;text-decoration:underline}
+.exread{background:#fff;border-radius:20px;padding:18px 20px;font-size:17px;line-height:1.7;margin-bottom:18px}
+.exta{width:100%;min-height:260px;box-sizing:border-box;border:1px solid #E2DAD4;border-radius:20px;padding:16px;font:inherit;font-size:16px;line-height:1.6;resize:vertical;outline:0;background:#fff}
+.exta:focus{border-color:#F0359B}
+.exwbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:#6f6873}
+.exnext{width:auto;padding-left:28px;padding-right:28px}
+.exnext:disabled{opacity:.4}
+.exrec{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;font-size:18px}
+.exdot{width:14px;height:14px;border-radius:50%;background:#C9C1C6}
+.exrec.on .exdot{background:#F0359B;animation:hpulse 1.2s infinite}
+.exdone{font-size:16px;line-height:1.6;color:#4f4853;margin:-8px 0 22px}
+@media (max-width:860px){.exsteps span{font-size:11px;padding:6px 9px}.plsc{grid-template-columns:1fr}}
+@media (max-width:860px){.plbn{order:3;margin:0 14px}}
 /* hall */
 .hall{position:fixed;inset:0;z-index:75;background:#FBF8F5;color:#26212b;font-family:Lexend,Inter,system-ui,sans-serif;overflow:auto;opacity:0;transition:opacity .4s ease}
 .hall.on{opacity:1}

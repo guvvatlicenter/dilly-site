@@ -694,6 +694,7 @@ const PV={
   if(a.p_owner==='self'&&all.some(p=>p.owner==='self'&&(p.fin===fin||p.doc===doc)))throw new Error('id_taken');
   if(a.p_owner==='parent'){const kids=all.filter(p=>p.owner==='parent'&&p.fin===fin);if(kids.some(p=>p.first.toLowerCase()===a.p_first.trim().toLowerCase()&&p.last.toLowerCase()===a.p_last.trim().toLowerCase()&&p.birth===a.p_birth))throw new Error('child_taken');if(kids.length>=5)throw new Error('parent_limit')}
   return {ok:true}},
+ set_avatar(a){const d=this._db(),me=this._me();if(!d.users[me]||!d.users[me].profile)throw new Error('no_profile');d.users[me].profile.avatar=a.p_avatar;this._save(d);return null},
  register_basic(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
   const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);
@@ -711,7 +712,7 @@ const PV={
  my_profile(){const d=this._db(),me=this._me(),u=d.users[me];if(!u||!u.profile)return null;
   const tests={};for(const [l,t] of Object.entries(u.tests||{}))tests[l]={status:t.status,level:t.result_level,start:t.start_level};
   const b=new Date(u.profile.birth+'T00:00:00'),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))age--;
-  return {first_name:u.profile.first,last_name:u.profile.last,ui_lang:u.profile.ui,birth_date:u.profile.birth,age_group:age<13?'kid':age<18?'teen':'adult',tests}},
+  return {avatar:u.profile.avatar||null,first_name:u.profile.first,last_name:u.profile.last,ui_lang:u.profile.ui,birth_date:u.profile.birth,age_group:age<13?'kid':age<18?'teen':'adult',tests}},
  _items(lang){const out=[];BANK[lang].items.forEach((lvl,li)=>lvl.forEach((it,j)=>{const id=(lang==='english'?1000:2000)+li*10+j;
    const n=(Array.isArray(it.o)?it.o:it.o.az).length;let seed=id*9301+49297;const perm=[...Array(n).keys()];
    for(let i=n-1;i>0;i--){seed=(seed*9301+49297)%233280;const k=Math.floor(seed/233280*(i+1));[perm[i],perm[k]]=[perm[k],perm[i]]}
@@ -1279,7 +1280,7 @@ DI.music='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 DI.people='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.2A5.5 5.5 0 0 1 20.5 19"/></svg>';
 const SVC=[['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['Apple Music',q=>'https://music.apple.com/search?term='+encodeURIComponent(q)]];
 const VT={
- az:{nav:{home:'Ana səhifə',clubs:'Klublar',teachers:'Müəllimlər',books:'Kitablar',media:'Multimedia',progress:'İrəliləyiş'},
+ az:{nav:{home:'Ana səhifə',hall:'Hol',clubs:'Klublar',teachers:'Müəllimlər',books:'Kitablar',media:'Multimedia',progress:'İrəliləyiş'},
   clubsT:'Klublar və otaqlar',clubsS:'Bu həftənin canlı görüşləri. Hamısı A1 səviyyəsinə uyğundur.',book:'Yer tut',booked:'Yer tutuldu',clubSoon:'Klub qeydiyyatı tezliklə açılacaq. Yeriniz yadda saxlandı.',
   clubs:[['Danışıq klubu','My family','Çərşənbə, 19:00','60 dəqiqə, 10 nəfərlik qrup. AI moderator hər kəsə növbə ilə söz verir və səhvləri yerində düzəldir.','c1'],['Kino otağı','Paddington','Cümə, 20:00','Film fasilələrlə göstərilir. Müəllim vacib ifadələrdə dayanıb izah edir.','c3'],['Oxu saatı','The Little Red Hen','Bazar, 11:00','Mətn karaoke kimi axır, hər səhifədən sonra qısa suallar gəlir.','c2'],['Danışıq dueli','Favourite food','Şənbə, 17:00','İki şagird vaxta qarşı danışır, AI hakim xal verir.','c4']],
   teachT:'Müəllimlər',teachS:'Hamısı AI müəllimdir. Hər birinin öz üslubu, aksenti və yönümü var.',acc:'Aksent',sty:'Üslub',who:'Kimlər üçün',inc:'Baza abunəyə daxildir',mo:'AZN/ay',listen:'Səsini dinlə',pick:'Seç',picked:'Sənin müəllimin',adult:'18+',
@@ -1288,7 +1289,7 @@ const VT={
   books:[['Student Book A1','10 bölmə, dərs mətnləri, qayda izahları və dialoqlar','c3'],['e-Workbook A1','Hər dərsdən sonra interaktiv məşqlər, avtomatik yoxlanılır','c2'],['Oxu klubu A1','Səviyyəyə uyğun qısa hekayələr və suallar','c1']],
   mediaT:'Multimedia',mediaS:'Bu həftə A1 səviyyəsinin başa düşə biləcəyi musiqi, film və seriallar. Siyahı hər həftə yenilənir.',week:'Bu həftə',kids:'Uşaqlar',adults:'Böyüklər',mtabs:['Musiqi','Filmlər','Seriallar','Podkastlar'],trailer:'YouTube-da bax',
   progT:'İrəliləyiş',progS:'Unit 1-i bitirəndə nəticələrin burada görünəcək.',streak:'Ardıcıl gün',words:'Öyrənilən söz',mins:'Dərs dəqiqəsi',skills:['Dinləmə','Danışıq','Oxu','Yazı','Lüğət'],mist:'Səhvlərim',mistE:'Hələ səhv yoxdur. Dərs və klublardan sonra səhvlərin və düzgün variantları burada toplanacaq.'},
- ru:{nav:{home:'Главная',clubs:'Клубы',teachers:'Учителя',books:'Книги',media:'Мультимедиа',progress:'Прогресс'},
+ ru:{nav:{home:'Главная',hall:'Холл',clubs:'Клубы',teachers:'Учителя',books:'Книги',media:'Мультимедиа',progress:'Прогресс'},
   clubsT:'Клубы и комнаты',clubsS:'Живые встречи этой недели. Все подходят для уровня A1.',book:'Записаться',booked:'Вы записаны',clubSoon:'Запись в клубы скоро откроется. Ваше место сохранено.',
   clubs:[['Разговорный клуб','My family','Среда, 19:00','60 минут, группа из 10 человек. AI-модератор даёт слово по очереди и сразу исправляет ошибки.','c1'],['Кинозал','Paddington','Пятница, 20:00','Фильм с паузами: учитель останавливается и объясняет важные фразы.','c3'],['Час чтения','The Little Red Hen','Воскресенье, 11:00','Текст идёт как караоке, после каждой страницы короткие вопросы.','c2'],['Разговорная дуэль','Favourite food','Суббота, 17:00','Двое говорят на время, AI-судья ставит баллы.','c4']],
   teachT:'Учителя',teachS:'Все учителя работают на AI. У каждого свой стиль, акцент и направление.',acc:'Акцент',sty:'Стиль',who:'Для кого',inc:'Входит в базовую подписку',mo:'AZN/мес',listen:'Послушать голос',pick:'Выбрать',picked:'Ваш учитель',adult:'18+',
@@ -1297,7 +1298,7 @@ const VT={
   books:[['Student Book A1','10 разделов, тексты, правила и диалоги','c3'],['e-Workbook A1','Интерактивные упражнения после каждого урока с автопроверкой','c2'],['Книжный клуб A1','Короткие истории по уровню и вопросы','c1']],
   mediaT:'Мультимедиа',mediaS:'Музыка, фильмы и сериалы, понятные на уровне A1. Подборка обновляется каждую неделю.',week:'Эта неделя',kids:'Детям',adults:'Взрослым',mtabs:['Музыка','Фильмы','Сериалы','Подкасты'],trailer:'Смотреть на YouTube',
   progT:'Прогресс',progS:'После Unit 1 здесь появятся твои результаты.',streak:'Дней подряд',words:'Выучено слов',mins:'Минут уроков',skills:['Аудирование','Говорение','Чтение','Письмо','Словарь'],mist:'Мои ошибки',mistE:'Ошибок пока нет. После уроков и клубов здесь соберутся ошибки и правильные варианты.'},
- en:{nav:{home:'Home',clubs:'Clubs',teachers:'Teachers',books:'Books',media:'Multimedia',progress:'Progress'},
+ en:{nav:{home:'Home',hall:'Hall',clubs:'Clubs',teachers:'Teachers',books:'Books',media:'Multimedia',progress:'Progress'},
   clubsT:'Clubs and rooms',clubsS:'This week’s live sessions. All suitable for A1.',book:'Save a seat',booked:'Seat saved',clubSoon:'Club booking opens soon. Your seat is saved.',
   clubs:[['Speaking club','My family','Wednesday, 19:00','60 minutes, groups of 10. The AI host gives everyone a turn and corrects mistakes on the spot.','c1'],['Cinema room','Paddington','Friday, 20:00','The film runs with pauses: the teacher stops to explain key phrases.','c3'],['Reading hour','The Little Red Hen','Sunday, 11:00','Text scrolls like karaoke, with short questions after each page.','c2'],['Speaking duel','Favourite food','Saturday, 17:00','Two students talk against the clock, the AI judge scores them.','c4']],
   teachT:'Teachers',teachS:'All teachers are AI. Each has their own style, accent and focus.',acc:'Accent',sty:'Style',who:'Best for',inc:'Included in the base plan',mo:'AZN/month',listen:'Hear the voice',pick:'Choose',picked:'Your teacher',adult:'18+',
@@ -1353,6 +1354,136 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
 }
 function dAge(){const b=PROFILE&&PROFILE.birth_date;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
+
+const AVS={skin:['#F3D5BC','#EAC3A3','#DDB08D','#CC9C7A','#B98665'],hair:['#1C1512','#2A1D17','#3A2920','#4B3527','#6A4A33'],cloth:['#FF7A1A','#F0359B','#4FB9E8','#7B6CF6','#2EC4A6','#26212b','#FF9F43','#B63BC9'],bg:['#FFE3D1','#FDE2EC','#DDF1F7','#EDE6F7','#E1F3E8','#FFF1C9']};
+function dAvatar(id){const g=id[0],i=+id.slice(1)||0;const S=AVS.skin[(i*3+1)%5],H=AVS.hair[(i*7+2)%5],C=AVS.cloth[i%8],B=AVS.bg[(i*5)%6];
+ const st=g==='m'?i%6:i%7;const glasses=i%7===3,beard=g==='m'&&i%6===5&&i>5,hijab=g==='f'&&st===6;
+ let back='',front='',extra='';
+ if(g==='m'){front=[
+  'M38 50C37 32 50 24 62 25C75 26 84 34 82 50C80 42 72 37 60 37C48 37 41 42 38 50Z',
+  'M37 52C35 30 52 22 66 26C78 29 85 38 83 52C78 40 70 34 58 36C52 37 47 40 44 46C42 48 39 50 37 52Z',
+  'M39 46C40 32 50 27 60 27C70 27 80 32 81 46C76 40 68 37 60 37C52 37 44 40 39 46Z',
+  '',
+  'M38 50C36 34 46 24 60 22C66 16 78 18 80 26C86 32 84 42 82 50C79 41 71 36 60 36C49 36 41 42 38 50Z',
+  'M37 54C34 32 48 24 61 25C74 25 86 33 83 54C80 46 76 44 72 44C64 42 54 46 46 44C42 45 39 49 37 54Z'][st];
+  if(st===3)extra=[[44,40,8],[52,32,9],[62,30,9],[72,34,9],[79,42,7],[40,47,6],[81,49,5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${H}"/>`).join('');
+ }else if(!hijab){const top='M38 51C38 34 50 28 60 28C72 28 82 34 82 51C76 40 66 37 58 38C50 39 43 43 38 51Z';
+  back=['M34 56C30 30 46 20 60 21C76 21 90 31 86 56L88 92C80 96 72 94 70 90L70 66L50 66L50 90C46 95 38 96 32 92Z',
+   '<ellipse cx="86" cy="44" rx="8" ry="16" transform="rotate(18 86 44)"/>',
+   '<circle cx="60" cy="21" r="10"/>',
+   'M34 58C30 30 46 22 60 22C74 22 90 30 86 58C86 66 82 72 78 72L78 60L42 60L42 72C38 72 34 66 34 58Z',
+   [[36,44,9],[34,58,9],[36,72,9],[42,84,8],[84,44,9],[86,58,9],[84,72,9],[78,84,8],[46,30,9],[60,25,10],[74,30,9]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join(''),
+   [36,48,60,72,84].map(y=>`<ellipse cx="36" cy="${y+8}" rx="5" ry="7"/><ellipse cx="84" cy="${y+8}" rx="5" ry="7"/>`).join('')][st];
+  if(st!==0&&st!==3)back=`<g fill="${H}">${back}</g>`;else if(st===0||st===3)back=`<path d="${back}" fill="${H}"/>`;
+  if(st===4||st===5)back=`<g fill="${H}">${st===4?[[36,44,9],[34,58,9],[36,72,9],[42,84,8],[84,44,9],[86,58,9],[84,72,9],[78,84,8],[46,30,9],[60,25,10],[74,30,9]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join(''):[36,48,60,72,84].map(y=>`<ellipse cx="36" cy="${y+8}" rx="5" ry="7"/><ellipse cx="84" cy="${y+8}" rx="5" ry="7"/>`).join('')}</g>`;
+  front=top}
+ const face=hijab?`<path d="M30 62C28 30 44 18 60 18C76 18 92 30 90 62C90 84 80 96 60 98C40 96 30 84 30 62Z" fill="${['#26212b','#7B6CF6','#2EC4A6','#B63BC9','#4FB9E8'][i%5]}"/><ellipse cx="60" cy="55" rx="19" ry="22" fill="${S}"/>`
+  :`<circle cx="38" cy="55" r="5" fill="${S}"/><circle cx="82" cy="55" r="5" fill="${S}"/><ellipse cx="60" cy="53" rx="22" ry="25" fill="${S}"/>`;
+ const eyes=`<circle cx="51" cy="55" r="2.7" fill="#2a1f1a"/><circle cx="69" cy="55" r="2.7" fill="#2a1f1a"/>`+(g==='f'?`<path d="M47.5 52.5l-2-1.6M72.5 52.5l2-1.6" stroke="#2a1f1a" stroke-width="1.4" stroke-linecap="round"/><circle cx="46" cy="62" r="3.4" fill="#F0359B" opacity=".18"/><circle cx="74" cy="62" r="3.4" fill="#F0359B" opacity=".18"/>`:'')+
+  `<path d="M46 47.5Q51 45 55.5 47M64.5 47Q69 45 74 47.5" stroke="${hijab?'#2a1f1a':H}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M53.5 65Q60 70.5 66.5 65" stroke="#8a4a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ const gl=glasses?`<g fill="none" stroke="#26212b" stroke-width="1.8"><circle cx="51" cy="55" r="6.5"/><circle cx="69" cy="55" r="6.5"/><path d="M57.5 55h5"/></g>`:'';
+ const bd=beard?`<path d="M40 58C42 76 50 82 60 82C70 82 78 76 80 58C76 68 70 72 60 72C50 72 44 68 40 58Z" fill="${H}" opacity=".92"/>`:'';
+ return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="${B}"/>${hijab?'':back}<path d="M18 122C20 94 40 84 60 84C80 84 100 94 102 122Z" fill="${C}"/>${hijab?'':`<rect x="52" y="70" width="16" height="16" rx="6" fill="${S}"/>`}${face}${front?`<path d="${front}" fill="${H}"/>`:''}${extra}${eyes}${bd}${gl}</svg>`}
+const HT={
+ az:{hall:'Dilly Hol',hallS:'İngilis dili öyrənənlərin toplaşdığı yer',back:'Dashboard',pvShort:'Önizləmə',pv:'Önizləmə: canlı səsli otaqlar tezliklə açılacaq. Hazırda otaqların necə işləyəcəyini görürsən.',
+  ages:{kid:'Sənin otaqların: 7–12 yaş',teen:'Sənin otaqların: 13–17 yaş',adult:'Sənin otaqların: 18 yaş və yuxarı'},ageNote:'Otaqlar yaş qrupuna görə ayrılıb, hər kəs yalnız öz yaşıdları ilə danışır.',
+  sp:'Danışıq və dinləmə',rw:'Oxu və yazı',live:'İndi canlı',spk:'danışır',lst:'dinləyir',asL:'Dinləyici kimi gir',asS:'Danışmağa gir',open:'Gir',host:'Moderator',
+  profT:'Hol profilin',profS:'Holda hamı səni adın və avatarınla görəcək. Ləqəb yoxdur, hər kəs öz adı ilə danışır.',nameNote:'Ad və soyad qeydiyyatdan götürülür.',boy:'Oğlan',girl:'Qız',enter:'Hola daxil ol',change:'Avatarı dəyiş',
+  rulesT:'Otaq qaydaları',rules:['Yalnız qoyulan mövzu ətrafında danışılır.','Mövzudan kənara çıxana AI moderator xəbərdarlıq edir. İkinci xəbərdarlıqdan sonra otaqdan çıxarılırsan.','Tanışlıq, flört, şəxsi münasibət və telefon, sosial şəbəkə kimi əlaqə məlumatı paylaşmaq qadağandır.','Hörmətsizlik, söyüş və təhqir otaqdan dərhal çıxarılmaqla nəticələnir.','Danışıqlar təhlükəsizlik üçün AI tərəfindən izlənilir.'],agree:'Qaydaları oxudum və qəbul edirəm',go:'Otağa gir',
+  topic:'Mövzu',warn:'Xəbərdarlıq',stage:'Səhnə',listeners:'Dinləyicilər',mic:'Mikrofon',micOn:'Mikrofon açıqdır',micOff:'Mikrofon bağlıdır',hand:'Əl qaldır',handUp:'Əlin qalxıb',invited:'Moderator səni səhnəyə dəvət etdi',leave:'Otaqdan çıx',you:'Sən',micErr:'Mikrofona icazə verilmədi',
+  rwTask:'Tapşırıq',send:'AI yoxlasın',sent:'Mətnin qəbul olundu. AI yoxlaması otaqlar açılanda işə düşəcək.',ph:'Burada yaz',
+  sm:['Welcome everyone! Today we talk only about this topic.','Please answer in short, simple sentences.','Remember: if we leave the topic, I will give a warning.','Who wants to start? Raise your hand.']},
+ ru:{hall:'Dilly Холл',hallS:'Место, где собираются изучающие английский',back:'Дашборд',pvShort:'Предпросмотр',pv:'Предпросмотр: живые голосовые комнаты скоро откроются. Сейчас ты видишь, как они будут работать.',
+  ages:{kid:'Твои комнаты: 7–12 лет',teen:'Твои комнаты: 13–17 лет',adult:'Твои комнаты: 18+'},ageNote:'Комнаты разделены по возрасту, каждый говорит только со сверстниками.',
+  sp:'Разговор и аудирование',rw:'Чтение и письмо',live:'Сейчас в эфире',spk:'говорят',lst:'слушают',asL:'Войти слушателем',asS:'Войти, чтобы говорить',open:'Войти',host:'Модератор',
+  profT:'Профиль в Холле',profS:'В Холле тебя видят по имени и аватару. Никнеймов нет, каждый говорит под своим именем.',nameNote:'Имя и фамилия берутся из регистрации.',boy:'Мальчик',girl:'Девочка',enter:'Войти в Холл',change:'Сменить аватар',
+  rulesT:'Правила комнаты',rules:['Говорим только на заданную тему.','Тому, кто уходит от темы, AI-модератор делает предупреждение. После второго предупреждения тебя удаляют из комнаты.','Знакомства, флирт, личные отношения и обмен контактами (телефон, соцсети) запрещены.','Неуважение, мат и оскорбления ведут к немедленному удалению.','Разговоры отслеживаются AI ради безопасности.'],agree:'Я прочитал(а) правила и принимаю их',go:'Войти в комнату',
+  topic:'Тема',warn:'Предупреждения',stage:'Сцена',listeners:'Слушатели',mic:'Микрофон',micOn:'Микрофон включён',micOff:'Микрофон выключен',hand:'Поднять руку',handUp:'Рука поднята',invited:'Модератор пригласил тебя на сцену',leave:'Выйти',you:'Ты',micErr:'Нет доступа к микрофону',
+  rwTask:'Задание',send:'Проверить AI',sent:'Текст принят. Проверка AI заработает, когда откроются комнаты.',ph:'Пиши здесь',
+  sm:['Welcome everyone! Today we talk only about this topic.','Please answer in short, simple sentences.','Remember: if we leave the topic, I will give a warning.','Who wants to start? Raise your hand.']},
+ en:{hall:'Dilly Hall',hallS:'Where English learners meet',back:'Dashboard',pvShort:'Preview',pv:'Preview: live voice rooms open soon. You are seeing how the rooms will work.',
+  ages:{kid:'Your rooms: ages 7–12',teen:'Your rooms: ages 13–17',adult:'Your rooms: 18+'},ageNote:'Rooms are split by age, everyone talks only with people their own age.',
+  sp:'Speaking and listening',rw:'Reading and writing',live:'Live now',spk:'speaking',lst:'listening',asL:'Join as listener',asS:'Join to speak',open:'Join',host:'Host',
+  profT:'Your Hall profile',profS:'In the Hall everyone sees your name and avatar. No nicknames, everyone talks under their own name.',nameNote:'Your name comes from your registration.',boy:'Boy',girl:'Girl',enter:'Enter the Hall',change:'Change avatar',
+  rulesT:'Room rules',rules:['We only talk about the set topic.','If you leave the topic, the AI host warns you. After the second warning you are removed from the room.','Dating, flirting, personal relationships and sharing contacts (phone, social media) are not allowed.','Disrespect, swearing and insults mean instant removal.','Conversations are monitored by AI for safety.'],agree:'I have read and accept the rules',go:'Enter the room',
+  topic:'Topic',warn:'Warnings',stage:'Stage',listeners:'Listeners',mic:'Mic',micOn:'Mic is on',micOff:'Mic is off',hand:'Raise hand',handUp:'Hand raised',invited:'The host invited you to the stage',leave:'Leave',you:'You',micErr:'Microphone access was not allowed',
+  rwTask:'Task',send:'Check with AI',sent:'Your text was received. AI checking starts when rooms open.',ph:'Write here',
+  sm:['Welcome everyone! Today we talk only about this topic.','Please answer in short, simple sentences.','Remember: if we leave the topic, I will give a warning.','Who wants to start? Raise your hand.']}
+};
+const HROOMS={
+ kid:{sp:[['My favourite animal','A1','Lily',3,9],['Colours around me','A1','Lily',2,7],['My toys','A1','Lily',4,11]],rw:[['Read together: The Little Red Hen','A1','Lily','rd'],['Write 3 sentences about your pet','A1','Lily','wr']]},
+ teen:{sp:[['School life','A1','James',4,12],['My favourite game','A1','James',3,15],['Music I like','A2','Emma',5,10]],rw:[['Read together: A day in London','A1','Emma','rd'],['Write 5 sentences about your school day','A1','James','wr']]},
+ adult:{sp:[['Talking about my family','A1','Emma',4,13],['Food I love','A1','James',3,18],['My daily routine','A1','James',5,9],['Weekend plans','A2','Emma',4,21]],rw:[['Read together: A new job in Baku','A1','Emma','rd'],['Write 5 sentences about your morning','A1','Sophia','wr'],['Continue the story, one sentence each','A2','Emma','wr']]}
+};
+const HTXT={rd:'Anna lives in Baku. She has a new job in a big office. Every morning she takes the metro at eight o’clock. Her office is on the tenth floor. She likes her new colleagues. At lunch they eat together in a small café near the office.',
+ rdKid:'The little red hen finds some wheat. “Who will help me plant it?” she asks. “Not I,” says the cat. “Not I,” says the dog. “Then I will do it myself,” says the hen.',
+ rdTeen:'Tom is fifteen. Today he visits London with his class. They see Big Ben and take a red bus. At noon they eat sandwiches in the park. Tom takes a lot of photos.'};
+const HS={tab:'sp',g:'m',sel:null,room:null,stream:null,raf:0,mod:0,warn:0};
+function hAvKey(){return 'dilly_av_'+((PROFILE&&(PROFILE.email||PROFILE.first_name+'_'+PROFILE.last_name))||'me')}
+function hAv(){try{return (PROFILE&&PROFILE.avatar)||localStorage.getItem(hAvKey())}catch(e){return PROFILE&&PROFILE.avatar}}
+function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
+function hShell(inner,cls){let h=document.getElementById('hall');if(!h){h=document.createElement('section');h.id='hall';document.body.appendChild(h);requestAnimationFrame(()=>h.classList.add('on'))}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');return h}
+function hideHall(){hMicStop();const h=document.getElementById('hall');if(h)h.remove();setCanvas('#F7F3F0')}
+function showHall(){const av=hAv();if(!av){hProfile();return}hHome()}
+function hTop(t,sub){const av=hAv();return `<header class="htop"><button class="hback" id="hBack" type="button">${esc(t.back)}</button><div class="hbrand"><span class="hlogo">${DI.mark}</span><div><b>${esc(t.hall)}</b><small>${esc(sub||t.hallS)}</small></div></div><button class="hme" id="hMe" type="button" title="${esc(t.change)}">${av?dAvatar(av):''}</button></header>`}
+function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){HS.g=cur[0];HS.sel=cur}else if(!HS.sel)HS.sel=null;
+ const fn=((PROFILE&&PROFILE.first_name)||'')+' '+((PROFILE&&PROFILE.last_name)||'');
+ const h=hShell(`${hTop(t)}<div class="hprof"><h1>${esc(t.profT)}</h1><p>${esc(t.profS)}</p>
+  <div class="hpcard"><div class="hpprev" id="hPrev">${HS.sel?dAvatar(HS.sel):''}</div><div><b class="hpname">${esc(fn.trim())}</b><small>${esc(t.nameNote)}</small></div></div>
+  <div class="dseg hseg"><button type="button" data-g="m" class="${HS.g==='m'?'on':''}">${esc(t.boy)}</button><button type="button" data-g="f" class="${HS.g==='f'?'on':''}">${esc(t.girl)}</button></div>
+  <div class="hgrid">${Array.from({length:24},(_,i)=>HS.g+i).map(id=>`<button type="button" class="hav${HS.sel===id?' on':''}" data-av="${id}" aria-label="avatar ${id}">${dAvatar(id)}</button>`).join('')}</div>
+  <button class="lbtn pri hgo" id="hGo" type="button" ${HS.sel?'':'disabled'}>${esc(t.enter)}</button></div>`,'hx-prof');
+ hBind(h);
+ h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{HS.g=b.dataset.g;if(HS.sel&&HS.sel[0]!==HS.g)HS.sel=null;hProfile()});
+ h.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{HS.sel=b.dataset.av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===b));hPrev.innerHTML=dAvatar(HS.sel);hGo.disabled=false});
+ hGo.onclick=async()=>{if(!HS.sel)return;try{localStorage.setItem(hAvKey(),HS.sel)}catch(e){}if(PROFILE)PROFILE.avatar=HS.sel;try{await API.rpc('set_avatar',{p_gender:HS.sel[0],p_avatar:HS.sel})}catch(e){}dAvSync();hHome()}}
+function hBind(h){const b=h.querySelector('#hBack');if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall()};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
+function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicStop();
+ const stack=(n,seed)=>Array.from({length:Math.min(n,4)},(_,k)=>`<span class="hst">${dAvatar((k+seed)%2?'f'+((seed*3+k*5)%24):'m'+((seed*7+k*3)%24))}</span>`).join('');
+ const h=hShell(`${hTop(t)}<div class="hbody"><div class="hpv">${esc(t.pv)}</div>
+  <div class="hagebar"><b>${esc(t.ages[g])}</b><span>${esc(t.ageNote)}</span></div>
+  <div class="dseg hseg2"><button type="button" data-tab="sp" class="${HS.tab==='sp'?'on':''}">${esc(t.sp)}</button><button type="button" data-tab="rw" class="${HS.tab==='rw'?'on':''}">${esc(t.rw)}</button></div>
+  <div class="hrooms">${HS.tab==='sp'?R.sp.map((r,i)=>`<div class="hroom c${(i%5)+1}"><div class="hrt"><span class="hlive"><i></i>${esc(t.live)}</span><span class="hlvl">${esc(r[1])}</span></div><h3>${esc(r[0])}</h3><p class="hhost">${esc(t.host)}: ${esc(r[2])} <em>AI</em></p><div class="hppl"><div class="hstk">${stack(r[3]+2,i+1)}</div><span>${r[3]} ${esc(t.spk)}, ${r[4]} ${esc(t.lst)}</span></div><div class="dbtns"><button class="dbtn ghost" data-join="${i}" data-as="l" type="button">${esc(t.asL)}</button><button class="dbtn" data-join="${i}" data-as="s" type="button">${esc(t.asS)}</button></div></div>`).join('')
+   :R.rw.map((r,i)=>`<div class="hroom c${((i+2)%5)+1}"><div class="hrt"><span class="hlive"><i></i>${esc(t.live)}</span><span class="hlvl">${esc(r[1])}</span></div><h3>${esc(r[0])}</h3><p class="hhost">${esc(t.host)}: ${esc(r[2])} <em>AI</em></p><div class="hppl"><div class="hstk">${stack(4,i+5)}</div></div><div class="dbtns"><button class="dbtn" data-rw="${i}" type="button">${esc(t.open)}</button></div></div>`).join('')}</div></div>`,'hx-home');
+ hBind(h);
+ h.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{HS.tab=b.dataset.tab;hHome()});
+ h.querySelectorAll('[data-join]').forEach(b=>b.onclick=()=>hRules(()=>hRoom('sp',+b.dataset.join,b.dataset.as==='s')));
+ h.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>hRules(()=>hRoom('rw',+b.dataset.rw,true)))}
+function hRules(next){const t=HT[ui]||HT.az;const m=document.createElement('div');m.className='hmodal';
+ m.innerHTML=`<div class="hmc"><h2>${esc(t.rulesT)}</h2><ul>${t.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><label class="lchk"><input type="checkbox" id="hAg"><span>${esc(t.agree)}</span></label><div class="hmb"><button class="lbtn sec" type="button" id="hNo">×</button><button class="lbtn pri" type="button" id="hYes" disabled>${esc(t.go)}</button></div></div>`;
+ document.body.appendChild(m);hAg.onchange=()=>hYes.disabled=!hAg.checked;hNo.onclick=()=>m.remove();hYes.onclick=()=>{m.remove();next()}}
+function hRoom(kind,i,speaker){const t=HT[ui]||HT.az,g=hGroup(),r=HROOMS[g][kind][i];HS.room={kind,i,speaker,hand:false};HS.warn=0;HS.mod=0;
+ const me=hAv(),myName=((PROFILE&&PROFILE.first_name)||t.you);
+ const names={m:['Elvin','Murad','Kamran','Orxan','Rauf','Nicat','Fərid','Ramil','Səmid','Emin','Vüsal','Anar','Rəşad','Toğrul'],f:['Aysel','Leyla','Nərmin','Günay','Səbinə','Aytən','Lalə','Fidan','Aynur','Nigar','Ülviyyə','Kamilə','Röya','Zəhra']};
+ const used=new Set([myName]),cnt={m:0,f:0};
+ const ppl=(n,seed)=>Array.from({length:n},(_,k)=>{const gg=(k+seed)%2?'f':'m';let nm;do{nm=names[gg][(seed+cnt[gg]++)%names[gg].length]}while(used.has(nm)&&cnt[gg]<40);used.add(nm);return {av:gg+((seed*5+k*7)%24),name:nm}});
+ const spk=ppl(kind==='sp'?r[3]:3,i+2),lst=ppl(kind==='sp'?Math.min(r[4],10):0,i+9);
+ const person=(p,me2)=>`<div class="hp${me2?' me':''}"${me2?' id="hMeP"':''}><span class="hpa">${dAvatar(p.av)}</span><b>${esc(p.name)}</b></div>`;
+ let body;
+ if(kind==='sp'){body=`<div class="hstage"><p class="hlab">${esc(t.stage)}</p><div class="hspk"><div class="hp host"><span class="hpa hai">AI</span><b>${esc(r[2])}</b><small>${esc(t.host)}</small></div>${spk.map(p=>person(p)).join('')}${speaker?person({av:me,name:myName},1):''}</div>
+  <div class="hcap" id="hCap"><span class="hpa hai sm">AI</span><p>${esc(t.sm[0])}</p></div></div>
+  <div class="hlist"><p class="hlab">${esc(t.listeners)}</p><div class="hlst">${speaker?'':person({av:me,name:myName},1)}${lst.map(p=>person(p)).join('')}</div></div>`}
+ else{const txt=r[3]==='rd'?(g==='kid'?HTXT.rdKid:g==='teen'?HTXT.rdTeen:HTXT.rd):'';
+  body=`<div class="hstage"><div class="hspk"><div class="hp host"><span class="hpa hai">AI</span><b>${esc(r[2])}</b><small>${esc(t.host)}</small></div>${spk.map(p=>person(p)).join('')}${person({av:me,name:myName},1)}</div></div>
+  <div class="hrw">${r[3]==='rd'?`<p class="hlab">${esc(t.rwTask)}</p><div class="hread">${esc(txt)}</div>`:`<p class="hlab">${esc(t.rwTask)}: ${esc(r[0])}</p><textarea id="hTx" placeholder="${esc(t.ph)}"></textarea><button class="dbtn" id="hSend" type="button">${esc(t.send)}</button>`}</div>`}
+ const h=hShell(`${hTop(t,t.topic+': '+r[0])}<div class="hroomv"><div class="hrbar"><span class="hlive"><i></i>${esc(t.live)}</span><span class="hlvl">${esc(r[1])}</span><span class="hlvl hpvp">${esc(t.pvShort)}</span><span class="hwarn" id="hWarn">${esc(t.warn)}: 0/2</span></div>${body}</div>
+  <footer class="hctrl">${kind==='sp'?(speaker?`<button class="hcb" id="hMic" type="button">${esc(t.micOff)}</button>`:`<button class="hcb" id="hHand" type="button">${esc(t.hand)}</button>`):''}<button class="hcb leave" id="hLeave" type="button">${esc(t.leave)}</button></footer>`,'hx-room');
+ hBind(h);hLeaveB();
+ if(kind==='sp'){clearInterval(HS.modT);HS.modT=setInterval(()=>{const c=document.getElementById('hCap');if(!c){clearInterval(HS.modT);return}HS.mod=(HS.mod+1)%t.sm.length;c.querySelector('p').textContent=t.sm[HS.mod];c.classList.remove('in');void c.offsetWidth;c.classList.add('in')},5000)}
+ const mic=document.getElementById('hMic');if(mic)mic.onclick=()=>HS.stream?hMicStop(true):hMicStart();
+ const hand=document.getElementById('hHand');if(hand)hand.onclick=()=>{if(HS.room.hand)return;HS.room.hand=true;hand.textContent=t.handUp;hand.classList.add('on');setTimeout(()=>{if(!HS.room||HS.room.kind!=='sp')return;dToast(t.invited);hRoom('sp',i,true)},2200)};
+ const send=document.getElementById('hSend');if(send)send.onclick=()=>{if(!hTx.value.trim())return;dToast(t.sent)}}
+function hLeaveB(){const b=document.getElementById('hLeave');if(b)b.onclick=hLeave}
+function hLeave(){clearInterval(HS.modT);hMicStop();HS.room=null;hHome()}
+async function hMicStart(){const t=HT[ui]||HT.az,b=document.getElementById('hMic');
+ try{HS.stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){dToast(t.micErr);return}
+ if(b){b.textContent=t.micOn;b.classList.add('on')}
+ try{const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(HS.stream),an=ac.createAnalyser();an.fftSize=512;src.connect(an);HS.ac=ac;const buf=new Uint8Array(an.fftSize);
+  const tick=()=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const x=(v-128)/128;s+=x*x}const lv=Math.min(1,Math.sqrt(s/buf.length)*6);const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv',lv.toFixed(2));HS.raf=requestAnimationFrame(tick)};tick()}catch(e){}}
+function hMicStop(ui2){cancelAnimationFrame(HS.raf);if(HS.stream){HS.stream.getTracks().forEach(x=>x.stop());HS.stream=null}if(HS.ac){try{HS.ac.close()}catch(e){}HS.ac=null}
+ const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv','0');if(ui2){const t=HT[ui]||HT.az,b=document.getElementById('hMic');if(b){b.textContent=t.micOff;b.classList.remove('on')}}}
+function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}}
 function showDash(p){
  const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
@@ -1362,7 +1493,7 @@ function showDash(p){
  const L=t.lv[DS.cur];
  d.innerHTML=`<div class="dshell">
  <nav class="drail"><div class="dlogo">${DI.mark}</div>
-  <div class="dnav">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}</button>`).join('')}</div>
+  <div class="dnav">${[['home',DI.home],['hall',DI.hall],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}</button>`).join('')}</div>
   <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
  <aside class="dside">
   <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
@@ -1390,7 +1521,7 @@ function showDash(p){
  document.body.appendChild(d);setCanvas('#F7F3F0');requestAnimationFrame(()=>d.classList.add('on'));
  dList();dTime();
  d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
- d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});dUnit.onclick=()=>dGo('home');DV.view='home';
+ d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n)});dUnit.onclick=()=>dGo('home');DV.view='home';
  d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
  d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
  dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
@@ -1402,7 +1533,7 @@ function showDash(p){
   dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
- dMsgs.scrollTop=1e6;
+ dMsgs.scrollTop=1e6;dAvSync();
 }
 function dMsg(w,txt){return w==='me'?`<div class="dm me"><p>${esc(txt)}</p></div>`:`<div class="dm"><i>E</i><p>${esc(txt)}</p></div>`}
 function dList(){const t=DASH_T[ui]||DASH_T.az,el=document.getElementById('dList');if(!el)return;const src=[t.lv,t.lx,t.la][DS.tab];
@@ -1413,7 +1544,7 @@ function dTime(){const tm=document.getElementById('dTm');if(!tm)return;tm.textCo
 function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getElementById('dP');if(!b)return;b.innerHTML=on?DI.pause:DI.play;
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
-function hideDash(){dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
+function hideDash(){if(typeof hideHall==='function')hideHall();dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
 function authIn(p){PROFILE=p;showDash(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas('#ffffff');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'))}
@@ -1904,6 +2035,108 @@ body{background:transparent!important}
 .dytv{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
 .dytv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dyto{display:inline-block;margin:12px 4px 2px;font-size:13px;color:#6f6873}
+
+/* hall */
+.hall{position:fixed;inset:0;z-index:75;background:#FBF8F5;color:#26212b;font-family:Lexend,Inter,system-ui,sans-serif;overflow:auto;opacity:0;transition:opacity .4s ease}
+.hall.on{opacity:1}
+.hall button{font:inherit;color:inherit}
+.htop{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,3vw,40px) 14px;background:rgba(251,248,245,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hback{border:1px solid #E6DED8;background:#fff;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer}
+.hbrand{display:flex;align-items:center;gap:12px;min-width:0;flex:1;justify-content:center}
+.hlogo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#FF7A1A,#F0359B);display:grid;place-items:center;flex:none}
+.hlogo svg{width:22px;height:22px}
+.hbrand b{display:block;font-size:17px;font-weight:600}
+.hbrand small{display:block;font-size:12px;color:#6f6873;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.hme{width:44px;height:44px;border-radius:50%;border:2px solid #fff;padding:0;overflow:hidden;cursor:pointer;background:#F2EDE9;box-shadow:0 6px 16px -10px rgba(60,20,50,.5)}
+.hme svg,.hpa svg,.hav svg,.hpprev svg,.hst svg,.dav.img svg{width:100%;height:100%;display:block}
+.hbody,.hprof{max-width:1180px;margin:0 auto;padding:8px clamp(16px,3vw,40px) 60px}
+.hprof{max-width:820px}
+.hprof h1{margin:10px 0 6px;font-size:clamp(26px,3vw,38px);font-weight:600}
+.hprof>p{margin:0 0 20px;color:#6f6873;font-size:14px;line-height:1.5}
+.hpcard{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:14px 18px;margin-bottom:18px}
+.hpprev{width:72px;height:72px;border-radius:50%;background:#F2EDE9;overflow:hidden;flex:none}
+.hpname{display:block;font-size:18px;font-weight:600}
+.hpcard small{color:#6f6873;font-size:12px}
+.hseg{margin-bottom:16px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px;margin-bottom:24px}
+.hav{aspect-ratio:1;border-radius:50%;border:3px solid transparent;padding:0;background:none;cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s}
+.hav:hover{transform:scale(1.05)}
+.hav.on{border-color:#F0359B;box-shadow:0 0 0 3px #fff inset}
+.hgo{width:100%;max-width:360px}
+.hgo:disabled{opacity:.4;cursor:not-allowed}
+.hpv{background:#FFF1E8;border-radius:16px;padding:12px 16px;font-size:13px;color:#7a4a2a;margin:6px 0 14px}
+.hagebar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:16px}
+.hagebar b{font-size:15px;font-weight:600}
+.hagebar span{font-size:13px;color:#6f6873}
+.hseg2{margin-bottom:18px}
+.hrooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.hroom{border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.hrt{display:flex;justify-content:space-between;align-items:center}
+.hlive{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#26212b}
+.hlive i{width:8px;height:8px;border-radius:50%;background:#F0359B;box-shadow:0 0 0 0 rgba(240,53,155,.5);animation:hpulse 1.6s infinite}
+@keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(240,53,155,.5)}100%{box-shadow:0 0 0 10px rgba(240,53,155,0)}}
+.hlvl{font-size:11px;font-weight:600;background:#fff;border-radius:999px;padding:5px 10px}
+.hroom h3{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.hhost{margin:0;font-size:13px;color:#4f4853}
+.hhost em,.hai{font-style:normal}
+.hhost em{font-size:10px;font-weight:700;background:#26212b;color:#fff;border-radius:6px;padding:2px 6px;margin-left:4px}
+.hppl{display:flex;align-items:center;gap:10px;font-size:12px;color:#5d5560}
+.hstk{display:flex}
+.hst{width:30px;height:30px;border-radius:50%;border:2px solid #fff;overflow:hidden;margin-left:-8px;background:#fff}
+.hst:first-child{margin-left:0}
+.hroom .dbtns{margin-top:auto}
+.hmodal{position:fixed;inset:0;z-index:95;background:rgba(20,16,24,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;font-family:Lexend,Inter,system-ui,sans-serif}
+.hmc{width:min(520px,100%);background:#fff;border-radius:28px;padding:26px;color:#26212b;max-height:90vh;overflow:auto}
+.hmc h2{margin:0 0 14px;font-size:24px;font-weight:600}
+.hmc ul{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.hmc li{background:#F7F3F0;border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.45}
+.hmb{display:flex;gap:10px;margin-top:16px}
+.hmb .lbtn.sec{flex:none;width:56px}
+.hmb .lbtn.pri{flex:1}
+.hmb .lbtn:disabled{opacity:.4;cursor:not-allowed}
+.hroomv{max-width:1000px;margin:0 auto;padding:6px clamp(16px,3vw,40px) 120px}
+.hrbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.hpvp{background:#FFF1E8;color:#7a4a2a}
+.hwarn{margin-left:auto;font-size:12px;background:#F2EDE9;border-radius:999px;padding:6px 12px}
+.hstage{background:#fff;border-radius:28px;padding:20px;margin-bottom:16px}
+.hlab{margin:0 0 12px;font-size:13px;color:#6f6873}
+.hspk,.hlst{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:16px 10px}
+.hlst{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.hp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;--lv:0}
+.hp b{font-size:13px;font-weight:500}
+.hp small{font-size:11px;color:#6f6873;margin-top:-4px}
+.hpa{width:72px;height:72px;border-radius:50%;overflow:hidden;background:#F2EDE9;display:grid;place-items:center;box-shadow:0 0 0 calc(var(--lv) * 8px) rgba(240,53,155,.35);transition:box-shadow .08s}
+.hlst .hpa{width:56px;height:56px}
+.hp.me b::after{content:' •';color:#F0359B}
+.hai{background:linear-gradient(135deg,#FF7A1A,#F0359B);color:#fff;font-weight:700;font-size:20px}
+.hai.sm{width:34px;height:34px;font-size:12px;flex:none}
+.hp.host .hpa{animation:hhost 2.4s ease-in-out infinite}
+@keyframes hhost{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.0)}50%{box-shadow:0 0 0 7px rgba(255,122,26,.25)}}
+.hcap{display:flex;align-items:center;gap:10px;margin-top:18px;background:#FFF1E8;border-radius:18px;padding:10px 14px}
+.hcap p{margin:0;font-size:14px}
+.hcap.in{animation:hcap .4s ease}
+@keyframes hcap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hlist{background:#fff;border-radius:28px;padding:20px}
+.hrw{background:#fff;border-radius:28px;padding:20px}
+.hread{font-size:18px;line-height:1.7;background:#F7F3F0;border-radius:18px;padding:18px}
+.hrw textarea{width:100%;min-height:150px;border:1px solid #E2DAD4;border-radius:18px;padding:14px;font:inherit;font-size:15px;resize:vertical;box-sizing:border-box;outline:0}
+.hrw textarea:focus{border-color:#F0359B}
+.hctrl{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:flex;gap:10px;background:#fff;border-radius:999px;padding:8px;box-shadow:0 18px 40px -18px rgba(60,20,50,.45)}
+.hcb{border:0;border-radius:999px;padding:13px 20px;font-size:14px;font-weight:500;cursor:pointer;background:#F2EDE9;white-space:nowrap}
+.hcb.on{background:linear-gradient(120deg,#FF7A1A,#F0359B);color:#fff!important}
+.hcb.leave{background:#26212b;color:#fff!important}
+.dav.img{padding:0;overflow:hidden;background:#F2EDE9}
+.dhall{position:relative}
+.dhall::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#F0359B;box-shadow:0 0 0 2px #F7F3F0}
+@media (max-width:860px){
+  .hbrand{justify-content:flex-start}
+  .hbrand small{max-width:40vw}
+  .hgrid{grid-template-columns:repeat(4,1fr);gap:10px}
+  .hpa{width:60px;height:60px}
+  .hspk{grid-template-columns:repeat(3,1fr)}
+  .hlst{grid-template-columns:repeat(4,1fr)}
+  .hcb{padding:12px 16px;font-size:13px}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

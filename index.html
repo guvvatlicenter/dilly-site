@@ -1354,7 +1354,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
 }
 function dAge(){const b=PROFILE&&PROFILE.birth_date;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
-DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
+DI.globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9 8.4 12s1 5.9 3.6 8.5"/></svg>';DI.me='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
 
 const AVS={skin:['#F3D5BC','#EAC3A3','#DDB08D','#CC9C7A','#B98665'],hair:['#1C1512','#2A1D17','#3A2920','#4B3527','#6A4A33'],cloth:['#FF7A1A','#F0359B','#4FB9E8','#7B6CF6','#2EC4A6','#26212b','#FF9F43','#B63BC9'],bg:['#FFE3D1','#FDE2EC','#DDF1F7','#EDE6F7','#E1F3E8','#FFF1C9']};
 function dAvatar(id){const g=id[0],i=+id.slice(1)||0;const S=AVS.skin[(i*3+1)%5],H=AVS.hair[(i*7+2)%5],C=AVS.cloth[i%8],B=AVS.bg[(i*5)%6];
@@ -1484,6 +1484,7 @@ async function hMicStart(){const t=HT[ui]||HT.az,b=document.getElementById('hMic
 function hMicStop(ui2){cancelAnimationFrame(HS.raf);if(HS.stream){HS.stream.getTracks().forEach(x=>x.stop());HS.stream=null}if(HS.ac){try{HS.ac.close()}catch(e){}HS.ac=null}
  const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv','0');if(ui2){const t=HT[ui]||HT.az,b=document.getElementById('hMic');if(b){b.textContent=t.micOff;b.classList.remove('on')}}}
 function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}}
+function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);const b=r.querySelector('[data-w=my]');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
 function showDash(p){
  const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
@@ -1493,7 +1494,7 @@ function showDash(p){
  const L=t.lv[DS.cur];
  d.innerHTML=`<div class="dshell">
  <nav class="drail"><div class="dlogo">${DI.mark}</div>
-  <div class="dnav">${[['home',DI.home],['hall',DI.hall],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}</button>`).join('')}</div>
+  <div class="dnav"><button class="dworld" data-w="dilly" type="button">${DI.globe}<small>Dilly World</small></button><button class="dworld on" data-w="my" type="button" aria-expanded="false">${DI.me}<small>My World</small></button><div class="dsubnav" id="dSub">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}<small>${esc((VT[ui]||VT.az).nav[n])}</small></button>`).join('')}</div></div>
   <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
  <aside class="dside">
   <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
@@ -1521,7 +1522,7 @@ function showDash(p){
  document.body.appendChild(d);setCanvas('#F7F3F0');requestAnimationFrame(()=>d.classList.add('on'));
  dList();dTime();
  d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
- d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n)});dUnit.onclick=()=>dGo('home');DV.view='home';
+ d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n);if(innerWidth<=860)dWorld(false)});d.querySelector('[data-w=dilly]').onclick=()=>{dWorld(false);showHall()};d.querySelector('[data-w=my]').onclick=()=>dWorld(!d.querySelector('.drail').classList.contains('open'));dUnit.onclick=()=>dGo('home');DV.view='home';
  d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
  d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
  dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
@@ -2036,6 +2037,26 @@ body{background:transparent!important}
 .dytv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dyto{display:inline-block;margin:12px 4px 2px;font-size:13px;color:#6f6873}
 
+
+.dworld{width:62px;border:0;border-radius:20px;padding:10px 0 8px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:#5b5560;transition:background .2s,color .2s}
+.dworld svg{width:22px;height:22px}
+.dworld small{font-size:9.5px;font-weight:600;letter-spacing:.01em;line-height:1.1;text-align:center}
+.dworld[data-w=dilly]{background:linear-gradient(135deg,#FF7A1A,#F0359B);color:#fff!important}
+.dworld[data-w=my].on{background:#26212b;color:#fff!important}
+.dsubnav{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s ease,margin .3s ease}
+.drail.open .dsubnav{max-height:420px;opacity:1;margin-top:4px}
+.dsubnav .dnb small{display:none}
+.dnav{align-items:center}
+@media (max-width:860px){
+  .dworld{width:auto;flex-direction:row;padding:10px 16px;gap:8px;border-radius:999px}
+  .dworld small{font-size:12px}
+  .dsubnav{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border-radius:26px;padding:0 10px;box-shadow:0 18px 40px -18px rgba(60,20,50,.45);max-height:0;transform:translateY(10px);pointer-events:none}
+  .drail.open .dsubnav{max-height:320px;padding:12px 10px;transform:none;pointer-events:auto;margin:0}
+  .dsubnav .dnb{width:auto;height:auto;border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;gap:6px;background:#F7F3F0}
+  .dsubnav .dnb.on{background:#26212b}
+  .dsubnav .dnb small{display:block;font-size:11px}
+  .dnav{gap:8px}
+}
 /* hall */
 .hall{position:fixed;inset:0;z-index:75;background:#FBF8F5;color:#26212b;font-family:Lexend,Inter,system-ui,sans-serif;overflow:auto;opacity:0;transition:opacity .4s ease}
 .hall.on{opacity:1}

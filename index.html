@@ -1325,16 +1325,42 @@ function dPage(v){const t=VT[ui]||VT.az,L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" data-soon="1" type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
- if(v==='media'){const set=MEDIA[DV.mAud][DV.mTab]||[];const music=DV.mTab===0||DV.mTab===3;
+ if(v==='media'){DV.mAud=dAge()<13?'kids':'adults';const set=MEDIA[DV.mAud][DV.mTab]||[];const music=DV.mTab===0||DV.mTab===3;
   return `<div class="dph"><h2>${esc(t.mediaT)}</h2><p>${esc(t.mediaS)}</p></div>
-  <div class="dmbar"><div class="dseg">${['kids','adults'].map(a=>`<button class="${DV.mAud===a?'on':''}" data-aud="${a}" type="button">${esc(t[a])}</button>`).join('')}</div><span class="dweek">${esc(t.week)}: ${esc(dWeek())}</span></div>
+  <div class="dmbar"><span class="dweek">${esc(t.week)}: ${esc(dWeek())}</span></div>
   <div class="dtabs dmt">${t.mtabs.map((x,i)=>`<button class="dtab${i===DV.mTab?' on':''}" data-mt="${i}" type="button">${esc(x)}</button>`).join('')}</div>
-  <div class="dmlist">${set.map((s,i)=>{const q=s[0]+(s[1]&&!/^\d+$/.test(s[1])&&s[1]!=='Traditional'?' '+s[1]:'');return `<div class="dmi c${(i%5)+1}"><div class="dmn" style="background:${dTile(s[0])}"><span>${esc(dWord(s[0]))}</span></div><div class="dmt2"><b>${esc(s[0])}</b><span>${esc(s[1]?s[1]+', ':'')}${esc(s[2][L]||s[2].az)}</span></div><div class="dsvc">${music?SVC.map(([n,u])=>`<a href="${u(q)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')+(s[3]?`<a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(s[3])}" target="_blank" rel="noopener">YouTube</a>`:`<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q+' official')}" target="_blank" rel="noopener">YouTube</a>`):`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+' trailer')}" target="_blank" rel="noopener">${esc(t.trailer)}</a>`}</div></div>`}).join('')}</div>`}
+  <div class="dmlist">${set.map((s,i)=>{const q=s[0]+(s[1]&&!/^\d+$/.test(s[1])&&s[1]!=='Traditional'?' '+s[1]:'');return `<div class="dmi c${(i%5)+1}" data-mi="${i}"><div class="dmn" style="background:${dTile(s[0])}"><span>${esc(dWord(s[0]))}</span></div><div class="dmt2"><b>${esc(s[0])}</b><span>${esc(s[1]?s[1]+', ':'')}${esc(s[2][L]||s[2].az)}</span></div><div class="dsvc">${music?SVC.map(([n,u])=>`<a href="${u(q)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')+(s[3]?`<a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(s[3])}" target="_blank" rel="noopener">YouTube</a>`:`<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q+' official')}" target="_blank" rel="noopener">YouTube</a>`):`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+' trailer')}" target="_blank" rel="noopener">${esc(t.trailer)}</a>`}${LYR[s[0]]?`<button class="dlb" type="button" data-lyr="${i}">${esc(LYR[s[0]].pd?(LYT[ui]||LYT.az).lyr:(LYT[ui]||LYT.az).kw)}</button>`:''}</div>${LYR[s[0]]?dLyr(s[0]):''}</div>`}).join('')}</div>`}
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
   <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="big">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="big">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="big">0</b></div></div>
   <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
   <div class="dcard plain"><h3>${esc(t.mist)}</h3><p>${esc(t.mistE)}</p></div>`;
  return ''}
+const LYR={
+ 'Twinkle, Twinkle, Little Star':{pd:1,en:['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.','Twinkle, twinkle, little star,','How I wonder what you are!'],
+  az:['Parılda, parılda, balaca ulduz,','Görəsən sən nəsən, çox maraqlıdır!','Dünyanın üstündə, lap yüksəkdə,','Göydəki bir almaz kimi.','Parılda, parılda, balaca ulduz,','Görəsən sən nəsən, çox maraqlıdır!'],
+  ru:['Мерцай, мерцай, маленькая звезда,','Как же мне интересно, кто ты!','Высоко-высоко над миром,','Как алмаз в небе.','Мерцай, мерцай, маленькая звезда,','Как же мне интересно, кто ты!']},
+ 'Head, Shoulders, Knees and Toes':{pd:1,en:['Head, shoulders, knees and toes, knees and toes,','Head, shoulders, knees and toes, knees and toes,','And eyes and ears and mouth and nose,','Head, shoulders, knees and toes, knees and toes.'],
+  az:['Baş, çiyinlər, dizlər, ayaq barmaqları, dizlər, ayaq barmaqları,','Baş, çiyinlər, dizlər, ayaq barmaqları, dizlər, ayaq barmaqları,','Gözlər, qulaqlar, ağız və burun,','Baş, çiyinlər, dizlər, ayaq barmaqları, dizlər, ayaq barmaqları.'],
+  ru:['Голова, плечи, колени, пальцы ног, колени, пальцы ног,','Голова, плечи, колени, пальцы ног, колени, пальцы ног,','И глаза, и уши, и рот, и нос,','Голова, плечи, колени, пальцы ног, колени, пальцы ног.']},
+ 'Old MacDonald Had a Farm':{pd:1,en:['Old MacDonald had a farm, E-I-E-I-O,','And on that farm he had a cow, E-I-E-I-O,','With a moo moo here and a moo moo there,','Here a moo, there a moo, everywhere a moo moo,','Old MacDonald had a farm, E-I-E-I-O.'],
+  az:['Qoca MakDonaldın fermi var idi, İ-ay-İ-ay-O,','O fermada bir inəyi var idi, İ-ay-İ-ay-O,','Burada mö-mö, orada mö-mö,','Burada mö, orada mö, hər yerdə mö-mö,','Qoca MakDonaldın fermi var idi, İ-ay-İ-ay-O.'],
+  ru:['У старого Макдональда была ферма, И-ай-И-ай-О,','И на ферме у него была корова, И-ай-И-ай-О,','Тут му-му, там му-му,','Тут му, там му, повсюду му-му,','У старого Макдональда была ферма, И-ай-И-ай-О.']},
+ 'The Wheels on the Bus':{w:[['wheels','təkərlər','колёса'],['bus','avtobus','автобус'],['round and round','fırlanır','крутятся'],['door','qapı','дверь'],['wipers','şüşə silənlər','дворники'],['horn','siqnal','гудок'],['town','şəhər','город']]},
+ 'If You’re Happy and You Know It':{w:[['happy','xoşbəxt','счастливый'],['clap your hands','əl çal','хлопай в ладоши'],['stomp your feet','ayaqlarını döy','топай ногами'],['shout','qışqır','кричи'],['hooray','ura','ура'],['show','göstərmək','показать']]},
+ 'Baby Shark':{w:[['baby','körpə','малыш'],['mommy','ana','мама'],['daddy','ata','папа'],['grandma','nənə','бабушка'],['grandpa','baba','дедушка'],['shark','köpəkbalığı','акула'],['safe','təhlükəsiz','в безопасности']]},
+ 'Count on Me':{w:[['count on','güvənmək','рассчитывать на'],['friend','dost','друг'],['need','ehtiyac duymaq','нуждаться'],['ocean','okean','океан'],['cry','ağlamaq','плакать'],['always','həmişə','всегда']]},
+ 'Imagine':{w:[['imagine','təsəvvür et','представь'],['people','insanlar','люди'],['world','dünya','мир'],['peace','sülh','мир, покой'],['dreamer','xəyalpərəst','мечтатель'],['sky','göy','небо']]},
+ 'Let It Be':{w:[['trouble','çətinlik','беда'],['mother','ana','мать'],['words','sözlər','слова'],['wisdom','müdriklik','мудрость'],['answer','cavab','ответ'],['light','işıq','свет']]},
+ 'Perfect':{w:[['perfect','mükəmməl','идеальный'],['dance','rəqs etmək','танцевать'],['love','sevgi','любовь'],['beautiful','gözəl','красивый'],['dark','qaranlıq','тёмный'],['hold','tutmaq','держать']]},
+ 'Yellow':{w:[['yellow','sarı','жёлтый'],['stars','ulduzlar','звёзды'],['shine','parlamaq','сиять'],['skin','dəri','кожа'],['bones','sümüklər','кости'],['write','yazmaq','писать']]},
+ 'Hello':{w:[['hello','salam','привет'],['call','zəng etmək','звонить'],['sorry','bağışla','прости'],['time','vaxt','время'],['heal','sağalmaq','исцелять'],['outside','çöldə','снаружи']]}
+};
+const LYT={az:{lyr:'Sözlər və tərcümə',kw:'Açar sözlər',note:'Bu mahnının sözləri müəllif hüququ ilə qorunur. Tam sözləri Spotify və YouTube Music-də mahnı ilə birlikdə görə bilərsən.',pdn:'Xalq mahnısı, sözləri hamı üçün açıqdır.'},
+ ru:{lyr:'Текст и перевод',kw:'Ключевые слова',note:'Текст этой песни защищён авторским правом. Полный текст есть в Spotify и YouTube Music вместе с песней.',pdn:'Народная песня, текст свободен для всех.'},
+ en:{lyr:'Lyrics',kw:'Key words',note:'The lyrics of this song are copyrighted. You can read them with the song in Spotify and YouTube Music.',pdn:'Traditional song, the lyrics are free for everyone.'}};
+function dLyr(title){const L=LYR[title];if(!L)return '';const t=LYT[ui]||LYT.az,col=ui==='ru'?2:1;
+ if(L.pd){const tr=ui==='en'?null:L[ui==='ru'?'ru':'az'];return `<div class="dmx"><p class="dmxn">${esc(t.pdn)}</p><div class="dlyr">${L.en.map((l,i)=>`<p><b>${esc(l)}</b>${tr?`<span>${esc(tr[i])}</span>`:''}</p>`).join('')}</div></div>`}
+ return `<div class="dmx"><div class="dkw">${L.w.map(w=>`<span><b>${esc(w[0])}</b>${ui==='en'?'':` ${esc(w[col])}`}</span>`).join('')}</div><p class="dmxn">${esc(t.note)}</p></div>`}
 function dTile(t){const P=[['#FF7A1A','#F0359B'],['#F0359B','#B63BC9'],['#4FB9E8','#8BD3F0'],['#FF9F43','#FF5E62'],['#7B6CF6','#C86DD7'],['#2EC4A6','#7BD389']];let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;const g=P[h%P.length];return 'linear-gradient(140deg,'+g[0]+','+g[1]+')'}
 function dWord(t){const w=t.replace(/[^A-Za-z' ]/g,' ').split(/\s+/).filter(x=>x.length>2&&!/^(the|and|you|had|its)$/i.test(x));return (w[0]||t).slice(0,9)}
 function dWeek(){const d=new Date(),day=(d.getDay()+6)%7,a=new Date(d);a.setDate(d.getDate()-day);const b=new Date(a);b.setDate(a.getDate()+6);
@@ -1352,6 +1378,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
+ pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
 function dAge(){const b=PROFILE&&PROFILE.birth_date;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
 DI.globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9 8.4 12s1 5.9 3.6 8.5"/></svg>';DI.me='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
@@ -2001,7 +2028,7 @@ body{background:transparent!important}
 .dmt .dtab.on{background:#26212b}
 .dmlist{display:flex;flex-direction:column;gap:10px}
 .dmi{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:22px}
-.dmn{width:58px;height:58px;border-radius:14px;display:flex;align-items:flex-end;padding:7px;box-sizing:border-box;flex:none;overflow:hidden;box-shadow:0 8px 18px -12px rgba(60,20,50,.5)}.dmn span{color:#fff;font-weight:700;font-size:11px;line-height:1.05;word-break:break-word}.dsvc a.yt{background:#26212b;color:#fff}.dsvc a.yt:hover{background:#000}
+.dmn{width:58px;height:58px;border-radius:14px;display:flex;align-items:flex-end;padding:7px;box-sizing:border-box;flex:none;overflow:hidden;box-shadow:0 8px 18px -12px rgba(60,20,50,.5)}.dmn span{color:#fff;font-weight:700;font-size:10px;line-height:1.05;word-break:normal;overflow-wrap:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}.dsvc a.yt{background:#26212b;color:#fff}.dsvc a.yt:hover{background:#000}
 .dmt2{flex:1;min-width:0}
 .dmt2 b{display:block;font-size:15px;font-weight:500}
 .dmt2 span{display:block;font-size:12px;color:#5d5560}
@@ -2057,6 +2084,20 @@ body{background:transparent!important}
   .dsubnav .dnb small{display:block;font-size:11px}
   .dnav{gap:8px}
 }
+.dmi{flex-wrap:wrap}
+.dash .dlb{font:inherit;font-size:12px;padding:8px 12px;border-radius:999px;border:1px dashed rgba(38,33,43,.35);background:transparent;cursor:pointer;white-space:nowrap}
+.dash .dlb.on{background:#26212b;color:#fff!important;border-style:solid}
+.dmx{display:none;width:100%;padding:6px 4px 4px 72px;box-sizing:border-box}
+.dmi.open .dmx{display:block}
+.dmxn{margin:6px 0 0;font-size:12px;color:#6f6873}
+.dlyr{background:rgba(255,255,255,.7);border-radius:18px;padding:14px 16px;margin-top:8px;display:flex;flex-direction:column;gap:10px}
+.dlyr p{margin:0}
+.dlyr b{display:block;font-size:15px;font-weight:500}
+.dlyr span{display:block;font-size:13px;color:#6f6873;margin-top:2px}
+.dkw{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.dkw span{background:rgba(255,255,255,.75);border-radius:999px;padding:8px 14px;font-size:13px;color:#4f4853}
+.dkw b{font-weight:600;color:#26212b}
+@media (max-width:860px){.dmx{padding-left:0}}
 /* hall */
 .hall{position:fixed;inset:0;z-index:75;background:#FBF8F5;color:#26212b;font-family:Lexend,Inter,system-ui,sans-serif;overflow:auto;opacity:0;transition:opacity .4s ease}
 .hall.on{opacity:1}

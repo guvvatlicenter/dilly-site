@@ -2256,7 +2256,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .5s cubic-bezier(.7,0,.3,1),background .4s}
 .wv-dots i.on{width:30px;background:#fff}
 @media (max-width:760px){
- .wv-shade{background:linear-gradient(180deg,#0d0b12 0,rgba(13,11,18,.55) 7vh,rgba(13,11,18,0) 20vh),linear-gradient(0deg,#0d0b12 0,rgba(8,6,14,.82) 12%,rgba(8,6,14,.6) 42%,rgba(8,6,14,.1) 70%,rgba(8,6,14,0) 100%)}
+ .wv-shade{background:linear-gradient(180deg,#0d0b12 0,#0d0b12 max(calc(env(safe-area-inset-top,0px) + 10px),74px),rgba(13,11,18,.5) calc(max(calc(env(safe-area-inset-top,0px) + 10px),74px) + 6vh),rgba(13,11,18,0) calc(max(calc(env(safe-area-inset-top,0px) + 10px),74px) + 18vh)),linear-gradient(0deg,#0d0b12 0,rgba(8,6,14,.82) 12%,rgba(8,6,14,.6) 42%,rgba(8,6,14,.1) 70%,rgba(8,6,14,0) 100%)}
  .wv-top{padding-left:18px;padding-right:18px}
  .wv-logo{--lh:26px}
  .wv .wback{font-size:14px}
@@ -2281,7 +2281,11 @@ html{background:#EC4E61}
 .stage.white .edgefade{display:none!important}
 @media (display-mode:standalone){.edgefade{display:block}}
 /* phones: the status bar and toolbar take one flat colour, so the gradient fades into that same colour at both edges */
-@media (max-width:760px){.edgefade{display:block}}
+@media (max-width:760px){
+ .edgefade{display:block;background:linear-gradient(180deg,#EC4E61 0,#EC4E61 max(calc(env(safe-area-inset-top,0px) + 10px),74px),rgba(236,78,97,0) calc(max(calc(env(safe-area-inset-top,0px) + 10px),74px) + 16vh),rgba(236,78,97,0) calc(100% - max(calc(env(safe-area-inset-bottom,0px) + 10px),40px) - 22vh),#EC4E61 calc(100% - max(calc(env(safe-area-inset-bottom,0px) + 10px),40px)),#EC4E61 100%)}
+ .lpick{bottom:calc(env(safe-area-inset-bottom,0px) + 2px)!important}
+ .lpick button{padding:8px 4px}
+}
 body{background:transparent!important}
 .wall::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(90deg,#FF7A1A,#F0359B);z-index:100;pointer-events:none}
 .wback,.lback{top:calc(env(safe-area-inset-top,0px) + clamp(14px,2.4vh,24px))!important}

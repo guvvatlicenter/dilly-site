@@ -1612,10 +1612,10 @@ body{background:transparent!important}
 }
 
 /* dashboard */
-.dash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);background:linear-gradient(135deg,#FFEDE2 0%,#FBE6EF 55%,#E9F4FB 100%);font-family:Lexend,Inter,system-ui,sans-serif;color:#26212b;opacity:0;transition:opacity .5s ease}
+.dash{position:fixed;inset:0;z-index:70;display:flex;align-items:stretch;justify-content:stretch;padding:0;background:linear-gradient(135deg,#FFEDE2 0%,#FBE6EF 55%,#E9F4FB 100%);font-family:Lexend,Inter,system-ui,sans-serif;color:#26212b;opacity:0;transition:opacity .5s ease}
 .dash.on{opacity:1}
 .dash button{font:inherit;color:inherit}
-.dshell{width:min(1480px,100%);height:min(920px,100%);display:grid;grid-template-columns:78px minmax(300px,350px) 1fr;background:#fff;border-radius:34px;box-shadow:0 30px 80px -40px rgba(120,40,80,.35);overflow:hidden}
+.dshell{width:100%;height:100%;display:grid;grid-template-columns:78px minmax(300px,360px) 1fr;background:#fff;overflow:hidden}
 .drail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0;background:#F7F3F0;border-right:1px solid #EFE8E3}
 .dlogo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FF7A1A,#F0359B);margin-bottom:auto}
 .dlogo svg{width:26px;height:26px}
@@ -1631,11 +1631,11 @@ body{background:transparent!important}
 .dtitle{font-size:clamp(28px,2.5vw,38px);line-height:1.08;font-weight:600;margin:0;letter-spacing:-.01em}
 .dmore{width:46px;height:46px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
 .dmore svg{width:20px;height:20px}
-.dsearch{display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px 5px 5px 18px}
+.dsearch{flex:none;display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px 5px 5px 18px}
 .dsearch input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:none;color:#26212b;min-width:0}
 .dsearch button{width:40px;height:40px;border-radius:50%;border:0;background:#26212b;color:#fff!important;display:grid;place-items:center;cursor:pointer}
 .dsearch svg{width:17px;height:17px}
-.dchips{display:flex;gap:8px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.dchip{flex:none}
+.dchips{display:flex;gap:8px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none;flex:none}.dchip{flex:none}
 .dchip{border:1px solid #E2DAD4;background:none;border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .dchip i{font-style:normal;color:#9a929e}
 .dchip.f{width:42px;justify-content:center;padding:9px 0;background:#fff;border-color:#fff}

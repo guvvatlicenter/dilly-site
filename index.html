@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
-.stage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:#F24E6E;transition:opacity .55s ease}
+.stage{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:#EC4E61;transition:opacity .55s ease}
 .mesh{position:absolute;inset:-25%;pointer-events:none}
 .mesh i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
 .mesh i:nth-child(1){width:70%;height:70%;left:-5%;top:-5%;background:radial-gradient(circle,#FF7A1A 0,rgba(255,122,26,0) 70%);animation:m1 16s ease-in-out infinite}
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lpick:has(button:focus-visible) button:not(:focus-visible){opacity:0}
 .stage.wiggle .lpick{opacity:0;pointer-events:none}
 .stage.wiggle .lpick button{pointer-events:none}
-@media (max-width:760px){.lpick{gap:clamp(18px,6vw,30px)}.lpick button{font-size:clamp(12px,3.3vw,13px);font-weight:300}}
+@media (max-width:760px){.lpick{gap:clamp(18px,6vw,30px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}.lpick button{font-size:clamp(12px,3.3vw,13px);font-weight:300}}
 @keyframes sidein{from{opacity:0;transform:translateY(8px)}to{opacity:.55;transform:none}}
 .side:hover div{opacity:1!important;animation:none}
 .side b{display:block;font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.2}
@@ -2185,7 +2185,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv{position:fixed;inset:0;overflow:hidden;overflow:clip;color:#fff;font-family:Lexend,'Noto Sans SC',Inter,system-ui,sans-serif;transition:opacity .5s ease,transform .6s ease;--cw:200px;--ch:300px;--cl:50vw;--ct:30vh;--sb:0px}
 .wall.inroom .wv{opacity:0;transform:scale(1.02);pointer-events:none}
 .wv-bg{position:absolute;inset:0;z-index:0}
-.wv-grad{position:absolute;inset:0;overflow:hidden;background:#F24E6E}
+.wv-grad{position:absolute;inset:0;overflow:hidden;background:#EC4E61}
 .wv-bgl{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
 .wv-bgl.on{opacity:1}
 .wv-bgl img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block;transform-origin:var(--pos,50% 50%);animation:wvkb 16s ease-out forwards}
@@ -2256,7 +2256,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.4);transition:width .5s cubic-bezier(.7,0,.3,1),background .4s}
 .wv-dots i.on{width:30px;background:#fff}
 @media (max-width:760px){
- .wv-shade{background:linear-gradient(0deg,rgba(8,6,14,.9) 0,rgba(8,6,14,.66) 42%,rgba(8,6,14,.1) 70%,rgba(8,6,14,0) 100%),linear-gradient(180deg,rgba(8,6,14,.55) 0,rgba(8,6,14,0) 20%)}
+ .wv-shade{background:linear-gradient(180deg,#0d0b12 0,rgba(13,11,18,.55) 7vh,rgba(13,11,18,0) 20vh),linear-gradient(0deg,#0d0b12 0,rgba(8,6,14,.82) 12%,rgba(8,6,14,.6) 42%,rgba(8,6,14,.1) 70%,rgba(8,6,14,0) 100%)}
  .wv-top{padding-left:18px;padding-right:18px}
  .wv-logo{--lh:26px}
  .wv .wback{font-size:14px}
@@ -2280,6 +2280,8 @@ html{background:#EC4E61}
 .edgefade{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#EC4E61 0,rgba(236,78,97,0) 16vh,rgba(236,78,97,0) calc(100% - 16vh),#EC4E61 100%)}
 .stage.white .edgefade{display:none!important}
 @media (display-mode:standalone){.edgefade{display:block}}
+/* phones: the status bar and toolbar take one flat colour, so the gradient fades into that same colour at both edges */
+@media (max-width:760px){.edgefade{display:block}}
 body{background:transparent!important}
 .wall::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:linear-gradient(90deg,#FF7A1A,#F0359B);z-index:100;pointer-events:none}
 .wback,.lback{top:calc(env(safe-area-inset-top,0px) + clamp(14px,2.4vh,24px))!important}

@@ -1218,10 +1218,124 @@ async function authFinish(b){const f=AU.form;aBusy(b,true);
  try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent})}
  catch(x){aBusy(b,false);const k=aKey(x.message);if(['bad_first','bad_last','bad_birth'].includes(k)){authReg();return aErr('aE',k)}return aErr('aE',k)}
  let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;authIn(p||{first_name:f.first})}
-function authIn(p){const a=aT();PROFILE=p;
- lcard(`<h2>${esc(a.inT(p.first_name||''))}</h2><p class="lsub">${esc(a.inSub)}</p>
-  <div class="lbtns"><button class="lbtn sec" type="button" id="aOut">${esc(a.out)}</button></div>`);
- aOut.onclick=async()=>{await API.signOut();PROFILE=null;authGate()}}
+
+const DASH_T={
+ az:{hi:n=>'Salam, '+n,title:'Sənin dərs\nplanın',search:'Dərs, söz və ya mövzu axtar',lvl:'A1 Başlanğıc',course:'Ümumi ingilis',
+  u1:'Tanışlıq, salamlaşma və özün haqqında danışmaq',pages:'Kitab səhifəsi',videos:'Video dərs',hours:'1,5 saat',next:'Növbəti bölmələr',locked:'Bağlıdır',
+  units:[['My family','Ailə üzvləri, have və has'],['Daily routine','Gündəlik iş, Present Simple'],['Food and drinks','Kafedə sifariş, some və any'],['Around town','Şəhərdə yol soruşmaq'],['Free time','Hobbilər, like və love']],
+  lesson:'Bölmə 1, dərs 2',teacher:'Müəllim Emma',chat:'Müəllimlə söhbət',chatSub:'Emma, AI müəllim, onlayn',
+  msgs:[['t','Salam! Bu dərsdə özümüzü təqdim etməyi öyrənirik. Sualın olsa, burada yaz.'],['me','“I am” ilə “I’m” arasında fərq var?'],['t','Mənaca eynidir. “I’m” danışıqda işlənir, “I am” isə yazıda və vurğu vermək istəyəndə.']],
+  type:'Sualını yaz',files:'Fayl',images:'Şəkil',audio:'Səs',lessons:'Dərslər',tabs:['Videolar','Məşqlər','Audio'],
+  lv:[['Hello and goodbye','Salamlaşma və sağollaşma','12:40'],['Greetings and introductions','Özünü təqdim etmək','18:40'],['Numbers 1 to 20','Rəqəmlər və yaş','10:15'],['Where are you from?','Ölkələr və millətlər','14:05'],['The alphabet','Hərflər və adını hərf-hərf demək','09:30']],
+  lx:[['Words: greetings','14 söz, kartlarla','8 dəq'],['Listen and choose','Dialoqu dinlə, cavabı seç','6 dəq'],['Say it aloud','AI tələffüzünü yoxlayır','7 dəq'],['Unit 1 quiz','Bölmənin yoxlaması','12 dəq']],
+  la:[['At the airport','Qısa dialoq','03:10'],['Meeting a new classmate','Qısa dialoq','02:45'],['Song: Hello, hello','Mahnı ilə təkrar','02:20']],
+  newLang:'Yeni dil öyrən',out:'Hesabdan çıx',soon:'Bu bölmə tezliklə açılacaq',reply:'Sualın Emmaya çatdı. Canlı cavablar dərslər açılanda işə düşəcək.',lockMsg:'Əvvəlki bölməni bitirəndə açılacaq'},
+ ru:{hi:n=>'Привет, '+n,title:'Твой учебный\nплан',search:'Искать урок, слово или тему',lvl:'A1 Начальный',course:'Общий английский',
+  u1:'Знакомство, приветствия и рассказ о себе',pages:'Страниц в книге',videos:'Видеоуроков',hours:'1,5 часа',next:'Следующие разделы',locked:'Закрыто',
+  units:[['My family','Члены семьи, have и has'],['Daily routine','Распорядок дня, Present Simple'],['Food and drinks','Заказ в кафе, some и any'],['Around town','Как спросить дорогу'],['Free time','Хобби, like и love']],
+  lesson:'Раздел 1, урок 2',teacher:'Учитель Эмма',chat:'Чат с учителем',chatSub:'Эмма, AI-учитель, онлайн',
+  msgs:[['t','Привет! На этом уроке учимся представляться. Если есть вопрос, пиши здесь.'],['me','Есть разница между “I am” и “I’m”?'],['t','По смыслу одно и то же. “I’m” говорят в разговоре, “I am” пишут или используют для акцента.']],
+  type:'Напиши вопрос',files:'Файл',images:'Фото',audio:'Голос',lessons:'Уроки',tabs:['Видео','Упражнения','Аудио'],
+  lv:[['Hello and goodbye','Приветствие и прощание','12:40'],['Greetings and introductions','Как представиться','18:40'],['Numbers 1 to 20','Числа и возраст','10:15'],['Where are you from?','Страны и национальности','14:05'],['The alphabet','Буквы и имя по буквам','09:30']],
+  lx:[['Words: greetings','14 слов на карточках','8 мин'],['Listen and choose','Слушай диалог и выбирай','6 мин'],['Say it aloud','AI проверяет произношение','7 мин'],['Unit 1 quiz','Проверка раздела','12 мин']],
+  la:[['At the airport','Короткий диалог','03:10'],['Meeting a new classmate','Короткий диалог','02:45'],['Song: Hello, hello','Повторение с песней','02:20']],
+  newLang:'Учить новый язык',out:'Выйти из аккаунта',soon:'Этот раздел скоро откроется',reply:'Вопрос передан Эмме. Живые ответы заработают, когда откроются уроки.',lockMsg:'Откроется после предыдущего раздела'},
+ en:{hi:n=>'Hello, '+n,title:'Your learning\nplan',search:'Search lessons, words or topics',lvl:'A1 Beginner',course:'General English',
+  u1:'Introductions, greetings and talking about yourself',pages:'Book pages',videos:'Video lessons',hours:'1.5 hours',next:'Next units',locked:'Locked',
+  units:[['My family','Family members, have and has'],['Daily routine','Everyday life, Present Simple'],['Food and drinks','Ordering in a café, some and any'],['Around town','Asking for directions'],['Free time','Hobbies, like and love']],
+  lesson:'Unit 1, lesson 2',teacher:'Teacher Emma',chat:'Chat with your teacher',chatSub:'Emma, AI teacher, online',
+  msgs:[['t','Hi! In this lesson we learn to introduce ourselves. Ask me anything here.'],['me','Is there a difference between “I am” and “I’m”?'],['t','Same meaning. “I’m” is for speaking, “I am” for writing or when you want to stress it.']],
+  type:'Type your question',files:'File',images:'Image',audio:'Voice',lessons:'Lessons',tabs:['Videos','Practice','Audio'],
+  lv:[['Hello and goodbye','Saying hello and goodbye','12:40'],['Greetings and introductions','Introducing yourself','18:40'],['Numbers 1 to 20','Numbers and age','10:15'],['Where are you from?','Countries and nationalities','14:05'],['The alphabet','Letters and spelling your name','09:30']],
+  lx:[['Words: greetings','14 words with cards','8 min'],['Listen and choose','Listen to a dialogue, pick the answer','6 min'],['Say it aloud','AI checks your pronunciation','7 min'],['Unit 1 quiz','Unit check','12 min']],
+  la:[['At the airport','Short dialogue','03:10'],['Meeting a new classmate','Short dialogue','02:45'],['Song: Hello, hello','Practise with a song','02:20']],
+  newLang:'Learn a new language',out:'Sign out',soon:'This section opens soon',reply:'Your question reached Emma. Live answers start when lessons open.',lockMsg:'Opens after the previous unit'}
+};
+const DI={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-6h4v6"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18.5" cy="12" r="1.8"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
+ filter:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Lexend,sans-serif">15</text></svg>',
+ fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/><text x="12" y="15.2" font-size="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Lexend,sans-serif">15</text></svg>',
+ cc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M7.5 12h3M13 12h3.5M7.5 15h6"/></svg>',
+ vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+ full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+ exp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3-7z"/></svg>',
+ mark:'<svg viewBox="0 0 92 92"><circle cx="34" cy="60" r="17" fill="#fff"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#fff" transform="rotate(10 61 76)"/></svg>'
+};
+const DS={tab:0,cur:1,t:323,dur:1120,timer:null,playing:false};
+function showDash(p){
+ const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
+ const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
+ const ini=((fn[0]||'')+(ln[0]||'')).toUpperCase()||'D';
+ let d=document.getElementById('dash');if(d)d.remove();
+ d=document.createElement('section');d.className='dash';d.id='dash';
+ const L=t.lv[DS.cur];
+ d.innerHTML=`<div class="dshell">
+ <nav class="drail"><div class="dlogo">${DI.mark}</div>
+  <div class="dnav"><button class="dnb on" data-n="home" type="button" aria-label="home">${DI.home}</button><button class="dnb" data-n="cal" type="button" aria-label="calendar">${DI.cal}</button><button class="dnb" data-n="chat" type="button" aria-label="chat">${DI.chat}</button><button class="dnb" data-n="book" type="button" aria-label="books">${DI.book}</button><button class="dnb" data-n="chart" type="button" aria-label="progress">${DI.chart}</button></div>
+  <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
+ <aside class="dside">
+  <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
+  <label class="dsearch"><input type="search" id="dQ" placeholder="${esc(t.search)}"><button type="button" aria-label="search">${DI.search}</button></label>
+  <div class="dchips"><button class="dchip f" type="button" aria-label="filter">${DI.filter}</button><button class="dchip" type="button">${esc(t.lvl)} <i>×</i></button><button class="dchip" type="button">${esc(t.course)} <i>×</i></button></div>
+  <div class="dunit" id="dUnit"><h3>Unit 1. Hello!</h3><p>${esc(t.u1)}</p>
+   <div class="dustats"><div class="dustat"><small>${esc(t.pages)}</small><b>12</b></div><div class="dustat"><small>${esc(t.videos)}</small><b>5</b></div></div>
+   <div class="dprog"><i></i></div><div class="duimg"></div></div>
+  <p class="dlab">${esc(t.next)}</p>
+  <div class="dulist">${t.units.map((u,i)=>`<button class="dur c${i+1}" type="button"><span class="th">${i+2}</span><div><b>${esc(u[0])}</b><span>${esc(u[1])}</span></div><em>${esc(t.locked)}</em></button>`).join('')}</div>
+ </aside>
+ <main class="dmain">
+  <div class="dvideo"><div class="dvhead"><h2 id="dVt">${esc(L[0])}</h2><p id="dVs">${esc(t.lesson)}</p></div><button class="dvx" id="dVx" type="button" aria-label="more">${DI.dots}</button>
+   <div class="dteach"><i>E</i>${esc(t.teacher)}</div>
+   <div class="dctrl"><button type="button" id="dB" aria-label="back 15">${DI.back}</button><button type="button" id="dP" aria-label="play">${DI.play}</button><button type="button" id="dF" aria-label="forward 15">${DI.fwd}</button><span id="dTm">0:00 / 0:00</span><div class="dbar" id="dBar"><i></i><b></b></div><button class="hm" type="button" aria-label="subtitles">${DI.cc}</button><button class="hm" type="button" aria-label="volume">${DI.vol}</button><button type="button" aria-label="full screen">${DI.full}</button></div></div>
+  <div class="dlow">
+   <section class="dchat"><div class="dch"><div><h3>${esc(t.chat)}</h3><p>${esc(t.chatSub)}</p></div><button class="dexp" type="button" aria-label="expand">${DI.exp}</button></div>
+    <div class="dmsgs" id="dMsgs">${t.msgs.map(m=>dMsg(m[0],m[1])).join('')}<div class="dm dtyping"><i>E</i><p><span></span><span></span><span></span></p></div></div>
+    <form class="din" id="dForm"><input id="dIn" placeholder="${esc(t.type)}" autocomplete="off"><button type="submit" aria-label="send">${DI.send}</button></form>
+    <div class="dtools"><button type="button">${esc(t.files)}</button><button type="button">${esc(t.images)}</button><button type="button">${esc(t.audio)}</button><button class="p" type="button" aria-label="more">+</button></div></section>
+   <section class="dles"><div class="dch"><div><h3>Unit 1. Hello!</h3><p>${esc(t.lessons)}</p></div><button class="dmore" type="button" aria-label="menu">${DI.dots}</button></div>
+    <div class="dtabs">${t.tabs.map((x,i)=>`<button class="dtab${i===DS.tab?' on':''}" data-i="${i}" type="button">${esc(x)}</button>`).join('')}</div>
+    <div class="dlist" id="dList"></div></section>
+  </div></main></div>`;
+ document.body.appendChild(d);setCanvas('#F7F3F0');requestAnimationFrame(()=>d.classList.add('on'));
+ dList();dTime();
+ d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
+ d.querySelectorAll('.dnb').forEach(b=>b.onclick=()=>{if(b.dataset.n==='home')return;dToast(t.soon)});
+ d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
+ d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
+ dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
+ dBar.onclick=e=>{const r=dBar.getBoundingClientRect();DS.t=Math.round(DS.dur*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));dTime()};
+ dForm.onsubmit=e=>{e.preventDefault();const v=dIn.value.trim();if(!v)return;dIn.value='';const ty=d.querySelector('.dtyping');ty.insertAdjacentHTML('beforebegin',dMsg('me',v));dMsgs.scrollTop=1e6;setTimeout(()=>{ty.insertAdjacentHTML('beforebegin',dMsg('t',t.reply));dMsgs.scrollTop=1e6},1100)};
+ const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
+  m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button>`;d.appendChild(m);
+  const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-220)+'px';m.style.top=(r.bottom+8+200>innerHeight?r.top-110:r.bottom+8)+'px';
+  dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};
+  setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
+ dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
+ dMsgs.scrollTop=1e6;
+}
+function dMsg(w,txt){return w==='me'?`<div class="dm me"><p>${esc(txt)}</p></div>`:`<div class="dm"><i>E</i><p>${esc(txt)}</p></div>`}
+function dList(){const t=DASH_T[ui]||DASH_T.az,el=document.getElementById('dList');if(!el)return;const src=[t.lv,t.lx,t.la][DS.tab];
+ el.innerHTML=src.map((x,i)=>`<button class="dli${DS.tab===0&&i===DS.cur?' on':''}" data-i="${i}" type="button"><span class="pb">${DS.tab===0&&i===DS.cur&&DS.playing?DI.pause:DI.play}</span><div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div><em>${esc(x[2])}</em></button>`).join('');
+ el.querySelectorAll('.dli').forEach(b=>b.onclick=()=>{if(DS.tab!==0){dToast(t.soon);return}const i=+b.dataset.i;if(i===DS.cur){dPlay(!DS.playing);return}DS.cur=i;const L=t.lv[i];const p=L[2].split(':');DS.dur=(+p[0])*60+(+p[1]);DS.t=0;dVt.textContent=L[0];dVs.textContent=t.lesson.replace(/\d+$/,String(i+1));dPlay(true)})}
+function dFmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function dTime(){const tm=document.getElementById('dTm');if(!tm)return;tm.textContent=dFmt(DS.t)+' / '+dFmt(DS.dur);const f=DS.t/DS.dur*100;dBar.querySelector('i').style.width=f+'%';dBar.querySelector('b').style.left=f+'%'}
+function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getElementById('dP');if(!b)return;b.innerHTML=on?DI.pause:DI.play;
+ if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
+function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
+function hideDash(){dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
+function authIn(p){PROFILE=p;showDash(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas('#ffffff');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'))}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
@@ -1496,6 +1610,148 @@ body{background:transparent!important}
   .side{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(2.5vh,14px))!important}
   .lauth{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)!important}
 }
+
+/* dashboard */
+.dash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);background:linear-gradient(135deg,#FFEDE2 0%,#FBE6EF 55%,#E9F4FB 100%);font-family:Lexend,Inter,system-ui,sans-serif;color:#26212b;opacity:0;transition:opacity .5s ease}
+.dash.on{opacity:1}
+.dash button{font:inherit;color:inherit}
+.dshell{width:min(1480px,100%);height:min(920px,100%);display:grid;grid-template-columns:78px minmax(300px,350px) 1fr;background:#fff;border-radius:34px;box-shadow:0 30px 80px -40px rgba(120,40,80,.35);overflow:hidden}
+.drail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0;background:#F7F3F0;border-right:1px solid #EFE8E3}
+.dlogo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FF7A1A,#F0359B);margin-bottom:auto}
+.dlogo svg{width:26px;height:26px}
+.dnav{display:flex;flex-direction:column;gap:10px;margin-bottom:auto}
+.dnb{width:46px;height:46px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;color:#5b5560;transition:background .2s,color .2s}
+.dnb svg{width:20px;height:20px}
+.dnb.on{background:#26212b;color:#fff}
+.dnb:hover:not(.on){background:#FFE9DC}
+.dav{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff!important;background:linear-gradient(135deg,#FF7A1A,#F0359B);cursor:pointer}
+.dside{display:flex;flex-direction:column;gap:16px;padding:26px 22px 22px;background:#F7F3F0;overflow:auto;min-height:0}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start}
+.dhi{font-size:15px;color:#6f6873;margin:0 0 6px}
+.dtitle{font-size:clamp(28px,2.5vw,38px);line-height:1.08;font-weight:600;margin:0;letter-spacing:-.01em}
+.dmore{width:46px;height:46px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.dmore svg{width:20px;height:20px}
+.dsearch{display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px 5px 5px 18px}
+.dsearch input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:none;color:#26212b;min-width:0}
+.dsearch button{width:40px;height:40px;border-radius:50%;border:0;background:#26212b;color:#fff!important;display:grid;place-items:center;cursor:pointer}
+.dsearch svg{width:17px;height:17px}
+.dchips{display:flex;gap:8px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.dchip{flex:none}
+.dchip{border:1px solid #E2DAD4;background:none;border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.dchip i{font-style:normal;color:#9a929e}
+.dchip.f{width:42px;justify-content:center;padding:9px 0;background:#fff;border-color:#fff}
+.dunit{border-radius:26px;padding:20px;background:linear-gradient(140deg,#FFE3D1,#FAD3E5);position:relative;overflow:hidden;cursor:pointer;flex:none}
+.dunit h3{margin:0 0 6px;font-size:22px;font-weight:600}
+.dunit p{margin:0;font-size:13px;color:#5d5560;max-width:80%;line-height:1.45}
+.dustats{display:flex;gap:0;margin-top:16px;background:rgba(255,255,255,.55);border-radius:18px;width:max-content;max-width:62%}
+.dustat{padding:12px 16px}
+.dustat+.dustat{box-shadow:-1px 0 0 rgba(38,33,43,.08)}
+.dustat small{display:block;font-size:11px;color:#6f6873}
+.dustat b{font-size:26px;font-weight:600;line-height:1.1}
+.dutime{font-size:11px;color:#6f6873;padding:0 16px 12px}
+.duimg{position:absolute;right:-14px;bottom:-10px;width:44%;height:72%;border-radius:22px 0 0 0;background:url(poster_en.jpg) 50% 88%/cover;box-shadow:-10px -10px 30px -18px rgba(0,0,0,.35)}
+.dprog{height:5px;border-radius:5px;background:rgba(38,33,43,.08);margin-top:14px;max-width:56%;overflow:hidden}
+.dprog i{display:block;height:100%;width:28%;border-radius:5px;background:linear-gradient(90deg,#FF7A1A,#F0359B)}
+.dulist{display:flex;flex-direction:column;gap:10px}
+.dur{display:flex;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:22px;border:0;text-align:left;cursor:pointer;width:100%}
+.dur .th{width:42px;height:42px;border-radius:50%;flex:none;background:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;color:#6f6873}
+.dur b{display:block;font-size:14px;font-weight:500}
+.dur span{display:block;font-size:12px;color:#6f6873;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dur div{min-width:0;flex:1}
+.dur em{font-style:normal;font-size:11px;color:#9a929e;flex:none}
+.c1{background:#FDE2EC}.c2{background:#DDF1F7}.c3{background:#FFE9D6}.c4{background:#EDE6F7}.c5{background:#E1F3E8}
+.dmain{display:grid;grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:14px;padding:14px;min-height:0;background:#fff}
+.dvideo{position:relative;border-radius:28px;overflow:hidden;background:#1d1a20 url(poster_en.jpg) 50% 96%/cover;min-height:220px}
+.dvideo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,24,.7) 0%,rgba(20,16,24,0) 50%,rgba(20,16,24,0) 60%,rgba(20,16,24,.5) 100%)}
+.dvhead{position:absolute;left:26px;top:22px;right:90px;color:#fff}
+.dvhead h2{margin:0;font-size:clamp(20px,1.9vw,28px);font-weight:500}
+.dvhead p{margin:6px 0 0;font-size:13px;opacity:.85}
+.dvx{position:absolute;right:20px;top:20px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
+.dvx svg{width:20px;height:20px}
+.dteach{position:absolute;left:26px;bottom:96px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:6px 14px 6px 6px;color:#fff;font-size:13px}
+.dteach i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#FF7A1A,#F0359B);display:grid;place-items:center;font-style:normal;font-weight:700}
+.dctrl{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:13px}
+.dctrl button{border:0;background:none;color:#fff!important;cursor:pointer;display:grid;place-items:center;padding:0}
+.dctrl svg{width:20px;height:20px}
+.dbar{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);position:relative;cursor:pointer}
+.dbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#fff}
+.dbar b{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+.dlow{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;min-height:0}
+.dchat{display:flex;flex-direction:column;border:1px solid #EFE8E3;border-radius:28px;padding:20px 20px 16px;min-height:0}
+.dch{display:flex;justify-content:space-between;align-items:flex-start}
+.dch h3,.dles h3{margin:0;font-size:20px;font-weight:500}
+.dch p,.dles p{margin:4px 0 0;font-size:12px;color:#6f6873}
+.dexp{width:44px;height:44px;border-radius:50%;border:1px solid #E2DAD4;background:#fff;cursor:pointer;display:grid;place-items:center}
+.dexp svg{width:18px;height:18px}
+.dmsgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px 2px;min-height:60px}
+.dm{display:flex;gap:10px;align-items:flex-end;max-width:86%}
+.dm i{width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(135deg,#FF7A1A,#F0359B);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}
+.dm p{margin:0;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#F5F1EE;font-size:13px;line-height:1.5}
+.dm.me{align-self:flex-end}
+.dm.me p{background:#FFE9DC;border-radius:18px 18px 6px 18px}
+.dm small{display:block;font-size:10px;color:#9a929e;margin-top:4px;text-align:right}
+.dtyping p{display:flex;gap:4px;padding:13px 14px}
+.dtyping p span{width:6px;height:6px;border-radius:50%;background:#b8b0bb;animation:dty 1.2s infinite}
+.dtyping p span:nth-child(2){animation-delay:.15s}.dtyping p span:nth-child(3){animation-delay:.3s}
+@keyframes dty{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.din{display:flex;align-items:center;border:1px solid #E2DAD4;border-radius:999px;padding:5px 5px 5px 18px}
+.din input{flex:1;border:0;outline:0;font:inherit;font-size:13px;background:none;min-width:0;color:#26212b}
+.din button{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(120deg,#FF7A1A,#F0359B);color:#fff!important;cursor:pointer;display:grid;place-items:center}
+.din svg{width:17px;height:17px}
+.dtools{display:flex;gap:8px;margin-top:10px}
+.dtools button{flex:1;border:1px solid #E2DAD4;background:#fff;border-radius:999px;padding:10px 0;font-size:12px;cursor:pointer}
+.dtools button.p{flex:none;width:42px}
+.dles{display:flex;flex-direction:column;border-radius:28px;padding:20px 16px 14px;background:#E4F5FC;min-height:0}
+.dles .dch{padding:0 4px}
+.dles .dmore{width:44px;height:44px}
+.dtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
+.dtab{border:0;border-radius:999px;padding:11px 0;background:rgba(255,255,255,.7);font-size:13px;cursor:pointer}
+.dtab.on{background:#26212b;color:#fff!important}
+.dlist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:0}
+.dli{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 9px;border-radius:999px;border:0;background:rgba(255,255,255,.55);cursor:pointer;text-align:left;width:100%}
+.dli.on{background:#fff;box-shadow:0 8px 20px -14px rgba(30,90,130,.5)}
+.dli .pb{width:38px;height:38px;border-radius:50%;border:1px solid rgba(38,33,43,.18);display:grid;place-items:center;flex:none}
+.dli.on .pb{background:#26212b;color:#fff;border-color:#26212b}
+.dli .pb svg{width:14px;height:14px}
+.dli div{flex:1;min-width:0}
+.dli b{display:block;font-size:13px;font-weight:500}
+.dli span{display:block;font-size:11px;color:#6f6873;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dli em{font-style:normal;font-size:12px;color:#4d4751;flex:none}
+.dmenu{position:absolute;z-index:5;background:#fff;border-radius:18px;box-shadow:0 18px 50px -20px rgba(60,20,50,.35);padding:8px;min-width:200px}
+.dmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-radius:12px;font-size:14px;cursor:pointer}
+.dmenu button:hover{background:#FFF1E8}
+.dtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#26212b;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;z-index:80;opacity:0;transition:opacity .3s}
+.dtoast.on{opacity:1}
+@media (max-width:1180px) and (min-width:861px){.dshell{grid-template-columns:72px 300px 1fr}.dlow{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+  .dash{display:block;padding:0;overflow:auto;background:#F7F3F0}
+  .dshell{display:flex;flex-direction:column;gap:14px;height:auto;min-height:100%;border-radius:0;box-shadow:none;background:#F7F3F0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .drail{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;flex-direction:row;justify-content:space-around;padding:8px 10px;border-radius:999px;border:0;background:#fff;box-shadow:0 14px 40px -18px rgba(60,20,50,.4)}
+  .dlogo{display:none}
+  .dnav{flex-direction:row;margin:0;gap:6px}
+  .drail>.dnb{display:none}
+  .dside{display:contents}
+  .dtop{order:1;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 0}
+  .dsearch{order:2;margin:0 18px}
+  .dchips{order:3;margin:0 18px;flex-wrap:nowrap;overflow:auto}
+  .dmain{order:4;display:flex;flex-direction:column;padding:16px 14px;background:none;gap:14px}
+  .dvideo{height:56vw;min-height:210px;border-radius:24px}
+  .dvhead{left:18px;top:16px}
+  .dteach{display:none}
+  .dctrl{left:10px;right:10px;bottom:10px;padding:10px 14px;gap:10px}
+  .dctrl .hm{display:none}
+  .dunit{order:5;margin:0 14px}
+  .dlow{display:flex;flex-direction:column}
+  .dles{order:-1}
+  .dlist{max-height:none}
+  .dchat{background:#fff;height:440px}
+  .dulist{order:6;margin:0 14px 10px}
+  .dside>.dlab{order:6;margin:4px 18px -4px}
+  .dtitle{font-size:28px}
+  .dunit p{max-width:56%}
+  .duimg{width:40%;height:62%}
+  .dmain{padding:0 14px}
+}
+.dlab{font-size:13px;color:#6f6873;margin:4px 2px -4px}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

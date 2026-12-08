@@ -1770,10 +1770,11 @@ function leaveLang(){setCanvas(WV.sel!==null?'#0d0b12':'#EC4E61');const r=docume
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
 const wall=document.createElement('section');wall.className='wall';wall.id='wall';wall.hidden=true;document.body.appendChild(wall);
 function hideWall(){setCanvas('#EC4E61');clearInterval(WV.auto);document.querySelectorAll('.wv-fly').forEach(x=>x.remove());wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
+const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');if(q){history.replaceState(null,'',location.pathname)}return localStorage.getItem('dilly-dev')==='1'}catch(e){return false}})();
 const WV_CITY={english:['en','58% 50%',5504],chinese:['zh','50% 50%',7680],german:['de','55% 50%',6960],french:['fr','62% 50%',5309],russian:['ru','50% 55%',0],spanish:['es','55% 50%',6000]};
 const WV_NATIVE={english:'English',chinese:'中文',german:'Deutsch',french:'Français',russian:'Русский',spanish:'Español'};
 const WV_T={
- az:{eye:'Xoş gəldin',hi:'Hansı dili öyrənmək istəyirsən?',sub:'Bir karta toxun, həmin dilin şəhərinə keç və proqramlarına bax.',go:'Başla',soon:'Tezliklə',note:'Hazırda ingilis dili açıqdır',prev:'Əvvəlki',next:'Növbəti',
+ az:{eye:'Xoş gəldin',hi:'Hansı dili öyrənmək istəyirsən?',sub:'Bir karta toxun, həmin dilin şəhərinə keç və proqramlarına bax.',go:'Başla',soon:'Çox yaxında',note:'Hazırda ingilis dili açıqdır',prev:'Əvvəlki',next:'Növbəti',
   city:{english:'London, Böyük Britaniya',chinese:'Pekin, Çin',german:'Berlin, Almaniya',french:'Paris, Fransa',russian:'Moskva, Rusiya',spanish:'Madrid, İspaniya'},
   progs:{english:['Ümumi ingilis dili','IELTS','TOEFL','SAT','Duolingo English Test','Biznes ingilis dili','Danışıq klubu','Uşaqlar üçün'],
    chinese:['Ümumi çin dili','HSK','HSKK','YCT uşaqlar üçün','Biznes çin dili','Danışıq klubu'],
@@ -1789,7 +1790,7 @@ const WV_T={
    french:['General French','DELF','DALF','TCF','TEF','Business French'],
    russian:['General Russian','TORFL','Conversational Russian','Business Russian','For kids'],
    spanish:['General Spanish','DELE','SIELE','Business Spanish','Speaking club']}},
- ru:{eye:'Добро пожаловать',hi:'Какой язык ты хочешь изучать?',sub:'Нажми на карточку, перенесись в город этого языка и посмотри программы.',go:'Начать',soon:'Скоро',note:'Сейчас открыт английский',prev:'Назад',next:'Далее',
+ ru:{eye:'Добро пожаловать',hi:'Какой язык ты хочешь изучать?',sub:'Нажми на карточку, перенесись в город этого языка и посмотри программы.',go:'Начать',soon:'Совсем скоро',note:'Сейчас открыт английский',prev:'Назад',next:'Далее',
   city:{english:'Лондон, Великобритания',chinese:'Пекин, Китай',german:'Берлин, Германия',french:'Париж, Франция',russian:'Москва, Россия',spanish:'Мадрид, Испания'},
   progs:{english:['Общий английский','IELTS','TOEFL','SAT','Duolingo English Test','Деловой английский','Разговорный клуб','Для детей'],
    chinese:['Общий китайский','HSK','HSKK','YCT для детей','Деловой китайский','Разговорный клуб'],
@@ -1942,14 +1943,15 @@ function wvCardFit(){wall.querySelectorAll('.wv-card b').forEach(b=>{b.style.fon
 function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){return x.toUpperCase()}}
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
-  const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k];
-  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(wvUp(t.names[k]))}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button">${esc(v.go)}</button>`:`<span class="wv-soon">${esc(v.soon)}</span><span class="wv-note">${esc(v.note)}</span>`}</div></span>`;
+  const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&DILLY_DEV;
+  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(wvUp(t.names[k]))}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button">${esc(v.go)}</button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
   const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
 addEventListener('resize',()=>{if(wvActive()){const wv=wall.querySelector('#wv');wv.classList.add('still');wvLayoutNow();requestAnimationFrame(()=>wv.classList.remove('still'))}});
 addEventListener('keydown',e=>{if(!wvActive()||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key==='ArrowRight')wvStep(1);else if(e.key==='ArrowLeft')wvStep(-1)});
 function pickLang(f){
+ if(!DILLY_DEV)return;
  if(f.classList.contains('sel')&&wall.classList.contains('picked'))return;
  const t=WALL_T[ui],k=f.dataset.k,n=t.names[k];
  if(LANG_ROOMS[k])return enterLang(f,k);

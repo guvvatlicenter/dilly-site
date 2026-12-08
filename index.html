@@ -1274,6 +1274,83 @@ const DI={
  mark:'<svg viewBox="0 0 92 92"><circle cx="34" cy="60" r="17" fill="#fff"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#fff" transform="rotate(10 61 76)"/></svg>'
 };
 const DS={tab:0,cur:1,t:323,dur:1120,timer:null,playing:false};
+
+DI.music='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>';
+DI.people='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.2A5.5 5.5 0 0 1 20.5 19"/></svg>';
+const SVC=[['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['Apple Music',q=>'https://music.apple.com/search?term='+encodeURIComponent(q)]];
+const VT={
+ az:{nav:{home:'Ana səhifə',clubs:'Klublar',teachers:'Müəllimlər',books:'Kitablar',media:'Multimedia',progress:'İrəliləyiş'},
+  clubsT:'Klublar və otaqlar',clubsS:'Bu həftənin canlı görüşləri. Hamısı A1 səviyyəsinə uyğundur.',book:'Yer tut',booked:'Yer tutuldu',clubSoon:'Klub qeydiyyatı tezliklə açılacaq. Yeriniz yadda saxlandı.',
+  clubs:[['Danışıq klubu','My family','Çərşənbə, 19:00','60 dəqiqə, 10 nəfərlik qrup. AI moderator hər kəsə növbə ilə söz verir və səhvləri yerində düzəldir.','c1'],['Kino otağı','Paddington','Cümə, 20:00','Film fasilələrlə göstərilir. Müəllim vacib ifadələrdə dayanıb izah edir.','c3'],['Oxu saatı','The Little Red Hen','Bazar, 11:00','Mətn karaoke kimi axır, hər səhifədən sonra qısa suallar gəlir.','c2'],['Danışıq dueli','Favourite food','Şənbə, 17:00','İki şagird vaxta qarşı danışır, AI hakim xal verir.','c4']],
+  teachT:'Müəllimlər',teachS:'Hamısı AI müəllimdir. Hər birinin öz üslubu, aksenti və yönümü var.',acc:'Aksent',sty:'Üslub',who:'Kimlər üçün',inc:'Baza abunəyə daxildir',mo:'AZN/ay',listen:'Səsini dinlə',pick:'Seç',picked:'Sənin müəllimin',adult:'18+',
+  teachers:[['Emma','Ümumi ingilis','Britaniya','Səbirli, addım-addım izah edir','Hamı üçün, kitab üzrə',0,'c1'],['James','Danışıq məşqçisi','Amerika','Enerjili, çox danışdırır','Danışmaqdan çəkinənlər',15,'c3'],['Sophia','İş ingiliscəsi və müsahibə','Britaniya','Rəsmi, dəqiq','İşləyən böyüklər',20,'c4'],['Lily','Uşaqlar üçün','Britaniya','Oyunlarla, mahnılarla','6–11 yaş',0,'c2'],['Max','Real English','Amerika','Sleng, idiomlar, küçə danışığı','Yalnız 18 yaşdan yuxarı',10,'c5',1]],
+  booksT:'Kitablar',booksS:'Dilly kitabları səviyyə üzrə. Dərslər bu kitablarla eyni ardıcıllıqla gedir.',open:'Aç',
+  books:[['Student Book A1','10 bölmə, dərs mətnləri, qayda izahları və dialoqlar','c3'],['e-Workbook A1','Hər dərsdən sonra interaktiv məşqlər, avtomatik yoxlanılır','c2'],['Oxu klubu A1','Səviyyəyə uyğun qısa hekayələr və suallar','c1']],
+  mediaT:'Multimedia',mediaS:'Bu həftə A1 səviyyəsinin başa düşə biləcəyi musiqi, film və seriallar. Siyahı hər həftə yenilənir.',week:'Bu həftə',kids:'Uşaqlar',adults:'Böyüklər',mtabs:['Musiqi','Filmlər','Seriallar','Podkastlar'],trailer:'YouTube-da bax',
+  progT:'İrəliləyiş',progS:'Unit 1-i bitirəndə nəticələrin burada görünəcək.',streak:'Ardıcıl gün',words:'Öyrənilən söz',mins:'Dərs dəqiqəsi',skills:['Dinləmə','Danışıq','Oxu','Yazı','Lüğət'],mist:'Səhvlərim',mistE:'Hələ səhv yoxdur. Dərs və klublardan sonra səhvlərin və düzgün variantları burada toplanacaq.'},
+ ru:{nav:{home:'Главная',clubs:'Клубы',teachers:'Учителя',books:'Книги',media:'Мультимедиа',progress:'Прогресс'},
+  clubsT:'Клубы и комнаты',clubsS:'Живые встречи этой недели. Все подходят для уровня A1.',book:'Записаться',booked:'Вы записаны',clubSoon:'Запись в клубы скоро откроется. Ваше место сохранено.',
+  clubs:[['Разговорный клуб','My family','Среда, 19:00','60 минут, группа из 10 человек. AI-модератор даёт слово по очереди и сразу исправляет ошибки.','c1'],['Кинозал','Paddington','Пятница, 20:00','Фильм с паузами: учитель останавливается и объясняет важные фразы.','c3'],['Час чтения','The Little Red Hen','Воскресенье, 11:00','Текст идёт как караоке, после каждой страницы короткие вопросы.','c2'],['Разговорная дуэль','Favourite food','Суббота, 17:00','Двое говорят на время, AI-судья ставит баллы.','c4']],
+  teachT:'Учителя',teachS:'Все учителя работают на AI. У каждого свой стиль, акцент и направление.',acc:'Акцент',sty:'Стиль',who:'Для кого',inc:'Входит в базовую подписку',mo:'AZN/мес',listen:'Послушать голос',pick:'Выбрать',picked:'Ваш учитель',adult:'18+',
+  teachers:[['Emma','Общий английский','Британский','Терпеливо, шаг за шагом','Для всех, по книге',0,'c1'],['James','Тренер по разговору','Американский','Энергично, много говорить','Тем, кто стесняется говорить',15,'c3'],['Sophia','Деловой английский и собеседования','Британский','Официально, точно','Работающим взрослым',20,'c4'],['Lily','Для детей','Британский','С играми и песнями','6–11 лет',0,'c2'],['Max','Real English','Американский','Сленг, идиомы, живая речь','Только 18+',10,'c5',1]],
+  booksT:'Книги',booksS:'Книги Dilly по уровням. Уроки идут в том же порядке, что и книги.',open:'Открыть',
+  books:[['Student Book A1','10 разделов, тексты, правила и диалоги','c3'],['e-Workbook A1','Интерактивные упражнения после каждого урока с автопроверкой','c2'],['Книжный клуб A1','Короткие истории по уровню и вопросы','c1']],
+  mediaT:'Мультимедиа',mediaS:'Музыка, фильмы и сериалы, понятные на уровне A1. Подборка обновляется каждую неделю.',week:'Эта неделя',kids:'Детям',adults:'Взрослым',mtabs:['Музыка','Фильмы','Сериалы','Подкасты'],trailer:'Смотреть на YouTube',
+  progT:'Прогресс',progS:'После Unit 1 здесь появятся твои результаты.',streak:'Дней подряд',words:'Выучено слов',mins:'Минут уроков',skills:['Аудирование','Говорение','Чтение','Письмо','Словарь'],mist:'Мои ошибки',mistE:'Ошибок пока нет. После уроков и клубов здесь соберутся ошибки и правильные варианты.'},
+ en:{nav:{home:'Home',clubs:'Clubs',teachers:'Teachers',books:'Books',media:'Multimedia',progress:'Progress'},
+  clubsT:'Clubs and rooms',clubsS:'This week’s live sessions. All suitable for A1.',book:'Save a seat',booked:'Seat saved',clubSoon:'Club booking opens soon. Your seat is saved.',
+  clubs:[['Speaking club','My family','Wednesday, 19:00','60 minutes, groups of 10. The AI host gives everyone a turn and corrects mistakes on the spot.','c1'],['Cinema room','Paddington','Friday, 20:00','The film runs with pauses: the teacher stops to explain key phrases.','c3'],['Reading hour','The Little Red Hen','Sunday, 11:00','Text scrolls like karaoke, with short questions after each page.','c2'],['Speaking duel','Favourite food','Saturday, 17:00','Two students talk against the clock, the AI judge scores them.','c4']],
+  teachT:'Teachers',teachS:'All teachers are AI. Each has their own style, accent and focus.',acc:'Accent',sty:'Style',who:'Best for',inc:'Included in the base plan',mo:'AZN/month',listen:'Hear the voice',pick:'Choose',picked:'Your teacher',adult:'18+',
+  teachers:[['Emma','General English','British','Patient, step by step','Everyone, follows the book',0,'c1'],['James','Speaking coach','American','Energetic, gets you talking','Shy speakers',15,'c3'],['Sophia','Business English and interviews','British','Formal, precise','Working adults',20,'c4'],['Lily','For kids','British','Games and songs','Ages 6–11',0,'c2'],['Max','Real English','American','Slang, idioms, street talk','Adults 18+ only',10,'c5',1]],
+  booksT:'Books',booksS:'Dilly books by level. Lessons follow the same order as the books.',open:'Open',
+  books:[['Student Book A1','10 units, texts, grammar notes and dialogues','c3'],['e-Workbook A1','Interactive practice after every lesson, checked automatically','c2'],['Reading club A1','Short graded stories with questions','c1']],
+  mediaT:'Multimedia',mediaS:'Music, films and series an A1 learner can follow. The list is updated every week.',week:'This week',kids:'Kids',adults:'Adults',mtabs:['Music','Films','Series','Podcasts'],trailer:'Watch on YouTube',
+  progT:'Progress',progS:'Your results appear here once you finish Unit 1.',streak:'Day streak',words:'Words learned',mins:'Lesson minutes',skills:['Listening','Speaking','Reading','Writing','Vocabulary'],mist:'My mistakes',mistE:'No mistakes yet. After lessons and clubs your mistakes and the correct versions collect here.'}
+};
+const MEDIA={
+ kids:[
+  [['Twinkle, Twinkle, Little Star','Traditional',{az:'Yavaş temp, sadə sözlər',ru:'Медленный темп, простые слова',en:'Slow tempo, simple words'}],['The Wheels on the Bus','Traditional',{az:'Təkrarlanan ifadələr, hərəkət sözləri',ru:'Повторы, слова-действия',en:'Repetition, action words'}],['Head, Shoulders, Knees and Toes','Traditional',{az:'Bədən üzvləri',ru:'Части тела',en:'Body parts'}],['Old MacDonald Had a Farm','Traditional',{az:'Heyvanlar və onların səsləri',ru:'Животные и их звуки',en:'Animals and their sounds'}],['If You’re Happy and You Know It','Traditional',{az:'Hisslər və əmrlər',ru:'Чувства и команды',en:'Feelings and instructions'}],['Baby Shark','Pinkfong',{az:'Ailə üzvləri',ru:'Члены семьи',en:'Family words'}]],
+  [['Paddington','2014',{az:'Aydın Britaniya danışığı, mehriban hekayə',ru:'Чёткая британская речь, добрая история',en:'Clear British speech, a kind story'}],['Finding Nemo','2003',{az:'Ailə, dənizdəki canlılar',ru:'Семья, морские обитатели',en:'Family, sea animals'}],['Toy Story','1995',{az:'Oyuncaqlar, dostluq, sadə dialoqlar',ru:'Игрушки, дружба, простые диалоги',en:'Toys, friendship, simple dialogue'}]],
+  [['Peppa Pig','',{az:'Qısa seriyalar, gündəlik həyat',ru:'Короткие серии, повседневная жизнь',en:'Short episodes, everyday life'}],['Bluey','',{az:'Ailə və oyunlar',ru:'Семья и игры',en:'Family and play'}],['Pocoyo','',{az:'Çox yavaş, aydın danışıq',ru:'Очень медленная, чёткая речь',en:'Very slow, clear speech'}]],
+  [['LearnEnglish Kids: Stories','British Council',{az:'Qısa nağıllar, uşaq səsi ilə',ru:'Короткие сказки',en:'Short stories for children'}]]],
+ adults:[
+  [['Count on Me','Bruno Mars',{az:'Yavaş temp, sadə cümlələr',ru:'Медленный темп, простые фразы',en:'Slow tempo, simple sentences'}],['Imagine','John Lennon',{az:'Aydın tələffüz, az söz',ru:'Чёткое произношение, мало слов',en:'Clear pronunciation, few words'}],['Let It Be','The Beatles',{az:'Təkrarlanan nəqərat',ru:'Повторяющийся припев',en:'Repeated chorus'}],['Perfect','Ed Sheeran',{az:'Yavaş, aydın səs',ru:'Медленно и чётко',en:'Slow and clear'}],['Yellow','Coldplay',{az:'Rənglər, sadə sözlər',ru:'Цвета, простые слова',en:'Colours, simple words'}],['Hello','Adele',{az:'Gündəlik ifadələr',ru:'Повседневные фразы',en:'Everyday phrases'}]],
+  [['Paddington','2014',{az:'Aydın Britaniya danışığı',ru:'Чёткая британская речь',en:'Clear British speech'}],['The Lion King','1994',{az:'Tanış hekayə, qısa dialoqlar',ru:'Знакомая история, короткие диалоги',en:'Familiar story, short dialogue'}],['Up','2009',{az:'Az dialoq, sadə dil',ru:'Мало диалогов, простой язык',en:'Little dialogue, simple language'}]],
+  [['Extr@ English','',{az:'Dil öyrənənlər üçün çəkilib, yavaş danışıq',ru:'Снят для изучающих язык',en:'Made for learners, slow speech'}],['Peppa Pig','',{az:'Qısa, gündəlik ifadələr',ru:'Коротко, повседневные фразы',en:'Short, everyday phrases'}]],
+  [['6 Minute English','BBC Learning English',{az:'Qısa mövzular, A2 səviyyəsinə keçid üçün',ru:'Короткие темы, переход к A2',en:'Short topics, a step towards A2'}]]]
+};
+const DV={view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}};
+function dPage(v){const t=VT[ui]||VT.az,L=ui in VT?ui:'az';
+ if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
+ if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
+ if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" data-soon="1" type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
+ if(v==='media'){const set=MEDIA[DV.mAud][DV.mTab]||[];const music=DV.mTab===0||DV.mTab===3;
+  return `<div class="dph"><h2>${esc(t.mediaT)}</h2><p>${esc(t.mediaS)}</p></div>
+  <div class="dmbar"><div class="dseg">${['kids','adults'].map(a=>`<button class="${DV.mAud===a?'on':''}" data-aud="${a}" type="button">${esc(t[a])}</button>`).join('')}</div><span class="dweek">${esc(t.week)}: ${esc(dWeek())}</span></div>
+  <div class="dtabs dmt">${t.mtabs.map((x,i)=>`<button class="dtab${i===DV.mTab?' on':''}" data-mt="${i}" type="button">${esc(x)}</button>`).join('')}</div>
+  <div class="dmlist">${set.map((s,i)=>{const q=s[0]+(s[1]&&!/^\d+$/.test(s[1])&&s[1]!=='Traditional'?' '+s[1]:'');return `<div class="dmi c${(i%5)+1}"><div class="dmn">${i+1}</div><div class="dmt2"><b>${esc(s[0])}</b><span>${esc(s[1]?s[1]+', ':'')}${esc(s[2][L]||s[2].az)}</span></div><div class="dsvc">${music?SVC.map(([n,u])=>`<a href="${u(q)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''):`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+' trailer')}" target="_blank" rel="noopener">${esc(t.trailer)}</a>`}</div></div>`}).join('')}</div>`}
+ if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
+  <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="big">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="big">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="big">0</b></div></div>
+  <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
+  <div class="dcard plain"><h3>${esc(t.mist)}</h3><p>${esc(t.mistE)}</p></div>`;
+ return ''}
+function dWeek(){const d=new Date(),day=(d.getDay()+6)%7,a=new Date(d);a.setDate(d.getDate()-day);const b=new Date(a);b.setDate(a.getDate()+6);
+ const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
+ const f=x=>x.getDate()+' '+(M[x.getMonth()]||'');return a.getMonth()===b.getMonth()?a.getDate()+'–'+f(b):f(a)+' – '+f(b)}
+function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;DV.view=v;
+ d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
+ const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
+ if(v==='home'){if(pg)pg.remove();return}
+ if(dP&&DS.playing)dPlay(false);
+ if(!pg){pg=document.createElement('div');pg.className='dpage';main.appendChild(pg)}
+ pg.innerHTML=dPage(v);pg.scrollTop=0;if(innerWidth<=860)d.scrollTop=0;
+ pg.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{const i=+b.dataset.club;DV.booked[i]=!DV.booked[i];dGo('clubs');if(DV.booked[i])dToast(t.clubSoon)});
+ pg.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{DV.picked=b.dataset.pick;dGo('teachers')});
+ pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
+ pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
+ pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
+}
+function dAge(){const b=PROFILE&&PROFILE.birth_date;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
 function showDash(p){
  const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
@@ -1283,7 +1360,7 @@ function showDash(p){
  const L=t.lv[DS.cur];
  d.innerHTML=`<div class="dshell">
  <nav class="drail"><div class="dlogo">${DI.mark}</div>
-  <div class="dnav"><button class="dnb on" data-n="home" type="button" aria-label="home">${DI.home}</button><button class="dnb" data-n="cal" type="button" aria-label="calendar">${DI.cal}</button><button class="dnb" data-n="chat" type="button" aria-label="chat">${DI.chat}</button><button class="dnb" data-n="book" type="button" aria-label="books">${DI.book}</button><button class="dnb" data-n="chart" type="button" aria-label="progress">${DI.chart}</button></div>
+  <div class="dnav">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}</button>`).join('')}</div>
   <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
  <aside class="dside">
   <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
@@ -1311,7 +1388,7 @@ function showDash(p){
  document.body.appendChild(d);setCanvas('#F7F3F0');requestAnimationFrame(()=>d.classList.add('on'));
  dList();dTime();
  d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
- d.querySelectorAll('.dnb').forEach(b=>b.onclick=()=>{if(b.dataset.n==='home')return;dToast(t.soon)});
+ d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});dUnit.onclick=()=>dGo('home');DV.view='home';
  d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
  d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
  dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
@@ -1752,6 +1829,69 @@ body{background:transparent!important}
   .dmain{padding:0 14px}
 }
 .dlab{font-size:13px;color:#6f6873;margin:4px 2px -4px}
+
+.dmain[data-v]:not([data-v=home]){display:block;overflow:auto;padding:28px clamp(18px,2.4vw,40px) 40px}
+.dmain[data-v]:not([data-v=home])>.dvideo,.dmain[data-v]:not([data-v=home])>.dlow{display:none}
+.dph h2{margin:0;font-size:clamp(26px,2.3vw,36px);font-weight:600;letter-spacing:-.01em}
+.dph p{margin:8px 0 22px;color:#6f6873;font-size:14px;max-width:640px;line-height:1.5}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.dcard{border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.dcard small{font-size:12px;color:#6f6873}
+.dcard h3{margin:0;font-size:20px;font-weight:600}
+.dcard p{margin:0;font-size:13px;color:#4f4853;line-height:1.5;flex:1}
+.dcard.plain{background:#F7F3F0;margin-top:16px}
+.dwhen{font-size:14px;font-weight:500}
+.dbtn{align-self:flex-start;margin-top:8px;border:0;text-decoration:none!important;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:500;cursor:pointer;background:#26212b;color:#fff!important}
+.dbtn.ok{background:#fff;color:#26212b!important}
+.dbtn.ghost{background:rgba(255,255,255,.7);color:#26212b!important}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap}
+.dbtns .dbtn{margin-top:0}
+.tchead{display:flex;gap:12px;align-items:center}
+.tav{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,#FF7A1A,#F0359B)}
+.tc small{display:block;margin-top:2px}
+.d18{font-style:normal;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#26212b;color:#fff;vertical-align:middle}
+.tc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0;font-size:13px}
+.tc dt{color:#6f6873}.tc dd{margin:0}
+.tprice{font-weight:600;font-size:14px!important;color:#26212b!important;flex:none!important;margin-top:6px!important}
+.bcover{height:150px;border-radius:18px;background:linear-gradient(140deg,#FF7A1A,#F0359B);display:flex;align-items:flex-end;padding:16px;margin-bottom:6px}
+.bk.c2 .bcover{background:linear-gradient(140deg,#4FB9E8,#8BD3F0)}
+.bk.c1 .bcover{background:linear-gradient(140deg,#F0359B,#B63BC9)}
+.bcover span{color:#fff;font-weight:600;font-size:18px;line-height:1.2}
+.dmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dseg{display:inline-flex;background:#F2EDE9;border-radius:999px;padding:4px}
+.dseg button{border:0;background:none;border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer}
+.dseg button.on{background:#26212b;color:#fff!important}
+.dweek{font-size:13px;color:#6f6873}
+.dmt{grid-template-columns:repeat(4,1fr);max-width:560px}
+.dmt .dtab{background:#F2EDE9}
+.dmt .dtab.on{background:#26212b}
+.dmlist{display:flex;flex-direction:column;gap:10px}
+.dmi{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:22px}
+.dmn{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:600;color:#6f6873;flex:none}
+.dmt2{flex:1;min-width:0}
+.dmt2 b{display:block;font-size:15px;font-weight:500}
+.dmt2 span{display:block;font-size:12px;color:#5d5560}
+.dsvc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dsvc a{font-size:12px;padding:8px 12px;border-radius:999px;background:#fff;color:#26212b;text-decoration:none;white-space:nowrap}
+.dsvc a:hover{background:#26212b;color:#fff}
+.dstats3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.big{font-size:40px;font-weight:600;line-height:1.1}
+.dskills{display:flex;flex-direction:column;gap:14px}
+.dsk{display:grid;grid-template-columns:120px 1fr 44px;align-items:center;gap:14px;font-size:14px}
+.dsk .dprog{margin:0;max-width:none;height:8px}
+.dsk em{font-style:normal;color:#6f6873;font-size:13px;text-align:right}
+@media (max-width:860px){
+  .dash.dsub .dsearch,.dash.dsub .dchips,.dash.dsub .dunit,.dash.dsub .dulist,.dash.dsub .dlab,.dash.dsub .dtitle{display:none}
+  .dmain[data-v]:not([data-v=home]){padding:0 18px 20px;overflow:visible}
+  .dmi{flex-wrap:wrap}
+  .dsvc{width:100%;justify-content:flex-start;padding-left:56px}
+  .dstats3{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .dstats3 .dcard{padding:16px}
+  .big{font-size:30px}
+  .dsk{grid-template-columns:96px 1fr 40px}
+  .dnb,.dav{width:42px;height:42px}
+  .dnav{gap:2px}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

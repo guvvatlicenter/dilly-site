@@ -61,6 +61,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side.l:hover{background:none}
 .side.r:hover{background:none}
 .side div{max-width:260px;opacity:0;animation:sidein .9s ease .7s forwards;transition:opacity .35s ease}
+/* language names on the intro: the only tappable things */
+.lpick{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + max(7vh,30px));z-index:3;display:flex;justify-content:center;gap:clamp(26px,5.5vw,96px);pointer-events:none;transition:opacity .3s}
+.lpick button{all:unset;pointer-events:auto;cursor:pointer;color:#fff;font:500 clamp(15px,1.25vw,20px)/1.2 Lexend,'Noto Sans SC',Inter,sans-serif;letter-spacing:-.01em;padding:10px 4px;opacity:0;animation:lpin .9s ease forwards;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent}
+.lpick button{animation-delay:.7s}.lpick button:nth-child(2){animation-delay:.78s}.lpick button:nth-child(3){animation-delay:.86s}.lpick button:nth-child(4){animation-delay:.94s}
+@keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:.62;transform:none}}
+.lpick button:hover,.lpick button:focus-visible{opacity:1!important;animation:none}
+.stage.wiggle .lpick{opacity:0;pointer-events:none}
+.stage.wiggle .lpick button{pointer-events:none}
+@media (max-width:760px){.lpick{gap:clamp(18px,6vw,30px)}.lpick button{font-size:clamp(14px,3.9vw,16px);font-weight:400}}
 @keyframes sidein{from{opacity:0;transform:translateY(8px)}to{opacity:.55;transform:none}}
 .side:hover div{opacity:1!important;animation:none}
 .side b{display:block;font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.2}
@@ -89,9 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <rect class="arm" id="arm" x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/>
     </svg>
   </div>
-  <div class="side l" aria-hidden="true"><div><b>Azərbaycan dili</b><span class="dsk">Ana dilin Azərbaycan dilidirsə, sol tərəfə toxun</span><span class="mob">Ana dilin Azərbaycan dilidirsə, yuxarı hissəyə toxun</span></div></div>
-  <div class="side c" aria-hidden="true"><div><b>English</b><span class="dsk">If your first language is English, tap the middle</span><span class="mob">If your first language is English, tap the middle</span></div></div>
-  <div class="side r" aria-hidden="true"><div><b>Русский язык</b><span class="dsk">Если твой родной язык русский, нажми на правую сторону</span><span class="mob">Если твой родной язык русский, нажми на нижнюю часть</span></div></div>
+  <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh">中文</button></div>
 </section>
 
 <style>
@@ -411,18 +418,17 @@ function setUI(l){ui=l;document.documentElement.lang=l;const t=T[l];
   document.querySelector('.world.en').setAttribute('aria-label',t.goEn);document.querySelector('.world.zh').setAttribute('aria-label',t.goZh);
 }
 const stage=document.getElementById('stage'),app=document.getElementById('app'),worlds=document.getElementById('worlds'),track=document.getElementById('track');
-const EV=['wheel','keydown','pointerdown'];
+const EV=['keydown','pointerdown'];
 let opened=false,pick=null,busy=false;
 const store={set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function open(e){
   if(opened)return;
-  let l='az';
-  const vert=matchMedia('(max-width:760px)').matches;
-  if(e&&e.type==='keydown'){if(e.key==='ArrowRight'||e.key==='ArrowDown')l='ru';else if(e.key==='e'||e.key==='E')l='en';else if(!['ArrowLeft','ArrowUp','Enter',' '].includes(e.key))return}
-  else if(vert&&e&&e.type==='pointerdown'){const sd=e.target&&e.target.closest?e.target.closest('.side div'):null;if(!sd)return;const c=sd.parentNode.classList;l=c.contains('l')?'az':c.contains('r')?'ru':'en'}
-  else if(e&&e.type!=='wheel'){const x=e.touches?e.touches[0].clientX:e.clientX,y=e.touches?e.touches[0].clientY:e.clientY;if(vert){l=y<innerHeight*.30?'az':y>innerHeight*.72?'ru':'en'}else{l=x<innerWidth/3?'az':x>innerWidth*2/3?'ru':'en'}}
+  const btn=e&&e.target&&e.target.closest?e.target.closest('.lpick button'):null;if(!btn)return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  if(e.cancelable)e.preventDefault();
+  const l=btn.dataset.l;
   opened=true; EV.forEach(ev=>removeEventListener(ev,open)); setUI(l);
   /* the bar waves while the voice says "Salam"; the zoom starts only after the whole greeting */
   let waved=false;const wave=()=>{if(waved)return;waved=true;stage.classList.add('wiggle');wiggle()};
@@ -452,7 +458,7 @@ function diveIn(){
     big.style.transform='translateZ(0) scale('+Math.exp(K*ee).toFixed(4)+')';if(t<1&&opened)requestAnimationFrame(step)};
   big.style.transform='translateZ(0) scale(1)';requestAnimationFrame(step);
 }
-function arm(){EV.forEach(e=>addEventListener(e,open,{passive:true}))}
+function arm(){EV.forEach(e=>addEventListener(e,open))}
 function setCanvas(c){document.documentElement.style.background=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
 function replay(){
   setCanvas('#EC4E61');
@@ -1093,7 +1099,10 @@ const WALL_T={
   soonB:n=>n+' is coming soon',soon:'We are working on this language. Please check back soon.',test:'Level test',close:'Close',change:'Change language',back:'Back'},
  ru:{q:'Какой язык ты хочешь изучать?',names:{english:'Английский',chinese:'Китайский',german:'Немецкий',french:'Французский',russian:'Русский',spanish:'Испанский'},
   picked:n=>n+': выбрано',ready:'Перед началом пройдём короткий тест уровня, чтобы занятия подошли именно тебе.',start:'Начать тест',other:'Выбрать другой язык',
-  soonB:n=>n+' скоро откроется',soon:'Мы работаем над этим языком. Пока можно выбрать английский.',test:'Тест уровня',close:'Закрыть',change:'Сменить язык',back:'Назад'}};
+  soonB:n=>n+' скоро откроется',soon:'Мы работаем над этим языком. Пока можно выбрать английский.',test:'Тест уровня',close:'Закрыть',change:'Сменить язык',back:'Назад'},
+ zh:{q:'你想学习哪种语言？',names:{english:'英语',chinese:'中文',german:'德语',french:'法语',russian:'俄语',spanish:'西班牙语'},
+  picked:n=>'已选择'+n,ready:'开始之前，先做一个简短的水平测试，让课程更适合你。',start:'开始测试',other:'选择其他语言',
+  soonB:n=>n+'即将开放',soon:'我们正在准备这门语言。目前可以先选择英语。',test:'水平测试',close:'关闭',change:'更换语言',back:'返回'}};
 /* language rooms: clicking a poster with a room opens it on its own light background */
 const LANG_ROOMS={english:{bg:'#E4F5FC'}};
 const AUTH_T={
@@ -1135,7 +1144,20 @@ const AUTH_T={
    email_taken:'An account with this email already exists. Log in or reset your password.',generic:'Something went wrong, please try again.'},sub:'Log in to start your lessons. No account yet? Sign up.',login:'Log in',reg:'Sign up',
   email:'Email',pass:'Password',forgot:'Forgot your password?',noAcc:'No account?',haveAcc:'Already have an account?',lT:'Log in to your account',rT:'Sign up',
   rSub:'Each person can open only one account. Please use your real name and date of birth.',first:'First name',last:'Last name',birth:'Date of birth',next:'Continue',back:'Back',
-  pv:'This is a preview, login does not work yet.'}};
+  pv:'This is a preview, login does not work yet.'},
+ zh:{lang:{english:'英语'},hi:'欢迎',aT:'关于你',cT:'账户信息',pass2:'再次输入密码',passNote:'至少 8 个字符，需同时包含字母和数字。',
+  consent:'我同意 Dilly 处理我的个人信息。如果我未满 18 岁，我的父母知情并同意。',send:'发送验证码',
+  dT:'验证你的邮箱',sent:e=>'我们已向 '+e+' 发送了 6 位验证码，请在这里输入。',code:'验证码',verify:'确认',resend:'重新发送验证码',wait:n=>n+' 秒后可重新发送',
+  fT:'重置密码',fNote:'输入你的邮箱，我们会给你发送验证码。',newPass:'新密码',busy:'请稍候……',
+  inT:n=>n+'，你好！',inSub:'你的账户已准备好，英语课程将在这里打开。',out:'退出登录',
+  pvNote:'预览模式：此页面无法连接服务器，数据只保存在当前浏览器中。验证码：000000',
+  e:{bad_first:'请输入有效的名字，2 到 40 个字。',bad_last:'请输入有效的姓氏，2 到 40 个字。',bad_birth:'请选择有效的出生日期。',no_consent:'请确认同意后继续。',
+   otp_bad:'验证码错误或已过期。',email_bad:'请输入有效的邮箱。',send_fail:'验证码发送失败，请稍后再试。',
+   weak_pass:'密码至少需要 8 个字符，并包含字母和数字。',pass_mismatch:'两次输入的密码不一致。',login_bad:'邮箱或密码错误。',
+   email_taken:'该邮箱已注册账户。请登录或重置密码。',generic:'出了点问题，请再试一次。'},sub:'登录后即可开始上课。还没有账户？请注册。',login:'登录',reg:'注册',
+  email:'邮箱',pass:'密码',forgot:'忘记密码？',noAcc:'还没有账户？',haveAcc:'已有账户？',lT:'登录你的账户',rT:'注册',
+  rSub:'每人只能开设一个账户，请使用真实姓名和出生日期。',first:'名字',last:'姓氏',birth:'出生日期',next:'继续',back:'返回',
+  pv:'这是预览版，暂时无法登录。'}};
 const LOGO_SVG='<svg viewBox="2 5 94 82" aria-hidden="true"><defs><linearGradient id="lg_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#F0359B"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#lg_a)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#lg_a)" transform="rotate(10 67.5 80)"/></svg>';
 function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
@@ -1743,7 +1765,7 @@ function hideDash(){if(typeof hideHall==='function')hideHall();dPlay(false);cons
 function authIn(p){PROFILE=p;plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(WV.sel!==null?'#0d0b12':'#EC4E61');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
-const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
+const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
 const wall=document.createElement('section');wall.className='wall';wall.id='wall';wall.hidden=true;document.body.appendChild(wall);
 function hideWall(){setCanvas('#EC4E61');clearInterval(WV.auto);document.querySelectorAll('.wv-fly').forEach(x=>x.remove());wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
 const WV_CITY={english:['en','50% 60%',4896],chinese:['zh','50% 50%',7680],german:['de','55% 50%',6960],french:['fr','62% 50%',5309],russian:['ru','50% 55%',0],spanish:['es','40% 60%',4780]};
@@ -1772,7 +1794,15 @@ const WV_T={
    german:['Общий немецкий','Goethe-Zertifikat','TestDaF','telc','ÖSD','Деловой немецкий'],
    french:['Общий французский','DELF','DALF','TCF','TEF','Деловой французский'],
    russian:['Общий русский','ТРКИ','Разговорный русский','Деловой русский','Для детей'],
-   spanish:['Общий испанский','DELE','SIELE','Деловой испанский','Разговорный клуб']}}};
+   spanish:['Общий испанский','DELE','SIELE','Деловой испанский','Разговорный клуб']}},
+ zh:{eye:'欢迎',hi:'你想学习\n哪种语言？',sub:'点一张卡片，前往这门语言的城市，看看有哪些课程。',go:'开始',soon:'即将开放',note:'目前开放的是英语',prev:'上一个',next:'下一个',
+  city:{english:'英国伦敦',chinese:'中国北京',german:'德国柏林',french:'法国巴黎',russian:'俄罗斯莫斯科',spanish:'西班牙马德里'},
+  progs:{english:['通用英语','IELTS','TOEFL','SAT','Duolingo English Test','商务英语','口语俱乐部','少儿英语'],
+   chinese:['通用中文','HSK','HSKK','YCT 少儿','商务中文','口语俱乐部'],
+   german:['通用德语','Goethe-Zertifikat','TestDaF','telc','ÖSD','商务德语'],
+   french:['通用法语','DELF','DALF','TCF','TEF','商务法语'],
+   russian:['通用俄语','ТРКИ','俄语会话','商务俄语','少儿俄语'],
+   spanish:['通用西班牙语','DELE','SIELE','商务西班牙语','口语俱乐部']}}};
 function wvSrc(k){const c=WV_CITY[k],p='city/'+c[0],q='.jpg?v=3';return {sm:p+'-640'+q,md:p+'-1600'+q,set:p+'-640'+q+' 640w, '+p+'-1600'+q+' 1600w, '+p+'-4k'+q+' 3840w'+(c[2]>3840?', '+p+'-max'+q+' '+c[2]+'w':''),pos:c[1]}}
 /* mechanical "tick" made in the browser, no audio file */
 let WVAC=null;
@@ -1815,7 +1845,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
   <div class="wv-nav"><button class="wv-arw" id="wvPrev" type="button" aria-label="${esc(v.prev)}">${arrow('M15 6l-6 6 6 6')}</button><button class="wv-arw" id="wvNext" type="button" aria-label="${esc(v.next)}">${arrow('M9 6l6 6-6 6')}</button></div>
   <div id="wvSafe" style="position:fixed;bottom:0;left:0;width:1px;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden"></div>
  </div><div class="pick" id="wpick"><b></b><p></p><div class="row"></div></div>`;
- wall.hidden=false;const wv=wall.querySelector('#wv');wv.addEventListener('scroll',()=>{wv.scrollLeft=0;wv.scrollTop=0});
+ wall.hidden=false;const wv=wall.querySelector('#wv');wv.addEventListener('pointerdown',wvHush);wv.addEventListener('scroll',()=>{wv.scrollLeft=0;wv.scrollTop=0});
  /* keep the gradient blobs exactly where the intro left them, so the hand-over is invisible */
  const sm=[...stage.querySelectorAll('.mesh i')],wm=[...wall.querySelectorAll('.wv-grad .mesh i')];
  wm.forEach((w,j)=>{try{const a=w.getAnimations()[0],b=sm[j]&&sm[j].getAnimations()[0];if(a&&b)a.currentTime=b.currentTime}catch(e){}});
@@ -1879,9 +1909,10 @@ function wvRotate(d,auto){if(WV.busy||!wvActive())return;WV.busy=true;wvTick(aut
  wall.querySelectorAll('.wv-card').forEach(c=>{const n=+c.dataset.n;if(n===WV.sel)return;const p=o.indexOf(n),q=before.indexOf(n);
   if(Math.abs(p-q)>1)wvJump(c,p,g,d>0?330:0);else wvPlace(c,p,g)});
  if(WV.sel===null)wvDots();
- setTimeout(()=>{WV.busy=false},700);wvPreload(o[0]);}
+ setTimeout(()=>{WV.busy=false;wvPend()},700);wvPreload(o[0]);}
 /* choose a card: it grows into the full-screen city and the copy changes */
-function wvSelect(n,dir){if(WV.busy||!wvActive())return;WV.busy=true;wvHush();wvTick();
+function wvPend(){const q=WV.pend;WV.pend=null;if(q)wvSelect(q[0],q[1])}
+function wvSelect(n,dir){if(!wvActive())return;if(WV.busy){WV.pend=[n,dir];return}WV.busy=true;wvHush();wvTick();
  const L=WV.keys.length,prev=WV.sel,before=wvOrder();WV.sel=n;WV.rot=(n+1)%L;wvNorm(1);wvCur();
  const o=wvOrder(),g=wvSlots(),cards=[...wall.querySelectorAll('.wv-card')],nc=cards[n];
  const wv=wall.querySelector('#wv');wv.classList.add('city');setCanvas('#0d0b12');
@@ -1891,7 +1922,7 @@ function wvSelect(n,dir){if(WV.busy||!wvActive())return;WV.busy=true;wvHush();wv
   if(m===prev&&prev!==WV.pin){c.style.transition='none';c.classList.add('gone');wvPlace(c,p,g);c.style.transform='translateX(36px)';void c.offsetWidth;c.style.transition='';setTimeout(()=>{c.classList.remove('gone');c.style.transform=''},420);return}
   const q=before.indexOf(m);if(p>q)wvJump(c,p,g,250);else wvPlace(c,p,g)});
  if(n===WV.pin)wvPlace(nc,0,g);else{nc.classList.add('leave');setTimeout(()=>{nc.style.transition='none';nc.classList.remove('leave');nc.classList.add('gone');wvPlace(nc,-1,g);void nc.offsetWidth;nc.style.transition=''},330)}
- bgReady.then(()=>{});setTimeout(()=>{WV.busy=false},720);
+ bgReady.then(()=>{});setTimeout(()=>{WV.busy=false;wvPend()},720);
  wvPreload(n+1);wvPreload(n-1);}
 const WV_PRE={};
 function wvPreload(n){const k=WV.keys[((n%WV.keys.length)+WV.keys.length)%WV.keys.length];if(!k||WV_PRE[k])return;const im=new Image(),s=wvSrc(k);im.decoding='async';im.sizes='100vw';im.srcset=s.set;im.src=s.md;WV_PRE[k]=im}
@@ -2000,6 +2031,7 @@ city.querySelectorAll('img').forEach((im,k)=>im.addEventListener('load',()=>layo
 /* greeting voice right after the language tap */
 const HELLO={az:new Audio('vo/hello_az.mp3'),ru:new Audio('vo/hello_ru.mp3'),en:new Audio('vo/hello_en.mp3')};HELLO.az.preload=HELLO.ru.preload='auto';
 let helloDone=Promise.resolve();
+(function(){const D=[T,UI,R,AUTH_T,DASH_T,CITY_T,AYSU,ROOMV,LYT,HT,VT,PLT];D.forEach(d=>{try{if(d&&d.en&&!d.zh)d.zh=d.en}catch(e){}});try{Object.values(LANGS).forEach(v=>{if(v&&v.en&&!v.zh)v.zh=v.en})}catch(e){}})();
 function sayHello(l){helloDone=new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
  try{const a=HELLO[l];a.currentTime=0;a.onended=fin;a.onerror=fin;const p=a.play();if(p)p.catch(fin);
   setTimeout(fin,6000);a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration))setTimeout(fin,(a.duration+.6)*1000)},{once:true});if(isFinite(a.duration)&&a.duration)setTimeout(fin,(a.duration+.6)*1000)}catch(e){fin()}})}
@@ -2146,7 +2178,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 /* language wall: gradient welcome, then cinematic city cards */
 .wall{background:#0d0b12}
 .wall:not(.inroom)::before{display:none}
-.wv{position:fixed;inset:0;overflow:hidden;overflow:clip;color:#fff;font-family:Lexend,Inter,system-ui,sans-serif;transition:opacity .5s ease,transform .6s ease;--cw:200px;--ch:300px;--cl:50vw;--ct:30vh;--sb:0px}
+.wv{position:fixed;inset:0;overflow:hidden;overflow:clip;color:#fff;font-family:Lexend,'Noto Sans SC',Inter,system-ui,sans-serif;transition:opacity .5s ease,transform .6s ease;--cw:200px;--ch:300px;--cl:50vw;--ct:30vh;--sb:0px}
 .wall.inroom .wv{opacity:0;transform:scale(1.02);pointer-events:none}
 .wv-bg{position:absolute;inset:0;z-index:0}
 .wv-grad{position:absolute;inset:0;overflow:hidden;background:#F24E6E}
@@ -2178,16 +2210,16 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-copy.pre .ln>*{opacity:0;transition:none!important}
 .wv-copy .ln:nth-child(2)>*{transition-delay:.05s}.wv-copy .ln:nth-child(3)>*{transition-delay:.1s}.wv-copy .ln:nth-child(4)>*{transition-delay:.15s}
 .wv-eye{font-size:clamp(14px,1.1vw,17px);font-weight:500;color:rgba(255,255,255,.9);margin:0 0 12px}
-.wv-hi{font-weight:800;font-size:clamp(38px,4.4vw,74px);line-height:1.04;letter-spacing:-.025em;margin:0;color:#fff}
+.wv-hi{white-space:pre-line;font-weight:800;font-size:clamp(38px,4.4vw,74px);line-height:1.04;letter-spacing:-.025em;margin:0;color:#fff}
 .wv-sub{font-size:clamp(14px,1.1vw,17px);line-height:1.55;color:rgba(255,255,255,.88);margin:clamp(16px,2.4vh,24px) 0 0;max-width:420px}
 .wv-city{font-size:clamp(14px,1.05vw,17px);font-weight:500;color:#fff;opacity:.92;margin:0 0 4px}
-.wv-name{overflow:hidden;font-family:Montserrat,Lexend,sans-serif;font-weight:800;font-size:clamp(44px,5.2vw,112px);line-height:1.1;letter-spacing:-.01em;margin:0;padding-top:.06em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.22)}
+.wv-name{overflow:hidden;font-family:Montserrat,'Noto Sans SC',Lexend,sans-serif;font-weight:800;font-size:clamp(44px,5.2vw,112px);line-height:1.1;letter-spacing:-.01em;margin:0;padding-top:.06em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.22)}
 .wv-progs{display:flex;flex-wrap:wrap;gap:6px 24px;margin:clamp(14px,2.2vh,24px) 0 clamp(18px,3vh,30px);max-width:520px;font-size:clamp(14px,1vw,17px);font-weight:500;line-height:1.5;color:rgba(255,255,255,.65)}
 .wv-progs span{white-space:nowrap}
 .wv-cta{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.wv-go{all:unset;cursor:pointer;font:700 clamp(18px,1.4vw,24px)/1 Montserrat,Lexend,sans-serif;letter-spacing:.01em;color:#fff;padding:6px 0;transition:opacity .2s,letter-spacing .35s ease}
+.wv-go{all:unset;cursor:pointer;font:700 clamp(18px,1.4vw,24px)/1 Montserrat,'Noto Sans SC',Lexend,sans-serif;letter-spacing:.01em;color:#fff;padding:6px 0;transition:opacity .2s,letter-spacing .35s ease}
 .wv-go:hover{letter-spacing:.06em}
-.wv-soon{font:700 clamp(18px,1.4vw,24px)/1 Montserrat,Lexend,sans-serif;color:#fff}
+.wv-soon{font:700 clamp(18px,1.4vw,24px)/1 Montserrat,'Noto Sans SC',Lexend,sans-serif;color:#fff}
 .wv-note{font-size:14px;color:rgba(255,255,255,.6)}
 .wv-card{all:unset;position:absolute;z-index:3;box-sizing:border-box;cursor:pointer;border-radius:18px;overflow:hidden;background:#1a1622;box-shadow:0 26px 50px -18px rgba(60,0,30,.55);transition:left .95s cubic-bezier(.75,0,.2,1),top .95s cubic-bezier(.75,0,.2,1),width .95s cubic-bezier(.75,0,.2,1),height .95s cubic-bezier(.75,0,.2,1),border-radius .95s cubic-bezier(.75,0,.2,1),opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease;-webkit-tap-highlight-color:transparent}
 .wv-card .wv-ci{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -2195,7 +2227,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,4,12,.8) 0,rgba(6,4,12,.12) 52%,rgba(6,4,12,0) 70%);transition:opacity .5s ease}
 .wv-card .wv-cm{position:absolute;z-index:2;left:clamp(12px,1vw,18px);right:10px;bottom:clamp(12px,1.2vw,18px);transition:opacity .35s ease}
 .wv-card small{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.8);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wv-card b{display:block;overflow:hidden;white-space:normal;font:800 clamp(14px,1.05vw,20px)/1.2 Montserrat,sans-serif;color:#fff;letter-spacing:.02em}
+.wv-card b{display:block;overflow:hidden;white-space:normal;font:800 clamp(14px,1.05vw,20px)/1.2 Montserrat,'Noto Sans SC',sans-serif;color:#fff;letter-spacing:.02em}
 .wv-card.cur{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 26px 50px -18px rgba(0,0,0,.6)}
 .wv-card b.cn{font-family:'Noto Sans SC',sans-serif;font-weight:800}
 .wv-card:hover .wv-ci,.wv-card:focus-visible .wv-ci{transform:scale(1.06)}

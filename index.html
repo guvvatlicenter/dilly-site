@@ -68,6 +68,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lpick button:hover,.lpick button:focus-visible{opacity:1;color:#fff}
 .lpick button[hidden]{display:none!important}
+.lpick .ls{display:none}
+@media (max-width:760px){
+ .lpick .lf{display:none}.lpick .ls{display:inline}
+ .lpick button{letter-spacing:.06em}
+ .inav{left:0;right:0;justify-content:center}
+}
+
 .inav{position:absolute;top:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px));right:clamp(18px,3vw,48px);z-index:4;display:flex;gap:clamp(20px,2.2vw,36px);opacity:0;animation:inavin .9s ease .9s forwards}
 @keyframes inavin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .inav button{all:unset;cursor:pointer;color:rgba(255,255,255,.88);font:500 15px/1.2 Lexend,Inter,sans-serif;opacity:1;transition:opacity .3s ease}
@@ -138,7 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <rect class="arm" id="arm" x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/>
     </svg>
   </div>
-  <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh" hidden>中文</button></div>
+  <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az" aria-label="Azərbaycanca"><span class="lf">Azərbaycanca</span><span class="ls">AZ</span></button><button type="button" data-l="en" lang="en" aria-label="English"><span class="lf">English</span><span class="ls">EN</span></button><button type="button" data-l="ru" lang="ru" aria-label="Русский"><span class="lf">Русский</span><span class="ls">RU</span></button><button type="button" data-l="zh" lang="zh" hidden>中文</button></div>
   <nav class="inav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
 </section>
 <section class="ipage" id="ipage" role="dialog" aria-modal="true" hidden>

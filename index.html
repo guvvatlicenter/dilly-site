@@ -62,11 +62,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .side.r:hover{background:none}
 .side div{max-width:260px;opacity:0;animation:sidein .9s ease .7s forwards;transition:opacity .35s ease}
 /* language names on the intro: the only tappable things */
-.lpick{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + max(3.6vh,18px));z-index:3;display:flex;justify-content:center;gap:clamp(24px,4.4vw,80px);pointer-events:none;transition:opacity .3s}
-.lpick button{all:unset;pointer-events:auto;cursor:pointer;color:#fff;font:300 clamp(12px,.82vw,15px)/1.2 Lexend,'Noto Sans SC',Inter,sans-serif;letter-spacing:.02em;padding:10px 4px;opacity:.62;animation:lpin .9s ease backwards;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent}
+.lpick{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + max(3.6vh,18px));z-index:3;display:flex;justify-content:center;gap:clamp(20px,2vw,36px);pointer-events:none;transition:opacity .3s}
+.lpick button{all:unset;pointer-events:auto;cursor:pointer;color:rgba(255,255,255,.88);font:500 15px/1.2 Lexend,'Noto Sans SC',Inter,sans-serif;letter-spacing:.01em;padding:10px 4px;opacity:1;animation:lpin .9s ease backwards;transition:opacity .35s ease,color .25s ease;-webkit-tap-highlight-color:transparent}
 .lpick button{animation-delay:.7s}.lpick button:nth-child(2){animation-delay:.78s}.lpick button:nth-child(3){animation-delay:.86s}.lpick button:nth-child(4){animation-delay:.94s}
-@keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:.62;transform:none}}
-.lpick button:hover,.lpick button:focus-visible{opacity:1}
+@keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lpick button:hover,.lpick button:focus-visible{opacity:1;color:#fff}
 .lpick button[hidden]{display:none!important}
 .inav{position:absolute;top:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px));right:clamp(18px,3vw,48px);z-index:4;display:flex;gap:clamp(20px,2.2vw,36px);opacity:0;animation:inavin .9s ease .9s forwards}
 @keyframes inavin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lpick:has(button:focus-visible) button:not(:focus-visible){opacity:0}
 .stage.wiggle .lpick{opacity:0;pointer-events:none}
 .stage.wiggle .lpick button{pointer-events:none}
-@media (max-width:760px){.lpick{gap:clamp(18px,6vw,30px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}.lpick button{font-size:clamp(12px,3.3vw,13px);font-weight:300}}
+@media (max-width:760px){.lpick{gap:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}.lpick button{font-size:14px;font-weight:500}}
 @keyframes sidein{from{opacity:0;transform:translateY(8px)}to{opacity:.55;transform:none}}
 .side:hover div{opacity:1!important;animation:none}
 .side b{display:block;font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.2}

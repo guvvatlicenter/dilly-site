@@ -68,6 +68,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:.62;transform:none}}
 .lpick button:hover,.lpick button:focus-visible{opacity:1}
 .lpick button[hidden]{display:none!important}
+.inav{position:absolute;top:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px));right:clamp(18px,3vw,48px);z-index:4;display:flex;gap:clamp(20px,2.2vw,36px);opacity:0;animation:inavin .9s ease .9s forwards}
+@keyframes inavin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.inav button{all:unset;cursor:pointer;color:#fff;font:400 clamp(13px,.9vw,16px)/1.2 Lexend,Inter,sans-serif;opacity:.78;transition:opacity .3s ease}
+.inav button:hover,.inav button:focus-visible{opacity:1}
+.stage.wiggle .inav{opacity:0!important;pointer-events:none;transition:opacity .3s ease}
+@media (max-width:760px){.inav{top:calc(env(safe-area-inset-top,0px) + 18px);right:20px;gap:22px}.inav button{font-size:13px}}
+.ipage{position:fixed;inset:0;z-index:60;background:#9DD6BD;color:#14121a;opacity:0;transition:opacity .4s ease;overflow:hidden}
+.ipage.on{opacity:1}
+.ipage[hidden]{display:none}
+.ip-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px)) clamp(18px,3vw,48px) 0}
+.ip-x,.ip-lang button{all:unset;cursor:pointer;font:500 15px/1 Lexend,Inter,sans-serif;color:#14121a;opacity:.6;transition:opacity .25s ease}
+.ip-x:hover,.ip-lang button:hover,.ip-lang button.on{opacity:1}
+.ip-lang{display:flex;gap:18px}
+.ip-wrap{position:absolute;inset:0;display:flex;align-items:center}
+.ip-body{position:relative;z-index:2;width:min(52vw,720px);max-height:100%;overflow-y:auto;padding:clamp(90px,14vh,140px) 0 clamp(40px,8vh,90px) clamp(24px,7vw,120px);box-sizing:border-box;scrollbar-width:none}
+.ip-body::-webkit-scrollbar{display:none}
+.ip-eye{margin:0 0 .3em;font:500 clamp(14px,1vw,17px)/1.3 Lexend,Inter,sans-serif;opacity:.6}
+.ip-h{margin:0 0 .45em;padding-bottom:.12em;font:800 clamp(44px,4.6vw,84px)/1.05 'Shantell Sans',cursive}
+.ip-body p.ip-p{margin:0 0 1.05em;font:400 clamp(15px,1.06vw,18px)/1.7 Lexend,Inter,sans-serif;color:rgba(20,18,26,.8)}
+.ip-soon{font:800 clamp(24px,2vw,36px)/1.2 'Shantell Sans',cursive}
+.ip-art{position:absolute;right:clamp(0px,3vw,60px);bottom:0;height:92%;width:auto;max-width:46vw;object-fit:contain;object-position:100% 100%}
+.ipage.contact .ip-art{display:none}
+.ipage.contact .ip-body{width:auto}
+.ip-body>*{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.ipage.on .ip-body>*{opacity:1;transform:none}
+.ipage.on .ip-body>*:nth-child(2){transition-delay:.06s}.ipage.on .ip-body>*:nth-child(3){transition-delay:.12s}.ipage.on .ip-body>*:nth-child(n+4){transition-delay:.18s}
+@media (max-width:760px){
+ .ipage{overflow-y:auto;-webkit-overflow-scrolling:touch}
+ .ip-top{position:fixed;background:#9DD6BD;padding-bottom:14px}
+ .ip-wrap{position:relative;inset:auto;display:flex;flex-direction:column;align-items:stretch;min-height:100%}
+ .ip-art{position:relative;order:-1;right:auto;display:block;margin:calc(env(safe-area-inset-top,0px) + 64px) auto 0;height:auto;width:min(78vw,380px);max-width:none}
+ .ip-body{width:auto;max-height:none;overflow:visible;padding:28px 24px calc(env(safe-area-inset-bottom,0px) + 48px)}
+ .ipage.contact .ip-body{padding-top:calc(env(safe-area-inset-top,0px) + 110px)}
+ .ip-h{font-size:clamp(40px,11vw,56px)}
+ .ip-body p.ip-p{font-size:15.5px;line-height:1.65}
+}
+
 @media (hover:hover){.lpick:has(button:hover) button:not(:hover){opacity:0}}
 .lpick:has(button:focus-visible) button:not(:focus-visible){opacity:0}
 .stage.wiggle .lpick{opacity:0;pointer-events:none}
@@ -102,6 +139,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     </svg>
   </div>
   <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh" hidden>中文</button></div>
+  <nav class="inav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Kontakt</button></nav>
+</section>
+<section class="ipage" id="ipage" role="dialog" aria-modal="true" hidden>
+  <header class="ip-top"><button class="ip-x" id="ipX" type="button">Bağla</button><div class="ip-lang" id="ipLang"><button type="button" data-l="az">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
+  <div class="ip-wrap"><div class="ip-body" id="ipBody"></div><img class="ip-art" id="ipArt" alt="Tural Qüvvətli" decoding="async" src="about/tural-1600.jpg?v=1" srcset="about/tural-640.jpg?v=1 640w, about/tural-1600.jpg?v=1 1600w, about/tural-max.jpg?v=1 3712w" sizes="(max-width:760px) 80vw, 46vw"></div>
 </section>
 
 <style>
@@ -2731,5 +2773,43 @@ body{background:transparent!important}
   .hcb{padding:12px 16px;font-size:13px}
 }
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
+<script>
+(()=>{
+const IP_T={
+az:{x:'Bağla',about:'Haqqında',contact:'Kontakt',soon:'Çox yaxında',eye:"Dilly'ni kim yaradıb",name:'Tural Qüvvətli',p:[
+"Dilly'nin bir yaradıcısı var. İdeyası, dizaynı və arxasındakı bütün öyrənmə yolu Tural Qüvvətliyə məxsusdur. O, Dilly'ni tək başına qurub, illərlə sinifdə gördüklərinə, insanların əslində necə öyrəndiyinə söykənərək.",
+"Tural 2018-ci ildən riyaziyyat və fizika dərsi deyir, həm ingilis, həm də Azərbaycan dilində. Altı il CELT Colleges'da SAT müəllimi olub, eyni zamanda AP, IB, IGCSE və A⁠-⁠Level imtahanlarına hazırlaşan tələbələrlə işləyib. Bu gün yerli və beynəlxalq bütün proqramlar üzrə dərs keçir.",
+"2023-cü ildən müəllimlər üçün təlimlər aparır. Onun təlimlərində müəllimlər süni intellekti dərsə necə gətirməyi, öz fənnini ingilis dilində tədris etməyi, Calculus və olimpiada riyaziyyatını, Çin, Hindistan və Sinqapur metodlarını öyrənirlər. Beynəlxalq proqramlarda dərs demək istəyən müəllimlər üçün isə ayrıca hazırlığı var.",
+"2024-cü ildə Guvvatli Center'i qurdu. Mərkəz riyaziyyat, ingilis dili və süni intellekt üzrə premium tədrisi ilə tanınır. Dərslər əsasən onlayn keçir, Siyəzəndə isə filialı fəaliyyət göstərir. Tural həm də xaricdə təhsil mərkəzi Studigone'un həmtəsisçisidir.",
+"Dil öyrənməyin nə demək olduğunu öz təcrübəsindən bilir. Alman, ingilis və türk dillərində sərbəst danışır, ispan və fransız dillərini orta səviyyədə bilir, Türkiyədə Manisa Celal Bayar Universitetində beynəlxalq münasibətlər üzrə təhsil alıb. Dilly də məhz bu yoldan doğulub: dil öyrənən insanın əslində nəyə ehtiyacı olduğunu yaxşı bilən birinin qurduğu platforma."]},
+en:{x:'Close',about:'About',contact:'Contact',soon:'Coming soon',eye:'Who made Dilly',name:'Tural Qüvvətli',p:[
+"Dilly has one creator. The idea, the design and the whole way of learning behind it come from Tural Qüvvətli. He built Dilly on his own, drawing on everything years in the classroom have taught him about how people really learn.",
+"Tural has been teaching mathematics and physics since 2018, in both English and Azerbaijani. For six years he taught SAT at CELT Colleges, while also working with students preparing for AP, IB, IGCSE and A⁠-⁠Level. Today he teaches every local and international program.",
+"Since 2023 he has been training teachers too. In his courses teachers learn how to bring artificial intelligence into their lessons, how to teach their own subject in English, Calculus and olympiad mathematics, and the Chinese, Indian and Singapore methods. Teachers who want to teach international programs get a preparation track of their own.",
+"In 2024 he founded Guvvatli Center, known for premium teaching in mathematics, English and artificial intelligence. Most lessons run online, and the center also has a branch in Siyəzən. Tural is a co-founder of Studigone, a study abroad center, as well.",
+"He knows what learning a language feels like from the inside. He speaks German, English and Turkish fluently, gets along well in Spanish and French, and studied international relations at Manisa Celal Bayar University in Türkiye. Dilly grew out of that road: a platform built by someone who knows what a language learner really needs."]},
+ru:{x:'Закрыть',about:'О нас',contact:'Контакты',soon:'Совсем скоро',eye:'Кто создал Dilly',name:'Tural Qüvvətli',p:[
+"У Dilly один создатель. Идея, дизайн и весь подход к обучению принадлежат Tural Qüvvətli. Он построил Dilly сам, опираясь на всё, что годы в классе рассказали ему о том, как люди учатся на самом деле.",
+"Tural преподаёт математику и физику с 2018 года, на английском и азербайджанском. Шесть лет он вёл SAT в CELT Colleges и параллельно готовил студентов к AP, IB, IGCSE и A⁠-⁠Level. Сегодня он преподаёт по всем местным и международным программам.",
+"С 2023 года он обучает и учителей. На его тренингах учителя учатся приносить искусственный интеллект на уроки, преподавать свой предмет на английском, осваивают Calculus и олимпиадную математику, китайскую, индийскую и сингапурскую методики. Для тех, кто хочет вести международные программы, есть отдельная подготовка.",
+"В 2024 году он основал Guvvatli Center, известный премиальным обучением математике, английскому и искусственному интеллекту. Занятия идут в основном онлайн, а в Сиязани работает филиал. Кроме того, Tural один из основателей центра обучения за рубежом Studigone.",
+"Что значит учить язык, он знает по себе. Свободно говорит на немецком, английском и турецком, на хорошем среднем уровне владеет испанским и французским, учился на факультете международных отношений в Университете Манисы Джелал Баяр в Турции. Dilly вырос именно из этого пути: это платформа от человека, который понимает, что на самом деле нужно тому, кто учит язык."]}};
+const ip=document.getElementById('ipage'),body=document.getElementById('ipBody'),x=document.getElementById('ipX'),lb=document.getElementById('ipLang');
+let page='about',L='az',prevBg='';
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fill(){const t=IP_T[L];x.textContent=t.x;ip.classList.toggle('contact',page==='contact');ip.setAttribute('aria-label',t[page]);ip.lang=L;
+ lb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ body.innerHTML=page==='about'?`<p class="ip-eye">${e(t.eye)}</p><h1 class="ip-h">${e(t.name)}</h1>${t.p.map(s=>`<p class="ip-p">${e(s)}</p>`).join('')}`:`<h1 class="ip-h">${e(t.contact)}</h1><p class="ip-soon">${e(t.soon)}</p>`;
+ body.scrollTop=0;ip.scrollTop=0}
+function show(p){page=p;fill();ip.hidden=false;const m=document.querySelector('meta[name=theme-color]');if(m){prevBg=m.content;m.content='#9DD6BD'}
+ document.documentElement.style.background='#9DD6BD';requestAnimationFrame(()=>requestAnimationFrame(()=>ip.classList.add('on')));setTimeout(()=>x.focus({preventScroll:true}),50)}
+function hide(){ip.classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m&&prevBg)m.content=prevBg;document.documentElement.style.background='';setTimeout(()=>{ip.hidden=true},400)}
+document.querySelectorAll('.inav button').forEach(b=>{b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',()=>show(b.dataset.p))});
+x.onclick=hide;
+lb.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;L=b.dataset.l;body.style.opacity='0';setTimeout(()=>{fill();body.style.opacity=''},200)});
+body.style.transition='opacity .2s ease';
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
+})();
+</script>
 </body>
 </html>

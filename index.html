@@ -70,10 +70,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lpick button[hidden]{display:none!important}
 .inav{position:absolute;top:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px));right:clamp(18px,3vw,48px);z-index:4;display:flex;gap:clamp(20px,2.2vw,36px);opacity:0;animation:inavin .9s ease .9s forwards}
 @keyframes inavin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.inav button{all:unset;cursor:pointer;color:#fff;font:400 clamp(13px,.9vw,16px)/1.2 Lexend,Inter,sans-serif;opacity:.78;transition:opacity .3s ease}
-.inav button:hover,.inav button:focus-visible{opacity:1}
+.inav button{all:unset;cursor:pointer;color:rgba(255,255,255,.88);font:500 15px/1.2 Lexend,Inter,sans-serif;opacity:1;transition:opacity .3s ease}
+.inav button:hover,.inav button:focus-visible{color:#fff}
 .stage.wiggle .inav{opacity:0!important;pointer-events:none;transition:opacity .3s ease}
-@media (max-width:760px){.inav{top:calc(env(safe-area-inset-top,0px) + 18px);right:20px;gap:22px}.inav button{font-size:13px}}
+@media (max-width:760px){.inav{top:calc(env(safe-area-inset-top,0px) + 18px);right:20px;gap:22px}.inav button{font-size:14px}}
 .ipage{position:fixed;inset:0;z-index:2147483000;background:#9DD6BD;color:#14121a;opacity:0;transition:opacity .4s ease;overflow:hidden}
 .ipage.on{opacity:1}
 .ipage[hidden]{display:none}
@@ -139,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </svg>
   </div>
   <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh" hidden>中文</button></div>
-  <nav class="inav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Kontakt</button></nav>
+  <nav class="inav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
 </section>
 <section class="ipage" id="ipage" role="dialog" aria-modal="true" hidden>
   <header class="ip-top"><button class="ip-x" id="ipX" type="button">Bağla</button><div class="ip-lang" id="ipLang"><button type="button" data-l="az">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
@@ -1886,7 +1886,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
  wall.innerHTML=`<div class="wallin wv" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
-   <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Kontakt'],en:['About','Contact'],ru:['О нас','Контакты']})[ui]||['About','Contact']).map((n,i)=>`<button type="button" data-p="${i?'contact':'about'}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
+   <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Əlaqə'],en:['About','Contact'],ru:['О нас','Контакты']})[ui]||['About','Contact']).map((n,i)=>`<button type="button" data-p="${i?'contact':'about'}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
   <div class="wv-copy pre" id="wvCopy"></div>
   ${langs.map(([k],n)=>{const im=wvSrc(k);return `<button class="frame wv-card gone" data-k="${k}" data-n="${n}" data-big="${im.md}" style="--pos:${im.pos}" type="button" aria-label="${esc(t.names[k])}"><span class="wv-ci"><img src="${im.sm}" srcset="${im.set}" sizes="(max-width:760px) 132px, 250px" alt="" draggable="false"></span><span class="wv-cm"><b>${esc(t.names[k])}</b></span></button>`}).join('')}
   <div class="wv-nav"><button class="wv-arw" id="wvPrev" type="button" aria-label="${esc(v.prev)}">${arrow('M15 6l-6 6 6 6')}</button><button class="wv-arw" id="wvNext" type="button" aria-label="${esc(v.next)}">${arrow('M9 6l6 6-6 6')}</button></div>
@@ -2279,11 +2279,11 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv .wback:hover{color:#fff;background:none}
 .wv-tr{display:flex;align-items:center;gap:clamp(22px,2.4vw,40px)}
 .wv-inav{display:flex;gap:clamp(22px,2.4vw,40px);transition:opacity .3s ease}
-.wv-inav button{all:unset;cursor:pointer;padding:8px 0;font:400 15px/1 Lexend,Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.88);opacity:0;transition:opacity .6s ease .9s,color .5s ease}
-.wall.on .wv-inav button{opacity:.82}
-.wall.on .wv-inav button:hover{opacity:1}
+.wv-inav button{all:unset;cursor:pointer;padding:8px 0;font:500 15px/1 Lexend,Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.88);opacity:0;transition:opacity .6s ease .9s,color .5s ease}
+.wall.on .wv-inav button{opacity:1}
+.wall.on .wv-inav button:hover{color:#fff}
 .wv.city .wv-inav button{color:#14121a}
-@media (max-width:760px){.wv-tr,.wv-inav{gap:16px}.wv-inav button{font-size:13px}}
+@media (max-width:760px){.wv-tr,.wv-inav{gap:16px}.wv-inav button{font-size:14px}}
 
 .wv-copy{text-shadow:0 2px 18px rgba(0,0,0,.35);position:absolute;z-index:5;left:clamp(20px,6vw,104px);top:var(--ct);height:var(--ch);width:min(38vw,600px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 .wv-copy .ln{display:block;padding-bottom:.08em}
@@ -2784,7 +2784,7 @@ body{background:transparent!important}
 <script>
 (()=>{
 const IP_T={
-az:{x:'Bağla',about:'Haqqında',contact:'Kontakt',soon:'Çox yaxında',eye:"Dilly'nin yaradıcısı",name:'Tural Qüvvətli',p:[
+az:{x:'Bağla',about:'Haqqında',contact:'Əlaqə',soon:'Çox yaxında',eye:"Dilly'nin yaradıcısı",name:'Tural Qüvvətli',p:[
 "Dilly platforması Tural Qüvvətli tərəfindən yaradılıb. Tural riyaziyyat və fizika müəllimi, müəllim təlimçisi və Guvvatli Center'in təsisçisidir. O, illərdir həm tələbələrə dərs deyir, həm də müəllimləri yetişdirir.",
 "Dilly'nin məqsədi insanlara yeni bir dildə sərbəst danışmağı öyrətməkdir. Dil burada qayda əzbərləməklə yox, hər gün dinləməklə, oxumaqla, yazmaqla və danışmaqla öyrənilir.",
 "Dilly'də dərslər intizamlı keçir və hər dərsin öz vaxtı var. Hər tələbə əvvəlcə səviyyə testindən keçir, sonra öz səviyyəsindən başlayır.",

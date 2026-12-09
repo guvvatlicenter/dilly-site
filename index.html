@@ -1944,7 +1944,7 @@ function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){retu
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
   const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&DILLY_DEV;
-  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button">${esc(v.go)}</button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
+  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
   const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
@@ -2197,6 +2197,13 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-copy,.wv-name,.wv-about,.wv-soon,.wv-eye,.wv-hi,.wv-sub,.wv .wback,.wv-arw{transition:color .5s ease,opacity .45s ease}
 .wv-wm text,.wv-mk circle,.wv-mk rect{transition:fill .5s ease}
 .wv.city .wv-copy{color:#14121a;text-shadow:none}
+/* Start: a hand-drawn box with wobbly edges, like the illustrations */
+.wv .wv-go,.wv.city .wv-go{position:relative;display:inline-block;background:#14121a;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#14121a;animation:none;filter:none;border:3px solid #14121a;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.1em .9em .2em;box-shadow:4px 5px 0 rgba(20,18,26,.28);transform:rotate(-1.2deg);transition:transform .2s ease,box-shadow .2s ease}
+.wv .wv-go:hover,.wv.city .wv-go:hover{letter-spacing:0;filter:none;transform:translate(-1px,-2px) rotate(-2deg);box-shadow:6px 8px 0 rgba(20,18,26,.32)}
+.wv .wv-go:active{transform:translate(3px,4px) rotate(-1deg);box-shadow:1px 1px 0 rgba(20,18,26,.3)}
+.wv-go span{display:inline-block;padding-bottom:.08em;background:linear-gradient(110deg,#d8d4e8 0%,#d8d4e8 34%,#9fdcff 43%,#ffffff 50%,#ffc4ea 57%,#d8d4e8 66%,#d8d4e8 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(255,255,255,.35));animation:wvshine 2.8s ease-in-out infinite}
+.wv .wv-go::before{top:-16px;right:-18px}
+.wv .wv-go::after{bottom:-10px;left:-16px}
 /* hand-written headings to match the illustrations */
 .wv-name{overflow:visible!important;padding-bottom:.18em!important;margin-bottom:-.1em!important;font-family:'Shantell Sans','Noto Sans SC',cursive!important;font-weight:800!important;font-size:clamp(50px,5.6vw,120px);line-height:1.05!important;letter-spacing:0!important;padding-top:.04em}
 .wv-hi{padding-bottom:.1em;font-family:'Shantell Sans','Noto Sans SC',cursive;font-weight:800;font-size:clamp(40px,4.4vw,78px);line-height:1.05;letter-spacing:0}
@@ -2211,7 +2218,6 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv.city .wv-wm text,.wv.city .wv-mk circle,.wv.city .wv-mk rect{fill:#14121a}
 .wv.city .wback,.wv.city .wback:hover{color:#14121a}
 .wv.city .wv-arw{color:#14121a}
-.wv.city .wv-go{background-image:linear-gradient(110deg,#14121a 0%,#14121a 38%,#7d7a8c 46%,#f5f3ff 50%,#7d7a8c 54%,#14121a 62%,#14121a 100%);filter:none}
 .wv.city .wv-go::before,.wv.city .wv-go::after{background:#14121a;filter:none}
 .wv.city .wv-go:hover{filter:none}
 .wv-top{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px)) clamp(18px,4.5vw,72px) 0}

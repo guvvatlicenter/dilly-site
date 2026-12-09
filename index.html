@@ -2776,21 +2776,24 @@ body{background:transparent!important}
 <script>
 (()=>{
 const IP_T={
-az:{x:'Bağla',about:'Haqqında',contact:'Kontakt',soon:'Çox yaxında',eye:'Dilly nədir',name:'Dilly',p:[
-"Dilly insanlara yeni bir dildə sərbəst danışmağı öyrədən platformadır. Dil burada qayda əzbərləməklə yox, hər gün eşitməklə, oxumaqla, yazmaqla və ən çox da danışmaqla öyrənilir.",
-"Bizim gözləntimiz sadədir. Hər tələbə öz səviyyəsindən başlasın, hər gün bir az irəliləsin və bir gün o dildə qorxmadan danışsın.",
-"İlk olaraq ingilis dili kursu hazırlanır. Digər dillər də sıra ilə platformaya əlavə olunacaq. Səviyyə testi, canlı danışıq otaqları, musiqi və filmlərlə dil öyrənmək imkanı da Dilly'nin bir hissəsi olacaq.",
-"Tural Qüvvətli Dilly'ni tək başına yaradıb. Tural illərdir dərs deyir. Dilly'nin ideyası da sinifdə, tələbələrlə işlədiyi illərdə yaranıb."]},
-en:{x:'Close',about:'About',contact:'Contact',soon:'Coming soon',eye:'What is Dilly',name:'Dilly',p:[
-"Dilly is a platform that helps people speak a new language with confidence. Here a language is learned not by memorising rules but by hearing, reading, writing and above all speaking it every day.",
-"Our hope is simple. Every learner starts from their own level, moves a little further each day and one day speaks that language without fear.",
-"English comes first, and other languages will follow one by one. A placement test, live speaking rooms and learning through music and films will all be part of Dilly.",
-"Tural Qüvvətli built Dilly on his own. He has been teaching for years, and the idea for Dilly was born in the classroom, in his years of working with students."]},
-ru:{x:'Закрыть',about:'О нас',contact:'Контакты',soon:'Совсем скоро',eye:'Что такое Dilly',name:'Dilly',p:[
-"Dilly помогает людям уверенно заговорить на новом языке. Язык здесь учат не зубрёжкой правил, а каждый день слушая, читая, пиша и прежде всего разговаривая.",
-"Наша цель проста. Каждый ученик начинает со своего уровня, каждый день продвигается чуть дальше и однажды начинает говорить на этом языке без страха.",
-"Первым готовится курс английского, затем по очереди появятся и другие языки. Тест на уровень, живые разговорные комнаты, изучение языка через музыку и фильмы тоже станут частью Dilly.",
-"Tural Qüvvətli создал Dilly в одиночку. Он много лет преподаёт, и идея Dilly родилась в классе, в годы работы с учениками."]}};
+az:{x:'Bağla',about:'Haqqında',contact:'Kontakt',soon:'Çox yaxında',eye:"Dilly'nin yaradıcısı",name:'Tural Qüvvətli',p:[
+"Dilly platforması Tural Qüvvətli tərəfindən yaradılıb. Tural riyaziyyat və fizika müəllimi, müəllim təlimçisi və Guvvatli Center'in təsisçisidir. O, illərdir həm tələbələrə dərs deyir, həm də müəllimləri yetişdirir.",
+"Dilly'nin məqsədi insanlara yeni bir dildə sərbəst danışmağı öyrətməkdir. Dil burada qayda əzbərləməklə yox, hər gün dinləməklə, oxumaqla, yazmaqla və danışmaqla öyrənilir.",
+"Dilly'də dərslər intizamlı keçir və hər dərsin öz vaxtı var. Hər tələbə əvvəlcə səviyyə testindən keçir, sonra öz səviyyəsindən başlayır.",
+"Hər səviyyənin öz kitabları olacaq. Speaking Hub'larda tələbələr hər gün canlı danışıq təcrübəsi qazanacaq. Musiqi və filmlərlə dil öyrənmək imkanı da Dilly'nin bir hissəsi olacaq.",
+"Dilly'nin ilk kursu ingilis dili kursudur. Digər dillər də sıra ilə platformaya əlavə olunacaq."]},
+en:{x:'Close',about:'About',contact:'Contact',soon:'Coming soon',eye:'The creator of Dilly',name:'Tural Qüvvətli',p:[
+"Dilly was created by Tural Qüvvətli. Tural is a mathematics and physics teacher, a teacher trainer and the founder of Guvvatli Center. For years he has been teaching students and training teachers at the same time.",
+"Dilly exists to help people speak a new language freely. Here a language is learned not by memorising rules but by listening, reading, writing and speaking every day.",
+"Lessons on Dilly are disciplined, and every lesson has its own time. Each learner first takes a placement test and then starts from their own level.",
+"Every level will have its own books. In the Speaking Hubs learners will practise live conversation every day. Learning through music and films will be part of Dilly too.",
+"Dilly's first course is English. Other languages will join the platform one by one."]},
+ru:{x:'Закрыть',about:'О нас',contact:'Контакты',soon:'Совсем скоро',eye:'Создатель Dilly',name:'Tural Qüvvətli',p:[
+"Платформу Dilly создал Tural Qüvvətli. Tural преподаёт математику и физику, обучает учителей и является основателем Guvvatli Center. Уже много лет он одновременно учит студентов и готовит преподавателей.",
+"Цель Dilly научить людей свободно говорить на новом языке. Язык здесь учат не зубрёжкой правил, а каждый день слушая, читая, пиша и разговаривая.",
+"Занятия в Dilly проходят дисциплинированно, и у каждого урока есть своё время. Каждый ученик сначала проходит тест на уровень, а затем начинает со своего уровня.",
+"У каждого уровня будут свои книги. В Speaking Hub ученики будут каждый день практиковать живую речь. Изучение языка через музыку и фильмы тоже станет частью Dilly.",
+"Первый курс Dilly посвящён английскому языку. Другие языки появятся на платформе по очереди."]}};
 const ip=document.getElementById('ipage'),body=document.getElementById('ipBody'),x=document.getElementById('ipX'),lb=document.getElementById('ipLang');
 let page='about',L='az',prevBg='';
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

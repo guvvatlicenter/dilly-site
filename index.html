@@ -67,6 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lpick button{animation-delay:.7s}.lpick button:nth-child(2){animation-delay:.78s}.lpick button:nth-child(3){animation-delay:.86s}.lpick button:nth-child(4){animation-delay:.94s}
 @keyframes lpin{from{opacity:0;transform:translateY(8px)}to{opacity:.62;transform:none}}
 .lpick button:hover,.lpick button:focus-visible{opacity:1}
+.lpick button[hidden]{display:none!important}
 @media (hover:hover){.lpick:has(button:hover) button:not(:hover){opacity:0}}
 .lpick:has(button:focus-visible) button:not(:focus-visible){opacity:0}
 .stage.wiggle .lpick{opacity:0;pointer-events:none}
@@ -100,7 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <rect class="arm" id="arm" x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/>
     </svg>
   </div>
-  <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh">中文</button></div>
+  <div class="lpick" role="group" aria-label="Dilly"><button type="button" data-l="az" lang="az">Azərbaycanca</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="zh" lang="zh" hidden>中文</button></div>
 </section>
 
 <style>

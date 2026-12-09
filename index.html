@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .inav button:hover,.inav button:focus-visible{opacity:1}
 .stage.wiggle .inav{opacity:0!important;pointer-events:none;transition:opacity .3s ease}
 @media (max-width:760px){.inav{top:calc(env(safe-area-inset-top,0px) + 18px);right:20px;gap:22px}.inav button{font-size:13px}}
-.ipage{position:fixed;inset:0;z-index:60;background:#9DD6BD;color:#14121a;opacity:0;transition:opacity .4s ease;overflow:hidden}
+.ipage{position:fixed;inset:0;z-index:2147483000;background:#9DD6BD;color:#14121a;opacity:0;transition:opacity .4s ease;overflow:hidden}
 .ipage.on{opacity:1}
 .ipage[hidden]{display:none}
 .ip-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + clamp(16px,3vh,30px)) clamp(18px,3vw,48px) 0}
@@ -1886,7 +1886,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
  wall.innerHTML=`<div class="wallin wv" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
-   <button class="wback" id="wback" type="button">${esc(t.change)}</button></header>
+   <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Kontakt'],en:['About','Contact'],ru:['О нас','Контакты']})[ui]||['About','Contact']).map((n,i)=>`<button type="button" data-p="${i?'contact':'about'}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
   <div class="wv-copy pre" id="wvCopy"></div>
   ${langs.map(([k],n)=>{const im=wvSrc(k);return `<button class="frame wv-card gone" data-k="${k}" data-n="${n}" data-big="${im.md}" style="--pos:${im.pos}" type="button" aria-label="${esc(t.names[k])}"><span class="wv-ci"><img src="${im.sm}" srcset="${im.set}" sizes="(max-width:760px) 132px, 250px" alt="" draggable="false"></span><span class="wv-cm"><b>${esc(t.names[k])}</b></span></button>`}).join('')}
   <div class="wv-nav"><button class="wv-arw" id="wvPrev" type="button" aria-label="${esc(v.prev)}">${arrow('M15 6l-6 6 6 6')}</button><button class="wv-arw" id="wvNext" type="button" aria-label="${esc(v.next)}">${arrow('M9 6l6 6-6 6')}</button></div>
@@ -1919,7 +1919,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
  wall.querySelectorAll('.wv-card').forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>{const n=+c.dataset.n;if(n===WV.sel)return;wvSelect(n,1)};c.onmouseenter=()=>{WV.hover=true};c.onmouseleave=()=>{WV.hover=false}});
  wall.querySelector('#wvNext').onclick=()=>wvStep(1);
  wall.querySelector('#wvPrev').onclick=()=>wvStep(-1);
- wall.querySelector('#wback').onclick=()=>wvBack();
+ wall.querySelector('#wback').onclick=()=>wvBack();wall.querySelectorAll('.wv-inav button').forEach(b=>b.onclick=()=>{if(window.dillyPage)dillyPage.show(b.dataset.p,ui)});
  const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('800 40px Montserrat'),document.fonts.load('400 40px Inter'),document.fonts.load('800 40px "Shantell Sans"')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
  let sx=null,sy=0;wv.addEventListener('touchstart',e=>{if(e.target.closest('.wv-copy button,.wv-top'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)wvStep(dx<0?1:-1)},{passive:true});
@@ -1931,7 +1931,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
  wall.querySelector('#wvCopy').classList.add('out');wv.classList.remove('ready','city');
  wall.querySelectorAll('.wv-bgl').forEach(l=>l.classList.remove('on'));
  const W=innerWidth;wall.querySelectorAll('.wv-card').forEach((c,i)=>{c.style.transition=`opacity .45s ease ${i*35}ms, transform .7s cubic-bezier(.7,0,.3,1) ${i*35}ms`;c.style.transform=`translateX(${W*.6}px)`;c.classList.add('gone')});
- const wb=wall.querySelector('#wback');if(wb)wb.style.opacity='0';
+ const wb=wall.querySelector('#wback');if(wb)wb.style.opacity='0';const wn=wall.querySelector('.wv-inav');if(wn)wn.style.opacity='0';
  setTimeout(()=>{
   const H=innerHeight,bw=Math.min(.606*Math.min(W,H),424),bh=bw*82/94,r1={left:(W-bw)/2,top:(H-bh)/2,width:bw};
   const r0=mk.getBoundingClientRect(),src=document.querySelector('#big svg');
@@ -1946,7 +1946,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
    requestAnimationFrame(()=>fly.remove())};
  },260);
 }
-function wvAuto(){clearInterval(WV.auto);WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
+function wvAuto(){clearInterval(WV.auto);WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
 function wvHush(){WV.quiet=Date.now()+9000}
 function wvStep(d){wvHush();const L=WV.keys.length;if(WV.sel===null)return wvRotate(d);wvSelect((WV.sel+d+L)%L,d)}
 /* rotate the row of cards: one card leaves on the left and comes back at the end */
@@ -2277,6 +2277,14 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv .wback{position:relative;top:auto!important;left:auto;display:inline-block;color:rgba(255,255,255,.88);background:none;border:0;box-shadow:none;padding:8px 0;font:500 15px/1 Lexend,Inter,sans-serif;letter-spacing:.01em;opacity:0;transition:opacity .6s ease .9s,color .2s}
 .wall.on .wv .wback{opacity:1}
 .wv .wback:hover{color:#fff;background:none}
+.wv-tr{display:flex;align-items:center;gap:clamp(22px,2.4vw,40px)}
+.wv-inav{display:flex;gap:clamp(22px,2.4vw,40px);transition:opacity .3s ease}
+.wv-inav button{all:unset;cursor:pointer;padding:8px 0;font:400 15px/1 Lexend,Inter,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.88);opacity:0;transition:opacity .6s ease .9s,color .5s ease}
+.wall.on .wv-inav button{opacity:.82}
+.wall.on .wv-inav button:hover{opacity:1}
+.wv.city .wv-inav button{color:#14121a}
+@media (max-width:760px){.wv-tr,.wv-inav{gap:16px}.wv-inav button{font-size:13px}}
+
 .wv-copy{text-shadow:0 2px 18px rgba(0,0,0,.35);position:absolute;z-index:5;left:clamp(20px,6vw,104px);top:var(--ct);height:var(--ch);width:min(38vw,600px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
 .wv-copy .ln{display:block;padding-bottom:.08em}
 .wv-copy .ln>.wv-progs,.wv-copy .ln>.wv-cta{display:flex}
@@ -2782,28 +2790,29 @@ az:{x:'Bağla',about:'Haqqında',contact:'Kontakt',soon:'Çox yaxında',eye:"Dil
 "Dilly'də dərslər intizamlı keçir və hər dərsin öz vaxtı var. Hər tələbə əvvəlcə səviyyə testindən keçir, sonra öz səviyyəsindən başlayır.",
 "Hər səviyyənin öz kitabları olacaq. Speaking Hub'larda tələbələr hər gün canlı danışıq təcrübəsi qazanacaq. Musiqi və filmlərlə dil öyrənmək imkanı da Dilly'nin bir hissəsi olacaq.",
 "Dilly'nin ilk kursu ingilis dili kursudur. Digər dillər də sıra ilə platformaya əlavə olunacaq."]},
-en:{x:'Close',about:'About',contact:'Contact',soon:'Coming soon',eye:'The creator of Dilly',name:'Tural Qüvvətli',p:[
-"Dilly was created by Tural Qüvvətli. Tural is a mathematics and physics teacher, a teacher trainer and the founder of Guvvatli Center. For years he has been teaching students and training teachers at the same time.",
+en:{x:'Close',about:'About',contact:'Contact',soon:'Coming soon',eye:'The creator of Dilly',name:'Tural Guvvatli',p:[
+"Dilly was created by Tural Guvvatli. Tural is a mathematics and physics teacher, a teacher trainer and the founder of Guvvatli Center. For years he has been teaching students and training teachers at the same time.",
 "Dilly exists to help people speak a new language freely. Here a language is learned not by memorising rules but by listening, reading, writing and speaking every day.",
 "Lessons on Dilly are disciplined, and every lesson has its own time. Each learner first takes a placement test and then starts from their own level.",
 "Every level will have its own books. In the Speaking Hubs learners will practise live conversation every day. Learning through music and films will be part of Dilly too.",
 "Dilly's first course is English. Other languages will join the platform one by one."]},
-ru:{x:'Закрыть',about:'О нас',contact:'Контакты',soon:'Совсем скоро',eye:'Создатель Dilly',name:'Tural Qüvvətli',p:[
-"Платформу Dilly создал Tural Qüvvətli. Tural преподаёт математику и физику, обучает учителей и является основателем Guvvatli Center. Уже много лет он одновременно учит студентов и готовит преподавателей.",
+ru:{x:'Закрыть',about:'О нас',contact:'Контакты',soon:'Совсем скоро',eye:'Создатель Dilly',name:'Тураль Гувватли',p:[
+"Платформу Dilly создал Тураль Гувватли. Тураль преподаёт математику и физику, обучает учителей и является основателем Guvvatli Center. Уже много лет он одновременно учит студентов и готовит преподавателей.",
 "Цель Dilly научить людей свободно говорить на новом языке. Язык здесь учат не зубрёжкой правил, а каждый день слушая, читая, пиша и разговаривая.",
 "Занятия в Dilly проходят дисциплинированно, и у каждого урока есть своё время. Каждый ученик сначала проходит тест на уровень, а затем начинает со своего уровня.",
 "У каждого уровня будут свои книги. В Speaking Hub ученики будут каждый день практиковать живую речь. Изучение языка через музыку и фильмы тоже станет частью Dilly.",
 "Первый курс Dilly посвящён английскому языку. Другие языки появятся на платформе по очереди."]}};
 const ip=document.getElementById('ipage'),body=document.getElementById('ipBody'),x=document.getElementById('ipX'),lb=document.getElementById('ipLang');
-let page='about',L='az',prevBg='';
+let page='about',L='az',prevBg='',prevHtml='';
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function fill(){const t=IP_T[L];x.textContent=t.x;ip.classList.toggle('contact',page==='contact');ip.setAttribute('aria-label',t[page]);ip.lang=L;
+function fill(){const t=IP_T[L];x.textContent=t.x;const art=document.getElementById('ipArt');if(art)art.alt=t.name;ip.classList.toggle('contact',page==='contact');ip.setAttribute('aria-label',t[page]);ip.lang=L;
  lb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
  body.innerHTML=page==='about'?`<p class="ip-eye">${e(t.eye)}</p><h1 class="ip-h">${e(t.name)}</h1>${t.p.map(s=>`<p class="ip-p">${e(s)}</p>`).join('')}`:`<h1 class="ip-h">${e(t.contact)}</h1><p class="ip-soon">${e(t.soon)}</p>`;
  body.scrollTop=0;ip.scrollTop=0}
-function show(p){page=p;fill();ip.hidden=false;const m=document.querySelector('meta[name=theme-color]');if(m){prevBg=m.content;m.content='#9DD6BD'}
+function show(p,lang){page=p;if(lang)L=IP_T[lang]?lang:'en';fill();ip.hidden=false;document.documentElement.classList.add('ipopen');prevHtml=document.documentElement.style.background;const m=document.querySelector('meta[name=theme-color]');if(m){prevBg=m.content;m.content='#9DD6BD'}
  document.documentElement.style.background='#9DD6BD';requestAnimationFrame(()=>requestAnimationFrame(()=>ip.classList.add('on')));setTimeout(()=>x.focus({preventScroll:true}),50)}
-function hide(){ip.classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m&&prevBg)m.content=prevBg;document.documentElement.style.background='';setTimeout(()=>{ip.hidden=true},400)}
+function hide(){ip.classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m&&prevBg)m.content=prevBg;document.documentElement.style.background=prevHtml;document.documentElement.classList.remove('ipopen');setTimeout(()=>{ip.hidden=true},400)}
+window.dillyPage={show};
 document.querySelectorAll('.inav button').forEach(b=>{b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',()=>show(b.dataset.p))});
 x.onclick=hide;
 lb.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;L=b.dataset.l;body.style.opacity='0';setTimeout(()=>{fill();body.style.opacity=''},200)});

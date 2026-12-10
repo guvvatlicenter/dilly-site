@@ -1867,7 +1867,7 @@ const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev'
 const WV_CITY={english:['en','50% 100%',5504,'#A1D7F7'],chinese:['zh','50% 100%',5504,'#F87F55'],german:['de','50% 100%',5504,'#FBC84B'],french:['fr','50% 100%',5504,'#FBA9CD'],russian:['ru','50% 100%',5504,'#FFFFFF'],spanish:['es','50% 100%',5504,'#F96966']};
 const WV_NATIVE={english:'English',chinese:'中文',german:'Deutsch',french:'Français',russian:'Русский',spanish:'Español'};
 const WV_T={
- az:{eye:'Xoş gəldin',hi:'Hansı dili öyrənmək istəyirsən?',sub:'Bir karta toxun, həmin dilin şəhərinə keç və proqramlarına bax.',go:'Başla',soon:'Çox yaxında',note:'Hazırda ingilis dili açıqdır',prev:'Əvvəlki',next:'Növbəti',
+ az:{eye:'Xoş gəldin',hi:'Hansı dili öyrənmək istəyirsən?',sub:'Bir karta toxun, həmin dilin şəhərinə keç və proqramlarına bax.',go:'Öyrənməyə başla',soon:'Çox yaxında',note:'Hazırda ingilis dili açıqdır',prev:'Əvvəlki',next:'Növbəti',
   city:{english:'London, Böyük Britaniya',chinese:'Pekin, Çin',german:'Berlin, Almaniya',french:'Paris, Fransa',russian:'Moskva, Rusiya',spanish:'Madrid, İspaniya'},
   progs:{english:['Ümumi ingilis dili','IELTS','TOEFL','SAT','Duolingo English Test','Biznes ingilis dili','Danışıq klubu','Uşaqlar üçün'],
    chinese:['Ümumi çin dili','HSK','HSKK','YCT uşaqlar üçün','Biznes çin dili','Danışıq klubu'],
@@ -1875,7 +1875,7 @@ const WV_T={
    french:['Ümumi fransız dili','DELF','DALF','TCF','TEF','Biznes fransız dili'],
    russian:['Ümumi rus dili','ТРКИ','Danışıq rus dili','Biznes rus dili','Uşaqlar üçün'],
    spanish:['Ümumi ispan dili','DELE','SIELE','Biznes ispan dili','Danışıq klubu']}},
- en:{eye:'Welcome',hi:'Which language do you want to learn?',sub:'Tap a card to travel to the city of that language and see its programs.',go:'Start',soon:'Coming soon',note:'English is open right now',prev:'Previous',next:'Next',
+ en:{eye:'Welcome',hi:'Which language do you want to learn?',sub:'Tap a card to travel to the city of that language and see its programs.',go:'Start learning',soon:'Coming soon',note:'English is open right now',prev:'Previous',next:'Next',
   city:{english:'London, United Kingdom',chinese:'Beijing, China',german:'Berlin, Germany',french:'Paris, France',russian:'Moscow, Russia',spanish:'Madrid, Spain'},
   progs:{english:['General English','IELTS','TOEFL','SAT','Duolingo English Test','Business English','Speaking club','For kids'],
    chinese:['General Chinese','HSK','HSKK','YCT for kids','Business Chinese','Speaking club'],
@@ -1883,7 +1883,7 @@ const WV_T={
    french:['General French','DELF','DALF','TCF','TEF','Business French'],
    russian:['General Russian','TORFL','Conversational Russian','Business Russian','For kids'],
    spanish:['General Spanish','DELE','SIELE','Business Spanish','Speaking club']}},
- ru:{eye:'Добро пожаловать',hi:'Какой язык ты хочешь изучать?',sub:'Нажми на карточку, перенесись в город этого языка и посмотри программы.',go:'Начать',soon:'Совсем скоро',note:'Сейчас открыт английский',prev:'Назад',next:'Далее',
+ ru:{eye:'Добро пожаловать',hi:'Какой язык ты хочешь изучать?',sub:'Нажми на карточку, перенесись в город этого языка и посмотри программы.',go:'Начни учиться',soon:'Совсем скоро',note:'Сейчас открыт английский',prev:'Назад',next:'Далее',
   city:{english:'Лондон, Великобритания',chinese:'Пекин, Китай',german:'Берлин, Германия',french:'Париж, Франция',russian:'Москва, Россия',spanish:'Мадрид, Испания'},
   progs:{english:['Общий английский','IELTS','TOEFL','SAT','Duolingo English Test','Деловой английский','Разговорный клуб','Для детей'],
    chinese:['Общий китайский','HSK','HSKK','YCT для детей','Деловой китайский','Разговорный клуб'],
@@ -1891,7 +1891,7 @@ const WV_T={
    french:['Общий французский','DELF','DALF','TCF','TEF','Деловой французский'],
    russian:['Общий русский','ТРКИ','Разговорный русский','Деловой русский','Для детей'],
    spanish:['Общий испанский','DELE','SIELE','Деловой испанский','Разговорный клуб']}},
- zh:{eye:'欢迎',hi:'你想学习\n哪种语言？',sub:'点一张卡片，前往这门语言的城市，看看有哪些课程。',go:'开始',soon:'即将开放',note:'目前开放的是英语',prev:'上一个',next:'下一个',
+ zh:{eye:'欢迎',hi:'你想学习\n哪种语言？',sub:'点一张卡片，前往这门语言的城市，看看有哪些课程。',go:'开始学习',soon:'即将开放',note:'目前开放的是英语',prev:'上一个',next:'下一个',
   city:{english:'英国伦敦',chinese:'中国北京',german:'德国柏林',french:'法国巴黎',russian:'俄罗斯莫斯科',spanish:'西班牙马德里'},
   progs:{english:['通用英语','IELTS','TOEFL','SAT','Duolingo English Test','商务英语','口语俱乐部','少儿英语'],
    chinese:['通用中文','HSK','HSKK','YCT 少儿','商务中文','口语俱乐部'],
@@ -2039,7 +2039,7 @@ function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){retu
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
   const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&DILLY_DEV;
-  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
+  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button" style="--n:${[...v.go].length}"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
   const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
@@ -2295,18 +2295,23 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .wv-wm text,.wv-mk circle,.wv-mk rect{transition:fill .5s ease}
 .wv.city .wv-copy{color:#14121a;text-shadow:none}
 /* Start: a hand-drawn box with wobbly edges, like the illustrations */
-.wv .wv-go,.wv.city .wv-go{position:relative;display:inline-block;background:#14121a;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#14121a;animation:none;filter:none;border:3px solid #14121a;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.1em .9em .2em;box-shadow:4px 5px 0 rgba(20,18,26,.28);transform:rotate(-1.2deg);transition:transform .2s ease,box-shadow .2s ease}
-.wv .wv-go:hover,.wv.city .wv-go:hover{letter-spacing:0;filter:none;transform:translate(-1px,-2px) rotate(-2deg);box-shadow:6px 8px 0 rgba(20,18,26,.32)}
-.wv .wv-go:active{transform:translate(3px,4px) rotate(-1deg);box-shadow:1px 1px 0 rgba(20,18,26,.3)}
-.wv-go span{display:inline-block;padding-bottom:.08em;background:linear-gradient(110deg,#d8d4e8 0%,#d8d4e8 34%,#9fdcff 43%,#ffffff 50%,#ffc4ea 57%,#d8d4e8 66%,#d8d4e8 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 5px rgba(255,255,255,.35));animation:wvshine 2.8s ease-in-out infinite}
-.wv .wv-go::before{top:-16px;right:-18px}
-.wv .wv-go::after{bottom:-10px;left:-16px}
+/* start: plain words in the opening screen's colours, no box */
+.wv .wv-go,.wv.city .wv-go{position:relative;display:inline-block;background:none;-webkit-background-clip:border-box;background-clip:border-box;animation:none;filter:none;border:0;padding:.1em 0 .16em;transform-origin:0 50%;transition:transform .2s ease}
+.wv .wv-go:hover,.wv.city .wv-go:hover{letter-spacing:0;filter:none;transform:scale(1.04)}
+.wv .wv-go:active{transform:scale(.97)}
+.wv-go:focus-visible{outline:3px solid #14121a;outline-offset:6px;border-radius:12px}
+.wv-go span{display:inline-block;padding:.06em .06em .14em;margin:0 -.06em;line-height:1.12;background:linear-gradient(100deg,#FF6A1A 0%,#FF6A1A 10%,#F0359B 46%,#C81E86 72%,#F0359B 100%);background-size:150% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.022em transparent;paint-order:stroke fill;animation:wvflow 9s ease-in-out infinite alternate}
+@keyframes wvflow{from{background-position:0 0}to{background-position:100% 0}}
+.wv .wv-go::before,.wv .wv-go::after{display:none}
 /* hand-written headings to match the illustrations */
 .wv-name{overflow:visible!important;padding-bottom:.18em!important;margin-bottom:-.1em!important;font-family:'Shantell Sans','Noto Sans SC',cursive!important;font-weight:800!important;font-size:clamp(50px,5.6vw,120px);line-height:1.05!important;letter-spacing:0!important;padding-top:.04em}
 .wv-hi{padding-bottom:.1em;font-family:'Shantell Sans','Noto Sans SC',cursive;font-weight:800;font-size:clamp(40px,4.4vw,78px);line-height:1.05;letter-spacing:0}
 .wv-eye{font-family:'Shantell Sans','Noto Sans SC',cursive;font-weight:700;font-size:clamp(16px,1.2vw,21px)}
 .wv-card b{padding-bottom:.16em;font-family:'Shantell Sans','Noto Sans SC',cursive!important;font-weight:800!important;font-size:clamp(16px,1.25vw,24px);line-height:1.1!important;letter-spacing:0!important}
 .wv-go,.wv-soon{font-family:'Shantell Sans','Noto Sans SC',cursive!important;font-weight:800!important;font-size:clamp(24px,2vw,36px);letter-spacing:0!important}
+.wv .wv-go{font-size:clamp(38px,3.3vw,62px)!important;white-space:nowrap}
+@media (max-width:760px){.wv .wv-go{font-size:min(44px,calc((100vw - 42px)/(max(var(--n),10)*.6)))!important}}
+@media (min-width:761px) and (max-height:500px){.wv .wv-go{font-size:31px!important}}
 @media (max-width:760px){.wv-name{font-size:clamp(40px,11.5vw,56px)}.wv-hi{font-size:clamp(34px,9.6vw,46px)}.wv-card b{font-size:16px}.wv-go,.wv-soon{font-size:26px}}
 /* desktop: the illustration stands on the bottom edge, a little right of centre, clear of the text */
 @media (min-width:761px){.wv-bgl img{position:absolute;bottom:0;left:61%;width:auto;height:90%;max-width:none;object-fit:contain;translate:-50% 0;transform-origin:50% 100%}}

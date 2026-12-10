@@ -1537,8 +1537,11 @@ const HTXT={rd:'Anna lives in Baku. She has a new job in a big office. Every mor
  rdKid:'The little red hen finds some wheat. “Who will help me plant it?” she asks. “Not I,” says the cat. “Not I,” says the dog. “Then I will do it myself,” says the hen.',
  rdTeen:'Tom is fifteen. Today he visits London with his class. They see Big Ben and take a red bus. At noon they eat sandwiches in the park. Tom takes a lot of photos.'};
 const HS={tab:'sp',g:'m',sel:null,room:null,stream:null,raf:0,mod:0,warn:0};
-function hAvKey(){return 'dilly_av_'+((PROFILE&&(PROFILE.email||PROFILE.first_name+'_'+PROFILE.last_name))||'me')}
-function hAv(){try{return (PROFILE&&PROFILE.avatar)||localStorage.getItem(hAvKey())}catch(e){return PROFILE&&PROFILE.avatar}}
+/* the avatar belongs to the account and lives only in its profile on the server. Older versions also kept it in the browser under the person's name, so a new account could inherit it: clear those copies */
+try{Object.keys(localStorage).filter(k=>k.startsWith('dilly_av_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+function hAv(){return (PROFILE&&PROFILE.avatar)||null}
+/* nothing of one person's session may reach the next one */
+function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
 function hShell(inner,cls){let h=document.getElementById('hall');if(!h){h=document.createElement('section');h.id='hall';document.body.appendChild(h);requestAnimationFrame(()=>h.classList.add('on'))}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');return h}
 function hideHall(){hMicStop();const h=document.getElementById('hall');if(h)h.remove();setCanvas('#F7F3F0')}
@@ -1554,7 +1557,7 @@ function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){HS.g=cur[0];HS
  hBind(h);
  h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{HS.g=b.dataset.g;if(HS.sel&&HS.sel[0]!==HS.g)HS.sel=null;hProfile()});
  h.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{HS.sel=b.dataset.av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===b));hPrev.innerHTML=dAvatar(HS.sel);hGo.disabled=false});
- hGo.onclick=async()=>{if(!HS.sel)return;try{localStorage.setItem(hAvKey(),HS.sel)}catch(e){}if(PROFILE)PROFILE.avatar=HS.sel;try{await API.rpc('set_avatar',{p_gender:HS.sel[0],p_avatar:HS.sel})}catch(e){}dAvSync();hHome()}}
+ hGo.onclick=async()=>{const av=HS.sel;if(!av)return;hGo.disabled=true;try{await API.rpc('set_avatar',{p_gender:av[0],p_avatar:av})}catch(e){hGo.disabled=false;dToast({az:'Avatar yadda saxlanmadı. Bir daha cəhd et.',ru:'Аватар не сохранился. Попробуй ещё раз.',en:'Your avatar was not saved. Try again.'}[ui]);return}if(PROFILE)PROFILE.avatar=av;dAvSync();hHome()}}
 function hBind(h){const b=h.querySelector('#hBack');if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall()};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
 function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicStop();
  const stack=(n,seed)=>Array.from({length:Math.min(n,4)},(_,k)=>`<span class="hst">${dAvatar((k+seed)%2?'f'+((seed*3+k*5)%24):'m'+((seed*7+k*3)%24))}</span>`).join('');
@@ -1815,7 +1818,7 @@ function showDash(p){
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
   const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-220)+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
-  dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};dDel.onclick=()=>{m.remove();delAsk()};
+  dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
  dMsgs.scrollTop=1e6;dAvSync();PL.lang=AU.k||'english';plBanner();
@@ -1840,10 +1843,9 @@ function delAsk(){const t=DEL_T[ui]||DEL_T.az;
 function delWhy(){const t=DEL_T[ui]||DEL_T.az;
  plModal(`<h2>${esc(t.why)}</h2><p class="lsub">${esc(t.whyP)}</p><div class="delr" role="radiogroup" aria-label="${esc(t.why)}">${Object.entries(t.r).map(([k,n])=>`<label><input type="radio" name="delr" value="${k}"><span>${esc(n)}</span></label>`).join('')}</div><p class="lerr" id="delE" role="alert" hidden></p><div class="lbtns"><button class="lbtn dngb" type="button" id="delGo" disabled>${esc(t.btn)}</button><button class="lbtn sec" type="button" id="delNo">${esc(t.back)}</button></div>`);
  const box=document.getElementById('plM');box.querySelectorAll('[name=delr]').forEach(x=>x.onchange=()=>delGo.disabled=false);delNo.onclick=plModalClose;
- delGo.onclick=async()=>{const v=box.querySelector('[name=delr]:checked');if(!v)return;const av=hAvKey();delE.hidden=true;delGo.disabled=delNo.disabled=true;delGo.textContent=t.busy;box.querySelectorAll('[name=delr]').forEach(x=>x.disabled=true);
+ delGo.onclick=async()=>{const v=box.querySelector('[name=delr]:checked');if(!v)return;delE.hidden=true;delGo.disabled=delNo.disabled=true;delGo.textContent=t.busy;box.querySelectorAll('[name=delr]').forEach(x=>x.disabled=true);
   try{await API.deleteAccount(v.value)}catch(e){delE.textContent=t.err;delE.hidden=false;delGo.disabled=delNo.disabled=false;delGo.textContent=t.btn;box.querySelectorAll('[name=delr]').forEach(x=>x.disabled=false);return}
-  try{localStorage.removeItem(av)}catch(e){}
-  hideDash();PROFILE=null;PL.st=null;AU.form={};AU.verified=false;authGate();
+  hideDash();PROFILE=null;personReset();AU.form={};AU.verified=false;authGate();
   plModal(`<h2>${esc(t.done)}</h2><p class="lsub">${esc(t.doneP)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="delOk">${esc(t.ok)}</button></div>`);delOk.onclick=plModalClose;delOk.focus()}}
 function dMsg(w,txt){return w==='me'?`<div class="dm me"><p>${esc(txt)}</p></div>`:`<div class="dm"><i>E</i><p>${esc(txt)}</p></div>`}
 function dList(){const t=DASH_T[ui]||DASH_T.az,el=document.getElementById('dList');if(!el)return;const src=[t.lv,t.lx,t.la][DS.tab];
@@ -1855,7 +1857,7 @@ function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getEle
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
 function hideDash(){if(typeof hideHall==='function')hideHall();dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
-function authIn(p){PROFILE=p;plGate(p)}
+function authIn(p){personReset(p);PROFILE=p;plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#EC4E61');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];

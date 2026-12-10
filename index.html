@@ -741,7 +741,12 @@ const API={mode:null,sb:null,
  async rpc(fn,args){
   if(this.mode==='live'){const {data,error}=await this.sb.rpc(fn,args);if(error)throw new Error(error.message);return data}
   return PV[fn](args)},
- async signOut(){if(this.mode==='live')await this.sb.auth.signOut();else LS.del('dilly-pv-session')}
+ async signOut(){if(this.mode==='live')await this.sb.auth.signOut();else LS.del('dilly-pv-session')},
+ /* removes the account for good: login, profile, results and exam recordings (server function "delete-account") */
+ async deleteAccount(reason){
+  if(this.mode==='live'){const {data,error}=await this.sb.functions.invoke('delete-account',{body:{reason,ui}});if(error||!data||!data.ok)throw new Error('delete_failed');
+   try{await this.sb.auth.signOut({scope:'local'})}catch(e){}return}
+  const s=LS.get('dilly-pv-session');if(!s)throw new Error('delete_failed');const d=LS.get('dilly-pv2-db')||{users:{}},a=LS.get('dilly-pv2-accounts')||{};delete d.users[s.email];delete a[s.email];LS.set('dilly-pv2-db',d);LS.set('dilly-pv2-accounts',a);LS.del('dilly-pv-session')}
 };
 async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dilly:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+t.length}}
 
@@ -1808,13 +1813,38 @@ function showDash(p){
  dBar.onclick=e=>{const r=dBar.getBoundingClientRect();DS.t=Math.round(DS.dur*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));dTime()};
  dForm.onsubmit=e=>{e.preventDefault();const v=dIn.value.trim();if(!v)return;dIn.value='';const ty=d.querySelector('.dtyping');ty.insertAdjacentHTML('beforebegin',dMsg('me',v));dMsgs.scrollTop=1e6;setTimeout(()=>{ty.insertAdjacentHTML('beforebegin',dMsg('t',t.reply));dMsgs.scrollTop=1e6},1100)};
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
-  m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button>`;d.appendChild(m);
-  const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-220)+'px';m.style.top=(r.bottom+8+200>innerHeight?r.top-110:r.bottom+8)+'px';
-  dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};
+  m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
+  const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-220)+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
+  dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;authGate()};dDel.onclick=()=>{m.remove();delAsk()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
  dMsgs.scrollTop=1e6;dAvSync();PL.lang=AU.k||'english';plBanner();
 }
+/* delete account: are you sure -> why -> delete for good */
+const DEL_T={
+ az:{btn:'Hesabı sil',q:'Hesabını silmək istədiyinə əminsən?',p:'Profilin, imtahan nəticələrin və dərslərdə qazandıqların həmişəlik silinəcək. Sonradan bərpa etmək mümkün olmayacaq.',yes:'Əminəm',no:'Xeyr, hesabım qalsın',
+  why:'Hesabını niyə silirsən?',whyP:'Səbəblərdən birini seç, sonra “Hesabı sil” düyməsinə bas.',back:'Geri',
+  r:{time:'Öyrənməyə vaxtım çatmır',lessons:'Dərslər mənə uyğun gəlmədi',technical:'Saytda texniki problemlə qarşılaşdım',other_app:'Başqa proqramda öyrənirəm',new_account:'Yeni hesab açmaq istəyirəm',other:'Başqa səbəb'},
+  busy:'Silinir...',err:'Hesabı silmək alınmadı. İnternetini yoxla və bir daha cəhd et.',done:'Hesabın silindi',doneP:'Bütün məlumatların silindi. İstəsən, eyni e-poçtla yenidən qeydiyyatdan keçə bilərsən.',ok:'Bağla'},
+ ru:{btn:'Удалить аккаунт',q:'Точно удалить аккаунт?',p:'Профиль, результаты экзамена и прогресс в уроках удалятся навсегда. Восстановить их будет нельзя.',yes:'Да, удалить',no:'Нет, оставить',
+  why:'Почему ты удаляешь аккаунт?',whyP:'Выбери одну причину и нажми «Удалить аккаунт».',back:'Назад',
+  r:{time:'Не хватает времени на учёбу',lessons:'Уроки мне не подошли',technical:'На сайте были технические проблемы',other_app:'Учусь в другом приложении',new_account:'Хочу создать новый аккаунт',other:'Другая причина'},
+  busy:'Удаляем...',err:'Не получилось удалить аккаунт. Проверь интернет и попробуй ещё раз.',done:'Аккаунт удалён',doneP:'Все твои данные удалены. Если захочешь, можно снова зарегистрироваться с той же почтой.',ok:'Закрыть'},
+ en:{btn:'Delete account',q:'Are you sure you want to delete your account?',p:'Your profile, exam results and lesson progress will be deleted for good. You will not be able to get them back.',yes:'Yes, I am sure',no:'No, keep my account',
+  why:'Why are you deleting your account?',whyP:'Choose one reason, then press “Delete account”.',back:'Back',
+  r:{time:'I do not have time to study',lessons:'The lessons were not right for me',technical:'I had technical problems on the site',other_app:'I am learning with another app',new_account:'I want to open a new account',other:'Another reason'},
+  busy:'Deleting...',err:'We could not delete your account. Check your internet and try again.',done:'Your account is deleted',doneP:'All your data has been deleted. You can sign up again with the same email whenever you like.',ok:'Close'}};
+function delAsk(){const t=DEL_T[ui]||DEL_T.az;
+ plModal(`<h2>${esc(t.q)}</h2><p class="lsub">${esc(t.p)}</p><div class="lbtns"><button class="lbtn dngb" type="button" id="delYes">${esc(t.yes)}</button><button class="lbtn sec" type="button" id="delNo">${esc(t.no)}</button></div>`);
+ delNo.onclick=plModalClose;delYes.onclick=delWhy;delNo.focus()}
+function delWhy(){const t=DEL_T[ui]||DEL_T.az;
+ plModal(`<h2>${esc(t.why)}</h2><p class="lsub">${esc(t.whyP)}</p><div class="delr" role="radiogroup" aria-label="${esc(t.why)}">${Object.entries(t.r).map(([k,n])=>`<label><input type="radio" name="delr" value="${k}"><span>${esc(n)}</span></label>`).join('')}</div><p class="lerr" id="delE" role="alert" hidden></p><div class="lbtns"><button class="lbtn dngb" type="button" id="delGo" disabled>${esc(t.btn)}</button><button class="lbtn sec" type="button" id="delNo">${esc(t.back)}</button></div>`);
+ const box=document.getElementById('plM');box.querySelectorAll('[name=delr]').forEach(x=>x.onchange=()=>delGo.disabled=false);delNo.onclick=plModalClose;
+ delGo.onclick=async()=>{const v=box.querySelector('[name=delr]:checked');if(!v)return;const av=hAvKey();delE.hidden=true;delGo.disabled=delNo.disabled=true;delGo.textContent=t.busy;box.querySelectorAll('[name=delr]').forEach(x=>x.disabled=true);
+  try{await API.deleteAccount(v.value)}catch(e){delE.textContent=t.err;delE.hidden=false;delGo.disabled=delNo.disabled=false;delGo.textContent=t.btn;box.querySelectorAll('[name=delr]').forEach(x=>x.disabled=false);return}
+  try{localStorage.removeItem(av)}catch(e){}
+  hideDash();PROFILE=null;PL.st=null;AU.form={};AU.verified=false;authGate();
+  plModal(`<h2>${esc(t.done)}</h2><p class="lsub">${esc(t.doneP)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="delOk">${esc(t.ok)}</button></div>`);delOk.onclick=plModalClose;delOk.focus()}}
 function dMsg(w,txt){return w==='me'?`<div class="dm me"><p>${esc(txt)}</p></div>`:`<div class="dm"><i>E</i><p>${esc(txt)}</p></div>`}
 function dList(){const t=DASH_T[ui]||DASH_T.az,el=document.getElementById('dList');if(!el)return;const src=[t.lv,t.lx,t.la][DS.tab];
  el.innerHTML=src.map((x,i)=>`<button class="dli${DS.tab===0&&i===DS.cur?' on':''}" data-i="${i}" type="button"><span class="pb">${DS.tab===0&&i===DS.cur&&DS.playing?DI.pause:DI.play}</span><div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div><em>${esc(x[2])}</em></button>`).join('');
@@ -2504,6 +2534,16 @@ body{background:transparent!important}
 .dmenu{position:absolute;z-index:5;background:#fff;border-radius:18px;box-shadow:0 18px 50px -20px rgba(60,20,50,.35);padding:8px;min-width:200px}
 .dmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-radius:12px;font-size:14px;cursor:pointer}
 .dmenu button:hover{background:#FFF1E8}
+.dmenu button.dng,.dash .dmenu button.dng{color:#D3202F;font-weight:600}
+.dash .dmenu button.dng:hover{background:#FDECEC}
+.lbtn.dngb{border:0;background:#D3202F;color:#fff;box-shadow:none}
+.lbtn.dngb:hover:not(:disabled){background:#B71825}
+.lbtn.dngb:disabled{opacity:.4;cursor:default}
+.delr{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.delr label{display:flex;align-items:center;gap:12px;background:#F7F3F0;border-radius:14px;padding:13px 14px;font-size:15px;line-height:1.35;cursor:pointer}
+.delr label:has(:checked){background:#FDECEC;color:#8F1420}
+.delr label:has(:focus-visible){outline:2px solid #D3202F;outline-offset:2px}
+.delr input{width:18px;height:18px;margin:0;accent-color:#D3202F;flex:0 0 auto}
 .dtoast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#26212b;color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;z-index:80;opacity:0;transition:opacity .3s}
 .dtoast.on{opacity:1}
 @media (max-width:1180px) and (min-width:861px){.dshell{grid-template-columns:72px 300px 1fr}.dlow{grid-template-columns:1fr 1fr}}

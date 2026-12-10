@@ -443,6 +443,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
+/* read before anything below tidies the address bar */
+const GRET0=/^#(gcred=|gerr)/.test(location.hash)?location.hash.slice(1):null;
 const LANGS={
   english:{img:'en.jpg',hi:'Hello',zh:false,
     az:{small:'İngilis dili',title:'Londona xoş gəldin',city:'London',tips:['Big Ben-in yanındakı binada ilk dərsin səni gözləyir','Danışıq klubu hər həftə eyni saatda açılır','Kinoteatrda filmlər ingiliscə, altyazı ilə gedir'],
@@ -1227,22 +1229,25 @@ function enterLang(f,k){
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();
 }
-const AU={k:'english',form:{},email:'',flow:'',verified:false,fresh:false};
+const AU={k:'english',form:{},email:'',flow:'',verified:false,fresh:false,goErr:false};
 const SEX_T={az:['Cins','Qadın','Kişi','Cinsini seç: qadın və ya kişi.'],ru:['Пол','Женский','Мужской','Выбери пол: женский или мужской.'],en:['Gender','Female','Male','Please choose: female or male.'],zh:['性别','女','男','请选择性别：女或男。']};
 const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_sex"><legend>${esc(x[0])}</legend><div>${[['f',x[1]],['m',x[2]]].map(([k,n])=>`<label><input type="radio" name="sex" value="${k}" ${v===k?'checked':''}>${esc(n)}</label>`).join('')}</div></fieldset>`};
 /* Google sign-in. GOOGLE_ID is the public "Web application" client ID from Google Cloud; while it is empty the button is not shown.
    Google blocks sign-in inside the Instagram and Facebook in-app browsers, so there only the email way is offered */
+const GO_RETURN='https://spsnnnoanxiidwisuqor.supabase.co/functions/v1/google-return';
 const GOOGLE_ID='202323662892-280k1r004ehkrihv1ontkuf74lau94f8.apps.googleusercontent.com';
 const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.','Google ilə davam edəndə şəxsi məlumatlarının Dilly tərəfindən emalına razılıq verirsən. 18 yaşın yoxdursa, valideynin bundan xəbərdar olmalı və razılıq verməlidir.','Cinsini seç, bələdçin səni qarşılasın.','Doğum tarixini yaz','Dilly Hall-da hər kəs öz yaşıdları ilə danışır. Bunu yalnız bir dəfə soruşuruq.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.','Продолжая через Google, ты соглашаешься на обработку персональных данных Dilly. Если тебе нет 18 лет, родители должны об этом знать и быть согласны.','Осталось выбрать пол.','Укажи дату рождения','В Dilly Hall каждый говорит со своими ровесниками. Мы спрашиваем это только один раз.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.','By continuing with Google you agree to Dilly processing your personal data. If you are under 18, your parent must know and agree.','One last thing: choose your gender.','Enter your date of birth','In Dilly Hall everyone talks with people their own age. We ask this only once.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。','使用 Google 继续即表示你同意 Dilly 处理你的个人信息。未满 18 岁者须经父母知情并同意。','最后一步：请选择性别。','请填写出生日期','在 Dilly Hall，大家与同龄人交流。我们只询问一次。']};
 const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
-const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" hidden></p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
+const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" ${AU.goErr?'':'hidden'}>${AU.goErr?esc((GO_T[ui]||GO_T.az)[1]):''}</p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
 let goLib=null;
 function goLoad(){return goLib||(goLib=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{goLib=null;x.remove();no(new Error('gsi'))};document.head.appendChild(x)}))}
 async function goMount(kind){if(!goOn())return;const el=document.getElementById('aGo');
  try{await goLoad();const raw=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(!el||!document.body.contains(el))return;
-  google.accounts.id.initialize({client_id:GOOGLE_ID,nonce:hash,callback:r=>goDone(r.credential,raw)});
+  /* the whole page goes to Google and back: popups are blocked in many browsers and phones */
+  try{sessionStorage.setItem('dilly-g',JSON.stringify({n:raw,ui,k:AU.k}))}catch(x){}
+  google.accounts.id.initialize({client_id:GOOGLE_ID,nonce:hash,ux_mode:'redirect',login_uri:GO_RETURN,callback:r=>goDone(r.credential,raw)});
   google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',logo_alignment:'center',text:kind,locale:ui==='zh'?'zh_CN':ui,width:Math.min(400,Math.floor(el.clientWidth)||300)})}
  catch(e){const w=el&&el.closest('.lgo');if(w)w.remove()}}
 async function goDone(token,nonce){const box=document.querySelector('.lgo');if(box)box.classList.add('wait');
@@ -1273,6 +1278,7 @@ async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
   if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}
+ if(AU.goErr){AU.verified=false;return authReg(AU.k)}
  const a=aT();lcard(`<h2>${esc(a.hi)}</h2><p class="lsub">${esc(a.sub)}</p>
   <div class="lbtns"><button class="lbtn pri" id="aLogin" type="button">${esc(a.login)}</button><button class="lbtn sec" id="aReg" type="button">${esc(a.reg)}</button></div>`);
  document.getElementById('aLogin').onclick=()=>authLogin();document.getElementById('aReg').onclick=()=>{AU.verified=false;authReg()}}
@@ -2182,7 +2188,14 @@ document.getElementById('logout').addEventListener('click',logout);
 document.getElementById('back').addEventListener('click',showWorlds);
 document.getElementById('home').addEventListener('click',showWorlds);
 
+/* back from Google: sign in with the token, then open the same language room the person started from */
+const GRET=GRET0;
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+if(GRET)(async()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('dilly-g')||'null');sessionStorage.removeItem('dilly-g')}catch(e){}
+ if(!g||!DILLY_DEV&&!REG_ENABLED)return;
+ opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en','zh'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';stage.hidden=true;app.classList.add('on','guest');
+ try{await API.init();if(!GRET.startsWith('gcred='))throw new Error('google');const {error}=await API.sb.auth.signInWithIdToken({provider:'google',token:GRET.slice(6),nonce:g.n});if(error)throw error}catch(e){AU.goErr=true}
+ showWall();const fr=wall.querySelector(`.frame[data-k="${AU.k}"]`);if(fr)pickLang(fr);setTimeout(()=>{AU.goErr=false},4000)})();
 }
 
 </script>

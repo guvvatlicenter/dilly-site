@@ -1232,7 +1232,7 @@ const SEX_T={az:['Cins','Qadın','Kişi','Cinsini seç: qadın və ya kişi.'],r
 const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_sex"><legend>${esc(x[0])}</legend><div>${[['f',x[1]],['m',x[2]]].map(([k,n])=>`<label><input type="radio" name="sex" value="${k}" ${v===k?'checked':''}>${esc(n)}</label>`).join('')}</div></fieldset>`};
 /* Google sign-in. GOOGLE_ID is the public "Web application" client ID from Google Cloud; while it is empty the button is not shown.
    Google blocks sign-in inside the Instagram and Facebook in-app browsers, so there only the email way is offered */
-const GOOGLE_ID='';
+const GOOGLE_ID='202323662892-280k1r004ehkrihv1ontkuf74lau94f8.apps.googleusercontent.com';
 const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。']};
 const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
 const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" hidden></p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';

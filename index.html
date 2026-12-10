@@ -2087,7 +2087,7 @@ let panning=false;function panLoop(){if(panning)return;panning=true;const f=()=>
 addEventListener('resize',()=>{if(!city.hidden)city.querySelectorAll('.node').forEach((n,k)=>layout(k))});
 city.querySelectorAll('img').forEach((im,k)=>im.addEventListener('load',()=>layout(k)));
 /* greeting voice right after the language tap */
-const HELLO={az:new Audio('vo/hello_az.mp3'),ru:new Audio('vo/hello_ru.mp3'),en:new Audio('vo/hello_en.mp3'),zh:new Audio('vo/hello_zh.mp3?v=2')};HELLO.az.preload=HELLO.ru.preload=HELLO.zh.preload='auto';
+const HELLO={az:new Audio('vo/hello_az.mp3?v=3'),ru:new Audio('vo/hello_ru.mp3?v=3'),en:new Audio('vo/hello_en.mp3?v=3'),zh:new Audio('vo/hello_zh.mp3?v=2')};HELLO.az.preload=HELLO.ru.preload=HELLO.zh.preload='auto';
 let helloDone=Promise.resolve();
 (function(){const D=[T,UI,R,AUTH_T,DASH_T,CITY_T,AYSU,ROOMV,LYT,HT,VT,PLT];D.forEach(d=>{try{if(d&&d.en&&!d.zh)d.zh=d.en}catch(e){}});try{Object.values(LANGS).forEach(v=>{if(v&&v.en&&!v.zh)v.zh=v.en})}catch(e){}})();
 function sayHello(l){helloDone=new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};

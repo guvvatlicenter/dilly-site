@@ -1233,9 +1233,9 @@ const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_
 /* Google sign-in. GOOGLE_ID is the public "Web application" client ID from Google Cloud; while it is empty the button is not shown.
    Google blocks sign-in inside the Instagram and Facebook in-app browsers, so there only the email way is offered */
 const GOOGLE_ID='202323662892-280k1r004ehkrihv1ontkuf74lau94f8.apps.googleusercontent.com';
-const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。']};
+const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.','Google ilə davam edəndə şəxsi məlumatlarının Dilly tərəfindən emalına razılıq verirsən. 18 yaşın yoxdursa, valideynin bundan xəbərdar olmalı və razılıq verməlidir.','Cinsini seç, bələdçin səni qarşılasın.','Doğum tarixini yaz','Dilly Hall-da hər kəs öz yaşıdları ilə danışır. Bunu yalnız bir dəfə soruşuruq.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.','Продолжая через Google, ты соглашаешься на обработку персональных данных Dilly. Если тебе нет 18 лет, родители должны об этом знать и быть согласны.','Осталось выбрать пол.','Укажи дату рождения','В Dilly Hall каждый говорит со своими ровесниками. Мы спрашиваем это только один раз.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.','By continuing with Google you agree to Dilly processing your personal data. If you are under 18, your parent must know and agree.','One last thing: choose your gender.','Enter your date of birth','In Dilly Hall everyone talks with people their own age. We ask this only once.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。','使用 Google 继续即表示你同意 Dilly 处理你的个人信息。未满 18 岁者须经父母知情并同意。','最后一步：请选择性别。','请填写出生日期','在 Dilly Hall，大家与同龄人交流。我们只询问一次。']};
 const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
-const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" hidden></p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
+const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" hidden></p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
 let goLib=null;
 function goLoad(){return goLib||(goLib=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{goLib=null;x.remove();no(new Error('gsi'))};document.head.appendChild(x)}))}
 async function goMount(kind){if(!goOn())return;const el=document.getElementById('aGo');
@@ -1249,10 +1249,18 @@ async function goDone(token,nonce){const box=document.querySelector('.lgo');if(b
  try{const {data,error}=await API.sb.auth.signInWithIdToken({provider:'google',token,nonce});if(error)throw error;
   let p=await API.rpc('my_profile',{});
   if(p){try{await API.rpc('register_basic',{p_first:p.first_name,p_last:p.last_name,p_birth:p.birth_date,p_ui:ui,p_lang:AU.k,p_consent:true})}catch(x){}return authIn(p)}
-  /* a new person: Google gives the name, the rest is asked */
+  /* a new person: Google gives the name and the email, one tap on the gender and they are in */
   let c={};try{c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch(x){}
-  AU.email=(data&&data.user&&data.user.email)||'';AU.form={...AU.form,first:AU.form.first||c.given_name||'',last:AU.form.last||c.family_name||''};AU.verified=true;authReg()}
+  goSex(c.given_name||c.name||'',c.family_name||'')}
  catch(e){if(box)box.classList.remove('wait');const m=document.getElementById('aGoE');if(m){m.textContent=(GO_T[ui]||GO_T.az)[1];m.hidden=false}}}
+const goUser=s=>{const u=s&&s.user,m=(u&&u.app_metadata)||{};return m.provider==='google'||(m.providers||[]).includes('google')?(u.user_metadata||{}):null};
+function goSex(first,last){const a=aT(),x=SEX_T[ui]||SEX_T.az,t=GO_T[ui]||GO_T.az;
+ lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.inT(first||'Dilly'))}</h2><p class="lsub">${esc(t[3])}</p><p class="lerr" id="aE" role="alert" hidden></p>
+  <div class="lsexb"><button type="button" data-g="f">${esc(x[1])}</button><button type="button" data-g="m">${esc(x[2])}</button></div>`);
+ aBack.onclick=async()=>{await API.signOut();authGate()};
+ const bs=document.querySelectorAll('.lsexb button');bs.forEach(b=>b.onclick=async()=>{if(DG()){DG().preload(b.dataset.g);DG().unlock()}bs.forEach(z=>z.disabled=true);b.classList.add('on');
+  try{await API.rpc('register_google',{p_first:first,p_last:last,p_gender:b.dataset.g,p_ui:ui,p_lang:AU.k,p_consent:true});const p=await API.rpc('my_profile',{});if(!p)throw new Error('no_profile');AU.form={};AU.fresh=true;authIn(p)}
+  catch(e){bs.forEach(z=>z.disabled=false);b.classList.remove('on');aErr('aE','generic')}})}
 const DG=()=>ui==='az'&&AU.k==='english'&&window.DillyGuide;
 const aT=()=>AUTH_T[ui]||AUTH_T.az;
 function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.innerHTML=(API.mode==='preview'?`<p class="lpv">${esc(aT().pvNote)}</p>`:'')+h;flipCard(c);
@@ -1264,7 +1272,7 @@ const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
-  if(s){AU.verified=true;return authReg(AU.k)}}
+  if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}
  const a=aT();lcard(`<h2>${esc(a.hi)}</h2><p class="lsub">${esc(a.sub)}</p>
   <div class="lbtns"><button class="lbtn pri" id="aLogin" type="button">${esc(a.login)}</button><button class="lbtn sec" id="aReg" type="button">${esc(a.reg)}</button></div>`);
  document.getElementById('aLogin').onclick=()=>authLogin();document.getElementById('aReg').onclick=()=>{AU.verified=false;authReg()}}
@@ -1493,7 +1501,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
-function dAge(){const b=PROFILE&&PROFILE.birth_date;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+function dAge(){const b=PROFILE&&PROFILE.birth_date;/* not told yet: never treated as an adult */if(!b&&PROFILE&&PROFILE.age_group==='unknown')return 13;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
 DI.globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9 8.4 12s1 5.9 3.6 8.5"/></svg>';DI.me='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
 
 const AVS={skin:['#F3D5BC','#EAC3A3','#DDB08D','#CC9C7A','#B98665'],hair:['#1C1512','#2A1D17','#3A2920','#4B3527','#6A4A33'],cloth:['#FF7A1A','#F0359B','#4FB9E8','#7B6CF6','#2EC4A6','#26212b','#FF9F43','#B63BC9'],bg:['#FFE3D1','#FDE2EC','#DDF1F7','#EDE6F7','#E1F3E8','#FFF1C9']};
@@ -1568,7 +1576,11 @@ function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
 function hShell(inner,cls){let h=document.getElementById('hall');if(!h){h=document.createElement('section');h.id='hall';document.body.appendChild(h);requestAnimationFrame(()=>h.classList.add('on'))}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');return h}
 function hideHall(){hMicStop();const h=document.getElementById('hall');if(h)h.remove();setCanvas('#F7F3F0')}
-function showHall(){const av=hAv();if(!av){hProfile();return}hHome()}
+function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
+ plModal(`<h2>${esc(t[4])}</h2><p class="lsub">${esc(t[5])}</p><form id="bF" novalidate>${lfld('b_d',a.birth,'type="date" min="1940-01-01"','')}<p class="lerr" id="bE" role="alert" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button><button class="lbtn sec" type="button" id="bNo">${esc(a.back)}</button></div></form>`);
+ bNo.onclick=plModalClose;bF.onsubmit=async e=>{e.preventDefault();const v=b_d.value,b=e.submitter;if(checkFields({first:'Aa',last:'Aa',birth:v}))return aErr('bE','bad_birth');aBusy(b,true);
+  try{await API.rpc('set_birth',{p_birth:v});const p=await API.rpc('my_profile',{});if(!p||!p.birth_date)throw new Error('bad_birth');PROFILE=p;plModalClose();then()}catch(x){aBusy(b,false);aErr('bE',aKey(x.message))}}}
+function showHall(){if(PROFILE&&PROFILE.age_group==='unknown')return askBirth(showHall);const av=hAv();if(!av){hProfile();return}hHome()}
 function hTop(t,sub){const av=hAv();return `<header class="htop"><button class="hback" id="hBack" type="button">${esc(t.back)}</button><div class="hbrand"><span class="hlogo">${DI.mark}</span><div><b>${esc(t.hall)}</b><small>${esc(sub||t.hallS)}</small></div></div><button class="hme" id="hMe" type="button" title="${esc(t.change)}">${av?dAvatar(av):''}</button></header>`}
 function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){HS.g=cur[0];HS.sel=cur}else if(!HS.sel)HS.sel=null;
  const fn=((PROFILE&&PROFILE.first_name)||'')+' '+((PROFILE&&PROFILE.last_name)||'');
@@ -2258,6 +2270,8 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .lmark svg{width:30px;height:26px}
 .lcard h2{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 12px;color:#221e28}
 .lsub{font-size:15.5px;line-height:1.55;color:#5a5560;margin:0 0 26px}
+.lgc{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:#6a6470;text-align:center}
+.lsexb{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lsexb button{border:0;border-radius:18px;padding:20px 12px;background:#F2F6F9;color:var(--ink,#14121a);font:700 20px/1 'Shantell Sans',cursive;cursor:pointer;transition:background .2s}.lsexb button:hover,.lsexb button.on{background:#FBC84B}.lsexb button:focus-visible{outline:3px solid #14121a;outline-offset:3px}.lsexb button:disabled{cursor:default}
 .lgo{margin:0 0 16px;transition:opacity .2s}.lgo.wait{opacity:.45;pointer-events:none}.lgo #aGo{min-height:44px;display:flex;justify-content:center}.lor{margin:14px 0 0;text-align:center;font-size:14px;color:#5a5560}
 .lbtns{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .lbtn{font:600 16px/1 Lexend,Inter,system-ui,sans-serif;border-radius:14px;padding:17px 20px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}

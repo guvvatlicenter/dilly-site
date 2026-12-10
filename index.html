@@ -1230,6 +1230,29 @@ function enterLang(f,k){
 const AU={k:'english',form:{},email:'',flow:'',verified:false,fresh:false};
 const SEX_T={az:['Cins','Qadın','Kişi','Cinsini seç: qadın və ya kişi.'],ru:['Пол','Женский','Мужской','Выбери пол: женский или мужской.'],en:['Gender','Female','Male','Please choose: female or male.'],zh:['性别','女','男','请选择性别：女或男。']};
 const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_sex"><legend>${esc(x[0])}</legend><div>${[['f',x[1]],['m',x[2]]].map(([k,n])=>`<label><input type="radio" name="sex" value="${k}" ${v===k?'checked':''}>${esc(n)}</label>`).join('')}</div></fieldset>`};
+/* Google sign-in. GOOGLE_ID is the public "Web application" client ID from Google Cloud; while it is empty the button is not shown.
+   Google blocks sign-in inside the Instagram and Facebook in-app browsers, so there only the email way is offered */
+const GOOGLE_ID='';
+const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。']};
+const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" hidden></p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
+let goLib=null;
+function goLoad(){return goLib||(goLib=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{goLib=null;x.remove();no(new Error('gsi'))};document.head.appendChild(x)}))}
+async function goMount(kind){if(!goOn())return;const el=document.getElementById('aGo');
+ try{await goLoad();const raw=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(!el||!document.body.contains(el))return;
+  google.accounts.id.initialize({client_id:GOOGLE_ID,nonce:hash,callback:r=>goDone(r.credential,raw)});
+  google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'pill',logo_alignment:'center',text:kind,locale:ui==='zh'?'zh_CN':ui,width:Math.min(400,Math.floor(el.clientWidth)||300)})}
+ catch(e){const w=el&&el.closest('.lgo');if(w)w.remove()}}
+async function goDone(token,nonce){const box=document.querySelector('.lgo');if(box)box.classList.add('wait');
+ try{const {data,error}=await API.sb.auth.signInWithIdToken({provider:'google',token,nonce});if(error)throw error;
+  let p=await API.rpc('my_profile',{});
+  if(p){try{await API.rpc('register_basic',{p_first:p.first_name,p_last:p.last_name,p_birth:p.birth_date,p_ui:ui,p_lang:AU.k,p_consent:true})}catch(x){}return authIn(p)}
+  /* a new person: Google gives the name, the rest is asked */
+  let c={};try{c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch(x){}
+  AU.email=(data&&data.user&&data.user.email)||'';AU.form={...AU.form,first:AU.form.first||c.given_name||'',last:AU.form.last||c.family_name||''};AU.verified=true;authReg()}
+ catch(e){if(box)box.classList.remove('wait');const m=document.getElementById('aGoE');if(m){m.textContent=(GO_T[ui]||GO_T.az)[1];m.hidden=false}}}
 const DG=()=>ui==='az'&&AU.k==='english'&&window.DillyGuide;
 const aT=()=>AUTH_T[ui]||AUTH_T.az;
 function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.innerHTML=(API.mode==='preview'?`<p class="lpv">${esc(aT().pvNote)}</p>`:'')+h;flipCard(c);
@@ -1246,12 +1269,12 @@ async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s
   <div class="lbtns"><button class="lbtn pri" id="aLogin" type="button">${esc(a.login)}</button><button class="lbtn sec" id="aReg" type="button">${esc(a.reg)}</button></div>`);
  document.getElementById('aLogin').onclick=()=>authLogin();document.getElementById('aReg').onclick=()=>{AU.verified=false;authReg()}}
 function authLogin(msg){const a=aT();
- lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.lT)}</h2>${msg?`<p class="lok">${esc(msg)}</p>`:''}
+ lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.lT)}</h2>${msg?`<p class="lok">${esc(msg)}</p>`:''}${goHtml()}
   <form id="aF" novalidate>${lfld('a_email',a.email,'type="email" autocomplete="email" inputmode="email"',AU.email)}${lfld('a_pass',a.pass,'type="password" autocomplete="current-password"')}
   <button class="lmini lfg" type="button" id="aFg">${esc(a.forgot)}</button><p class="lerr" id="aE" hidden></p>
   <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.login)}</button></div></form>
   <p class="lswitch">${esc(a.noAcc)} <button type="button" id="aSw">${esc(a.reg)}</button></p>`);
- aBack.onclick=()=>authGate();aSw.onclick=()=>{AU.verified=false;authReg()};aFg.onclick=()=>authForgot();
+ goMount('signin_with');aBack.onclick=()=>authGate();aSw.onclick=()=>{AU.verified=false;authReg()};aFg.onclick=()=>authForgot();
  aF.onsubmit=async e=>{e.preventDefault();AU.email=a_email.value.trim().toLowerCase();const pass=a_pass.value;
   if(!emailOk(AU.email))return aErr('aE','email_bad');const b=e.submitter;aBusy(b,true);
   if(DG())DG().unlock();try{await API.login(AU.email,pass)}catch(x){aBusy(b,false);const k=aKey(x.message);
@@ -1262,18 +1285,18 @@ function authLogin(msg){const a=aT();
   try{await API.rpc('register_basic',{p_first:p.first_name,p_last:p.last_name,p_birth:p.birth_date,p_ui:ui,p_lang:AU.k,p_consent:true})}catch(x){}
   authIn(p)}}
 function authReg(){const a=aT(),f=AU.form;
- lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(AU.verified?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>
+ lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(AU.verified?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>${AU.verified?'':goHtml()}
   <form id="aF" novalidate><div class="lrow">${lfld('a_first',a.first,'autocomplete="given-name" maxlength="40"',f.first)}${lfld('a_last',a.last,'autocomplete="family-name" maxlength="40"',f.last)}</div>
-  ${lfld('a_birth',a.birth,'type="date" min="1940-01-01"',f.birth)}${lsex(f.sex)}<p class="lerr" id="aE" hidden></p>
+  ${lfld('a_birth',a.birth,'type="date" min="1940-01-01"',f.birth)}${lsex(f.sex)}${AU.verified?`<label class="lchk"><input type="checkbox" id="a_ok" ${f.consent?'checked':''}><span>${esc(a.consent)}</span></label>`:''}<p class="lerr" id="aE" hidden></p>
   <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button></div></form>
   ${AU.verified?'':`<p class="lswitch">${esc(a.haveAcc)} <button type="button" id="aSw">${esc(a.login)}</button></p>`}`);
- aBack.onclick=async()=>{if(AU.verified){await API.signOut();AU.verified=false}authGate()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
+ if(!AU.verified)goMount('signup_with');aBack.onclick=async()=>{if(AU.verified){await API.signOut();AU.verified=false}authGate()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
  aF.querySelectorAll('[name=sex]').forEach(r=>r.onchange=()=>{f.sex=r.value;a_sex.classList.remove('bad');aE.hidden=true;if(DG())DG().preload(f.sex)});
  aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();f.birth=a_birth.value;const r=aF.elements.sex.value;f.sex=r==='f'||r==='m'?r:'';
   const v=checkFields({first:f.first,last:f.last,birth:f.birth});if(v)return aErr('aE',v);
   if(!f.sex){a_sex.classList.add('bad');return aErr('aE','bad_gender')}
   if(DG())DG().unlock();
-  if(AU.verified){f.consent=true;return authFinish(e.submitter)}authAccount()}}
+  if(AU.verified){f.consent=a_ok.checked;if(!f.consent)return aErr('aE','no_consent');return authFinish(e.submitter)}authAccount()}}
 function authAccount(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.cT)}</h2>
   <form id="aF" novalidate>${lfld('a_email',a.email,'type="email" autocomplete="email" inputmode="email"',AU.email)}
@@ -2235,6 +2258,7 @@ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
 .lmark svg{width:30px;height:26px}
 .lcard h2{font-size:clamp(30px,3vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 12px;color:#221e28}
 .lsub{font-size:15.5px;line-height:1.55;color:#5a5560;margin:0 0 26px}
+.lgo{margin:0 0 16px;transition:opacity .2s}.lgo.wait{opacity:.45;pointer-events:none}.lgo #aGo{min-height:44px;display:flex;justify-content:center}.lor{margin:14px 0 0;text-align:center;font-size:14px;color:#5a5560}
 .lbtns{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .lbtn{font:600 16px/1 Lexend,Inter,system-ui,sans-serif;border-radius:14px;padding:17px 20px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
 .lbtn.pri{border:0;color:#fff;background:linear-gradient(120deg,#FF7A1A,#F0359B);box-shadow:0 10px 24px -10px rgba(240,53,155,.6)}

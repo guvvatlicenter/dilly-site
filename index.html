@@ -438,6 +438,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="track" id="track" aria-live="polite"></section>
 </div>
 
+<link rel="stylesheet" href="guide/guide.css?v=1">
+<script defer src="guide/guide.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -757,7 +759,7 @@ const PV={
  register_basic(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
   const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);
-  d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first.trim(),last:a.p_last.trim(),birth:a.p_birth,ui:a.p_ui,langs:[a.p_lang]},tests:{}};this._save(d);return {ok:true,existing:false}},
+  d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first.trim(),last:a.p_last.trim(),birth:a.p_birth,gender:a.p_gender,ui:a.p_ui,langs:[a.p_lang]},tests:{}};this._save(d);return {ok:true,existing:false}},
  register_profile(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
   const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,fin:a.p_fin,doc:a.p_doc,consent:a.p_consent});if(v)throw new Error(v);
@@ -771,7 +773,7 @@ const PV={
  my_profile(){const d=this._db(),me=this._me(),u=d.users[me];if(!u||!u.profile)return null;
   const tests={};for(const [l,t] of Object.entries(u.tests||{}))tests[l]={status:t.status,level:t.result_level,start:t.start_level};
   const b=new Date(u.profile.birth+'T00:00:00'),n=new Date();let age=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))age--;
-  return {avatar:u.profile.avatar||null,first_name:u.profile.first,last_name:u.profile.last,ui_lang:u.profile.ui,birth_date:u.profile.birth,age_group:age<13?'kid':age<18?'teen':'adult',tests}},
+  return {gender:u.profile.gender||null,avatar:u.profile.avatar||null,first_name:u.profile.first,last_name:u.profile.last,ui_lang:u.profile.ui,birth_date:u.profile.birth,age_group:age<13?'kid':age<18?'teen':'adult',tests}},
  _items(lang){const out=[];BANK[lang].items.forEach((lvl,li)=>lvl.forEach((it,j)=>{const id=(lang==='english'?1000:2000)+li*10+j;
    const n=(Array.isArray(it.o)?it.o:it.o.az).length;let seed=id*9301+49297;const perm=[...Array(n).keys()];
    for(let i=n-1;i>0;i--){seed=(seed*9301+49297)%233280;const k=Math.floor(seed/233280*(i+1));[perm[i],perm[k]]=[perm[k],perm[i]]}
@@ -1220,16 +1222,21 @@ function enterLang(f,k){
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();
 }
-const AU={k:'english',form:{},email:'',flow:'',verified:false};
+const AU={k:'english',form:{},email:'',flow:'',verified:false,fresh:false};
+const SEX_T={az:['Cins','Qadın','Kişi','Cinsini seç: qadın və ya kişi.'],ru:['Пол','Женский','Мужской','Выбери пол: женский или мужской.'],en:['Gender','Female','Male','Please choose: female or male.'],zh:['性别','女','男','请选择性别：女或男。']};
+const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_sex"><legend>${esc(x[0])}</legend><div>${[['f',x[1]],['m',x[2]]].map(([k,n])=>`<label><input type="radio" name="sex" value="${k}" ${v===k?'checked':''}>${esc(n)}</label>`).join('')}</div></fieldset>`};
+const DG=()=>ui==='az'&&AU.k==='english'&&window.DillyGuide;
 const aT=()=>AUTH_T[ui]||AUTH_T.az;
 function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.innerHTML=(API.mode==='preview'?`<p class="lpv">${esc(aT().pvNote)}</p>`:'')+h;flipCard(c);
  const f=c.querySelector('input:not([type=checkbox])');if(f&&matchMedia('(hover:hover)').matches)f.focus();return c}
 const lfld=(id,label,attrs,val)=>`<label class="lf"><span>${esc(label)}</span><input id="${id}" ${attrs} value="${esc(val||'')}"></label>`;
-function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=aT().e[k]||aT().e.generic;e.hidden=false}}
+function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=k==='bad_gender'?(SEX_T[ui]||SEX_T.az)[3]:aT().e[k]||aT().e.generic;e.hidden=false}}
 function aBusy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=aT().busy}else if(b.dataset.t)b.textContent=b.dataset.t}
-const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
+const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
- if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);AU.verified=true;return authReg(AU.k)}
+ if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
+  if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
+  if(s){AU.verified=true;return authReg(AU.k)}}
  const a=aT();lcard(`<h2>${esc(a.hi)}</h2><p class="lsub">${esc(a.sub)}</p>
   <div class="lbtns"><button class="lbtn pri" id="aLogin" type="button">${esc(a.login)}</button><button class="lbtn sec" id="aReg" type="button">${esc(a.reg)}</button></div>`);
  document.getElementById('aLogin').onclick=()=>authLogin();document.getElementById('aReg').onclick=()=>{AU.verified=false;authReg()}}
@@ -1242,7 +1249,7 @@ function authLogin(msg){const a=aT();
  aBack.onclick=()=>authGate();aSw.onclick=()=>{AU.verified=false;authReg()};aFg.onclick=()=>authForgot();
  aF.onsubmit=async e=>{e.preventDefault();AU.email=a_email.value.trim().toLowerCase();const pass=a_pass.value;
   if(!emailOk(AU.email))return aErr('aE','email_bad');const b=e.submitter;aBusy(b,true);
-  try{await API.login(AU.email,pass)}catch(x){aBusy(b,false);const k=aKey(x.message);
+  if(DG())DG().unlock();try{await API.login(AU.email,pass)}catch(x){aBusy(b,false);const k=aKey(x.message);
    if(k==='not_confirmed'){try{await API.resend(AU.email,'signup')}catch(y){}AU.flow='signup';return authCode()}
    return aErr('aE',k==='generic'?'login_bad':k)}
   let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}
@@ -1252,12 +1259,15 @@ function authLogin(msg){const a=aT();
 function authReg(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(AU.verified?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>
   <form id="aF" novalidate><div class="lrow">${lfld('a_first',a.first,'autocomplete="given-name" maxlength="40"',f.first)}${lfld('a_last',a.last,'autocomplete="family-name" maxlength="40"',f.last)}</div>
-  ${lfld('a_birth',a.birth,'type="date" min="1940-01-01"',f.birth)}<p class="lerr" id="aE" hidden></p>
+  ${lfld('a_birth',a.birth,'type="date" min="1940-01-01"',f.birth)}${lsex(f.sex)}<p class="lerr" id="aE" hidden></p>
   <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button></div></form>
   ${AU.verified?'':`<p class="lswitch">${esc(a.haveAcc)} <button type="button" id="aSw">${esc(a.login)}</button></p>`}`);
  aBack.onclick=async()=>{if(AU.verified){await API.signOut();AU.verified=false}authGate()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
- aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();f.birth=a_birth.value;
+ aF.querySelectorAll('[name=sex]').forEach(r=>r.onchange=()=>{f.sex=r.value;a_sex.classList.remove('bad');aE.hidden=true;if(DG())DG().preload(f.sex)});
+ aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();f.birth=a_birth.value;const r=aF.elements.sex.value;f.sex=r==='f'||r==='m'?r:'';
   const v=checkFields({first:f.first,last:f.last,birth:f.birth});if(v)return aErr('aE',v);
+  if(!f.sex){a_sex.classList.add('bad');return aErr('aE','bad_gender')}
+  if(DG())DG().unlock();
   if(AU.verified){f.consent=true;return authFinish(e.submitter)}authAccount()}}
 function authAccount(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.cT)}</h2>
@@ -1284,16 +1294,16 @@ function authCode(){const a=aT(),rec=AU.flow==='recovery';let left=60;
  const rs=document.getElementById('aRs');const tick=setInterval(()=>{if(!document.body.contains(rs))return clearInterval(tick);left--;if(left<=0){clearInterval(tick);rs.disabled=false;rs.textContent=a.resend}else rs.textContent=a.wait(left)},1000);
  rs.onclick=async()=>{aBusy(rs,true);try{await API.resend(AU.email,rec?'recovery':'signup');authCode()}catch(x){aBusy(rs,false);aErr('aE','send_fail')}};
  aBack.onclick=()=>rec?authForgot():authAccount();a_code.oninput=()=>{a_code.value=a_code.value.replace(/\D/g,'').slice(0,6)};
- aF.onsubmit=async e=>{e.preventDefault();const b=e.submitter,code=a_code.value;if(!/^\d{6}$/.test(code))return aErr('aE','otp_bad');
+ aF.onsubmit=async e=>{e.preventDefault();const b=e.submitter,code=a_code.value;if(!/^\d{6}$/.test(code))return aErr('aE','otp_bad');if(DG())DG().unlock();
   let p1;if(rec){p1=a_pass.value;const v=checkFields({pass:p1,pass2:a_pass2.value});if(v)return aErr('aE',v)}
   aBusy(b,true);try{await API.verify(AU.email,code,rec?'recovery':'signup')}catch(x){aBusy(b,false);return aErr('aE','otp_bad')}
   if(rec){try{await API.setPass(p1)}catch(x){aBusy(b,false);return aErr('aE','weak_pass')}}
   let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}
-  if(p)return authIn(p);AU.verified=true;if(!AU.form.first)return authReg();authFinish(b)}}
+  if(p)return authIn(p);AU.verified=true;if(!AU.form.first||!AU.form.sex)return authReg();authFinish(b)}}
 async function authFinish(b){const f=AU.form;aBusy(b,true);
- try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent})}
- catch(x){aBusy(b,false);const k=aKey(x.message);if(['bad_first','bad_last','bad_birth'].includes(k)){authReg();return aErr('aE',k)}return aErr('aE',k)}
- let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;authIn(p||{first_name:f.first})}
+ try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent,p_gender:f.sex||null})}
+ catch(x){aBusy(b,false);const k=aKey(x.message);if(['bad_first','bad_last','bad_birth','bad_gender'].includes(k)){authReg();return aErr('aE',k)}return aErr('aE',k)}
+ let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;AU.fresh=true;authIn(p||{first_name:f.first,gender:f.sex})}
 
 const DASH_T={
  az:{hi:n=>'Salam, '+n,title:'Sənin dərs\nplanın',search:'Dərs, söz və ya mövzu axtar',lvl:'A1 Başlanğıc',course:'Ümumi ingilis',
@@ -1657,13 +1667,14 @@ function plErr(e){const m=String(e&&e.message||e);const t=plT();const k=Object.k
 function plFmt(iso){const d=new Date(iso);const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
  return d.getDate()+' '+(M[d.getMonth()]||'')+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 async function plStatus(){try{PL.st=await API.rpc('placement_status',{p_lang:PL.lang})}catch(e){PL.st=PL.st||null}return PL.st}
-async function plGate(p){PL.lang=AU.k||'english';const st=await plStatus();if(st){showDash(p);return}plChoice()}
-function plChoice(){const t=plT();lcard(`<h2>${esc(t.chT)}</h2><p class="lsub">${esc(t.chS)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="plTake">${esc(t.take)}</button><button class="lbtn sec" type="button" id="plSkip">${esc(t.skip)}</button></div>`);
+async function plGate(p){PL.lang=AU.k||'english';const st=await plStatus();if(st){AU.fresh=false;showDash(p);return}plChoice()}
+function plChoice(back){const g=DG();if(g&&PROFILE&&PROFILE.gender){const mode=AU.fresh?'intro':'choice';AU.fresh=false;g.open({gender:PROFILE.gender,mode,quiet:back===true,onTest:plInfo,onA1:plSkipConfirm});return}
+ const t=plT();lcard(`<h2>${esc(t.chT)}</h2><p class="lsub">${esc(t.chS)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="plTake">${esc(t.take)}</button><button class="lbtn sec" type="button" id="plSkip">${esc(t.skip)}</button></div>`);
  plTake.onclick=plInfo;plSkip.onclick=plSkipConfirm}
 function plSkipConfirm(){const t=plT();lcard(`<h2>${esc(t.skT)}</h2><p class="lsub">${esc(t.skS)}</p><p class="lerr" id="plE"></p><div class="lbtns"><button class="lbtn pri" type="button" id="plYes">${esc(t.skYes)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`);
- plBack.onclick=plChoice;plYes.onclick=async()=>{plYes.disabled=true;try{PL.st=await API.rpc('placement_decline',{p_lang:PL.lang});showDash(PROFILE)}catch(e){plE.textContent=plErr(e);plYes.disabled=false}}}
+ plBack.onclick=()=>plChoice(true);plYes.onclick=async()=>{plYes.disabled=true;try{PL.st=await API.rpc('placement_decline',{p_lang:PL.lang});showDash(PROFILE)}catch(e){plE.textContent=plErr(e);plYes.disabled=false}}}
 function plInfo(){const t=plT();lcard(`<h2>${esc(t.inT)}</h2><p class="lsub">${esc(t.inS)}</p><div class="plparts">${t.parts.map((x,i)=>`<div class="plpart${i===0?' main':''}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div><ul class="plrules">${t.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="lbtns"><button class="lbtn pri" type="button" id="plCont">${esc(t.cont)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`);
- plBack.onclick=plChoice;plCont.onclick=()=>plSchedule(false)}
+ plBack.onclick=()=>plChoice(true);plCont.onclick=()=>plSchedule(false)}
 function plSchedule(fromDash){const t=plT();const now=new Date();const d0=new Date(now);const pad=n=>String(n).padStart(2,'0');const ymd=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());const max=new Date(now.getTime()+29*864e5);
  const times=[];for(let h=7;h<24;h++)for(const m of [0,30])times.push(pad(h)+':'+pad(m));
  const html=`<h2>${esc(t.scT)}</h2><p class="lsub">${esc(t.scS)}</p><div class="plsc"><label class="lf"><span>${esc(t.day)}</span><input type="date" id="plD" min="${ymd(d0)}" max="${ymd(max)}" value="${ymd(d0)}"></label><label class="lf"><span>${esc(t.time)}</span><select id="plH">${times.map(x=>`<option>${x}</option>`).join('')}</select></label></div><p class="plsel" id="plSel"></p><p class="lerr" id="plE"></p><div class="lbtns"><button class="lbtn pri" type="button" id="plOk">${esc(t.confirm)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`;

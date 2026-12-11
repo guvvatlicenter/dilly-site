@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>drop</title></head><body style="font:16px sans-serif;padding:20px">
+<p id="s">...</p>
+<script>
+// Internal helper: receives one illustration in the address hash and stores it for the lesson builder, then goes back.
+(async()=>{const s=document.getElementById('s');const h=new URLSearchParams(location.hash.slice(1));const n=h.get('n'),d=h.get('d'),back=h.get('back');history.replaceState(null,'',location.pathname);
+if(!n||!d){s.textContent='empty';document.title='EMPTY';return}
+try{const r=await fetch('https://spsnnnoanxiidwisuqor.supabase.co/functions/v1/art-drop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:h.get('t'),name:n,data:d})});const t=await r.text();s.textContent=n+': '+t;document.title=(r.ok?'DONE ':'FAIL ')+n;
+if(r.ok&&back)setTimeout(()=>location.href=back,400)}catch(e){s.textContent='err '+e;document.title='FAIL'}})();
+</script></body></html>

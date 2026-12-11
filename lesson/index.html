@@ -413,7 +413,11 @@ function bindOrder(it){const ans=it.querySelector('.ans'),ops=it.querySelector('
  const chk=()=>{if(ops.querySelector('.chipw'))return;const built=[...ans.children].map(c=>c.dataset.w).join(' ').replace(/ \?/,'?');const want=it.dataset.ans.replace(/[.]$/,'');const good=built.toLowerCase()===want.toLowerCase();tryAnswer(it,good,null)};
  it.addEventListener('click',e=>{const c=e.target.closest('.chipw');if(!c||it.classList.contains('done'))return;(c.parentNode===ops?ans:ops).appendChild(c);ans.classList.remove('no');chk()})}
 function orderReset(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');[...ans.children].forEach(c=>ops.appendChild(c));ans.classList.remove('no','ok')}
-function orderSolve(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');orderReset(it);const want=it.dataset.ans.replace(/[.]$/,'').replace('?',' ?').split(' ');for(const w of want){const c=[...ops.children].find(x=>x.dataset.w===w);if(c)ans.appendChild(c)}ans.classList.add('ok')}
+function orderSolve(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');orderReset(it);
+ // place the chips greedily along the answer text, so chips with two words (New York) work too
+ let rest=it.dataset.ans.replace(/[.]$/,'').replace('?',' ?').toLowerCase().trim();
+ while(rest){const c=[...ops.children].sort((x,y)=>y.dataset.w.length-x.dataset.w.length).find(x=>rest.startsWith(x.dataset.w.toLowerCase()));if(!c)break;ans.appendChild(c);rest=rest.slice(c.dataset.w.length).trim()}
+ ans.classList.add('ok')}
 async function sayOne(txt,el){const k=D.map[txt];if(!k)return;tr.pause();au.src=src(k);el&&el.classList.add('on');try{await au.play()}catch(e){}au.onended=()=>el&&el.classList.remove('on')}
 function toggleTrack(id){if(curTrack===id&&!tr.paused){tr.pause();return}if(curTrack!==id){tr.src=src(D.tracks[id]);curTrack=id;tr.playbackRate=FAST}au.pause();tr.play().catch(()=>{})}
 tr.ontimeupdate=()=>{const b=curTrack&&$('p_'+curTrack);if(b&&tr.duration)b.querySelector('b').style.width=(tr.currentTime/tr.duration*100)+'%'};
@@ -426,7 +430,7 @@ let waiter=null,asker=null;
 function closeIt(it){it.classList.remove('live');it.classList.add('done');it.querySelectorAll('.op').forEach(x=>x.disabled=true)}
 function markRight(it){if(it.dataset.k==='o'){orderSolve(it)}else{const r=it.querySelector(`.op[data-i="${it.dataset.a}"]`);r&&r.classList.add('ok')}closeIt(it)}
 function tryAnswer(it,good,o){
- if(mode==='L'){if(asker&&asker.id===it.id)asker.go(good,o);else if(it.dataset.k==='o'&&!good)setTimeout(()=>orderReset(it),600);return}
+ if(mode==='L'){if(asker&&asker.id===it.id)asker.go(good,o);else if(it.classList.contains('live'))it._pending=[good,o];return}
  if(it.dataset.k==='o'){const a=it.querySelector('.ans');if(good){a.classList.add('ok');closeIt(it)}else{a.classList.add('no');setTimeout(()=>orderReset(it),900)}return}
  o.classList.add(good?'ok':'no');if(good)closeIt(it);else o.disabled=true}
 
@@ -496,7 +500,7 @@ async function runStep(){
  if(s.t==='read'){await speak(s.p);if(id!==run)return;return acts([['Oxudum','btn',next]])}
  if(s.t==='listen'){await speak(s.p);if(id!==run)return;const b=$('p_'+s.track);if(b)b.classList.add('wait');
   await new Promise(go=>{waiter={track:s.track,go};acts([['Qulaq asdım','btn sec2',()=>{waiter=null;go()}]])});if(id!==run)return;b&&b.classList.remove('wait');return next()}
- if(s.t==='ask'){const it=$('i_'+s.item);if(!it)return next();it.classList.add('live');await speak(s.q);if(id!==run)return;
+ if(s.t==='ask'){const it=$('i_'+s.item);if(!it)return next();it._pending=null;it.classList.add('live');await speak(s.q);if(id!==run)return;
   let tries=0;
   await new Promise(go=>{const handler=async(good,o)=>{asker=null;
     if(good){if(o)o.classList.add('ok');markRight(it);await speak(s.ok||[['az',pick(D.pool.ok)]]);return go()}
@@ -504,7 +508,7 @@ async function runStep(){
     const left=it.dataset.k==='c'?it.querySelectorAll('.op:not(:disabled)').length:2;
     if(tries>=2||left<=1){await wait(300);markRight(it);await speak(s.reveal);return go()}
     await speak(s.hint);if(id!==run)return go();if(it.dataset.k==='o')orderReset(it);asker={id:it.id,go:handler}};
-   asker={id:it.id,go:handler}});
+   asker={id:it.id,go:handler};if(it._pending){const p=it._pending;it._pending=null;handler(...p)}});
   if(id!==run)return;await wait(300);return next()}
  if(s.t==='rep'){await speak(s.p);if(id!==run)return;let n=0;
   while(n<2){const r=await askVoice(false);if(id!==run)return;
@@ -559,7 +563,7 @@ function wbBody(e){const K=e.kind,I=e.items||[];
  return ''}
 function wbCheck(id){let e;for(const pg of D.wb)for(const x of pg.ex)if(x.id===id)e=x;const sec=$('w_'+id);let ok=0,n=0;
  const cl=s=>s.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'');
- if(e.kind==='gaps'||e.kind==='conv'){e.items.forEach((itm,i)=>{const acc=e.kind==='conv'?itm[2]:itm[1];sec.querySelectorAll(`[data-g^="${id}_${i}_"]`).forEach((g,k)=>{n++;const want=e.kind==='conv'?[acc[k]]:acc;const good=want.some(w=>cl(g.value)===cl(w)||cl(g.value)===cl(w).trim());g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good})})}
+ if(e.kind==='gaps'||e.kind==='conv'){e.items.forEach((itm,i)=>{const acc=e.kind==='conv'?itm[2]:itm[1];sec.querySelectorAll(`[data-g^="${id}_${i}_"]`).forEach((g,k)=>{n++;const want=e.kind==='conv'?acc[k]:acc;const good=want.some(w=>cl(g.value)===cl(w)||cl(g.value)===cl(w).trim());g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good})})}
  if(['choice','pics','fi','listen','odd'].includes(e.kind))sec.querySelectorAll('.it').forEach(it=>{n++;const v=it.dataset.v,a=it.dataset.a;it.querySelectorAll('.op').forEach(x=>x.classList.remove('ok','no'));if(v==null)return;const o=it.querySelector(`.op[data-i="${v}"]`);o.classList.remove('sel');o.classList.add(v===a?'ok':'no');ok+=v===a});
  if(e.kind==='neg')e.items.forEach(([q,acc],i)=>{n++;const g=sec.querySelector(`[data-t="${id}_${i}"]`);const good=acc.some(w=>cl(g.value)===cl(w));g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good});
  if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=[...it.querySelector('.ans').children].map(c=>c.dataset.w).join(' ').replace(/ \?/,'?');const good=cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
@@ -576,7 +580,7 @@ function setMode(m){mode=m;run++;au.pause();tr.pause();mouth(0);waiter=null;aske
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
 $('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');
 $('go').onclick=()=>{$('start').hidden=true;try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
- const st=load();step=st.lessonDone?0:(st.step||0);while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
+ const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';if(paused)au.pause()};
 $('cAgain').onclick=()=>{if(mode!=='L')return;run++;dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
 $('cSkip').onclick=()=>{if(mode!=='L')return;dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};

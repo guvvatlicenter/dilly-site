@@ -2050,10 +2050,10 @@ function wvRotate(d,auto){if(WV.busy||!wvActive())return;WV.busy=true;wvTick(aut
  setTimeout(()=>{WV.busy=false;wvPend()},700);wvPreload(o[0]);}
 /* choose a card: it grows into the full-screen city and the copy changes */
 function wvPend(){const q=WV.pend;WV.pend=null;if(q)wvSelect(q[0],q[1])}
-function wvSelect(n,dir){if(!wvActive())return;if(WV.busy){WV.pend=[n,dir];const pk=WV.keys[n];setCanvas(WV_CITY[pk][3]);wall.style.setProperty('--cbg',WV_CITY[pk][3]);const w0=wall.querySelector('#wv');if(w0)w0.classList.add('city');WV.preK=null;wvBgSet(pk);WV.preK=pk;return}WV.busy=true;wvHush();wvTick();
+function wvSelect(n,dir){if(!wvActive())return;if(WV.busy){WV.pend=[n,dir];const pk=WV.keys[n];setCanvas(WV_CITY[pk][3]);wall.style.setProperty('--cbg',WV_CITY[pk][3]);wall.dataset.city=pk;const w0=wall.querySelector('#wv');if(w0)w0.classList.add('city');WV.preK=null;wvBgSet(pk);WV.preK=pk;return}WV.busy=true;wvHush();wvTick();
  const L=WV.keys.length,prev=WV.sel,before=wvOrder();WV.sel=n;WV.rot=(n+1)%L;wvNorm(1);wvCur();
  const o=wvOrder(),g=wvSlots(),cards=[...wall.querySelectorAll('.wv-card')],nc=cards[n];
- const wv=wall.querySelector('#wv');wv.classList.add('city');setCanvas(WV_CITY[WV.keys[n]][3]);wall.style.setProperty('--cbg',WV_CITY[WV.keys[n]][3]);
+ const wv=wall.querySelector('#wv');wv.classList.add('city');setCanvas(WV_CITY[WV.keys[n]][3]);wall.style.setProperty('--cbg',WV_CITY[WV.keys[n]][3]);wall.dataset.city=WV.keys[n];
  wvDots();wvCopy(true);
  const bgReady=wvBgSet(WV.keys[n]);
  cards.forEach(c=>{const m=+c.dataset.n;if(c===nc)return;const p=o.indexOf(m);
@@ -2900,6 +2900,14 @@ body{background:transparent!important}
   .hlst{grid-template-columns:repeat(4,1fr)}
   .hcb{padding:12px 16px;font-size:13px}
 }
+
+/* Start label: white with a diamond glint in the brand gradient */
+.wv .wv-go span{background:linear-gradient(100deg,#fff 0%,#fff 33%,#FF6A1A 41%,#F0359B 50%,#C81E86 57%,#fff 66%,#fff 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1.5px rgba(20,18,26,.16));animation:wvdia 3.6s ease-in-out infinite}
+[data-city=russian] .wv .wv-go span{background-image:linear-gradient(100deg,#14121a 0%,#14121a 33%,#FF6A1A 41%,#F0359B 50%,#C81E86 57%,#14121a 66%,#14121a 100%);filter:none}
+@keyframes wvdia{0%{background-position:100% 0}62%,100%{background-position:0 0}}
+.wv .wv-go::before,.wv .wv-go::after,.wv.city .wv-go::before,.wv.city .wv-go::after{display:block;background:linear-gradient(135deg,#FF6A1A,#F0359B);filter:drop-shadow(0 0 5px rgba(240,53,155,.6))}
+.wv .wv-go::before{top:-2px;right:-16px;width:14px;height:14px;animation:wvtw 3.2s ease-in-out 1.6s infinite}
+.wv .wv-go::after{bottom:8px;left:-14px;width:9px;height:9px;animation:wvtw 3.2s ease-in-out 2.4s infinite}
 /* ===== Dilly hand-drawn skin: language room + dashboard ===== */
 :root{--ink:#14121a;--paper:#FFF7EE;--sky:#A1D7F7;--sky2:#DCEFFB;--sun:#FBC84B;--rose:#FCD3E4;--coral:#F87F55;--mint:#CDEBDD;--peach:#FFDCC8;--lilac:#E8DEFB;--sky3:#E6F4FC;--wobs:255px 18px 225px 18px/18px 225px 18px 255px}
 @keyframes dkshine{0%{transform:translateX(-120%) skewX(-18deg)}55%,100%{transform:translateX(320%) skewX(-18deg)}}

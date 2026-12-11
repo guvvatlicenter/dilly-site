@@ -154,6 +154,17 @@ select,.gap,.ord{height:44px;border:2px solid var(--line);border-radius:12px;pad
 .mic{display:flex;align-items:center;gap:10px}
 .mic.rec{background:var(--no)!important;color:#fff!important}
 .mic svg{width:18px;height:18px}
+.dock{display:flex;align-items:center;gap:8px;margin-top:12px;background:#F1F4F7;border-radius:999px;padding:5px}
+.recb{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .15s,background .2s}
+.recb svg{width:20px;height:20px}
+.recb:disabled{background:#c9ced4}
+.tch.ask .recb:not(:disabled):not(.on){animation:pulse 1.6s ease-in-out infinite}
+.recb.on{background:var(--no);transform:scale(1.08)}
+.dock input{flex:1;height:40px;border:0;background:transparent;font:15px Lexend,sans-serif;padding:0 6px;outline:0}
+.sendb{flex:none;height:40px;padding:0 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px}
+.sendb:disabled{opacity:.45}
+.hint{margin:6px 4px 0;font-size:13px;color:var(--soft);min-height:1em}
+.hint:empty{display:none}
 .ctl{display:flex;gap:6px;padding:0 14px 14px;position:relative;z-index:2}
 .ctl button{height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.75);font-size:14px;font-weight:500}
 .ctl .sp2{margin-left:auto}
@@ -197,12 +208,15 @@ select,.gap,.ord{height:44px;border:2px solid var(--line);border-radius:12px;pad
 
 <aside class="tch" id="tch" aria-label="Müəllim">
  <div class="fig"><div class="rig" id="rig"></div></div>
- <div class="say"><p class="line" id="line" aria-live="polite"></p><div class="acts" id="acts"></div></div>
+ <div class="say"><p class="line" id="line" aria-live="polite"></p><div class="acts" id="acts"></div>
+  <div class="dock"><button type="button" class="recb" id="rec" disabled aria-label="Mikrofon: danış"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="typed" type="text" autocomplete="off" disabled aria-label="Cavabını yaz" placeholder="Müəllim səndən cavab istəyəndə burada danışacaqsan"><button type="button" class="sendb" id="send" disabled>Göndər</button></div>
+  <p class="hint" id="hint" aria-live="polite"></p></div>
  <div class="ctl"><button type="button" id="cPause">Pauza</button><button type="button" id="cAgain">Təkrar dinlə</button><button type="button" class="sp2" id="cSkip">Keç</button></div>
 </aside>
 
-<div class="start" id="start" hidden><div><h2>İlk dərsə xoş gəldin</h2><p>Müəllim səninlə 1.1 dərsini keçəcək. Səsi aç, mümkünsə qulaqcıq tax. Dərs təxminən 90 dəqiqə çəkir, istədiyin vaxt pauza edə bilərsən.</p><button class="btn" type="button" id="go">Dərsə başla</button></div></div>
+<div class="start" id="start" hidden><div><h2>İlk dərsə xoş gəldin</h2><p>Müəllim səninlə 1.1 dərsini keçəcək. Səsi aç, mümkünsə qulaqcıq tax. Müəllim səndən danışmağı istəyəndə mikrofon düyməsinə basacaqsan. Telefon mikrofon icazəsi soruşsa, "İcazə ver" seç. İstədiyin vaxt pauza edə bilərsən.</p><button class="btn" type="button" id="go">Dərsə başla</button></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 'use strict';
@@ -322,18 +336,40 @@ function checkWrite(){const t=$('wtext').value.trim(),fb=[];const ss=t.split(/(?
 let writer=null;
 
 /* ---------- speech: recognition where the browser has it, otherwise record and compare yourself ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* ---------- student voice: record in the browser (works on iPhone, Android and installed apps), recognise on the server ---------- */
 function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
 function sim(a,b){const A=norm(a).split(' '),Bw=norm(b).split(' ');let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}
-let srBroken=false;
-function listenMic(){return new Promise(res=>{
- if(SR&&!srBroken){const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;let got=null;
-  r.onresult=e=>{const alts=[...e.results[0]].map(x=>x.transcript);got=alts};r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return res({alts:[]});if(e.error==='not-allowed'||e.error==='service-not-allowed'){srBroken=true;return res({err:'denied'})}srBroken=true;res({retry:true})};r.onend=()=>res(got?{alts:got}:{alts:[]});
-  try{r.start()}catch(e){res({err:'start'})}setTimeout(()=>{try{r.stop()}catch(e){}},7000);return}
- if(!navigator.mediaDevices||!window.MediaRecorder)return res({err:'none'});
- navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const m=new MediaRecorder(st),ch=[];m.ondataavailable=e=>ch.push(e.data);
-  m.onstop=()=>{st.getTracks().forEach(t=>t.stop());res({rec:URL.createObjectURL(new Blob(ch))})};m.start();setTimeout(()=>m.stop(),3500)}).catch(()=>res({err:'denied'}))})}
-function micButton(label){return new Promise(res=>{acts([[MIC+'<span>'+esc(label)+'</span>','btn mic',async b=>{b.classList.add('rec');b.querySelector('span').textContent='Dinləyirəm...';let r=await listenMic();if(r.retry)r=await listenMic();res(r)}],['Keç','btn sec2',()=>res({skip:true})]])})}
+const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
+let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'dilly-auth'}})}catch(e){}
+async function token(){try{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token}catch(e){return null}}
+const MIME=(()=>{if(!window.MediaRecorder)return null;for(const m of['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return ''})();
+let stream=null;
+async function micStream(){if(stream&&stream.active)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return stream}
+const dock={rec:$('rec'),txt:$('typed'),send:$('send'),hint:$('hint')};
+function dockState(on,typing,hint){dock.rec.disabled=!on;dock.txt.disabled=dock.send.disabled=!(on&&typing);dock.txt.placeholder=on&&typing?'Cavabını yaz və ya mikrofona bas':(on?'Mikrofona bas və danış':'Müəllim səndən cavab istəyəndə burada danışacaqsan');dock.hint.textContent=hint||'';$('tch').classList.toggle('ask',!!on)}
+let recBusy=false;
+async function recordOnce(){
+ // tap starts, tap again stops; stops by itself after 10 seconds
+ const st=await micStream();const mr=MIME!==null?new MediaRecorder(st,MIME?{mimeType:MIME}:{}):null;if(!mr)throw new Error('none');
+ const ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ const done=new Promise(r=>mr.onstop=r);mr.start();dock.rec.classList.add('on');
+ let t0=Date.now(),tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);dock.hint.textContent='Dinləyirəm... '+s+' san. Bitirəndə yenidən bas.';if(s>=10)stop()},250);
+ function stop(){if(mr.state!=='inactive')mr.stop()}
+ dock.rec.onclick=stop;await done;clearInterval(tm);dock.rec.classList.remove('on');
+ return new Blob(ch,{type:mr.mimeType||MIME||'audio/webm'})}
+async function stt(blob){const tk=await token();if(!tk)return {err:'auth'};const fd=new FormData();const ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';fd.append('file',blob,'clip.'+ext);fd.append('lang','en');
+ try{const r=await fetch(SB_URL+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+tk,apikey:SB_KEY},body:fd});const d=await r.json().catch(()=>({}));return r.ok?{text:d.text||''}:{err:d.error||'stt'}}catch(e){return {err:'net'}}}
+function askVoice(typing){return new Promise(res=>{
+ dockState(true,typing,typing?'Danışa və ya yaza bilərsən.':'Mikrofon düyməsinə bas, danış, sonra yenidən bas.');
+ const fin=r=>{dockState(false);dock.rec.onclick=null;dock.send.onclick=null;dock.txt.onkeydown=null;acts([]);res(r)};
+ dock.rec.onclick=async()=>{if(recBusy)return;recBusy=true;let blob;
+  try{blob=await recordOnce()}catch(e){recBusy=false;dock.hint.textContent=e&&e.name==='NotAllowedError'?'Mikrofona icazə verilməyib. Brauzerin ünvan sətrindəki ayarlardan mikrofonu "İcazə ver" et.':'Bu cihazda mikrofon tapılmadı.';return fin({denied:true})}
+  dock.hint.textContent='Yoxlayıram...';dock.rec.disabled=true;const r=await stt(blob);recBusy=false;
+  if(r.err)return fin({rec:URL.createObjectURL(blob),err:r.err});fin({text:r.text})};
+ const sendTxt=()=>{const v=dock.txt.value.trim();if(!v)return;dock.txt.value='';fin({text:v,typed:true})};
+ dock.send.onclick=sendTxt;dock.txt.onkeydown=e=>{if(e.key==='Enter')sendTxt()};
+})}
+async function playBlob(u){const a=new Audio(u);await new Promise(x=>{a.onended=x;a.onerror=x;a.play().catch(x)})}
 
 /* ---------- lesson runner ---------- */
 let mode='L',step=0,secs=[],total=0;
@@ -363,21 +399,21 @@ async function runStep(){
    asker={id:it.id,go:handler}});
   if(id!==run)return;await wait(300);return next()}
  if(s.t==='rep'){await speak(s.p);if(id!==run)return;let n=0;
-  while(n<2){const r=await micButton('Danış');if(id!==run)return;acts([]);
+  while(n<2){const r=await askVoice(false);if(id!==run)return;
    if(r.skip)break;
-   if(r.err==='none'||r.err==='denied'||r.err==='not-allowed'){await speak([['az',pick(D.pool.rep_self)]]);break}
-   if(r.rec){const a=new Audio(r.rec);await new Promise(x=>{a.onended=x;a.play().catch(x)});await playClip(D.map[s.target],s.target,true);await speak([['az',pick(D.pool.rep_self)]]);break}
-   const best=Math.max(0,...(r.alts||[]).map(x=>sim(s.target,x)));
-   if(!(r.alts||[]).length){await pool('rep_unheard');n++;continue}
-   if(best>=.6){await pool('rep_ok');break}
+   if(r.denied){await speak([['az',pick(D.pool.rep_self)]]);break}
+   if(r.rec){await playBlob(r.rec);await playClip(D.map[s.target],s.target,true);await speak([['az',pick(D.pool.rep_self)]]);break}
+   if(!r.text){await pool('rep_unheard');n++;continue}
+   $('line').className='line';$('line').textContent='Sən dedin: "'+r.text+'"';await wait(900);
+   if(sim(s.target,r.text)>=.6){await pool('rep_ok');break}
    n++;await pool('rep_again');await playClip(D.map[s.target],s.target,true)}
   if(id!==run)return;return next()}
  if(s.t==='speak'){const it=$('i_'+s.item);it.classList.add('live');await speak(s.p);if(id!==run)return;let n=0;
-  while(n<2){const r=await micButton('Cavab ver');if(id!==run)return;acts([]);if(r.skip)break;
-   if(r.err==='none'||r.err==='denied'||r.err==='not-allowed'||r.rec){if(r.rec){const a=new Audio(r.rec);await new Promise(x=>{a.onended=x;a.play().catch(x)})}await speak([['az',pick(D.pool.rep_self)]]);break}
-   const alts=r.alts||[];if(!alts.length){await pool('rep_unheard');n++;continue}
-   $('said_'+s.item).textContent='"'+alts[0]+'"';
-   const ok=alts.some(x=>s.need.every(p=>new RegExp('\\b('+p+')').test(norm(x))));
+  while(n<2){const r=await askVoice(true);if(id!==run)return;if(r.skip)break;
+   if(r.denied||r.rec){if(r.rec)await playBlob(r.rec);await speak([['az',pick(D.pool.rep_self)]]);break}
+   if(!r.text){await pool('rep_unheard');n++;continue}
+   $('said_'+s.item).textContent='"'+r.text+'"';
+   const ok=s.need.every(p=>new RegExp('\\b('+p+')').test(norm(r.text)));
    if(ok){await speak(s.ok);break}n++;await speak(s.miss)}
   it.classList.remove('live');if(id!==run)return;return next()}
  if(s.t==='write'){
@@ -420,7 +456,7 @@ function total2(){const st=load().wb||{},ids=D.wb.map(x=>x[0]),done=ids.filter(i
  const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: 1.2 How Do You Spell That?':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
-function setMode(m){mode=m;run++;au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);
+function setMode(m){mode=m;run++;dockState(false);recBusy=false;au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);
  ['L','B','W'].forEach(x=>$('t'+x).setAttribute('aria-selected',x===m));document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
@@ -430,8 +466,8 @@ $('go').onclick=()=>{$('start').hidden=true;try{au.src='data:audio/mp3;base64,SU
  // a resumed lesson starts at the beginning of its section so the student has context
  while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';if(paused){au.pause()}};
-$('cAgain').onclick=()=>{if(mode!=='L')return;run++;au.pause();setTimeout(runStep,50)};
-$('cSkip').onclick=()=>{if(mode!=='L')return;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
+$('cAgain').onclick=()=>{if(mode!=='L')return;run++;dockState(false);recBusy=false;au.pause();setTimeout(runStep,50)};
+$('cSkip').onclick=()=>{if(mode!=='L')return;dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
 if(dev)fetch('u1-1.json').then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(()=>{$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});

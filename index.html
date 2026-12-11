@@ -1903,6 +1903,8 @@ function leaveLang(){setCanvas(WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#EC4E6
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
 const wall=document.createElement('section');wall.className='wall';wall.id='wall';wall.hidden=true;document.body.appendChild(wall);
 function hideWall(){setCanvas('#EC4E61');clearInterval(WV.auto);document.querySelectorAll('.wv-fly').forEach(x=>x.remove());wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
+/* the English course is open to everyone: start label, intro film, sign up and the workspace */
+const DILLY_OPEN=true;
 const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');if(q){history.replaceState(null,'',location.pathname)}return localStorage.getItem('dilly-dev')==='1'}catch(e){return false}})();
 const WV_CITY={english:['en','50% 100%',5504,'#A1D7F7'],chinese:['zh','50% 100%',5504,'#F87F55'],german:['de','50% 100%',5504,'#FBC84B'],french:['fr','50% 100%',5504,'#FBA9CD'],russian:['ru','50% 100%',5504,'#FFFFFF'],spanish:['es','50% 100%',5504,'#F96966']};
 const WV_NATIVE={english:'English',chinese:'中文',german:'Deutsch',french:'Français',russian:'Русский',spanish:'Español'};
@@ -2078,7 +2080,7 @@ function wvCardFit(){wall.querySelectorAll('.wv-card b').forEach(b=>{b.style.fon
 function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){return x.toUpperCase()}}
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
-  const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&DILLY_DEV;
+  const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&(DILLY_DEV||DILLY_OPEN);
   box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button" style="--n:${[...v.go].length}"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
   const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);if(f.dataset.k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
@@ -2129,7 +2131,7 @@ function playFilm(f){
  }
 }
 function pickLang(f){
- if(!DILLY_DEV)return;
+ if(!DILLY_DEV&&!DILLY_OPEN)return;
  if(f.classList.contains('sel')&&wall.classList.contains('picked'))return;
  const t=WALL_T[ui],k=f.dataset.k,n=t.names[k];
  if(LANG_ROOMS[k])return enterLang(f,k);
@@ -2232,7 +2234,7 @@ document.getElementById('home').addEventListener('click',showWorlds);
 
 
 /* someone who is already signed in skips the intro and goes straight to their workspace */
-const RESUME=(()=>{try{return !GRET0&&(DILLY_DEV||REG_ENABLED)&&(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))||!!sessionStorage.getItem('dilly-pv-session'))}catch(e){return false}})();
+const RESUME=(()=>{try{return !GRET0&&(DILLY_DEV||DILLY_OPEN||REG_ENABLED)&&(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))||!!sessionStorage.getItem('dilly-pv-session'))}catch(e){return false}})();
 if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last')||'{}')||{}}catch(e){}
  opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';
  document.documentElement.classList.add('resume');stage.hidden=true;app.classList.add('on','guest');
@@ -2242,7 +2244,7 @@ if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last'
 const GRET=GRET0;
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 if(GRET)(async()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('dilly-g')||'null');sessionStorage.removeItem('dilly-g')}catch(e){}
- if(!g||!DILLY_DEV&&!REG_ENABLED)return;
+ if(!g||!DILLY_DEV&&!DILLY_OPEN&&!REG_ENABLED)return;
  opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en','zh'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';stage.hidden=true;app.classList.add('on','guest');
  try{await API.init();if(!GRET.startsWith('gcred='))throw new Error('google');const {error}=await API.sb.auth.signInWithIdToken({provider:'google',token:GRET.slice(6),nonce:g.n});if(error)throw error}catch(e){AU.goErr=true}
  showWall();const fr=wall.querySelector(`.frame[data-k="${AU.k}"]`);if(fr)pickLang(fr);setTimeout(()=>{AU.goErr=false},4000)})();

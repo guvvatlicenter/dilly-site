@@ -242,7 +242,7 @@ async function pool(n){const t=pick(D.pool[n]);await speak([['az',t]])}
 
 /* ---------- teacher figure ---------- */
 let P=null;
-function rig(){const m=D.rig,b='../guide/girl_';const im=n=>{const i=new Image();i.src=b+n+'.webp';i.alt='';return i};
+function rig(){const m=D.rig,b='g/girl_';const im=n=>{const i=new Image();i.src=b+n+'.webp';i.alt='';return i};
  const body=im('exp'),m1=im('m1'),m2=im('m2'),e=im('e');body.style.cssText='left:0;top:0;width:100%;height:100%';
  const put=(i,r)=>i.style.cssText=`left:${r[0]/m.w*100}%;top:${r[1]/m.h*100}%;width:${(r[2]-r[0])/m.w*100}%;height:${(r[3]-r[1])/m.h*100}%`;
  put(m1,m.m1);put(m2,m.m2);put(e,m.e);$('rig').replaceChildren(body,m1,m2,e);P={m1,m2,e};mouth(0);e.style.visibility='hidden'}

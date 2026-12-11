@@ -286,7 +286,7 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
   <p class="hint" id="hint" aria-live="polite"></p></div>
  <div class="ctl"><button type="button" id="cPause">Pauza</button><button type="button" id="cAgain">Təkrar dinlə</button><button type="button" class="sp2" id="cSkip">Keç</button></div>
 </aside>
-<div class="start" id="start" hidden><div><h2>İlk dərsə xoş gəldin</h2><p>Müəllim səninlə 1.1 dərsini keçəcək. Səsi aç, mümkünsə qulaqcıq tax. Müəllim səndən danışmağı istəyəndə mikrofon düyməsinə basacaqsan. Telefon mikrofon icazəsi soruşsa, "İcazə ver" seç. İstədiyin vaxt pauza edə bilərsən.</p><button class="btn" type="button" id="go">Dərsə başla</button></div></div>
+<div class="start" id="start" hidden><div><h2>İlk dərsə xoş gəldin</h2><p>Müəllim səninlə 1.1 dərsini keçəcək. Səsi aç, mümkünsə qulaqcıq tax. Müəllim səndən danışmağı istəyəndə mikrofon özü açılacaq, sadəcə danış və bitirəndə bir an sus. Telefon mikrofon icazəsi soruşsa, "İcazə ver" seç. İstədiyin vaxt pauza edə bilərsən.</p><button class="btn" type="button" id="go">Dərsə başla</button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -454,30 +454,57 @@ const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_l
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'dilly-auth'}})}catch(e){}
 async function token(){try{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token}catch(e){return null}}
 const MIME=(()=>{if(!window.MediaRecorder)return null;for(const m of['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg'])try{if(MediaRecorder.isTypeSupported(m))return m}catch(e){}return ''})();
-let stream=null;
-async function micStream(){if(stream&&stream.active)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return stream}
+let stream=null,actx=null,cur=null;
+function audioCtx(){try{if(!actx){const C=window.AudioContext||window.webkitAudioContext;actx=C?new C():null}if(actx&&actx.state!=='running')actx.resume().catch(()=>{})}catch(e){}return actx}
+async function micStream(){if(stream&&stream.active)return stream;stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return stream}
+function micOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+async function micWarm(){try{await micStream()}catch(e){}if(!cur)micOff()}
 const dock={rec:$('rec'),txt:$('typed'),send:$('send'),hint:$('hint')};
-function dockState(on,typing,hint){dock.rec.disabled=!on;dock.txt.disabled=dock.send.disabled=!(on&&typing);dock.txt.placeholder=on&&typing?'Cavabını yaz və ya mikrofona bas':(on?'Mikrofona bas və danış':'Müəllim səndən cavab istəyəndə burada danışacaqsan');dock.hint.textContent=hint||'';$('tch').classList.toggle('ask',!!on)}
+function dockState(on,typing,hint){dock.rec.disabled=!on;dock.txt.disabled=dock.send.disabled=!(on&&typing);dock.txt.placeholder=on&&typing?'Danış və ya cavabını yaz':(on?'Mikrofon açılır, danış':'Müəllim səndən cavab istəyəndə mikrofon özü açılacaq');dock.hint.textContent=hint||'';$('tch').classList.toggle('ask',!!on)}
 let recBusy=false;
-async function recordOnce(){
- const st=await micStream();const mr=MIME!==null?new MediaRecorder(st,MIME?{mimeType:MIME}:{}):null;if(!mr)throw new Error('none');
- const ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);
- const done=new Promise(r=>mr.onstop=r);mr.start();dock.rec.classList.add('on');
- let t0=Date.now(),tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);dock.hint.textContent='Dinləyirəm... '+s+' san. Bitirəndə yenidən bas.';if(s>=12)stop()},250);
- function stop(){if(mr.state!=='inactive')mr.stop()}
- dock.rec.onclick=stop;await done;clearInterval(tm);dock.rec.classList.remove('on');
- return new Blob(ch,{type:mr.mimeType||MIME||'audio/webm'})}
+/* records one answer; opens by itself, stops by itself when the student goes quiet */
+async function listen(){
+ const st=await micStream();const mr=MIME!==null?new MediaRecorder(st,MIME?{mimeType:MIME}:{}):null;if(!mr){micOff();throw new Error('none')}
+ const ch=[];mr.ondataavailable=e=>e.data.size&&ch.push(e.data);const done=new Promise(r=>mr.onstop=r);
+ let an=null,src=null;const ac=audioCtx();
+ if(ac&&ac.state==='running'){try{src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=1024;src.connect(an)}catch(e){an=null}}
+ const buf=an?new Float32Array(an.fftSize):null;
+ let how='',heard=false,t0=Date.now(),last=0,floor=0,nf=0,loud=0;
+ const stop=k=>{if(!how)how=k||'auto';if(mr.state!=='inactive')mr.stop()};cur={stop};
+ mr.start(250);dock.rec.classList.add('on');dock.hint.textContent='Mikrofon açıqdır, danış...';
+ const tm=setInterval(()=>{const now=Date.now(),el=now-t0;
+  if(an){an.getFloatTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++)q+=buf[i]*buf[i];const v=Math.sqrt(q/buf.length);
+   if(el<300){floor+=v;nf++;return}
+   const thr=Math.max(.012,floor/Math.max(1,nf)*2.8);
+   if(v>thr){if(++loud>=3&&!heard){heard=true;dock.hint.textContent='Eşidirəm... Bitirəndə bir an sus.'}if(heard)last=now}else loud=0;
+   if(heard&&now-last>1300)stop();if(!heard&&el>9000)stop();
+  }else{const s=Math.floor(el/1000);dock.hint.textContent='Dinləyirəm... Bitirəndə mikrofona bas.';if(s>=8)stop()}
+  if(el>15000)stop()},50);
+ await done;clearInterval(tm);dock.rec.classList.remove('on');cur=null;try{src&&src.disconnect()}catch(e){}micOff();
+ if(how==='cancel')return {cancel:true};
+ if(an&&!heard&&how!=='manual')return {silent:true};
+ return {blob:new Blob(ch,{type:mr.mimeType||MIME||'audio/webm'})}}
 async function stt(blob){const tk=await token();if(!tk)return {err:'auth'};const fd=new FormData();const ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';fd.append('file',blob,'clip.'+ext);fd.append('lang','en');
  try{const r=await fetch(SB_URL+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+tk,apikey:SB_KEY},body:fd});const d=await r.json().catch(()=>({}));return r.ok?{text:d.text||''}:{err:d.error||'stt'}}catch(e){return {err:'net'}}}
-function askVoice(typing){return new Promise(res=>{
- dockState(true,typing,typing?'Danışa və ya yaza bilərsən.':'Mikrofon düyməsinə bas, danış, sonra yenidən bas.');
- const fin=r=>{dockState(false);dock.rec.onclick=null;dock.send.onclick=null;dock.txt.onkeydown=null;res(r)};
- dock.rec.onclick=async()=>{if(recBusy)return;recBusy=true;let blob;
-  try{blob=await recordOnce()}catch(e){recBusy=false;dock.hint.textContent=e&&e.name==='NotAllowedError'?'Mikrofona icazə verilməyib. Brauzerin ayarlarından mikrofonu "İcazə ver" et.':'Bu cihazda mikrofon tapılmadı.';return fin({denied:true})}
-  dock.hint.textContent='Yoxlayıram...';dock.rec.disabled=true;const r=await stt(blob);recBusy=false;
-  if(r.err)return fin({rec:URL.createObjectURL(blob),err:r.err});fin({text:r.text})};
+function micStop(){if(cur)cur.stop('cancel')}
+function askVoice(typing){return new Promise(res=>{let over=false;
+ dockState(true,typing,'');
+ const fin=r=>{if(over)return;over=true;micStop();dockState(false);dock.rec.onclick=null;dock.send.onclick=null;dock.txt.onkeydown=null;dock.txt.oninput=null;res(r)};
+ const idle=()=>{dock.hint.textContent=typing?'Cavabını yaz və göndər, ya da danışmaq üçün mikrofona bas.':'Yenidən danışmaq üçün mikrofona bas.'};
+ const go=async()=>{if(recBusy||over)return;recBusy=true;let r;
+  try{r=await listen()}catch(e){recBusy=false;if(over)return;
+   dock.hint.textContent=e&&e.name==='NotAllowedError'?'Mikrofona icazə verilməyib. Brauzerin ayarlarında bu sayt üçün mikrofonu "İcazə ver" et.':'Bu cihazda mikrofon tapılmadı.';
+   if(typing)return;return fin({denied:true})}
+  recBusy=false;if(over)return;
+  if(r.cancel)return idle();
+  if(r.silent)return fin({text:''});
+  dock.hint.textContent='Yoxlayıram...';dock.rec.disabled=true;const x=await stt(r.blob);if(over)return;
+  if(x.err)return fin({rec:URL.createObjectURL(r.blob),err:x.err});fin({text:x.text})};
+ dock.rec.onclick=()=>{if(cur)cur.stop('manual');else go()};
  const sendTxt=()=>{const v=dock.txt.value.trim();if(!v)return;dock.txt.value='';fin({text:v,typed:true})};
  dock.send.onclick=sendTxt;dock.txt.onkeydown=e=>{if(e.key==='Enter')sendTxt()};
+ dock.txt.oninput=()=>{if(cur)cur.stop('cancel')};
+ if(paused)idle();else go();
 })}
 async function playBlob(u){const a=new Audio(u);await new Promise(x=>{a.onended=x;a.onerror=x;a.play().catch(x)})}
 
@@ -572,16 +599,16 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
  const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: 1.2 How Do You Spell That?':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
-function setMode(m){mode=m;run++;au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
+function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
  ['L','B','W'].forEach(x=>$('t'+x).setAttribute('aria-selected',x===m));document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
 $('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');
-$('go').onclick=()=>{$('start').hidden=true;try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
+$('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
-$('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';if(paused)au.pause()};
-$('cAgain').onclick=()=>{if(mode!=='L')return;run++;dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
-$('cSkip').onclick=()=>{if(mode!=='L')return;dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
+$('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';if(paused){au.pause();micStop()}};
+$('cAgain').onclick=()=>{if(mode!=='L')return;run++;micStop();dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
+$('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
 fetch('u1-1.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});

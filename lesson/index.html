@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dilly | English A1, 1.1 Nice to Meet You</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Shantell+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -295,7 +294,6 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q)history.replaceState(null,'',location.pathname+location.hash);dev=localStorage.getItem('dilly-dev')==='1'}catch(e){}
-if(!dev){document.body.className='book-only';$('book').innerHTML='<div class="closed"><h2>Bu səhifə hələ bağlıdır</h2><p>Dilly tezliklə açılacaq.</p></div>';$('tch').hidden=true;document.querySelector('.tabs').hidden=true}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
 const KEY='dilly-u11v2';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
@@ -585,7 +583,7 @@ $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et
 $('cAgain').onclick=()=>{if(mode!=='L')return;run++;dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
 $('cSkip').onclick=()=>{if(mode!=='L')return;dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
-if(dev)fetch('u1-1.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
+fetch('u1-1.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 </script>

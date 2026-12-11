@@ -438,8 +438,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section class="track" id="track" aria-live="polite"></section>
 </div>
 
-<link rel="stylesheet" href="guide/guide.css?v=1">
-<script defer src="guide/guide.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -1266,7 +1264,7 @@ function goSex(first,last){const a=aT(),x=SEX_T[ui]||SEX_T.az,t=GO_T[ui]||GO_T.a
  const bs=document.querySelectorAll('.lsexb button');bs.forEach(b=>b.onclick=async()=>{if(DG()){DG().preload(b.dataset.g);DG().unlock()}bs.forEach(z=>z.disabled=true);b.classList.add('on');
   try{await API.rpc('register_google',{p_first:first,p_last:last,p_gender:b.dataset.g,p_ui:ui,p_lang:AU.k,p_consent:true});const p=await API.rpc('my_profile',{});if(!p)throw new Error('no_profile');AU.form={};AU.fresh=true;authIn(p)}
   catch(e){bs.forEach(z=>z.disabled=false);b.classList.remove('on');aErr('aE','generic')}})}
-const DG=()=>ui==='az'&&AU.k==='english'&&window.DillyGuide;
+const DG=()=>null; // old guide removed; the new one comes with the intro film
 const aT=()=>AUTH_T[ui]||AUTH_T.az;
 function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.innerHTML=(API.mode==='preview'?`<p class="lpv">${esc(aT().pvNote)}</p>`:'')+h;flipCard(c);
  const f=c.querySelector('input:not([type=checkbox])');if(f&&matchMedia('(hover:hover)').matches)f.focus();return c}

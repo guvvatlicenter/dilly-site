@@ -18,6 +18,8 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#EC4E61">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light only">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,8 +34,8 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
    PICTURE: the living gradient with the mark, then two full-height city worlds, London-New York on the left, Shanghai-old China on the right.
    COLOUR and TYPE: mandarin #FF7A1A, fuchsia #F0359B, night #14102A, white; Lexend.
    LAYOUT: full-screen stage, then a split screen of two worlds that stacks on phones, then the chosen world's page. */
-:root{color-scheme:light dark;--m:#FF7A1A;--f:#F0359B;--n:#14102A;--bg:light-dark(#FFFFFF,#120E24);--ink:light-dark(#14102A,#F7F2EC);--mut:light-dark(#5E5A6E,#B7B2C6);--card:light-dark(#F7F3EF,#1D1838)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light only;--m:#FF7A1A;--f:#F0359B;--n:#14102A;--bg:light-dark(#FFFFFF,#120E24);--ink:light-dark(#14102A,#F7F2EC);--mut:light-dark(#5E5A6E,#B7B2C6);--card:light-dark(#F7F3EF,#1D1838)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;overflow-x:clip}

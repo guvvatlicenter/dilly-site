@@ -1873,16 +1873,21 @@ async function hMicStart(){const t=HT[ui]||HT.az,b=document.getElementById('hMic
   const tick=()=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const x=(v-128)/128;s+=x*x}const lv=Math.min(1,Math.sqrt(s/buf.length)*6);const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv',lv.toFixed(2));HS.raf=requestAnimationFrame(tick)};tick()}catch(e){}}
 function hMicStop(ui2){cancelAnimationFrame(HS.raf);if(HS.stream){HS.stream.getTracks().forEach(x=>x.stop());HS.stream=null}if(HS.ac){try{HS.ac.close()}catch(e){}HS.ac=null}
  const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv','0');if(ui2){const t=HT[ui]||HT.az,b=document.getElementById('hMic');if(b){b.textContent=t.micOff;b.classList.remove('on')}}}
-function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}}
-function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);const b=document.querySelector('#wsw [data-w=my]');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
+function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}const x=document.getElementById('wsw');if(x&&x.dataset.on)wswSet(x.dataset.on)}
+function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);}
 /* Dilly World and My World: two buttons on top. Switching wipes the new world in over the old one */
-function wswSet(w){const x=document.getElementById('wsw');if(!x)return;x.dataset.on=w;x.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===w))}
-function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsw';
- const WL={az:['Dilly Dünyası','Mənim Dünyam'],ru:['Мир Dilly','Мой мир'],en:['Dilly World','My World']}[ui]||['Dilly Dünyası','Mənim Dünyam'];
- x.innerHTML=`<button type="button" data-w="dilly"><span>${WL[0]}</span></button><button type="button" data-w="my" aria-expanded="false"><span>${WL[1]}</span></button>`;
+function wswSet(w){const x=document.getElementById('wsw');if(!x)return;const was=x.dataset.on;x.dataset.on=w;const b=x.querySelector('button');if(!b)return;
+ const L={az:['Öz dünyana keçid et','Dilly Dünyasına keçid et'],ru:['Перейти в свой мир','Перейти в мир Dilly'],en:['Go to your world','Go to Dilly World']}[ui]||['Öz dünyana keçid et','Dilly Dünyasına keçid et'];
+ const toMy=w==='dilly',av=hAv();
+ b.className='wsb '+(toMy?'to-my':'to-dilly');b.setAttribute('aria-label',toMy?L[0]:L[1]);
+ const lead=toMy?(av?`<i class="wsb-l av">${dAvatar(av)}</i>`:`<i class="wsb-l av me">${((document.getElementById('dAv')||{}).textContent||'').trim().slice(0,2)}</i>`):`<i class="wsb-l mk">${DI.mark}</i>`;
+ b.innerHTML=`<span class="wsb-in${was&&was!==w?' flip':''}">${lead}<b>${toMy?L[0]:L[1]}</b><i class="wsb-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>`}
+function wswGo(){const x=document.getElementById('wsw');if(!x||x.classList.contains('busy'))return;const h=document.getElementById('hall'),inHall=h&&!h.classList.contains('out');x.classList.add('busy');setTimeout(()=>x.classList.remove('busy'),900);
+ if(inHall){hideHall(true)}else{wswSet('dilly');showHall()}}
+function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsx';
+ x.innerHTML=`<button type="button" class="wsb"></button>`;
  document.body.appendChild(x);wswSet(document.getElementById('hall')?'dilly':'my');
- x.querySelector('[data-w=dilly]').onclick=()=>{if(document.getElementById('hall')&&!document.querySelector('#hall.out'))return;wswSet('dilly');showHall()};
- x.querySelector('[data-w=my]').onclick=()=>{const h=document.getElementById('hall');if(h&&!h.classList.contains('out')){hideHall(true);return}};
+ x.querySelector('button').onclick=wswGo;
  requestAnimationFrame(()=>x.classList.add('in'))}
 
 const PLT={
@@ -2140,7 +2145,7 @@ function showDash(p){
  <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;
  document.body.appendChild(d);setCanvas('#FFFFFF');requestAnimationFrame(()=>d.classList.add('on'));
  d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});wswMount();DV.view='home';
- d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const w=document.querySelector('#wsw [data-w=dilly]');if(w)w.click();return}location.href=g==='lesson'?'lesson/':'lesson/#'+g});
+ d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const h=document.getElementById('hall');if(!h||h.classList.contains('out'))wswGo();return}location.href=g==='lesson'?'lesson/':'lesson/#'+g});
  d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
@@ -3943,6 +3948,43 @@ html.mxo-on,html.mxo-on body{overflow:hidden}
  .mxo-x{top:12px;right:12px}
  .mxo-v{border-radius:16px}
  .mxo-ctl .yt{padding:0 16px}
+}
+
+/* one long world switch: says where it takes you, flips when the world changes */
+.wsx{position:fixed;z-index:90;top:16px;left:96px;opacity:0;transform:translateY(-8px);transition:opacity .45s ease,transform .45s ease}
+.wsx.in{opacity:1;transform:none}
+.wsb{position:relative;display:block;width:340px;height:56px;padding:0;border:0;border-radius:999px;cursor:pointer;overflow:hidden;isolation:isolate;font:600 15.5px/1 Lexend,Inter,system-ui,sans-serif;letter-spacing:.005em;transition:transform .2s ease,box-shadow .35s ease,background .4s ease}
+.wsb:hover{transform:translateY(-1px)}
+.wsb:active{transform:scale(.98)}
+.wsb-in{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:100%;padding:0 7px}
+.wsb-in.flip{animation:wsbFlip .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wsbFlip{from{opacity:0;transform:translateY(70%)}to{opacity:1;transform:none}}
+.wsb b{flex:1;text-align:left;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wsb-l,.wsb-r{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wsb-l svg{width:24px;height:24px}
+.wsb-l.av img,.wsb-l.av svg{width:100%;height:100%;object-fit:cover;display:block}
+.wsb-l.av.me{background:#FBC84B!important;color:#14121a;font:800 14px/1 Lexend,Inter,sans-serif;font-style:normal}
+.wsb-r svg{width:20px;height:20px;transition:transform .3s ease}
+.wsb:hover .wsb-r svg{transform:translateX(3px)}
+.wsb::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:wsbShine 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes wsbShine{0%,62%{left:-40%}100%{left:130%}}
+.wsb.to-my{background:#14121a;color:#fff;box-shadow:0 14px 30px -16px rgba(20,18,26,.7)}
+.wsb.to-my .wsb-l{box-shadow:0 0 0 2px rgba(255,255,255,.22);background:#2a2530}
+.wsb.to-my .wsb-r{background:linear-gradient(135deg,#FF6A1A,#F0359B);color:#fff}
+.wsb.to-dilly{background:linear-gradient(105deg,#FF6A1A,#F0359B 70%,#D9268F);color:#fff;box-shadow:0 14px 30px -14px rgba(240,53,155,.7)}
+.wsb.to-dilly .wsb-l{background:rgba(255,255,255,.22)}
+.wsb.to-dilly .wsb-r{background:#fff;color:#F0359B}
+@media (min-width:861px){
+ html:has(#dash.v2) .wsx{top:16px;left:100px}
+ html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly{background:#fff;color:#14121a;box-shadow:0 16px 34px -18px rgba(90,10,60,.6)}
+ html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly .wsb-l{background:linear-gradient(135deg,#FF6A1A,#F0359B)}
+ html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly .wsb-r{background:linear-gradient(135deg,#FF6A1A,#F0359B);color:#fff}
+ html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly::after{background:linear-gradient(100deg,transparent,rgba(240,53,155,.12),transparent)}
+}
+@media (max-width:860px){
+ .wsx{top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 14px;background:linear-gradient(180deg,#fff 72%,rgba(255,255,255,0))}
+ .wsb{width:100%;height:54px;font-size:15px}
+ .wsb-l,.wsb-r{width:40px;height:40px}
 }
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>

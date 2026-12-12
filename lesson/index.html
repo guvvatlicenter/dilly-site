@@ -6,7 +6,7 @@
 <title>Dilly | English A1, 1.1 Nice to Meet You</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Shantell+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Dilly lesson 1.1. Left: the electronic textbook, built from u1-1.json. Right: the talking teacher.
    In lesson mode only the item the teacher asks about is active; in book mode every item checks itself. */
@@ -14,16 +14,16 @@
  --g1:#FF6A1A;--g2:#F0359B;--g3:#C81E86;--ok:#168A4E;--ok2:#E2F5EA;--no:#C9302C;--no2:#FDE8E7;--line:#E4EAEF;--tp:380px;--top:calc(64px + env(safe-area-inset-top,0px))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;margin:0;letter-spacing:0}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .bar{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:30;display:flex;align-items:center;gap:14px;padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-left)) 0;box-sizing:border-box;background:#fff;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:6px;font:800 22px/1 'Shantell Sans',cursive;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:6px;font:700 22px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;text-decoration:none;color:var(--ink)}
 .logo svg{width:20px;height:24px}
 .crumb{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs{margin-left:auto;display:flex;gap:4px;background:#F1F4F7;border-radius:14px;padding:4px}
@@ -37,15 +37,15 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .book{max-width:900px;margin:0 auto;padding:28px clamp(12px,3vw,36px) 160px;display:flex;flex-direction:column;gap:26px}
 .page{background:var(--paper);border-radius:24px;box-shadow:0 2px 0 rgba(20,18,26,.04),0 14px 36px rgba(20,18,26,.06);padding:30px clamp(16px,4vw,44px) 34px;scroll-margin-top:calc(var(--top) + 16px)}
 .ph{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.chip{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;font:800 18px/1 'Shantell Sans',cursive;padding:8px 12px;border-radius:12px}
-.ph b{font-family:'Shantell Sans',cursive;font-size:20px;font-weight:800}
-.ph small{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--soft)}
+.chip{background:linear-gradient(120deg,var(--g1),var(--g2));color:#fff;font:700 18px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;padding:8px 12px;border-radius:12px}
+.ph b{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-size:20px;font-weight:700}
+.ph small{margin-left:auto;font-size:13px;font-weight:600;letter-spacing:0;color:var(--soft)}
 .page>h1{font-size:clamp(30px,4.6vw,46px);margin:2px 0 6px}
 .lead{color:var(--soft);margin:0 0 6px}
 .az{color:var(--soft);font-size:14.5px}
 .ex{margin-top:26px;scroll-margin-top:calc(var(--top) + 18px);border-radius:16px}
 .exh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
-.num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 17px/1 'Shantell Sans',cursive}
+.num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif}
 .exh p{margin:0;font-weight:600;font-size:17px;line-height:1.35}
 .exh p span{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
 .hl{box-shadow:0 0 0 3px var(--sun),0 0 0 9px var(--sun2)!important;transition:box-shadow .3s}
@@ -70,25 +70,25 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .cv.sb{background:linear-gradient(170deg,var(--t) 0%,var(--m) 48%,var(--b) 100%)}
 .cv.wb{background:linear-gradient(170deg,color-mix(in srgb,var(--t) 22%,#fff) 0%,color-mix(in srgb,var(--t) 70%,#fff) 40%,var(--m) 78%,var(--b) 100%);color:var(--ink)}
 
-.cv-top{position:relative;z-index:2;display:flex;align-items:baseline;gap:10px;font:800 clamp(20px,3.4vw,28px)/1 'Shantell Sans',cursive}
+.cv-top{position:relative;z-index:2;display:flex;align-items:baseline;gap:10px;font:700 clamp(20px,3.4vw,28px)/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif}
 .cv-top svg{width:clamp(32px,5.2vw,42px);height:auto;overflow:visible}
 .cv-head{position:relative;z-index:2;margin-top:clamp(18px,4vw,34px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.cv-en{font:800 clamp(50px,9.6vw,94px)/.9 'Shantell Sans',cursive;letter-spacing:-.01em;text-shadow:0 6px 22px rgba(16,50,120,.22)}
+.cv-en{font:700 clamp(50px,9.6vw,94px)/.9 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;letter-spacing:-.01em;text-shadow:0 6px 22px rgba(16,50,120,.22)}
 .cv.wb .cv-en{text-shadow:none}
-.cv-lv{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(86px,15vw,132px);aspect-ratio:1;border-radius:28%;background:#fff;color:var(--b);font:800 clamp(40px,7.4vw,66px)/1 'Shantell Sans',cursive;box-shadow:0 16px 30px -16px rgba(16,40,90,.55);transform:rotate(-6deg)}
+.cv-lv{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(86px,15vw,132px);aspect-ratio:1;border-radius:28%;background:#fff;color:var(--b);font:700 clamp(40px,7.4vw,66px)/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;box-shadow:0 16px 30px -16px rgba(16,40,90,.55);transform:rotate(-6deg)}
 .cv.wb .cv-lv{background:var(--ink);color:#fff}
-.cv-kind{position:relative;z-index:2;margin:clamp(12px,2.4vw,18px) 0 0;font:700 clamp(19px,3.4vw,27px)/1.15 Lexend,Inter,sans-serif}
-.cv-sub{position:relative;z-index:2;margin:6px 0 0;font:500 clamp(14px,2.4vw,18px)/1.4 Lexend,Inter,sans-serif;max-width:30ch}
+.cv-kind{position:relative;z-index:2;margin:clamp(12px,2.4vw,18px) 0 0;font:700 clamp(19px,3.4vw,27px)/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif}
+.cv-sub{position:relative;z-index:2;margin:6px 0 0;font:500 clamp(14px,2.4vw,18px)/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;max-width:30ch}
 .cv-pic{position:absolute;z-index:1;left:50%;bottom:14%;height:41%;transform:translateX(-50%)}
 .cv-pic img{height:100%;width:auto;display:block;filter:drop-shadow(0 18px 26px rgba(10,30,80,.28))}
-.cv-foot{position:absolute;z-index:2;left:0;right:0;bottom:clamp(18px,4.2vw,36px);text-align:center;color:#fff;font:800 clamp(24px,4.4vw,38px)/1 'Shantell Sans',cursive;letter-spacing:.01em}
+.cv-foot{position:absolute;z-index:2;left:0;right:0;bottom:clamp(18px,4.2vw,36px);text-align:center;color:#fff;font:700 clamp(24px,4.4vw,38px)/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;letter-spacing:.01em}
 /* opener */
 .opener{padding:0;overflow:hidden;position:relative;min-height:520px;display:flex;align-items:flex-end;background:#2b1a3a}
 .opener .pic{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}.opener .pic img{object-position:72% center}
 .opener .shade{position:absolute;inset:0;background:linear-gradient(100deg,#FF6A1A 0%,#F0359B 52%,#C81E86 100%);-webkit-mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%);mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%)}
 .opener .txt{position:relative;padding:32px clamp(18px,4vw,44px);color:#fff}
 .opener .otags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px}
-.opener .otag{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:14px;background:#fff;color:var(--ink);font:800 21px/1 'Shantell Sans',cursive;box-shadow:0 10px 24px -14px rgba(20,18,26,.45)}
+.opener .otag{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:14px;background:#fff;color:var(--ink);font:700 21px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;box-shadow:0 10px 24px -14px rgba(20,18,26,.45)}
 .opener .otag.lv{background:var(--ink);color:#fff}
 .opener h1{font-size:clamp(46px,8vw,84px);margin:6px 0 10px;color:#fff}
 .opener p{margin:0;max-width:560px;font-weight:500;font-size:18px}
@@ -102,7 +102,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .ovc ul{margin:0;padding:0;list-style:none;font-size:15px}
 .ovc li b{font-weight:600}
 .dark{background:var(--ink);color:#fff;border-radius:20px;padding:18px 22px;margin-top:18px}
-.dark b{display:block;color:var(--sun);font-family:'Shantell Sans',cursive;font-size:18px;margin-bottom:4px}
+.dark b{display:block;color:var(--sun);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-size:18px;margin-bottom:4px}
 .dark p{margin:0}.dark .az{color:rgba(255,255,255,.7);margin-top:6px}
 @media(max-width:620px){.ovc{grid-template-columns:1fr}}
 
@@ -110,7 +110,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
 .card{text-align:left;display:flex;flex-direction:column;gap:6px;border-radius:18px;padding:0 0 10px;background:#F7F9FB;overflow:hidden;transition:box-shadow .3s}
 .card .pic{border-radius:18px 18px 0 0;aspect-ratio:4/3}
-.card b{font:800 19px/1.15 'Shantell Sans',cursive;padding:4px 12px 0;display:flex;align-items:center;gap:8px}
+.card b{font:700 19px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;padding:4px 12px 0;display:flex;align-items:center;gap:8px}
 .card span{padding:0 12px;font-size:14px;color:var(--soft)}
 .card em{padding:0 12px;font-style:normal;font-size:12.5px;color:#2b6f95}
 .pl{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:inline-grid;place-items:center;box-shadow:0 1px 3px rgba(20,18,26,.18);color:var(--ink)}
@@ -123,7 +123,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 @media(max-width:700px){.its.two{grid-template-columns:1fr}}
 .it{padding:12px 14px;border-radius:16px;background:#F7F9FB;transition:background .2s,box-shadow .3s}
 .it .q{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
-.it .q b{font-family:'Shantell Sans',cursive;font-size:18px}
+.it .q b{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-size:18px}
 .it .q .n{color:var(--soft);font-size:14px;min-width:16px}
 .ops{display:flex;flex-wrap:wrap;gap:8px}
 .op{min-height:42px;padding:7px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:500;text-align:left;transition:background .2s,border-color .2s}
@@ -148,7 +148,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .people{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .person{text-align:center}
 .person .pic{aspect-ratio:3/4;border-radius:18px 18px 40% 40%/18px 18px 22% 22%}
-.person b{display:block;font-family:'Shantell Sans',cursive;font-size:18px;margin-top:6px}
+.person b{display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-size:18px;margin-top:6px}
 .person span{font-size:12.5px;color:var(--soft)}
 .note{background:#F7F9FB;border-radius:16px;padding:12px 16px;font-size:15px;margin-top:10px}
 .cap{font-size:13px;color:var(--soft);margin:6px 2px 0}
@@ -180,7 +180,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .tr{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;align-items:center;text-align:left;width:100%}
 .tr b{font-weight:600}.tr span{font-size:13px;color:var(--soft);grid-column:1/-1}
 .watch{background:var(--sun2);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px}
-.watch b{display:block;font-family:'Shantell Sans',cursive;color:#8a5a00;margin-bottom:4px}
+.watch b{display:block;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;color:#8a5a00;margin-bottom:4px}
 .watch s{color:var(--no)}
 .sfs{display:flex;flex-wrap:wrap;gap:8px}
 .sf{display:inline-flex;align-items:center;gap:8px;background:var(--rose);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500}
@@ -195,7 +195,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .rule{background:#F7F9FB;border-radius:18px;padding:14px;transition:box-shadow .3s}
 .rule .lt{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.rule .lt b{font:800 26px/1 'Shantell Sans',cursive;color:var(--g3)}
+.rule .lt b{font:700 26px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;color:var(--g3)}
 .rule .lt span{font-size:13px;background:var(--sun2);border-radius:999px;padding:2px 10px;font-weight:600}
 .rule p{margin:0 0 8px;font-size:14px;color:var(--soft)}
 .ws{display:flex;flex-wrap:wrap;gap:6px}
@@ -219,7 +219,7 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .real{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:stretch;margin-top:22px}
 @media(max-width:700px){.real{grid-template-columns:1fr}}
 .real .dark{margin:0}
-textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:16px/1.5 Lexend,sans-serif;resize:vertical}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:16px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;resize:vertical}
 textarea:focus,input.gap:focus,input.tx:focus{outline:0;border-color:#8cc3e3}
 .btn{min-height:46px;padding:0 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600}
 .btn.sec2{background:#fff;color:var(--ink);border:2px solid var(--line)}
@@ -229,20 +229,20 @@ textarea:focus,input.gap:focus,input.tx:focus{outline:0;border-color:#8cc3e3}
 /* workbook */
 .box{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .box span{background:var(--rose);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
-input.gap{display:inline-block;width:110px;height:38px;margin:0 4px;border:2px solid var(--line);border-radius:10px;text-align:center;font:16px Lexend,sans-serif}
-input.tx{width:100%;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:16px Lexend,sans-serif;margin-top:6px}
+input.gap{display:inline-block;width:110px;height:38px;margin:0 4px;border:2px solid var(--line);border-radius:10px;text-align:center;font:16px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif}
+input.tx{width:100%;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:16px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;margin-top:6px}
 .gap.ok,.tx.ok,select.ok{border-color:var(--ok);background:var(--ok2)}
 .gap.no,.tx.no,select.no{border-color:var(--no);background:var(--no2)}
 .gl{margin:0 0 10px;line-height:2.4}
 .mrow{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;align-items:center;margin-bottom:8px}
-select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px;font:15px Lexend,sans-serif;background:#fff;width:100%}
+select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px;font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;background:#fff;width:100%}
 .picq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:720px){.picq{grid-template-columns:1fr 1fr}}
 .picq .it{padding:0 0 10px;overflow:hidden}
 .picq .it .pic{border-radius:16px 16px 0 0;margin-bottom:8px}
 .picq .ops{padding:0 8px;flex-direction:column}
 .score{display:flex;align-items:center;gap:14px;margin-top:12px}
-.score b{font-family:'Shantell Sans',cursive;font-size:20px}
+.score b{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;font-size:20px}
 .total{background:var(--sky);border-radius:22px;padding:22px}
 
 /* teacher */
@@ -265,7 +265,7 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 .recb:disabled{background:#c9ced4}
 .tch.ask .recb:not(:disabled):not(.on){animation:pulse 1.6s ease-in-out infinite}
 .recb.on{background:var(--no);transform:scale(1.08)}
-.dock input{flex:1;height:40px;border:0;background:transparent;font:15px Lexend,sans-serif;padding:0 6px;outline:0}
+.dock input{flex:1;height:40px;border:0;background:transparent;font:15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;padding:0 6px;outline:0}
 .sendb{flex:none;height:40px;padding:0 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px}
 .sendb:disabled{opacity:.45}
 .hint{margin:6px 4px 0;font-size:13px;color:var(--soft)}
@@ -311,7 +311,7 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:#F0359B transparent;scrollbar-width:thin}}
 
 /* back button and phone dock */
-.lbk{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:#F1F4F7;color:var(--ink);font:600 14px/1 Lexend,sans-serif}
+.lbk{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:#F1F4F7;color:var(--ink);font:600 14px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif}
 .lbk svg{width:18px;height:18px}
 .lbk:active{transform:scale(.96)}
 @media(max-width:760px){
@@ -336,6 +336,11 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
  .ctl .sp2{margin-left:auto}
  .start{inset:var(--top) 0 0 0;align-items:end;padding:16px}
 }
+
+/* one plain system typeface everywhere (SF Pro on Apple, Inter elsewhere) */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2{letter-spacing:-.02em}
+h3{letter-spacing:-.01em}
 </style>
 </head>
 <body class="lesson">
@@ -420,31 +425,31 @@ const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k
 function renderBook(){const b=D.book;let h=COVER('sb');
  // opener and overview
  h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">English A1</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
- h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;letter-spacing:.12em">IN THIS UNIT</p><h1>Three lessons, one goal: speak from day one</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
+ h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;">In this unit</p><h1>Three lessons, one goal: speak from day one</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
   <div class="dark" id="start_talk"><b>${esc(b.start[0])}</b><p>${esc(b.start[1])}</p><p class="az">${esc(b.start[2])}</p></div></section>`;
  // vocabulary
- h+=`<section class="page" id="s_vocab">${head('VOCABULARY')}<h1>Say hello</h1>${exh('ex_cards',1,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}
+ h+=`<section class="page" id="s_vocab">${head('Vocabulary')}<h1>Say hello</h1>${exh('ex_cards',1,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}
   <div class="cards">${b.vocab.map(([id,img,en,az,w])=>`<button class="card" type="button" id="v_${id}" data-say="${esc(en)}">${IMG(img)}<b>${pl(en)} ${esc(en)}</b><span>${esc(az)}</span><em>${esc(w)}</em></button>`).join('')}</div>
   <div class="ex" id="ex_match">${exh('',2,'Match the greetings with the answers.','Salamlara uyğun cavabı seç.')}<div class="its">${b.match.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_clock">${exh('',3,'Look at the time. Choose the right greeting.','Saata və vəziyyətə bax, uyğun salamı seç.')}<div class="its two">${b.clock.map(([id,t,s,o,a])=>choice(id,s,o,a,'',`<b>${esc(t)}</b>`)).join('')}</div></div>
   <div class="dark" id="vocab_speak"><b>Speak up</b><p>Say hello to the teacher, say your name and ask: How are you?</p><p class="az">Müəllimə salam ver, adını de və "How are you?" soruş.</p></div></section>`;
  // listening
- h+=`<section class="page" id="s_listen">${head('LISTENING')}<h1>First day at Orbit</h1><div class="scene"><div>${IMG('scene_orbit')}<p class="cap">Orbit is an app company in London.</p></div><div><div class="people" id="people">${b.people.map(([n,img,c])=>`<div class="person">${IMG(img)}<b>${esc(n)}</b><span>${esc(c)}</span></div>`).join('')}</div><div class="note">It's Emily's first day at work. She meets two people.<br><span class="az">Bu gün Emilinin işdə ilk günüdür. O, iki nəfərlə tanış olur.</span></div></div></div>
+ h+=`<section class="page" id="s_listen">${head('Listening')}<h1>First day at Orbit</h1><div class="scene"><div>${IMG('scene_orbit')}<p class="cap">Orbit is an app company in London.</p></div><div><div class="people" id="people">${b.people.map(([n,img,c])=>`<div class="person">${IMG(img)}<b>${esc(n)}</b><span>${esc(c)}</span></div>`).join('')}</div><div class="note">It's Emily's first day at work. She meets two people.<br><span class="az">Bu gün Emilinin işdə ilk günüdür. O, iki nəfərlə tanış olur.</span></div></div></div>
   <div class="ex" id="ex_who">${exh('',1,'Listen. Who is new? Who is from New York? Who is from London?','Qulaq as və cavab ver.')}<p>${track('d1','Dialoq 1.1')}</p><div class="its">${b.who.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="d1_text">${exh('',2,'Listen again and read. Then practise the conversation.','Bir də qulaq as və oxu. Sətrə toxunsan, həmin cümləni eşidəcəksən.')}<div class="dlg">${dlines(b.d1,'d1')}</div></div>
   <div class="ex" id="ex_tf">${exh('',3,'True or false?','Doğru (True), yoxsa yanlış (False)?')}<div class="its">${b.tf.map(([id,q,a],k)=>choice(id,q,['True','False'],a,k+1)).join('')}</div></div></section>`;
  // grammar 1
  const tb=(rows)=>rows.map(([a,c,az])=>`<div class="tr"><b>${esc(a)}</b><b>${esc(c)}</b><span>${esc(az)}</span></div>`).join('');
- h+=`<section class="page" id="s_be">${head('GRAMMAR')}<h1>be: I and you</h1><div class="gram"><div class="tbox">
+ h+=`<section class="page" id="s_be">${head('Grammar')}<h1>be: I and you</h1><div class="gram"><div class="tbox">
    <div id="be_pos"><h3>${esc(b.be_table[0][0])}</h3>${tb(b.be_table[0][1])}</div><div id="be_neg"><h3>${esc(b.be_table[1][0])}</h3>${tb(b.be_table[1][1])}</div><div id="be_q"><h3>${esc(b.be_table[2][0])}</h3>${tb(b.be_table[2][1])}</div>
-   <div class="watch" id="be_watch"><b>Watch out</b>${b.be_watch.map(([x,y])=>`Not: <s>${esc(x)}</s> Say: <b style="display:inline;font-family:Lexend;color:var(--ink)">${esc(y)}</b>`).join('<br>')}<p class="az" style="margin:8px 0 0">${esc(b.be_note)}</p></div></div>
+   <div class="watch" id="be_watch"><b>Watch out</b>${b.be_watch.map(([x,y])=>`Not: <s>${esc(x)}</s> Say: <b style="display:inline;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans SC',sans-serif;color:var(--ink)">${esc(y)}</b>`).join('<br>')}<p class="az" style="margin:8px 0 0">${esc(b.be_note)}</p></div></div>
    <div><div class="ex" id="ex_be1" style="margin-top:0">${exh('',1,"Complete with 'm, 're, 'm not or aren't.",'Uyğun formanı seç.')}<div class="its">${b.be1.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div></div></div>
   <div class="ex" id="ex_be2">${exh('',2,'Make questions. Then answer for you.','Sözlərdən sual qur, sonra öz haqqında cavab ver.')}<div class="its two">${b.be2.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_short">${exh('',3,'Pronunciation. Listen and repeat. Notice the short forms.','Qulaq as və təkrar et.')}<div class="sfs">${b.short_forms.map(([f,s])=>`<span class="sf">${pl(s)}${esc(f)} → ${esc(s)}</span>`).join('')}</div></div>
   <div class="dark" id="be_speak"><b>${esc(b.be_speak[0])}</b><p>${esc(b.be_speak[1])}</p><p class="az">${esc(b.be_speak[2])}</p></div>
   <div class="ex" id="ex_be4">${exh('',4,'Put the words in order.','Sözlərə ardıcıl toxun və cümləni qur.')}<div class="its two">${b.be4.map(([id,w,a],k)=>order(id,w,a,k+1)).join('')}</div></div></section>`;
  // grammar 2
- h+=`<section class="page" id="s_my">${head('GRAMMAR')}<h1>my, your and this is</h1><div class="gram"><div class="tbox">
+ h+=`<section class="page" id="s_my">${head('Grammar')}<h1>my, your and this is</h1><div class="gram"><div class="tbox">
    <div id="my_tbl"><h3>${esc(b.my_table[0][0])}</h3>${b.my_table[0][1].map(([a,c,az])=>`<div class="tr"><b>${esc(a)}</b><b>${esc(c)}</b><span>${esc(az)}</span></div>`).join('')}</div>
    <div id="this_tbl"><h3>${esc(b.my_table[1][0])}</h3>${b.my_table[1][1].map(([a,c,az])=>`<div class="tr"><b>${pl(a)} ${esc(a)}</b><span style="grid-column:auto">${esc(az)}</span></div>`).join('')}</div>
    <div class="watch" id="my_watch"><b>Watch out</b>${esc(b.my_watch)}</div></div>
@@ -453,19 +458,19 @@ function renderBook(){const b=D.book;let h=COVER('sb');
   <div class="ex" id="ex_intro">${exh('',3,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}<div class="ipics">${b.intro.map(([id,img,en,az])=>`<div class="ipic" id="${id}">${IMG(img)}<p>${pl(en)}<span style="margin:0;font-size:inherit;color:inherit">${esc(en)}</span></p><span>${esc(az)}</span></div>`).join('')}</div></div>
   <div class="dark" id="my_speak"><b>${esc(b.my_speak[0])}</b><p>${esc(b.my_speak[1])}</p><p class="az">${esc(b.my_speak[2])}</p></div></section>`;
  // sounds
- h+=`<section class="page" id="s_rules">${head('SOUNDS')}<h1>How do we read it?</h1><p class="lead">Oxunuş qaydaları. İngilis dilində söz həmişə yazıldığı kimi oxunmur. Hərf birləşmələri yeni səslər yaradır.</p>
+ h+=`<section class="page" id="s_rules">${head('Sounds')}<h1>How do we read it?</h1><p class="lead">Oxunuş qaydaları. İngilis dilində söz həmişə yazıldığı kimi oxunmur. Hərf birləşmələri yeni səslər yaradır.</p>
   <div class="rules">${b.rules.map(([id,lt,snd,rule,ws])=>`<div class="rule" id="${id}"><div class="lt"><b>${esc(lt)}</b><span>${esc(snd)}</span></div><p>${esc(rule)}</p><div class="ws">${ws.map(([w,hnt])=>`<span class="w">${pl(w)}${esc(w)} <small>${esc(hnt)}</small></span>`).join('')}</div></div>`).join('')}</div>
   <div class="ex" id="ex_sound1">${exh('',1,'Choose the right word.','Düzgün sözü seç.')}<div class="its two">${b.sound1.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_read">${exh('',2,'Read the words aloud.','Sözləri ucadan oxu, müəllim səni dinləyəcək.')}<div class="sfs">${b.sound_read.map(w=>`<span class="sf">${pl(w)}${esc(w)}</span>`).join('')}</div></div></section>`;
  // everyday english
- h+=`<section class="page" id="s_formal">${head('EVERYDAY ENGLISH')}<h1>Formal or informal?</h1><div class="convs" id="f_pics"><div>${IMG('f_formal')}<p class="cap">A morning meeting at work</p></div><div>${IMG('f_informal')}<p class="cap">Tea with a friend</p></div></div>
+ h+=`<section class="page" id="s_formal">${head('Everyday English')}<h1>Formal or informal?</h1><div class="convs" id="f_pics"><div>${IMG('f_formal')}<p class="cap">A morning meeting at work</p></div><div>${IMG('f_informal')}<p class="cap">Tea with a friend</p></div></div>
   <div class="ex">${exh('',1,'Listen to two conversations. Which one is at work? Which one is with a friend?','İki dialoqa qulaq as: hansı iş yerindədir, hansı dostla?')}
    <div class="convs"><div class="conv" id="cf"><h3>Conversation 1</h3><p>${track('cf','Dinlə')}</p>${dlines(b.conv_f,'cf')}</div><div class="conv" id="ci"><h3>Conversation 2</h3><p>${track('ci','Dinlə')}</p>${dlines(b.conv_i,'ci')}</div></div>
    <div class="its two" style="margin-top:12px">${b.formal_q.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_sort">${exh('',2,'Formal or informal? Choose for each phrase.','Hər ifadə rəsmidir (formal), yoxsa səmimi (informal)?')}<div class="its two">${b.sort.map(([ph,a],k)=>choice('so'+k,ph,['Formal','Informal'],a,'')).join('')}</div></div>
   <div class="watch" id="time_note" style="margin-top:20px"><b>${esc(b.time_note[0])}</b>${esc(b.time_note[1])}<p class="az" style="margin:6px 0 0">${esc(b.time_note[2])}</p></div></section>`;
  // speaking
- h+=`<section class="page" id="s_speak">${head('SPEAKING')}<h1>New team, new faces</h1><p class="lead">It's Monday at Orbit. There are six new people today. You are one of them.<br><span class="az">Bazar ertəsidir. Orbitə altı yeni işçi gəlib. Sən də onlardan birisən.</span></p>
+ h+=`<section class="page" id="s_speak">${head('Speaking')}<h1>New team, new faces</h1><p class="lead">It's Monday at Orbit. There are six new people today. You are one of them.<br><span class="az">Bazar ertəsidir. Orbitə altı yeni işçi gəlib. Sən də onlardan birisən.</span></p>
   <div class="ex" id="roles" style="margin-top:14px">${exh('',1,'Read the cards.','Kartları oxu: ad və şəhər.')}<div class="rolebox"><div class="roles">${b.roles.map(([n,c])=>`<div class="role"><b>${esc(n)}</b><span>City: ${esc(c)}</span></div>`).join('')}</div></div></div>
   <div class="ex" id="conv_map">${exh('',2,'Meet the new people. Use the conversation map.','Danışıq xəritəsindən istifadə et. Müəllim kartlardakı insanlardan biri olacaq.')}<div class="map">${b.conv_map.map(([t,ps])=>`<div class="mc"><b>${esc(t)}</b>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`).join('')}</div></div>
   <div class="ex" id="ex_mem">${exh('',3,'Who do you remember?','Kim haradandır, yadında qaldı?')}<div class="its two">${b.memory.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>

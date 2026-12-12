@@ -1580,6 +1580,24 @@ function mxBind(pg){
 }
 let MXY=null;
 function mxApi(){return new Promise(r=>{if(window.YT&&YT.Player)return r();const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{p&&p()}catch(e){}r()};if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}})}
+/* Script panel preview (builder mode only): English line, Azerbaijani under it */
+const MXS={
+ 'yCjJyiqpAuU':{src:'pd'},
+ 'I_tRSrPru94':{src:'demo',lines:[
+  ['Emily','Hi! I’m Emily. What’s your name?','Salam! Mən Emiliyəm. Sənin adın nədir?'],
+  ['Jack','Hi, Emily. My name is Jack.','Salam, Emili. Mənim adım Cekdir.'],
+  ['Emily','Nice to meet you, Jack.','Tanış olduğuma şadam, Cek.'],
+  ['Jack','Nice to meet you too. Where are you from?','Mən də şadam. Sən haralısan?'],
+  ['Emily','I’m from London. And you?','Mən Londondanam. Bəs sən?'],
+  ['Jack','I’m from Manchester. I’m a student.','Mən Mançesterdənəm. Tələbəyəm.'],
+  ['Emily','Me too! I study English and art.','Mən də! İngilis dili və rəssamlıq oxuyuram.'],
+  ['Jack','Great. See you in class!','Əla. Dərsdə görüşərik!'],
+  ['Emily','See you, Jack. Bye!','Görüşərik, Cek. Hələlik!']]}
+};
+const MXST={az:{h:'Skript',tr:'Tərcümə',demo:'Nümunə mətn. Real skript icazədən sonra bura gələcək.'},ru:{h:'Сценарий',tr:'Перевод',demo:'Пример текста. Настоящий сценарий появится после разрешения.'},en:{h:'Script',tr:'Translation',demo:'Sample text. The real script comes here after permission.'}};
+function mxScript(x){if(typeof DILLY_DEV==='undefined'||!DILLY_DEV)return '';const S=MXS[x[0]];if(!S)return '';const t=MXST[mxL()]||MXST.az;
+ let lines=S.lines;if(S.src==='pd'){const L=LYR[x[1]];if(!L)return '';const tr=L[mxL()==='ru'?'ru':'az'];lines=L.en.map((l,i)=>['',l,tr[i]])}
+ return `<div class="mxs"><div class="mxs-h"><b>${esc(t.h)}</b><button type="button" class="mxs-tr on" aria-pressed="true">${esc(t.tr)}</button></div>${S.src==='demo'?`<p class="mxs-n">${esc(t.demo)}</p>`:''}<div class="mxs-l">${lines.map(l=>`<p>${l[0]?`<small>${esc(l[0])}</small>`:''}<b>${esc(l[1])}</b><span>${esc(l[2])}</span></p>`).join('')}</div></div>`}
 function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL()],L=mxL();mxClose(true);
  const nxt=mxList(x[3]).filter(y=>y[4]===x[4]&&y!==x).slice(0,4);
  const o=document.createElement('div');o.className='mxo';o.id='mxo';o.setAttribute('role','dialog');o.setAttribute('aria-label',x[1]);
@@ -1587,7 +1605,7 @@ function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL(
  <button type="button" class="mxo-x" aria-label="${esc(t.close)}">${DI.x}</button>
  <div class="mxo-main"><div class="mxo-v"><div id="mxoP"></div><div class="mxo-err" hidden><p>${esc(t.err)}</p><a href="https://www.youtube.com/watch?v=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(t.yt)}</a></div></div>
  <div class="mxo-ctl"><button type="button" class="pp" aria-label="${esc(t.pause)}">${DI.pause}</button><button type="button" class="b5" aria-label="${esc(t.b5)}">${DI.back}<span>5</span></button><button type="button" class="spd" aria-label="${esc(t.sp)}">1x</button></div></div>
- <aside class="mxo-side"><small>${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</small><h2>${esc(x[1])}</h2><p class="by">${esc(x[2])}</p><p class="nt">${esc(x[8][L]||x[8].az)}</p>${LYR[x[1]]?`<div class="mxo-lyr">${dLyr(x[1])}</div>`:''}
+ <aside class="mxo-side"><small>${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</small><h2>${esc(x[1])}</h2><p class="by">${esc(x[2])}</p><p class="nt">${esc(x[8][L]||x[8].az)}</p>${mxScript(x)||(LYR[x[1]]?`<div class="mxo-lyr">${dLyr(x[1])}</div>`:'')}
  ${nxt.length?`<h4>${esc(t.more)}</h4><div class="mxo-nx">${nxt.map(y=>`<button type="button" data-mxn="${esc(y[0])}">${mxPoster(y)}<span><b>${esc(y[1])}</b><em>${esc(y[2])}</em></span></button>`).join('')}</div>`:''}</aside></div>`;
  document.body.appendChild(o);document.documentElement.classList.add('mxo-on');
  o.querySelector('.mxo-x').onclick=()=>mxClose();o.querySelector('.mxo-bg').onclick=()=>mxClose();
@@ -1602,6 +1620,7 @@ function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL(
  o.querySelector('.b5').onclick=()=>{if(MXY&&MXY.getCurrentTime)MXY.seekTo(Math.max(0,MXY.getCurrentTime()-5),true)};
  spd.onclick=()=>{if(!MXY||!MXY.setPlaybackRate)return;rate=rate===1?.75:rate===.75?.5:1;MXY.setPlaybackRate(rate);spd.textContent=rate+'x'};
  o.querySelectorAll('[data-lyr]').forEach(b=>b.remove());
+ const st=o.querySelector('.mxs-tr');if(st)st.onclick=()=>{const on=!st.classList.contains('on');st.classList.toggle('on',on);st.setAttribute('aria-pressed',on);o.querySelector('.mxs').classList.toggle('notr',!on)};
 }
 function mxClose(quick){const o=document.getElementById('mxo');if(!o)return;try{MXY&&MXY.destroy&&MXY.destroy()}catch(e){}MXY=null;document.removeEventListener('keydown',o._key);document.documentElement.classList.remove('mxo-on');if(quick){o.remove();return}o.classList.add('out');setTimeout(()=>o.remove(),260)}
 function dAge(){const b=PROFILE&&PROFILE.birth_date;/* not told yet: never treated as an adult */if(!b&&PROFILE&&PROFILE.age_group==='unknown')return 13;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
@@ -3715,6 +3734,19 @@ html.mxo-on,html.mxo-on body{overflow:hidden}
 .mxo-nx span>b{font-size:clamp(14px,1vw,20px)}
 .mxo-nx span>em{font-size:clamp(12px,.82vw,16px)}
 .mxo-err p{font-size:clamp(15px,1.1vw,22px);max-width:640px}.mxo-err a{height:clamp(48px,3.4vw,66px);padding:0 clamp(22px,1.6vw,34px);font-size:clamp(14px,.95vw,18px)}
+.mxs{margin-top:clamp(18px,1.3vw,30px);padding:clamp(16px,1.2vw,28px) clamp(18px,1.3vw,30px);border-radius:clamp(20px,1.4vw,30px);background:rgba(255,255,255,.08)}
+.mxs-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(12px,.9vw,18px)}
+.mxs-h b{font:600 clamp(15px,1.05vw,21px)/1 Lexend,Inter,sans-serif}
+.mxs-tr{border:0;border-radius:999px;padding:clamp(8px,.6vw,12px) clamp(14px,1vw,20px);background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);font:600 clamp(12px,.82vw,16px)/1 Inter,sans-serif;cursor:pointer}
+.mxs-tr.on{background:#fff;color:#14121a}
+.mxs-n{margin:0 0 clamp(12px,.9vw,18px);font:400 clamp(12px,.8vw,15px)/1.45 Inter,sans-serif;opacity:.6}
+.mxs-l{display:flex;flex-direction:column;gap:clamp(4px,.3vw,8px)}
+.mxs-l p{margin:0;padding:clamp(10px,.7vw,14px) clamp(12px,.8vw,16px);border-radius:clamp(14px,1vw,20px);transition:background .2s}
+.mxs-l p:hover{background:rgba(255,255,255,.07)}
+.mxs-l small{display:block;margin-bottom:4px;font:600 clamp(11px,.72vw,14px)/1 Lexend,Inter,sans-serif;color:#FFB38A}
+.mxs-l b{display:block;font:600 clamp(15px,1.05vw,21px)/1.4 Inter,sans-serif}
+.mxs-l span{display:block;margin-top:3px;font:400 clamp(13px,.9vw,18px)/1.45 Inter,sans-serif;opacity:.68}
+.mxs.notr .mxs-l span{display:none}
 @media (max-width:1240px){.mxo-v,.mxo-ctl{width:100%}}
 @media (max-width:1240px){.mxo-in{grid-template-columns:1fr;overflow:auto;align-content:start}.mxo-side{max-height:none;overflow:visible}}
 @media (max-width:860px){

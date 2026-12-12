@@ -8,6 +8,7 @@ export async function serveRange({ request, env }) {
   const h = new Headers(res.headers);
   h.set('Accept-Ranges', 'bytes');
   h.set('Cache-Control', 'public, max-age=86400');
+  h.set('X-Range-In', range ? 'yes' : 'no');
   if (res.status !== 200 || !size || !range) {
     return new Response(request.method === 'HEAD' ? null : res.body, { status: res.status, headers: h });
   }

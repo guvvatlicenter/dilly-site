@@ -443,6 +443,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 /* read before anything below tidies the address bar */
 const GRET0=/^#(gcred=|gerr)/.test(location.hash)?location.hash.slice(1):null;
+/* page address inside the workspace, so a refresh keeps the person where they were: #/menim-dunyam, #/menim-dunyam/klublar, #/dilly-dunyasi */
+let ROUTE0=/^#\//.test(location.hash)?decodeURIComponent(location.hash.slice(2)):'';
+const RSLUG={clubs:'klublar',teachers:'muellimler',books:'kitablar',media:'multimedia',progress:'irelileyis'};
+function routeSet(r){try{if(!document.getElementById('dash'))return;history.replaceState(null,'',location.pathname+location.search+'#/'+r)}catch(e){}}
+function routeClear(){try{if(/^#\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function routeHere(){if(document.querySelector('#hall:not(.out)'))return 'dilly-dunyasi';const v=(typeof DV!=='undefined'&&DV.view)||'home';return 'menim-dunyam'+(v!=='home'&&RSLUG[v]?'/'+RSLUG[v]:'')}
 const LANGS={
   english:{img:'en.jpg',hi:'Hello',zh:false,
     az:{small:'İngilis dili',title:'Londona xoş gəldin',city:'London',tips:['Big Ben-in yanındakı binada ilk dərsin səni gözləyir','Danışıq klubu hər həftə eyni saatda açılır','Kinoteatrda filmlər ingiliscə, altyazı ilə gedir'],
@@ -1492,7 +1498,7 @@ function dWord(t){const w=t.replace(/[^A-Za-z' ]/g,' ').split(/\s+/).filter(x=>x
 function dWeek(){const d=new Date(),day=(d.getDay()+6)%7,a=new Date(d);a.setDate(d.getDate()-day);const b=new Date(a);b.setDate(a.getDate()+6);
  const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
  const f=x=>x.getDate()+' '+(M[x.getMonth()]||'');return a.getMonth()===b.getMonth()?a.getDate()+'–'+f(b):f(a)+' – '+f(b)}
-function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;DV.view=v;
+function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;DV.view=v;routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
@@ -1579,14 +1585,14 @@ function hAv(){return (PROFILE&&PROFILE.avatar)||null}
 /* nothing of one person's session may reach the next one */
 function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
-function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh)wipe(h,true);return h}
+function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');routeSet('dilly-dunyasi');h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh&&!window.__noWipe)wipe(h,true);return h}
 /* the curtain: the new world wipes in over the old one, its content glides a little behind the edge */
 const WIPE='cubic-bezier(.76,0,.24,1)';
 function wipe(h,inn){const o={duration:950,easing:WIPE,fill:'forwards'};
  if(inn){h.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],o);[...h.children].forEach(c=>c.animate([{transform:'translateX(7vw)'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.2,.75,.2,1)'}));return null}
  const a=h.animate([{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)'}],o);[...h.children].forEach(c=>c.animate([{transform:'none'},{transform:'translateX(-4vw)'}],{duration:950,easing:WIPE,fill:'forwards'}));
  document.querySelectorAll('#dash .dside>*,#dash .dmain>*').forEach(c=>c.animate([{transform:'translateX(-5vw)'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.2,.75,.2,1)'}));return a}
-function hideHall(anim){hMicStop();const h=document.getElementById('hall');wswSet('my');if(!h)return;if(anim){h.classList.add('out');wipe(h,false).finished.then(()=>{h.remove();setCanvas('#FFF6EA')}).catch(()=>h.remove());return}h.remove();setCanvas('#F7F3F0')}
+function hideHall(anim){hMicStop();const h=document.getElementById('hall');wswSet('my');if(h)h.classList.add('out');routeSet(routeHere());if(!h)return;if(anim){h.classList.add('out');wipe(h,false).finished.then(()=>{h.remove();setCanvas('#FFF6EA')}).catch(()=>h.remove());return}h.remove();setCanvas('#F7F3F0')}
 function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
  plModal(`<h2>${esc(t[4])}</h2><p class="lsub">${esc(t[5])}</p><form id="bF" novalidate>${lfld('b_d',a.birth,'type="date" min="1940-01-01"','')}<p class="lerr" id="bE" role="alert" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button><button class="lbtn sec" type="button" id="bNo">${esc(a.back)}</button></div></form>`);
  bNo.onclick=plModalClose;bF.onsubmit=async e=>{e.preventDefault();const v=b_d.value,b=e.submitter;if(checkFields({first:'Aa',last:'Aa',birth:v}))return aErr('bE','bad_birth');aBusy(b,true);
@@ -1926,6 +1932,9 @@ function showDash(p){
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
  dAvSync();PL.lang=AU.k||'english';plBanner();
+ const want=ROUTE0;ROUTE0='';
+ if(want.startsWith('dilly-dunyasi')){routeSet('dilly-dunyasi');window.__noWipe=true;try{showHall()}finally{window.__noWipe=false}}
+ else{const sec=Object.keys(RSLUG).find(k=>want==='menim-dunyam/'+RSLUG[k]);if(sec)dGo(sec);else routeSet('menim-dunyam')}
 }
 /* delete account: are you sure -> why -> delete for good */
 const DEL_T={
@@ -1960,7 +1969,7 @@ function dTime(){const tm=document.getElementById('dTm');if(!tm)return;tm.textCo
 function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getElementById('dP');if(!b)return;b.innerHTML=on?DI.pause:DI.play;
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
-function hideDash(){if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
+function hideDash(){if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff');routeClear()}
 function authIn(p){personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#EC4E61');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}

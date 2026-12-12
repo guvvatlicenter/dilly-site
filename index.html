@@ -443,12 +443,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 {
 /* read before anything below tidies the address bar */
 const GRET0=/^#(gcred=|gerr)/.test(location.hash)?location.hash.slice(1):null;
-/* page address inside the workspace, so a refresh keeps the person where they were: #/menim-dunyam, #/menim-dunyam/klublar, #/dilly-dunyasi */
-let ROUTE0=/^#\//.test(location.hash)?decodeURIComponent(location.hash.slice(2)):'';
-const RSLUG={clubs:'klublar',teachers:'muellimler',books:'kitablar',media:'multimedia',progress:'irelileyis'};
-function routeSet(r){try{if(!document.getElementById('dash'))return;history.replaceState(null,'',location.pathname+location.search+'#/'+r)}catch(e){}}
-function routeClear(){try{if(/^#\//.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function routeHere(){if(document.querySelector('#hall:not(.out)'))return 'dilly-dunyasi';const v=(typeof DV!=='undefined'&&DV.view)||'home';return 'menim-dunyam'+(v!=='home'&&RSLUG[v]?'/'+RSLUG[v]:'')}
+/* page address inside the workspace, so a refresh keeps the person where they were */
+/* page addresses: one clean, Azerbaijani-lettered path per page, e.g. dilly.az/dilly-dünyası (old #/ links still open) */
+const R_HALL='dilly-dünyası',R_MY='mənim-dünyam';
+const RSLUG={clubs:'klublar',teachers:'müəllimlər',books:'kitablar',media:'multimedia',progress:'irəliləyiş'};
+const R_ALL=[R_HALL,R_MY,...Object.values(RSLUG)];
+const R_OLD={'dilly-dunyasi':R_HALL,'menim-dunyam':R_MY,'menim-dunyam/klublar':'klublar','menim-dunyam/muellimler':'müəllimlər','menim-dunyam/kitablar':'kitablar','menim-dunyam/multimedia':'multimedia','menim-dunyam/irelileyis':'irəliləyiş'};
+function routePath(){try{return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').normalize('NFC')}catch(e){return ''}}
+let ROUTE0=(()=>{const hh=/^#\//.test(location.hash)?decodeURIComponent(location.hash.slice(2)):'';if(hh)return R_OLD[hh]||(R_ALL.includes(hh)?hh:'');const p=routePath();return R_ALL.includes(p)?p:''})();
+function routeSet(r){try{if(!document.getElementById('dash'))return;if(routePath()===r)return;history.replaceState(null,'','/'+r+location.search)}catch(e){}}
+function routeClear(){try{if(R_ALL.includes(routePath()))history.replaceState(null,'','/'+location.search)}catch(e){}}
+function routeHere(){if(document.querySelector('#hall:not(.out)'))return R_HALL;const v=(typeof DV!=='undefined'&&DV.view)||'home';return v!=='home'&&RSLUG[v]?RSLUG[v]:R_MY}
 const LANGS={
   english:{img:'en.jpg',hi:'Hello',zh:false,
     az:{small:'İngilis dili',title:'Londona xoş gəldin',city:'London',tips:['Big Ben-in yanındakı binada ilk dərsin səni gözləyir','Danışıq klubu hər həftə eyni saatda açılır','Kinoteatrda filmlər ingiliscə, altyazı ilə gedir'],
@@ -1753,7 +1758,7 @@ function hAv(){return (PROFILE&&PROFILE.avatar)||null}
 /* nothing of one person's session may reach the next one */
 function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
-function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');routeSet('dilly-dunyasi');h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh&&!window.__noWipe)wipe(h,true);return h}
+function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');routeSet(R_HALL);h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh&&!window.__noWipe)wipe(h,true);return h}
 /* the switch: Dilly World sits above My World and the page scrolls between them, the content follows a little behind */
 const WIPE='cubic-bezier(.72,0,.18,1)';
 function wipe(h,inn){const D=1150,o={duration:D,easing:WIPE,fill:'forwards'},lag={duration:D+250,easing:'cubic-bezier(.22,.8,.18,1)'};
@@ -2105,8 +2110,8 @@ function showDash(p){
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
  dAvSync();PL.lang=AU.k||'english';plBanner();
  const want=ROUTE0;ROUTE0='';
- if(want.startsWith('dilly-dunyasi')){routeSet('dilly-dunyasi');window.__noWipe=true;try{showHall()}finally{window.__noWipe=false}}
- else{const sec=Object.keys(RSLUG).find(k=>want==='menim-dunyam/'+RSLUG[k]);if(sec)dGo(sec);else routeSet('menim-dunyam')}
+ if(want===R_HALL){routeSet(R_HALL);window.__noWipe=true;try{showHall()}finally{window.__noWipe=false}}
+ else{const sec=Object.keys(RSLUG).find(k=>want===RSLUG[k]);if(sec)dGo(sec);else routeSet(R_MY)}
 }
 /* delete account: are you sure -> why -> delete for good */
 const DEL_T={
@@ -2488,6 +2493,7 @@ if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last'
 /* back from Google: sign in with the token, then open the same language room the person started from */
 const GRET=GRET0;
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+if(!RESUME&&!GRET0)routeClear();
 if(GRET)(async()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('dilly-g')||'null');sessionStorage.removeItem('dilly-g')}catch(e){}
  if(!g||!DILLY_DEV&&!DILLY_OPEN&&!REG_ENABLED)return;
  opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en','zh'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';stage.hidden=true;app.classList.add('on','guest');

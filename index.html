@@ -1540,7 +1540,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;if(!NAVPOP&
  if(v==='home'){if(pg)pg.remove();return}
  if(DS.playing)dPlay(false);
  if(!pg){pg=document.createElement('div');pg.className='dpage';main.appendChild(pg)}
- pg.innerHTML=`<button class="dbk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>${{az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri'}</span></button>`+dPage(v);pg.querySelector('.dbk').onclick=()=>dGo('home');pg.scrollTop=0;if(innerWidth<=860)d.scrollTop=0;
+ pg.innerHTML=`<button class="dbk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>${{az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri'}</span></button>`+dPage(v);pg.querySelector('.dbk').onclick=()=>dGo('home');pg.scrollTop=0;if(innerWidth<=860){d.scrollTop=0;scrollTo(0,0)}
  pg.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{const i=+b.dataset.club;DV.booked[i]=!DV.booked[i];dGo('clubs');if(DV.booked[i])dToast(t.clubSoon)});
  pg.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{DV.picked=b.dataset.pick;dGo('teachers')});
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
@@ -1615,7 +1615,7 @@ function mxPage(){const t=MXT[mxL()],L=mxL();DV.mxTab=DV.mxTab||'s';DV.mxCat=DV.
  </div>`}
 function mxBind(pg){
  pg.querySelectorAll('[data-mxt]').forEach(b=>b.onclick=()=>{DV.mxTab=b.dataset.mxt;DV.mxCat='all';dGo('media')});
- pg.querySelectorAll('[data-mxc]').forEach(b=>b.onclick=()=>{DV.mxCat=b.dataset.mxc;const y=pg.scrollTop;dGo('media');pg.scrollTop=y});
+ pg.querySelectorAll('[data-mxc]').forEach(b=>b.onclick=()=>{DV.mxCat=b.dataset.mxc;const mob=innerWidth<=860,y=mob?scrollY:pg.scrollTop;dGo('media');if(mob)scrollTo(0,y);else pg.scrollTop=y});
  pg.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>mxOpen(b.dataset.mx));
  pg.querySelectorAll('[data-mxown]').forEach(b=>b.onclick=()=>mxOwnOpen(b.dataset.mxown));
 }
@@ -1811,7 +1811,9 @@ function hAv(){return (PROFILE&&PROFILE.avatar)||null}
 /* nothing of one person's session may reach the next one */
 function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
-function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');routeSet(R_HALL);h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh&&!window.__noWipe)wipe(h,true);return h}
+function hShell(inner,cls){let h=document.getElementById('hall');const wasFlow=!!(h&&h.classList.contains('hflow'));if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'')+(wasFlow?' hflow':'');routeSet(R_HALL);h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh&&!window.__noWipe){wipe(h,true);clearTimeout(HS.flowT);HS.flowT=setTimeout(()=>hFlowSet(true),1450)}else if(fresh)hFlowSet(true);return h}
+/* phones: once the hall has slid in it scrolls with the page, like the dashboard, so iPhone Safari never cuts it off above its toolbar */
+function hFlowSet(on){const h=document.getElementById('hall');if(!h)return;if(on){if(innerWidth>860||h.classList.contains('out')||h.classList.contains('hflow'))return;HS.dy=scrollY;try{h.getAnimations({subtree:true}).forEach(x=>x.cancel())}catch(e){}h.classList.add('hflow');scrollTo(0,0)}else if(h.classList.contains('hflow')){const st=scrollY;h.classList.remove('hflow');const p=h.querySelector('.hpanel');if(p)p.scrollTop=st;scrollTo(0,HS.dy||0)}}
 /* the switch: Dilly World sits above My World and the page scrolls between them, the content follows a little behind */
 const WIPE='cubic-bezier(.72,0,.18,1)';
 function wipe(h,inn){const D=1150,o={duration:D,easing:WIPE,fill:'forwards'},lag={duration:D+250,easing:'cubic-bezier(.22,.8,.18,1)'};
@@ -1822,7 +1824,7 @@ function wipe(h,inn){const D=1150,o={duration:D,easing:WIPE,fill:'forwards'},lag
  const a=h.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],o);
  [...h.children].forEach(c=>c.animate([{transform:'none',opacity:1},{transform:'translateY(14vh)',opacity:.35}],o));
  dash.forEach(c=>c.animate([{transform:'translateY(26vh)',opacity:.35},{transform:'none',opacity:1}],lag));return a}
-function hideHall(anim){hMicStop();const h=document.getElementById('hall');wswSet('my');if(h)h.classList.add('out');routeSet(routeHere());if(!h)return;if(anim){h.classList.add('out');wipe(h,false).finished.then(()=>{h.remove();setCanvas('#FFF6EA')}).catch(()=>h.remove());return}h.remove();setCanvas('#F7F3F0')}
+function hideHall(anim){hMicStop();clearTimeout(HS.flowT);hFlowSet(false);const h=document.getElementById('hall');wswSet('my');if(h)h.classList.add('out');routeSet(routeHere());if(!h)return;if(anim){h.classList.add('out');wipe(h,false).finished.then(()=>{h.remove();setCanvas('#FFF6EA')}).catch(()=>h.remove());return}h.remove();setCanvas('#F7F3F0')}
 function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
  plModal(`<h2>${esc(t[4])}</h2><p class="lsub">${esc(t[5])}</p><form id="bF" novalidate>${lfld('b_d',a.birth,'type="date" min="1940-01-01"','')}<p class="lerr" id="bE" role="alert" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button><button class="lbtn sec" type="button" id="bNo">${esc(a.back)}</button></div></form>`);
  bNo.onclick=plModalClose;bF.onsubmit=async e=>{e.preventDefault();const v=b_d.value,b=e.submitter;if(checkFields({first:'Aa',last:'Aa',birth:v}))return aErr('bE','bad_birth');aBusy(b,true);
@@ -1901,6 +1903,7 @@ function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=docum
  x.innerHTML=`<button type="button" class="wsb"></button>`;
  document.body.appendChild(x);wswSet(document.getElementById('hall')?'dilly':'my');
  x.querySelector('button').onclick=wswGo;
+ {const set=()=>document.documentElement.style.setProperty('--wswh',Math.ceil(x.getBoundingClientRect().height)+'px');set();if('ResizeObserver' in window)new ResizeObserver(set).observe(x);addEventListener('resize',set)}
  requestAnimationFrame(()=>x.classList.add('in'));clearTimeout(window.__dset);window.__dset=setTimeout(()=>{if(document.getElementById('dash'))document.documentElement.classList.add('dsettled')},700)}
 
 const PLT={
@@ -4018,7 +4021,8 @@ html.dsettled #stage,html.dsettled #wall,html.dsettled #app,html.dsettled #ipage
  .hall .hbrand small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px;line-height:1.3}
  .mxo-in{grid-auto-rows:max-content;grid-template-rows:none}
  .mxo-side{align-self:start}
- .mxo-x{top:calc(12px + env(safe-area-inset-top,0px))}
+ .mxo-x{top:calc(12px + env(safe-area-inset-top,0px));z-index:6}
+ .mxo-in{padding-top:calc(68px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
  *{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:1240px){.mxo-in{grid-auto-rows:max-content}.mxo-side{align-self:start}}
@@ -4051,8 +4055,26 @@ html.dsettled #stage,html.dsettled #wall,html.dsettled #app,html.dsettled #ipage
 .lroom .lsex input{position:absolute;opacity:0;pointer-events:none}
 .lroom .lsex label:has(input:checked){background:#fff;border-color:var(--ink)}
 .lroom .lsex label:has(input:focus-visible){border-color:var(--sky)}
+/* language room: the strip under the iPhone clock takes the page colour */
+.wall.inroom::before{background:var(--sky)!important}
 /* about and contact pages: solid top bar so text does not slide under it */
 @media (max-width:760px){.ipage .ip-top,.ipage header{background:inherit}.lroom .lback,.lroom .lback.wback{background:rgba(255,255,255,.9)!important;padding:9px 14px!important;border-radius:999px;opacity:1!important;box-shadow:0 6px 18px -10px rgba(20,18,26,.35)!important}}
+
+/* ===== phones: pages scroll with the document (native feel, nothing cut off by iPhone Safari's toolbar) ===== */
+@media (max-width:860px){
+ .dx-top{padding-top:calc(var(--wswh,74px) + 12px)!important}
+ .hall .htop{padding-top:calc(var(--wswh,74px) + 10px)!important}
+ html.dsettled .dash{position:relative!important;inset:auto!important;min-height:100vh;min-height:100dvh;overflow:visible!important}
+ html.dsettled:not(.mxo-on) body{overflow-y:auto}
+ #hall.hflow{position:relative!important;inset:auto!important;display:block!important;overflow:visible!important;min-height:100vh;min-height:100dvh}
+ #hall.hflow .hpanel{overflow:visible!important;min-height:calc(100dvh - var(--wswh,74px) - 90px);margin-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ html:has(#hall.hflow) #dash{display:none!important}
+ .dx-nav{left:0!important;right:0!important;bottom:0!important;height:auto!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px))!important;border-radius:24px 24px 0 0!important;box-shadow:0 -10px 30px -18px rgba(20,18,26,.45)!important}
+ .dash.v2 .dx-nav .dnb{height:48px!important}
+ .dash .dmain{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .hall .hctrl{left:0;right:0;bottom:0;transform:none;justify-content:center;border-radius:24px 24px 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px -18px rgba(60,20,50,.4)}
+ #hall.hflow .hroomv{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

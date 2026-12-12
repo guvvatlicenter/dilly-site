@@ -1711,7 +1711,25 @@ function dAge(){const b=PROFILE&&PROFILE.birth_date;/* not told yet: never treat
 DI.globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9 8.4 12s1 5.9 3.6 8.5"/></svg>';DI.me='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
 
 const AVS={skin:['#F3D5BC','#EAC3A3','#DDB08D','#CC9C7A','#B98665'],hair:['#1C1512','#2A1D17','#3A2920','#4B3527','#6A4A33'],cloth:['#FF7A1A','#F0359B','#4FB9E8','#7B6CF6','#2EC4A6','#26212b','#FF9F43','#B63BC9'],bg:['#FFE3D1','#FDE2EC','#DDF1F7','#EDE6F7','#E1F3E8','#FFF1C9']};
-function dAvatar(id){const g=id[0],i=+id.slice(1)||0;const S=AVS.skin[(i*3+1)%5],H=AVS.hair[(i*7+2)%5],C=AVS.cloth[i%8],B=AVS.bg[(i*5)%6];
+/* avatars: illustrated portraits (m0-15 men, m16-31 boys, f0-15 women, f16-31 girls) or the person's own photo (p:<path>) */
+const AV_URL=SB_URL+'/storage/v1/object/public/avatars/';
+function dAvatar(id){id=String(id||'');
+ if(id.startsWith('p:')){const s=id.slice(2);const src=s.startsWith('data:image/')?s:AV_URL+s.replace(/[^a-z0-9\/.-]/gi,'');return `<img class="avimg" src="${esc(src)}" alt="" draggable="false" loading="lazy">`}
+ const m=/^([mf])(\d{1,2})$/.exec(id);if(!m)return '';
+ return `<img class="avimg" src="/img/av/${m[1]}${String(+m[2]%32).padStart(2,'0')}.webp" alt="" draggable="false" loading="lazy">`}
+function avSet(){const a=dAge();return a<13?[16,32]:a<18?[0,32]:[0,16]}
+async function avPhoto(file,t){if(dAge()<13){dToast(t.photoKid);return null}
+ if(!file||!/^image\//.test(file.type)){dToast(t.photoBad);return null}
+ let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){try{bmp=await createImageBitmap(file)}catch(x){dToast(t.photoBad);return null}}
+ const S=320,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(bmp.width,bmp.height);c.getContext('2d').drawImage(bmp,(bmp.width-k)/2,(bmp.height-k)/2,k,k,0,0,S,S);
+ const blob=await new Promise(r=>c.toBlob(r,'image/webp',.86));if(!blob){dToast(t.photoBad);return null}
+ if(API.mode!=='live')return 'p:'+c.toDataURL('image/webp',.8);
+ const u=(await API.sb.auth.getUser()).data.user;if(!u){dToast(t.photoErr);return null}
+ const path=u.id+'/'+crypto.randomUUID()+'.webp';
+ const {error}=await API.sb.storage.from('avatars').upload(path,blob,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+ if(error){dToast(t.photoErr);return null}
+ return 'p:'+path}
+function dAvatarSvg(id){const g=id[0],i=+id.slice(1)||0;const S=AVS.skin[(i*3+1)%5],H=AVS.hair[(i*7+2)%5],C=AVS.cloth[i%8],B=AVS.bg[(i*5)%6];
  const st=g==='m'?i%6:i%7;const glasses=i%7===3,beard=g==='m'&&i%6===5&&i>5,hijab=g==='f'&&st===6;
  let back='',front='',extra='';
  if(g==='m'){front=[
@@ -1743,7 +1761,7 @@ const HT={
  az:{hall:'Dilly Hol',hallS:'İngilis dili öyrənənlərin toplaşdığı yer',back:'Dashboard',pvShort:'Önizləmə',pv:'Önizləmə: canlı səsli otaqlar tezliklə açılacaq. Hazırda otaqların necə işləyəcəyini görürsən.',
   ages:{kid:'Sənin otaqların: 7–12 yaş',teen:'Sənin otaqların: 13–17 yaş',adult:'Sənin otaqların: 18 yaş və yuxarı'},ageNote:'Otaqlar yaş qrupuna görə ayrılıb, hər kəs yalnız öz yaşıdları ilə danışır.',
   sp:'Danışıq və dinləmə',rw:'Oxu və yazı',live:'İndi canlı',spk:'danışır',lst:'dinləyir',asL:'Dinləyici kimi gir',asS:'Danışmağa gir',open:'Gir',host:'Moderator',
-  profT:'Hol profilin',profS:'Holda hamı səni adın və avatarınla görəcək. Ləqəb yoxdur, hər kəs öz adı ilə danışır.',nameNote:'Ad və soyad qeydiyyatdan götürülür.',boy:'Oğlan',girl:'Qız',enter:'Hola daxil ol',change:'Avatarı dəyiş',
+  profT:'Hol profilin',profS:'Holda hamı səni adın və avatarınla görəcək. Ləqəb yoxdur, hər kəs öz adı ilə danışır.',nameNote:'Ad və soyad qeydiyyatdan götürülür.',boy:'Oğlan',girl:'Qız',man:'Kişi',woman:'Qadın',enter:'Hola daxil ol',photo:'Öz şəklin',photoNote:'Öz şəklini də qoya bilərsən. Üzün aydın görünən şəkil seç.',photoKid:'Şəkil yükləmək 13 yaşdan sonra mümkündür. İndilik avatar seç.',photoBad:'Bu fayl şəkil deyil. JPG və ya PNG seç.',photoErr:'Şəkil yüklənmədi. Bir daha cəhd et.',change:'Avatarı dəyiş',
   rulesT:'Otaq qaydaları',rules:['Yalnız qoyulan mövzu ətrafında danışılır.','Mövzudan kənara çıxana AI moderator xəbərdarlıq edir. İkinci xəbərdarlıqdan sonra otaqdan çıxarılırsan.','Tanışlıq, flört, şəxsi münasibət və telefon, sosial şəbəkə kimi əlaqə məlumatı paylaşmaq qadağandır.','Hörmətsizlik, söyüş və təhqir otaqdan dərhal çıxarılmaqla nəticələnir.','Danışıqlar təhlükəsizlik üçün AI tərəfindən izlənilir.'],agree:'Qaydaları oxudum və qəbul edirəm',go:'Otağa gir',
   topic:'Mövzu',warn:'Xəbərdarlıq',stage:'Səhnə',listeners:'Dinləyicilər',mic:'Mikrofon',micOn:'Mikrofon açıqdır',micOff:'Mikrofon bağlıdır',hand:'Əl qaldır',handUp:'Əlin qalxıb',invited:'Moderator səni səhnəyə dəvət etdi',leave:'Otaqdan çıx',you:'Sən',micErr:'Mikrofona icazə verilmədi',
   rwTask:'Tapşırıq',send:'AI yoxlasın',sent:'Mətnin qəbul olundu. AI yoxlaması otaqlar açılanda işə düşəcək.',ph:'Burada yaz',
@@ -1751,7 +1769,7 @@ const HT={
  ru:{hall:'Dilly Холл',hallS:'Место, где собираются изучающие английский',back:'Дашборд',pvShort:'Предпросмотр',pv:'Предпросмотр: живые голосовые комнаты скоро откроются. Сейчас ты видишь, как они будут работать.',
   ages:{kid:'Твои комнаты: 7–12 лет',teen:'Твои комнаты: 13–17 лет',adult:'Твои комнаты: 18+'},ageNote:'Комнаты разделены по возрасту, каждый говорит только со сверстниками.',
   sp:'Разговор и аудирование',rw:'Чтение и письмо',live:'Сейчас в эфире',spk:'говорят',lst:'слушают',asL:'Войти слушателем',asS:'Войти, чтобы говорить',open:'Войти',host:'Модератор',
-  profT:'Профиль в Холле',profS:'В Холле тебя видят по имени и аватару. Никнеймов нет, каждый говорит под своим именем.',nameNote:'Имя и фамилия берутся из регистрации.',boy:'Мальчик',girl:'Девочка',enter:'Войти в Холл',change:'Сменить аватар',
+  profT:'Профиль в Холле',profS:'В Холле тебя видят по имени и аватару. Никнеймов нет, каждый говорит под своим именем.',nameNote:'Имя и фамилия берутся из регистрации.',boy:'Мальчик',girl:'Девочка',man:'Мужчина',woman:'Женщина',enter:'Войти в Холл',photo:'Своё фото',photoNote:'Можно поставить своё фото. Выбери снимок, где хорошо видно лицо.',photoKid:'Загружать фото можно с 13 лет. Пока выбери аватар.',photoBad:'Это не изображение. Выбери JPG или PNG.',photoErr:'Фото не загрузилось. Попробуй ещё раз.',change:'Сменить аватар',
   rulesT:'Правила комнаты',rules:['Говорим только на заданную тему.','Тому, кто уходит от темы, AI-модератор делает предупреждение. После второго предупреждения тебя удаляют из комнаты.','Знакомства, флирт, личные отношения и обмен контактами (телефон, соцсети) запрещены.','Неуважение, мат и оскорбления ведут к немедленному удалению.','Разговоры отслеживаются AI ради безопасности.'],agree:'Я прочитал(а) правила и принимаю их',go:'Войти в комнату',
   topic:'Тема',warn:'Предупреждения',stage:'Сцена',listeners:'Слушатели',mic:'Микрофон',micOn:'Микрофон включён',micOff:'Микрофон выключен',hand:'Поднять руку',handUp:'Рука поднята',invited:'Модератор пригласил тебя на сцену',leave:'Выйти',you:'Ты',micErr:'Нет доступа к микрофону',
   rwTask:'Задание',send:'Проверить AI',sent:'Текст принят. Проверка AI заработает, когда откроются комнаты.',ph:'Пиши здесь',
@@ -1759,7 +1777,7 @@ const HT={
  en:{hall:'Dilly Hall',hallS:'Where English learners meet',back:'Dashboard',pvShort:'Preview',pv:'Preview: live voice rooms open soon. You are seeing how the rooms will work.',
   ages:{kid:'Your rooms: ages 7–12',teen:'Your rooms: ages 13–17',adult:'Your rooms: 18+'},ageNote:'Rooms are split by age, everyone talks only with people their own age.',
   sp:'Speaking and listening',rw:'Reading and writing',live:'Live now',spk:'speaking',lst:'listening',asL:'Join as listener',asS:'Join to speak',open:'Join',host:'Host',
-  profT:'Your Hall profile',profS:'In the Hall everyone sees your name and avatar. No nicknames, everyone talks under their own name.',nameNote:'Your name comes from your registration.',boy:'Boy',girl:'Girl',enter:'Enter the Hall',change:'Change avatar',
+  profT:'Your Hall profile',profS:'In the Hall everyone sees your name and avatar. No nicknames, everyone talks under their own name.',nameNote:'Your name comes from your registration.',boy:'Boy',girl:'Girl',man:'Man',woman:'Woman',photo:'Your photo',photoNote:'You can use your own photo too. Pick one where your face is clear.',photoKid:'Photos are allowed from age 13. Pick an avatar for now.',photoBad:'This file is not an image. Choose a JPG or PNG.',photoErr:'The photo did not upload. Try again.',enter:'Enter the Hall',change:'Change avatar',
   rulesT:'Room rules',rules:['We only talk about the set topic.','If you leave the topic, the AI host warns you. After the second warning you are removed from the room.','Dating, flirting, personal relationships and sharing contacts (phone, social media) are not allowed.','Disrespect, swearing and insults mean instant removal.','Conversations are monitored by AI for safety.'],agree:'I have read and accept the rules',go:'Enter the room',
   topic:'Topic',warn:'Warnings',stage:'Stage',listeners:'Listeners',mic:'Mic',micOn:'Mic is on',micOff:'Mic is off',hand:'Raise hand',handUp:'Hand raised',invited:'The host invited you to the stage',leave:'Leave',you:'You',micErr:'Microphone access was not allowed',
   rwTask:'Task',send:'Check with AI',sent:'Your text was received. AI checking starts when rooms open.',ph:'Write here',
@@ -1798,17 +1816,18 @@ function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
   try{await API.rpc('set_birth',{p_birth:v});const p=await API.rpc('my_profile',{});if(!p||!p.birth_date)throw new Error('bad_birth');PROFILE=p;plModalClose();then()}catch(x){aBusy(b,false);aErr('bE',aKey(x.message))}}}
 function showHall(){if(PROFILE&&PROFILE.age_group==='unknown')return askBirth(showHall);const av=hAv();if(!av){hProfile();return}hHome()}
 function hTop(t,sub){const av=hAv();return `<header class="htop"><button class="hback" id="hBack" type="button">${esc(t.back)}</button><div class="hbrand"><span class="hlogo">${DI.mark}</span><div><b>${esc(t.hall)}</b><small>${esc(sub||t.hallS)}</small></div></div><button class="hme" id="hMe" type="button" title="${esc(t.change)}">${av?dAvatar(av):''}</button></header>`}
-function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){HS.g=cur[0];HS.sel=cur}else if(!HS.sel)HS.sel=null;
+function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){if(/^[mf]/.test(cur))HS.g=cur[0];else if(PROFILE&&/^[mf]$/.test(PROFILE.avatar_gender||''))HS.g=PROFILE.avatar_gender;HS.sel=cur}else if(!HS.sel)HS.sel=null;
  const fn=((PROFILE&&PROFILE.first_name)||'')+' '+((PROFILE&&PROFILE.last_name)||'');
  const h=hShell(`${hTop(t)}<div class="hprof"><h1>${esc(t.profT)}</h1><p>${esc(t.profS)}</p>
   <div class="hpcard"><div class="hpprev" id="hPrev">${HS.sel?dAvatar(HS.sel):''}</div><div><b class="hpname">${esc(fn.trim())}</b><small>${esc(t.nameNote)}</small></div></div>
-  <div class="dseg hseg"><button type="button" data-g="m" class="${HS.g==='m'?'on':''}">${esc(t.boy)}</button><button type="button" data-g="f" class="${HS.g==='f'?'on':''}">${esc(t.girl)}</button></div>
-  <div class="hgrid">${Array.from({length:24},(_,i)=>HS.g+i).map(id=>`<button type="button" class="hav${HS.sel===id?' on':''}" data-av="${id}" aria-label="avatar ${id}">${dAvatar(id)}</button>`).join('')}</div>
+  <div class="dseg hseg"><button type="button" data-g="m" class="${HS.g==='m'?'on':''}">${esc(dAge()>=18?t.man:t.boy)}</button><button type="button" data-g="f" class="${HS.g==='f'?'on':''}">${esc(dAge()>=18?t.woman:t.girl)}</button></div>
+  <div class="hgrid">${dAge()>=13?`<label class="hav hup${HS.sel&&HS.sel.startsWith('p:')?' on':''}" title="${esc(t.photo)}"><input type="file" accept="image/*" id="hFile" hidden>${HS.sel&&HS.sel.startsWith('p:')?dAvatar(HS.sel):`<span>${esc(t.photo)}</span>`}</label>`:''}${(()=>{const [a0,a1]=avSet();return Array.from({length:a1-a0},(_,i)=>HS.g+(a0+i))})().map(id=>`<button type="button" class="hav${HS.sel===id?' on':''}" data-av="${id}" aria-label="avatar ${id}">${dAvatar(id)}</button>`).join('')}</div>${dAge()>=13?`<p class="hnote">${esc(t.photoNote)}</p>`:''}
   <button class="lbtn pri hgo" id="hGo" type="button" ${HS.sel?'':'disabled'}>${esc(t.enter)}</button></div>`,'hx-prof');
  hBind(h);
- h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{HS.g=b.dataset.g;if(HS.sel&&HS.sel[0]!==HS.g)HS.sel=null;hProfile()});
+ h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{HS.g=b.dataset.g;if(HS.sel&&!HS.sel.startsWith('p:')&&HS.sel[0]!==HS.g)HS.sel=null;hProfile()});
  h.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{HS.sel=b.dataset.av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===b));hPrev.innerHTML=dAvatar(HS.sel);hGo.disabled=false});
- hGo.onclick=async()=>{const av=HS.sel;if(!av)return;hGo.disabled=true;try{await API.rpc('set_avatar',{p_gender:av[0],p_avatar:av})}catch(e){hGo.disabled=false;dToast({az:'Avatar yadda saxlanmadı. Bir daha cəhd et.',ru:'Аватар не сохранился. Попробуй ещё раз.',en:'Your avatar was not saved. Try again.'}[ui]);return}if(PROFILE)PROFILE.avatar=av;dAvSync();hHome()}}
+ const hf=h.querySelector('#hFile');if(hf)hf.onchange=async()=>{const f=hf.files&&hf.files[0];hf.value='';if(!f)return;const up=hf.closest('.hup');up.classList.add('busy');const av=await avPhoto(f,t);up.classList.remove('busy');if(!av)return;HS.sel=av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===up));up.innerHTML='';up.appendChild(hf);up.insertAdjacentHTML('beforeend',dAvatar(av));hPrev.innerHTML=dAvatar(av);hGo.disabled=false};
+ hGo.onclick=async()=>{const av=HS.sel;if(!av)return;hGo.disabled=true;try{await API.rpc('set_avatar',{p_gender:av.startsWith('p:')?HS.g:av[0],p_avatar:av})}catch(e){hGo.disabled=false;dToast(/photo_age/.test(e&&e.message||'')?t.photoKid:{az:'Avatar yadda saxlanmadı. Bir daha cəhd et.',ru:'Аватар не сохранился. Попробуй ещё раз.',en:'Your avatar was not saved. Try again.'}[ui]);return}if(PROFILE)PROFILE.avatar=av;dAvSync();hHome()}}
 function hBind(h){const b=h.querySelector('#hBack');if(b)b.hidden=!HS.room;if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall(true)};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
 function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicStop();
  const stack=(n,seed)=>Array.from({length:Math.min(n,4)},(_,k)=>`<span class="hst">${dAvatar((k+seed)%2?'f'+((seed*3+k*5)%24):'m'+((seed*7+k*3)%24))}</span>`).join('');
@@ -3798,6 +3817,11 @@ html.mxo-on,html.mxo-on body{overflow:hidden}
 .mxo-nx .mxa-t{font-size:9px}
 .mxo-nx span>b{display:block;font:600 14px/1.3 Inter,sans-serif}
 .mxo-nx span>em{font:400 12px/1.3 Inter,sans-serif;font-style:normal;opacity:.65}
+.avimg{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;user-select:none;-webkit-user-drag:none}
+.hup{position:relative;display:grid;place-items:center;background:#fff;color:#C81E86;font:600 13px/1.2 Inter,sans-serif;text-align:center;padding:6px;border:2px dashed rgba(200,30,134,.45)!important;cursor:pointer}
+.hup.on{border:3px solid #fff!important}
+.hup.busy{opacity:.5;pointer-events:none}
+.hnote{margin:10px 0 0;font:400 13px/1.4 Inter,sans-serif;opacity:.85}
 /* wide screens: scale My World and the hall up so they fill the screen */
 @media (min-width:1900px) and (min-height:950px){.dash.v2 .dmain>.dx-home,.dash.v2 .dpage,.hall .hpanel>*{zoom:1.12}}
 @media (min-width:2200px) and (min-height:1100px){.dash.v2 .dmain>.dx-home,.dash.v2 .dpage,.hall .hpanel>*{zoom:1.22}}

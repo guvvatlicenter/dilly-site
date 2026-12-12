@@ -1496,7 +1496,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
- if(dP&&DS.playing)dPlay(false);
+ if(DS.playing)dPlay(false);
  if(!pg){pg=document.createElement('div');pg.className='dpage';main.appendChild(pg)}
  pg.innerHTML=dPage(v);pg.scrollTop=0;if(innerWidth<=860)d.scrollTop=0;
  pg.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{const i=+b.dataset.club;DV.booked[i]=!DV.booked[i];dGo('clubs');if(DV.booked[i])dToast(t.clubSoon)});
@@ -1826,56 +1826,105 @@ async function exFinish(){if(EX.ended)return;const t=plT();clearInterval(EX.tick
  exShell(4,`<h2 class="exqt">${esc(t.doneT)}</h2><p class="exdone">${esc(t.doneS)}</p><button class="lbtn pri exnext" type="button" id="exDash">${esc(t.toDash)}</button>`);
  exDash.onclick=()=>{const x=document.getElementById('exam');if(x)x.remove();plBanner()}}
 function exFail(e){const t=plT();clearInterval(EX.tick);exShell(0,`<h2 class="exqt sm">${esc(plErr(e))}</h2><button class="lbtn pri exnext" type="button" id="exDash">${esc(t.toDash)}</button>`);exDash.onclick=()=>{const x=document.getElementById('exam');if(x)x.remove();plBanner()}}
+/* My World home: three columns on wide screens, one column on phones */
+const DX_T={
+ az:{hi:n=>'Salam, '+n,prog:p=>'İrəliləyiş '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Tanışlıq, salamlaşma və özün haqqında danışmaq',
+  lessons:'Dərs',lessonsOf:'A1 kursundan',minutes:'Dəqiqə',minutesOf:'bu həftə',sb:"Student's Book",wb:'Workbook',speak:'Danışıq',
+  l11k:'Dərs 1.1',l11:'Nice to Meet You',l11s:'Emily Londonda yeni işə başlayır',start:'Dərsə başla',cont:'Davam et',again:'Yenidən keç',
+  l12k:'Dərs 1.2',l12:'How Do You Spell That?',l12s:'Əlifba və adını hərf-hərf demək',l13:'My Profile',l13s:'Özün haqqında qısa profil',soon:'Tezliklə',
+  progT:'İrəliləyiş',week:'Həftə',month:'Ay',lessonsN:n=>n+' dərs',minN:n=>n+' dəqiqə',days:['B.e','Ç.a','Ç','C.a','C','Ş','B'],
+  rankT:'Holda ən çox danışanlar',rankS:'Bu həftənin ilk üçlüyü',unitList:'Unit 1 dərsləri',min60:'60 dəq',
+  todayT:'Bu günün dərsi hazırdır',todayS:'Gündə 20 dəqiqə kifayətdir',pathT:'Səviyyə yolu',pathS:'A1-dən C2-yə qədər sənin yolun',here:'Sən buradasan',
+  hallT:'Dilly World‑də danış',hallS:'Holda real insanlarla ingiliscə danış, səhvlərindən qorxma.',hallB:'Hola keç',booksT:'Sənin kitabların',locked:'Əvvəlki dərsdən sonra açılır'},
+ ru:{hi:n=>'Привет, '+n,prog:p=>'Прогресс '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Знакомство, приветствия и рассказ о себе',
+  lessons:'Уроков',lessonsOf:'из курса A1',minutes:'Минут',minutesOf:'за неделю',sb:"Student's Book",wb:'Workbook',speak:'Разговор',
+  l11k:'Урок 1.1',l11:'Nice to Meet You',l11s:'Эмили начинает новую работу в Лондоне',start:'Начать урок',cont:'Продолжить',again:'Пройти снова',
+  l12k:'Урок 1.2',l12:'How Do You Spell That?',l12s:'Алфавит и имя по буквам',l13:'My Profile',l13s:'Короткий профиль о себе',soon:'Скоро',
+  progT:'Прогресс',week:'Неделя',month:'Месяц',lessonsN:n=>n+' ур.',minN:n=>n+' мин',days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
+  rankT:'Больше всех говорят в Холле',rankS:'Тройка лидеров недели',unitList:'Уроки Unit 1',min60:'60 мин',
+  todayT:'Урок на сегодня готов',todayS:'Достаточно 20 минут в день',pathT:'Путь по уровням',pathS:'Твой путь от A1 до C2',here:'Ты здесь',
+  hallT:'Говори в Dilly World',hallS:'Говори по-английски с живыми людьми в Холле и не бойся ошибок.',hallB:'В Холл',booksT:'Твои книги',locked:'Откроется после предыдущего урока'},
+ en:{hi:n=>'Hello, '+n,prog:p=>'Progress '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Introductions, greetings and talking about yourself',
+  lessons:'Lessons',lessonsOf:'of the A1 course',minutes:'Minutes',minutesOf:'this week',sb:"Student's Book",wb:'Workbook',speak:'Speaking',
+  l11k:'Lesson 1.1',l11:'Nice to Meet You',l11s:'Emily starts a new job in London',start:'Start lesson',cont:'Continue',again:'Do it again',
+  l12k:'Lesson 1.2',l12:'How Do You Spell That?',l12s:'The alphabet and spelling your name',l13:'My Profile',l13s:'A short profile about you',soon:'Soon',
+  progT:'Progress',week:'Week',month:'Month',lessonsN:n=>n+' lessons',minN:n=>n+' min',days:['Mo','Tu','We','Th','Fr','Sa','Su'],
+  rankT:'Top speakers in the Hall',rankS:'This week’s top three',unitList:'Unit 1 lessons',min60:'60 min',
+  todayT:'Today’s lesson is ready',todayS:'20 minutes a day is enough',pathT:'Level path',pathS:'Your way from A1 to C2',here:'You are here',
+  hallT:'Speak in Dilly World',hallS:'Speak English with real people in the Hall, no fear of mistakes.',hallB:'Go to the Hall',booksT:'Your books',locked:'Opens after the previous lesson'}
+};
+DI.arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+DI.lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>';
+DI.out='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v14h-5M10 8l-4 4 4 4M6 12h9"/></svg>';
+function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem('dilly-u11v2')||'{}')||{}}catch(e){}
+ const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/187*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
+function dxWeek(){/* minutes per weekday; days after today stay empty */
+ const sample=[18,0,32,12,25,40,22],now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
+ return sample.map((m,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<wd?m:i===wd?Math.min(m,14):0,date:d.getDate(),past:i<wd,today:i===wd}})}
+function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">English</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="lesson/img/cover_london.webp" alt=""><span class="dxbk-b">Beginner</span></button>`}
+function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0),mx=Math.max(40,...W.map(x=>x.m)),lessonsDone=L.done?1:0;
+ const ring=(p)=>{const c=2*Math.PI*27;return `<svg class="dxring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bg"/><circle cx="32" cy="32" r="27" class="fg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`};
+ const btn=L.done?a.again:L.started?a.cont:a.start;
+ return `<div class="dx-home">
+ <div class="dx-col dx-c1">
+  <div class="plbn" id="plBn" hidden></div>
+  <button type="button" class="dxhero" data-go="lesson"><span class="dxhero-k">${esc(a.unit)}</span><h2>${esc(a.unitT)}</h2><p>${esc(a.unitS)}</p>
+   <span class="dxhero-go">${ring(L.pct)}<i>${DI.arrow}</i></span><img src="lesson/img/cover_london.webp" alt=""></button>
+  <div class="dxstats"><div class="dxst s1"><small>${esc(a.lessons)}</small><b>${lessonsDone}<em>/36</em></b><span>${esc(a.lessonsOf)}</span></div>
+   <div class="dxst s2"><small>${esc(a.minutes)}</small><b>${tot}</b><span>${esc(a.minutesOf)}</span></div></div>
+  <div class="dxchips"><button type="button" data-go="book"><i class="bk"></i>${esc(a.sb)}</button><button type="button" data-go="workbook"><i class="bk w"></i>${esc(a.wb)}</button><button type="button" data-go="hall"><i class="sp"></i>${esc(a.speak)}</button></div>
+  <button type="button" class="dxles dark" data-go="lesson"><span class="dxles-k">${esc(a.l11k)}</span><h3>${esc(a.l11)}</h3><p>${esc(a.l11s)}</p>
+   <span class="dxppl"><img src="lesson/img/p_emily.webp" alt=""><img src="lesson/img/p_jack.webp" alt=""><img src="lesson/img/p_megan.webp" alt=""><em>Emily, Jack, Megan</em></span>
+   <span class="dxles-go">${btn}<i>${DI.arrow}</i></span><span class="dxbar"><i style="width:${L.pct}%"></i></span></button>
+  <button type="button" class="dxles soft" data-lock="1"><span class="dxles-k">${esc(a.l12k)}</span><h3>${esc(a.l12)}</h3><p>${esc(a.l12s)}</p><span class="dxles-lock">${DI.lock}${esc(a.soon)}</span></button>
+ </div>
+ <div class="dx-col dx-c2">
+  <div class="dxhead"><h2>${esc(a.progT)}</h2><div class="dxseg"><button type="button" class="on">${esc(a.week)}</button><button type="button" data-soon="1">${esc(a.month)}</button></div></div>
+  <div class="dxprog"><div class="dxprog-top"><div><b>${lessonsDone}</b><span>${esc(a.lessonsN(''))}</span></div><div><b>${tot}</b><span>${esc(a.minN(''))}</span></div></div>
+   <div class="dxbars">${W.map((x,i)=>`<div class="dxb${x.today?' today':''}${!x.past&&!x.today?' fut':''}"><div class="dxb-col"><i style="height:${Math.max(x.m?14:0,x.m/mx*100)}%">${x.m?`<em>${x.m}</em>`:''}</i></div><small>${esc(a.days[i])}</small></div>`).join('')}</div></div>
+  <div class="dxrank"><div><b>${esc(a.rankT)}</b><span>${esc(a.rankS)}</span></div><span class="dxavs">${['f4','m9','f12'].map(id=>`<i>${dAvatar(id)}</i>`).join('')}</span></div>
+  <h3 class="dxlab">${esc(a.unitList)}</h3>
+  <div class="dxlist">
+   <button type="button" class="dxrow" data-go="lesson"><span class="dxic c1">1.1</span><div><b>${esc(a.l11)}</b><span>${esc(a.l11s)}</span></div><em>${L.done?'✓':esc(a.min60)}</em></button>
+   <button type="button" class="dxrow" data-lock="1"><span class="dxic c2">1.2</span><div><b>${esc(a.l12)}</b><span>${esc(a.l12s)}</span></div><em class="lk">${DI.lock}</em></button>
+   <button type="button" class="dxrow" data-lock="1"><span class="dxic c3">1.3</span><div><b>${esc(a.l13)}</b><span>${esc(a.l13s)}</span></div><em class="lk">${DI.lock}</em></button>
+  </div>
+ </div>
+ <div class="dx-col dx-c3">
+  <div class="dxtoday"><h2>${esc(a.todayT)}</h2><p>${esc(a.todayS)}</p>
+   <div class="dxdays">${W.map((x,i)=>`<div class="dxd${x.today?' today':''}${x.past&&x.m?' ok':''}${x.past&&!x.m?' miss':''}"><small>${esc(a.days[i])}</small><b>${x.date}</b><i></i></div>`).join('')}</div></div>
+  <div class="dxpath"><div class="dxhead s"><div><b>${esc(a.pathT)}</b><span>${esc(a.pathS)}</span></div></div>
+   <div class="dxlv">${['a1','a2','b1','b2','c1','c2'].map((k,i)=>`<div class="dxlvi ${k}${i===0?' on':''}"><b>${k.toUpperCase()}</b>${i===0?`<span>${esc(a.here)}</span>`:''}</div>`).join('')}</div></div>
+  <button type="button" class="dxhall" data-go="hall"><span class="dxhall-t"><b>${esc(a.hallT)}</b><span>${esc(a.hallS)}</span><em>${esc(a.hallB)}${DI.arrow}</em></span><span class="dxavs dxbig">${['m3','f7','m14','f20'].map(id=>`<i>${dAvatar(id)}</i>`).join('')}</span></button>
+  <div class="dxbooks"><h3 class="dxlab">${esc(a.booksT)}</h3><div class="dxbk-row">${dxCover('sb',a)}${dxCover('wb',a)}</div></div>
+ </div>
+</div>`}
 function showDash(p){
- const t=DASH_T[ui]||DASH_T.az;PROFILE=p||PROFILE||{};
+ const t=DASH_T[ui]||DASH_T.az,a=DX_T[ui]||DX_T.az,vt=VT[ui]||VT.az;PROFILE=p||PROFILE||{};
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
  const ini=((fn[0]||'')+(ln[0]||'')).toUpperCase()||'D';
  let d=document.getElementById('dash');if(d)d.remove();
- d=document.createElement('section');d.className='dash';d.id='dash';
- const L=t.lv[DS.cur];
- d.innerHTML=`<div class="dshell">
- <nav class="drail open"><div class="dlogo">${DI.mark}</div>
-  <div class="dnav"><div class="dsubnav" id="dSub">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}<small>${esc((VT[ui]||VT.az).nav[n])}</small></button>`).join('')}</div></div>
-  <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
- <aside class="dside">
-  <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
-  <label class="dsearch"><input type="search" id="dQ" placeholder="${esc(t.search)}"><button type="button" aria-label="search">${DI.search}</button></label>
-  <div class="dchips"><button class="dchip f" type="button" aria-label="filter">${DI.filter}</button><button class="dchip" type="button">${esc(t.lvl)} <i>×</i></button><button class="dchip" type="button">${esc(t.course)} <i>×</i></button></div>
-  <div class="plbn" id="plBn" hidden></div><div class="dunit" id="dUnit"><h3>Unit 1. Hello!</h3><p>${esc(t.u1)}</p>
-   <div class="dustats"><div class="dustat"><small>${esc(t.pages)}</small><b>12</b></div><div class="dustat"><small>${esc(t.videos)}</small><b>5</b></div></div>
-   <div class="dprog"><i></i></div><div class="duimg"></div></div>
-  <p class="dlab">${esc(t.next)}</p>
-  <div class="dulist">${t.units.map((u,i)=>`<button class="dur c${i+1}" type="button"><span class="th">${i+2}</span><div><b>${esc(u[0])}</b><span>${esc(u[1])}</span></div><em>${esc(t.locked)}</em></button>`).join('')}</div>
- </aside>
- <main class="dmain">
-  <div class="dvideo"><div class="dvhead"><h2 id="dVt">${esc(L[0])}</h2><p id="dVs">${esc(t.lesson)}</p></div><button class="dvx" id="dVx" type="button" aria-label="more">${DI.dots}</button>
-   <div class="dteach"><i>E</i>${esc(t.teacher)}</div>
-   <div class="dctrl"><button type="button" id="dB" aria-label="back 15">${DI.back}</button><button type="button" id="dP" aria-label="play">${DI.play}</button><button type="button" id="dF" aria-label="forward 15">${DI.fwd}</button><span id="dTm">0:00 / 0:00</span><div class="dbar" id="dBar"><i></i><b></b></div><button class="hm" type="button" aria-label="subtitles">${DI.cc}</button><button class="hm" type="button" aria-label="volume">${DI.vol}</button><button type="button" aria-label="full screen">${DI.full}</button></div></div>
-  <div class="dlow">
-   <section class="dchat"><div class="dch"><div><h3>${esc(t.chat)}</h3><p>${esc(t.chatSub)}</p></div><button class="dexp" type="button" aria-label="expand">${DI.exp}</button></div>
-    <div class="dmsgs" id="dMsgs">${t.msgs.map(m=>dMsg(m[0],m[1])).join('')}<div class="dm dtyping"><i>E</i><p><span></span><span></span><span></span></p></div></div>
-    <form class="din" id="dForm"><input id="dIn" placeholder="${esc(t.type)}" autocomplete="off"><button type="submit" aria-label="send">${DI.send}</button></form>
-    <div class="dtools"><button type="button">${esc(t.files)}</button><button type="button">${esc(t.images)}</button><button type="button">${esc(t.audio)}</button><button class="p" type="button" aria-label="more">+</button></div></section>
-   <section class="dles"><div class="dch"><div><h3>Unit 1. Hello!</h3><p>${esc(t.lessons)}</p></div><button class="dmore" type="button" aria-label="menu">${DI.dots}</button></div>
-    <div class="dtabs">${t.tabs.map((x,i)=>`<button class="dtab${i===DS.tab?' on':''}" data-i="${i}" type="button">${esc(x)}</button>`).join('')}</div>
-    <div class="dlist" id="dList"></div></section>
-  </div></main></div>`;
- document.body.appendChild(d);setCanvas('#FFF6EA');requestAnimationFrame(()=>d.classList.add('on'));
- dList();dTime();
- d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
- d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n)});wswMount();dUnit.onclick=()=>dGo('home');DV.view='home';
- d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
- d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
- dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
- dBar.onclick=e=>{const r=dBar.getBoundingClientRect();DS.t=Math.round(DS.dur*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));dTime()};
- dForm.onsubmit=e=>{e.preventDefault();const v=dIn.value.trim();if(!v)return;dIn.value='';const ty=d.querySelector('.dtyping');ty.insertAdjacentHTML('beforebegin',dMsg('me',v));dMsgs.scrollTop=1e6;setTimeout(()=>{ty.insertAdjacentHTML('beforebegin',dMsg('t',t.reply));dMsgs.scrollTop=1e6},1100)};
+ d=document.createElement('section');d.className='dash v2';d.id='dash';
+ const L=dxLesson(),pct=Math.round(((L.done?1:0)+(L.done?0:L.pct/100))/36*100);
+ d.innerHTML=`<div class="dx">
+ <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
+  <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
+  <div class="dx-me"><div class="dx-hi"><b>${esc(a.hi(fn||''))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
+   <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dnb dx-bell" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dx-more" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
+ </header>
+ <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;
+ document.body.appendChild(d);setCanvas('#FFFFFF');requestAnimationFrame(()=>d.classList.add('on'));
+ d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});wswMount();DV.view='home';
+ d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const w=document.querySelector('#wsw [data-w=dilly]');if(w)w.click();return}location.href=g==='lesson'?'lesson/':'lesson/#'+g});
+ d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
+ d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
-  const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-220)+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
+  const r=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-210,innerWidth-220))+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
   dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
- dMsgs.scrollTop=1e6;dAvSync();PL.lang=AU.k||'english';plBanner();
+ dAvSync();PL.lang=AU.k||'english';plBanner();
 }
 /* delete account: are you sure -> why -> delete for good */
 const DEL_T={
@@ -3164,6 +3213,261 @@ html.resume body{background:#FFF6EA}
  .dash .drail .dnb small{display:none}
  .dash .drail .dlogo{display:none}
 }
+
+/* ===== My World v2: full screen, three columns, our palette ===== */
+.dash.v2{background:#fff!important;overflow:hidden}
+.dash.v2 .dx{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Lexend,Inter,system-ui,sans-serif;color:#14121a}
+.dx-top{flex:none;height:78px;display:flex;align-items:center;padding:0 24px}
+.dx-logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#FF6A1A,#F0359B);display:flex;align-items:center;justify-content:center;flex:none}
+.dx-logo svg{width:30px;height:30px}
+.dx-nav{margin-left:406px;display:flex;align-items:center;gap:4px;height:50px;padding:4px;border-radius:16px;background:#14121a}
+.dx-nav .dnb{height:42px;min-width:42px;padding:0 11px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.62);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,color .25s}
+.dx-nav .dnb svg{width:20px;height:20px;flex:none}
+.dx-nav .dnb span{display:none;font:600 14px/1 Lexend,Inter,sans-serif;white-space:nowrap}
+.dx-nav .dnb:hover{color:#fff}
+.dx-nav .dnb.on{background:#fff;color:#14121a;padding:0 14px}
+.dx-nav .dnb.on span{display:inline}
+.dx-me{margin-left:auto;display:flex;align-items:center;gap:10px}
+.dx-hi{text-align:right;margin-right:4px;line-height:1.25}
+.dx-hi b{display:block;font:700 16px/1.2 Lexend,Inter,sans-serif}
+.dx-hi span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6a6470}
+.dx-hi span i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#FF6A1A,#F0359B)}
+.dash.v2 .dav{width:48px;height:48px;border-radius:50%;border:0;background:#FBC84B;color:#14121a;font:800 16px/1 'Shantell Sans',cursive;cursor:pointer;overflow:hidden;padding:0;flex:none}
+.dash.v2 .dav.img svg{width:100%;height:100%;display:block}
+.dx-bell,.dx-more{width:48px;height:48px;border-radius:50%!important;border:0;background:#fff!important;color:#14121a!important;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -14px rgba(20,18,26,.35);flex:none;padding:0}
+.dx-bell svg,.dx-more svg{width:21px;height:21px}
+.dash.v2 .dmain{flex:1;min-height:0;display:block;padding:0;background:none;overflow:hidden}
+.dash.v2 .dmain[data-v]:not([data-v=home])>.dx-home{display:none}
+.dash.v2 .dmain[data-v]:not([data-v=home]){overflow:auto;padding:10px clamp(18px,2.4vw,40px) 40px}
+.dx-home{height:100%;display:grid;grid-template-columns:minmax(330px,1fr) minmax(430px,1.3fr) minmax(310px,.95fr);gap:22px;padding:4px 24px 22px}
+.dx-col{min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:2px 2px 8px;scrollbar-width:none}
+.dx-col::-webkit-scrollbar{display:none}
+:where(.dx-home) :where(button){font-family:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
+/* hero */
+.dxhero{position:relative;flex:none;min-height:262px;border-radius:30px;padding:26px 26px 24px;background:linear-gradient(160deg,#9AD7F9 0%,#7CC8F4 48%,#5FB6EE 100%);color:#fff;overflow:hidden;box-shadow:0 22px 40px -28px rgba(30,100,170,.7);transition:transform .25s ease}
+.dxhero:hover{transform:translateY(-2px)}
+.dxhero-k{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:11px;background:#fff;color:#2C85D8;font:800 17px/1 'Shantell Sans',cursive}
+.dxhero h2{position:relative;z-index:2;margin:14px 0 8px;font:800 clamp(30px,2.6vw,42px)/1.02 'Shantell Sans',cursive;max-width:62%;text-shadow:0 4px 18px rgba(20,80,150,.18)}
+.dxhero p{position:relative;z-index:2;margin:0;font-size:14px;line-height:1.45;max-width:56%;opacity:.95}
+.dxhero img{position:absolute;right:6%;bottom:-2px;height:88%;z-index:1;filter:drop-shadow(0 14px 20px rgba(10,50,110,.25))}
+.dxhero-go{position:absolute;left:22px;bottom:20px;width:64px;height:64px;z-index:2}
+.dxhero-go i{position:absolute;inset:9px;border-radius:50%;background:#14121a;color:#fff;display:flex;align-items:center;justify-content:center}
+.dxhero-go i svg{width:20px;height:20px}
+.dxring{position:absolute;inset:0;transform:rotate(-90deg)}
+.dxring circle{fill:none;stroke-width:4}
+.dxring .bg{stroke:rgba(255,255,255,.45)}
+.dxring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.dxhero p{margin-bottom:70px}
+/* stats */
+.dxstats{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
+.dxst{border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.dxst.s1{background:#FFE3D1}
+.dxst.s2{background:#DDF1FB}
+.dxst small{font-size:13px;font-weight:600;color:#6a6470}
+.dxst b{font:800 46px/1.05 'Shantell Sans',cursive}
+.dxst.s1 b{color:#E8590C}
+.dxst.s2 b{color:#2C85D8}
+.dxst b em{font-style:normal;font-size:22px;opacity:.55;margin-left:2px}
+.dxst span{font-size:12.5px;color:#6a6470}
+/* chips */
+.dxchips{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.dxchips button{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 8px;border-radius:15px;background:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 20px -16px rgba(20,18,26,.4);transition:transform .2s}
+.dxchips button:hover{transform:translateY(-1px)}
+.dxchips i{width:22px;height:28px;border-radius:3px 6px 6px 3px;background:linear-gradient(170deg,#9AD7F9,#5FB6EE);box-shadow:inset 3px 0 0 rgba(0,0,0,.12)}
+.dxchips i.w{background:linear-gradient(170deg,#E9F6FF,#7CC8F4)}
+.dxchips i.sp{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FF6A1A,#F0359B);box-shadow:none}
+/* lesson cards */
+.dxles{position:relative;flex:none;border-radius:28px;padding:22px 22px 24px;overflow:hidden;min-height:200px;transition:transform .25s ease}
+.dxles:hover{transform:translateY(-2px)}
+.dxles.dark{background:#14121a;color:#fff}
+.dxles.dark::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,26,.55),rgba(240,53,155,.25) 50%,transparent 70%)}
+.dxles.soft{background:linear-gradient(150deg,#FDE2EC,#FFE3D1);min-height:150px}
+.dxles-k{position:relative;font:800 15px/1 'Shantell Sans',cursive;color:#FF8A4C}
+.dxles.soft .dxles-k{color:#C81E86}
+.dxles h3{position:relative;margin:8px 0 6px;font:800 26px/1.05 'Shantell Sans',cursive}
+.dxles p{position:relative;margin:0;font-size:13.5px;line-height:1.45;opacity:.75;max-width:80%}
+.dxppl{position:relative;display:flex;align-items:center;margin-top:16px}
+.dxppl img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2.5px solid #14121a;margin-left:-8px;background:#fff}
+.dxppl img:first-child{margin-left:0}
+.dxppl em{font-style:normal;font-size:12.5px;opacity:.7;margin-left:10px}
+.dxles-go{position:absolute;right:18px;bottom:22px;display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 18px;border-radius:16px;background:#fff;color:#14121a;font-weight:700;font-size:14px}
+.dxles-go i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#FF6A1A,#F0359B);color:#fff;display:flex;align-items:center;justify-content:center}
+.dxles-go i svg{width:18px;height:18px}
+.dxbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.08)}
+.dxbar i{display:block;height:100%;background:linear-gradient(90deg,#FF6A1A,#F0359B)}
+.dxles-lock{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:32px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:#C81E86}
+.dxles-lock svg{width:16px;height:16px}
+/* middle */
+.dxhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.dxhead h2{margin:0;font:800 34px/1 'Shantell Sans',cursive}
+.dxhead.s b{display:block;font-weight:700;font-size:16px}
+.dxhead.s span{font-size:12.5px;color:#6a6470}
+.dxseg{display:flex;padding:4px;border-radius:14px;background:#fff;box-shadow:0 8px 20px -16px rgba(20,18,26,.4)}
+.dxseg button{height:36px;padding:0 16px;border-radius:10px;background:none;font-size:13.5px;font-weight:600;color:#6a6470}
+.dxseg button.on{background:#14121a;color:#fff}
+.dxprog{flex:none;border-radius:30px;padding:24px 24px 18px;background:linear-gradient(150deg,#FF8A3D 0%,#FF6A1A 38%,#F0359B 100%);color:#fff;box-shadow:0 24px 44px -30px rgba(240,53,155,.8)}
+.dxprog-top{display:flex;gap:28px}
+.dxprog-top b{font:800 46px/1 'Shantell Sans',cursive;margin-right:6px}
+.dxprog-top span{font-size:15px;font-weight:600;opacity:.9}
+.dxbars{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,14px);margin-top:22px;height:clamp(170px,24vh,240px)}
+.dxb{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.dxb-col{position:relative;flex:1;width:100%;max-width:54px;border-radius:999px;background:rgba(255,255,255,.2);display:flex;align-items:flex-end;overflow:visible}
+.dxb-col i{position:relative;display:block;width:100%;border-radius:999px;background:rgba(255,255,255,.9);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.dxb-col em{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:800 13px/1 'Shantell Sans',cursive;font-style:normal;color:#E8590C}
+.dxb.today .dxb-col i{background:#14121a}
+.dxb.today .dxb-col em{color:#fff}
+.dxb.fut .dxb-col{background:rgba(255,255,255,.1)}
+.dxb small{font-size:12.5px;font-weight:600;opacity:.92}
+.dxrank{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:22px;padding:14px 16px 14px 20px;background:#fff;box-shadow:0 10px 24px -20px rgba(20,18,26,.45)}
+.dxrank b{display:block;font-size:15px;font-weight:700}
+.dxrank span{font-size:12.5px;color:#6a6470}
+.dxavs{display:flex}
+.dxavs i{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2.5px solid #fff;margin-left:-10px;background:#fff;display:block}
+.dxavs i:first-child{margin-left:0}
+.dxavs i svg{width:100%;height:100%;display:block}
+.dxlab{margin:6px 0 0;font:800 22px/1.1 'Shantell Sans',cursive;flex:none}
+.dxlist{display:flex;flex-direction:column;gap:10px;flex:none}
+.dxrow{display:flex;align-items:center;gap:14px;border-radius:22px;padding:12px 16px 12px 12px;background:#fff;box-shadow:0 10px 24px -22px rgba(20,18,26,.5);transition:transform .2s}
+.dxrow:hover{transform:translateX(3px)}
+.dxrow div{flex:1;min-width:0}
+.dxrow b{display:block;font-size:15px;font-weight:700}
+.dxrow div span{display:block;font-size:12.5px;color:#6a6470;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dxic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:800 16px/1 'Shantell Sans',cursive;flex:none}
+.dxic.c1{background:#A1D7F7;color:#1A5FB6}
+.dxic.c2{background:#FFE3D1;color:#E8590C}
+.dxic.c3{background:#FFF1C9;color:#B07A00}
+.dxrow em{font-style:normal;font-size:13px;font-weight:700;color:#14121a;background:#F4EEE8;height:32px;padding:0 12px;border-radius:11px;display:flex;align-items:center}
+.dxrow em.lk{padding:0 8px;color:#a39ca8}
+.dxrow em.lk svg{width:17px;height:17px}
+/* right */
+.dxtoday h2{margin:0;font:800 28px/1.08 'Shantell Sans',cursive}
+.dxtoday p{margin:6px 0 0;font-size:13.5px;color:#6a6470}
+.dxdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.dxd{border-radius:16px;background:#fff;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 8px 18px -16px rgba(20,18,26,.45)}
+.dxd small{font-size:11.5px;color:#8a8490;font-weight:600}
+.dxd b{font:800 20px/1 'Shantell Sans',cursive}
+.dxd i{width:9px;height:9px;border-radius:50%;background:#EDE7E1}
+.dxd.ok i{background:#2EC4A6}
+.dxd.miss i{background:#F7B6CF}
+.dxd.today{background:#14121a;color:#fff}
+.dxd.today small{color:rgba(255,255,255,.7)}
+.dxd.today i{background:linear-gradient(135deg,#FF6A1A,#F0359B)}
+.dxpath{flex:none;border-radius:24px;padding:18px;background:#fff;box-shadow:0 10px 24px -20px rgba(20,18,26,.45)}
+.dxlv{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.dxlvi{position:relative;aspect-ratio:1/1.2;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;opacity:.4}
+.dxlvi b{font:800 15px/1 'Shantell Sans',cursive}
+.dxlvi.on{opacity:1;box-shadow:0 10px 18px -10px rgba(30,100,170,.7)}
+.dxlvi span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:#14121a;padding:5px 8px;border-radius:8px}
+.dxlvi span::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:#14121a;transform:translateX(-50%) rotate(45deg)}
+.dxpath .dxlv{margin-top:38px}
+.dxlvi.a1{background:linear-gradient(170deg,#9AD7F9,#5FB6EE)}
+.dxlvi.a2{background:linear-gradient(170deg,#5BB3EE,#2C85D8)}
+.dxlvi.b1{background:linear-gradient(170deg,#2B82D8,#1A5FB6)}
+.dxlvi.b2{background:linear-gradient(170deg,#1A56B0,#11408C)}
+.dxlvi.c1{background:linear-gradient(170deg,#123C88,#0B2A62)}
+.dxlvi.c2{background:linear-gradient(170deg,#0B2756,#061430)}
+.dxhall{flex:none;position:relative;display:flex;align-items:center;gap:10px;border-radius:26px;padding:20px;background:linear-gradient(130deg,#FF6A1A,#F0359B 60%,#C81E86);color:#fff;overflow:hidden;transition:transform .25s}
+.dxhall:hover{transform:translateY(-2px)}
+.dxhall-t{flex:1;min-width:0;display:block}
+.dxhall b{display:block;font:800 22px/1.1 'Shantell Sans',cursive}
+.dxhall-t>span{display:block;margin-top:6px;font-size:13px;line-height:1.4;opacity:.95}
+.dxhall em{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:36px;padding:0 14px;border-radius:12px;background:#fff;color:#14121a;font-style:normal;font-size:13px;font-weight:700}
+.dxhall em svg{width:16px;height:16px}
+.dxavs.dxbig{flex:none;display:grid;grid-template-columns:repeat(2,46px);gap:6px}
+.dxavs.dxbig i{width:46px;height:46px;margin:0;border:3px solid rgba(255,255,255,.85)}
+.dxbooks{flex:none}
+.dxbk-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.dxbk{position:relative;aspect-ratio:210/297;border-radius:6px 14px 14px 6px;padding:12px;overflow:hidden;display:flex;flex-direction:column;color:#fff;box-shadow:0 18px 30px -20px rgba(16,40,90,.6);transition:transform .25s}
+.dxbk:hover{transform:translateY(-3px) rotate(-1deg)}
+.dxbk::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,0))}
+.dxbk.sb{background:linear-gradient(170deg,#9AD7F9,#7CC8F4 48%,#5FB6EE)}
+.dxbk.wb{background:linear-gradient(170deg,#ECF7FE,#BFE5FB 40%,#7CC8F4 78%,#5FB6EE);color:#14121a}
+.dxbk-logo{font:800 11px/1 'Shantell Sans',cursive}
+.dxbk-en{margin-top:10px;font:800 clamp(18px,1.6vw,26px)/.95 'Shantell Sans',cursive}
+.dxbk-lv{position:absolute;right:10px;top:26px;width:32px;height:32px;border-radius:9px;background:#fff;color:#2C85D8;display:flex;align-items:center;justify-content:center;font:800 14px/1 'Shantell Sans',cursive;transform:rotate(-6deg)}
+.dxbk.wb .dxbk-lv{background:#14121a;color:#fff}
+.dxbk-k{margin-top:5px;font-size:10px;font-weight:700}
+.dxbk img{position:absolute;left:50%;bottom:16%;height:42%;transform:translateX(-50%)}
+.dxbk-b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:800 12px/1 'Shantell Sans',cursive;color:#fff}
+.dash.v2 .plbn{flex:none}
+/* tablet: two columns, the third goes below */
+@media (max-width:1240px){
+ .dash.v2{overflow:auto}
+ .dash.v2 .dx{position:relative;min-height:100%}
+ .dash.v2 .dmain{overflow:visible}
+ .dx-home{height:auto;grid-template-columns:1fr 1.15fr}
+ .dx-col{overflow:visible}
+ .dx-c3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ .dx-hi{display:none}
+}
+@media (max-width:1180px) and (min-width:861px){.dx-nav{margin-left:auto;margin-right:12px}.dx-me{margin-left:0}}
+/* phone */
+@media (max-width:860px){
+ .dx-top{height:auto;padding:calc(68px + env(safe-area-inset-top,0px)) 16px 6px}
+ .dx-logo,.dx-more{display:none}
+ .dx-me{margin-left:0;width:100%}
+ .dx-me .dav{order:1}
+ .dx-hi{display:block;text-align:left;order:2;margin-right:auto}
+ .dx-me .dx-bell{order:3}
+ .dx-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;justify-content:space-between;height:62px;padding:6px;border-radius:22px;box-shadow:0 18px 40px -16px rgba(20,18,26,.55)}
+ .dx-nav .dnb{height:50px;min-width:46px;border-radius:16px;justify-content:center;padding:0}
+ .dx-nav .dnb.on{padding:0 14px}
+ .dx-nav .dnb.on span{display:none}
+ .dx-home{grid-template-columns:1fr;gap:16px;padding:6px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+ .dx-c3{display:flex;grid-column:auto}
+ .dxhero{min-height:230px}
+ .dxhero h2{font-size:32px;max-width:66%}
+ .dxhero p{max-width:60%}
+ .dxhead h2{font-size:28px}
+ .dxles h3{font-size:23px}
+ .dxles-go{position:relative;right:auto;bottom:auto;margin-top:16px;align-self:flex-start;display:inline-flex}
+ .dxles.dark{display:flex;flex-direction:column}
+ .dxbars{height:170px}
+ .dash.v2 .dmain[data-v]:not([data-v=home]){padding:6px 14px 110px}
+}
+
+.dash.v2 .dx-nav .dnb{width:auto!important;height:42px!important;min-width:42px;background:transparent!important;box-shadow:none!important;border:0!important;color:rgba(255,255,255,.62)!important;margin:0!important}
+.dash.v2 .dx-nav .dnb.on{background:#fff!important;color:#14121a!important}
+.dash.v2 .dx-nav .dnb small{display:none}
+@media (max-width:860px){
+ .dash.v2 .dx-c3{align-items:stretch}
+ .wsw{top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 14px;background:linear-gradient(180deg,#fff 72%,rgba(255,255,255,0))}
+ .dash.v2 .dx-nav .dnb{height:50px!important;min-width:46px}
+}
+
+/* white page: light surfaces get a soft warm grey so they still read as cards */
+.dash.v2 .dxchips button,.dash.v2 .dxseg,.dash.v2 .dxrank,.dash.v2 .dxrow,.dash.v2 .dxd:not(.today),.dash.v2 .dxpath,.dash.v2 .dx-bell,.dash.v2 .dx-more{background:#F5F2EF!important;box-shadow:none!important}
+.dash.v2 .dxrow em{background:#fff}
+.dash.v2 .dxd:not(.ok):not(.miss):not(.today) i{background:#E2DCD6}
+.dash.v2 .dxavs i{border-color:#F5F2EF}
+.wsw button:not(.on){background:#F5F2EF;box-shadow:none}
+
+/* web: brand gradient frame on top, content sits in a big white panel */
+@media (min-width:861px){
+ .dash.v2{background:linear-gradient(100deg,#FF6A1A 0%,#F0359B 58%,#C81E86 100%)!important}
+ .dash.v2 .dx-top{height:88px;padding:0 28px}
+ .dash.v2 .dmain{margin:0 12px 12px;border-radius:36px;background:#fff;box-shadow:0 -10px 40px -24px rgba(90,10,60,.45)}
+ .dx-home{padding:22px 22px 18px}
+ .dash.v2 .dx-logo{background:rgba(255,255,255,.2);width:50px;height:50px}
+ .dash.v2 .dx-nav{background:rgba(20,18,26,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .dash.v2 .dx-nav .dnb{color:rgba(255,255,255,.85)!important}
+ .dash.v2 .dx-nav .dnb:hover{color:#fff!important}
+ .dash.v2 .dx-nav .dnb.on{background:#fff!important;color:#14121a!important}
+ .dash.v2 .dx-hi b{color:#fff}
+ .dash.v2 .dx-hi span{color:rgba(255,255,255,.88)}
+ .dash.v2 .dx-hi span i{background:#FBC84B}
+ .dash.v2 .dx-bell,.dash.v2 .dx-more{background:rgba(255,255,255,.2)!important;color:#fff!important}
+ .dash.v2 .dav{box-shadow:0 0 0 3px rgba(255,255,255,.55)}
+ html:has(#dash.v2) .wsw{top:19px;left:100px}
+ html:has(#dash.v2) .wsw button:not(.on){background:#fff}
+ html:has(#dash.v2) .wsw button[data-w=my].on{background:#14121a}
+ .dash.v2 .dx-nav{margin-left:410px}
+}
+
+.dxhall .dxavs.dxbig{flex:0 0 98px!important;width:98px!important;position:static!important;display:grid!important;grid-template-columns:repeat(2,46px)!important;gap:6px!important}
+
+.dxhero h2,.dxhero p,.dxhall b,.dxhall-t>span,.dxbk.sb .dxbk-logo,.dxbk.sb .dxbk-en,.dxbk.sb .dxbk-k,.dxprog b,.dxprog span,.dxles.dark h3{color:#fff!important}
+.dxbk.wb .dxbk-logo,.dxbk.wb .dxbk-en,.dxbk.wb .dxbk-k{color:#14121a!important}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

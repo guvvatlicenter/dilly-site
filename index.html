@@ -2271,7 +2271,7 @@ function wvNorm(d){const L=WV.keys.length;let k=0;while((WV.rot===WV.pin||WV.rot
 function wvCur(){wall.querySelectorAll('.wv-card').forEach(c=>c.classList.toggle('cur',+c.dataset.n===WV.sel&&WV.sel===WV.pin))}
 function wvSlots(){const W=innerWidth,H=innerHeight,m=W<=760,wv=wall.querySelector('#wv');
  const sb=(wall.querySelector('#wvSafe')||{}).offsetHeight||0;let cw,ch,gap,cl,ct;
- if(m){cw=Math.max(106,Math.min(W*.29,140));ch=Math.round(cw*1.42);gap=12;cl=20;ct=H-sb-ch-80}
+ if(m){cw=Math.max(106,Math.min(W*.29,140));ch=Math.round(cw*1.42);gap=12;cl=20;ct=H-sb-ch-68}
  else{cw=Math.max(160,Math.min(W*.135,300));ch=Math.round(Math.min(cw*1.5,H*.56));gap=Math.round(cw*.11);cl=Math.round(W*.47);ct=Math.round(H*.5-ch*.46)}
  wv.style.cssText=`--cw:${cw}px;--ch:${ch}px;--cl:${cl}px;--ct:${ct}px;--sb:${sb}px`;return {cw,ch,gap,cl,ct,W,H}}
 function wvPlace(c,p,g){c.dataset.p=p;if(p<0){c.classList.add('act');Object.assign(c.style,{left:'0px',top:'0px',width:g.W+'px',height:g.H+'px'})}
@@ -2385,7 +2385,12 @@ function wvBgSet(k){const bg=wall.querySelector('#wvBg');if(!bg)return Promise.r
 function wvFit(){const box=wall.querySelector('#wvCopy');if(!box)return;const h=box.querySelector('.wv-name,.wv-hi');if(!h)return;h.style.fontSize='';let fs=parseFloat(getComputedStyle(h).fontSize),k=0;
  const mob=innerWidth<=760,tot=()=>[...box.children].reduce((t,e)=>t+e.offsetHeight,0),bad=()=>h.scrollWidth>h.clientWidth+1||(!mob&&tot()>box.clientHeight);
  const fs0=fs,ab=box.querySelector('.wv-about');if(ab)ab.style.fontSize='';let afs=ab?parseFloat(getComputedStyle(ab).fontSize):0;
- while(bad()&&k++<120){if(fs>Math.max(20,fs0*.68)||!ab||afs<=12){if(fs<=20)break;fs-=2;h.style.fontSize=fs+'px'}else{afs-=.5;ab.style.fontSize=afs+'px'}}}
+ while(bad()&&k++<120){if(fs>Math.max(20,fs0*.68)||!ab||afs<=12){if(fs<=20)break;fs-=2;h.style.fontSize=fs+'px'}else{afs-=.5;ab.style.fontSize=afs+'px'}}
+ if(mob)wvMobFit()}
+/* phones: the city picture gets exactly the space between the top bar and the text, so it never sits on the title */
+function wvMobFit(){const wv=wall.querySelector('#wv'),box=wall.querySelector('#wvCopy'),top=wall.querySelector('.wv-top');if(!wv||!box||innerWidth>760)return;
+ const tb=top?top.getBoundingClientRect().bottom:60,cb=box.getBoundingClientRect().top,room=Math.round(cb-tb-22);
+ wv.style.setProperty('--imgtop',Math.round(tb+10)+'px');wv.style.setProperty('--imgh',Math.max(0,room)+'px');wv.classList.toggle('noimg',room<110)}
 function wvCardFit(){wall.querySelectorAll('.wv-card b').forEach(b=>{b.style.fontSize='';let fs=parseFloat(getComputedStyle(b).fontSize),k=0;while(b.scrollWidth>b.clientWidth+1&&fs>8&&k++<30){fs-=.5;b.style.fontSize=fs+'px';if(fs<12)b.style.letterSpacing='0'}})}
 function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){return x.toUpperCase()}}
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
@@ -4027,6 +4032,27 @@ html.dsettled #stage,html.dsettled #wall,html.dsettled #app,html.dsettled #ipage
 .hall #hBack[hidden]{display:none}
 .hall #hBack svg{width:18px;height:18px;flex:none}
 @media (max-width:860px){.hall #hBack{width:42px;height:42px;padding:0;justify-content:center;flex:none}.hall #hBack span{display:none}}
+
+/* ===== phone pass for the language wall ===== */
+@media (max-width:760px){
+ .wv-bgl img{top:var(--imgtop,104px)!important;height:var(--imgh,42vh)!important;max-height:none!important;width:100%!important;object-fit:contain!important;object-position:50% 100%!important}
+ .wv.noimg .wv-bgl img{opacity:0!important}
+ .wv .wv-go::before,.wv .wv-go::after,.wv.city .wv-go::before,.wv.city .wv-go::after{display:none!important}
+ .wv .wv-go{font-size:min(44px,calc((100vw - 48px)/(max(var(--n),10)*.64)))!important;max-width:100%}
+ .wv-copy{bottom:calc(var(--ch) + var(--sb) + 90px)}
+ .wv-nav{bottom:calc(var(--sb) + 12px)}
+}
+
+/* sign-up: gender as two soft pills, same look as the inputs */
+.lroom .lsex{border:0;margin:0 0 16px;padding:0;min-width:0}
+.lroom .lsex legend{padding:0;margin-bottom:7px;font:500 13px Lexend,Inter,sans-serif;color:rgba(20,18,26,.6)}
+.lroom .lsex>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lroom .lsex label{position:relative;display:flex;align-items:center;justify-content:center;height:50px;border-radius:16px;background:#F3F6F9;border:2px solid transparent;font:600 15px Lexend,Inter,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.lroom .lsex input{position:absolute;opacity:0;pointer-events:none}
+.lroom .lsex label:has(input:checked){background:#fff;border-color:var(--ink)}
+.lroom .lsex label:has(input:focus-visible){border-color:var(--sky)}
+/* about and contact pages: solid top bar so text does not slide under it */
+@media (max-width:760px){.ipage .ip-top,.ipage header{background:inherit}.lroom .lback,.lroom .lback.wback{background:rgba(255,255,255,.9)!important;padding:9px 14px!important;border-radius:999px;opacity:1!important;box-shadow:0 6px 18px -10px rgba(20,18,26,.35)!important}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

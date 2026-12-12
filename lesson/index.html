@@ -52,12 +52,35 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .pic{border-radius:16px;overflow:hidden;background:linear-gradient(135deg,var(--sky2),var(--rose));aspect-ratio:4/3}
 .pic img{width:100%;height:100%;object-fit:cover}
 
+
+/* covers: Student's Book and Workbook */
+.cover{background:none;box-shadow:none;padding:6px 0 10px;display:flex;justify-content:center}
+.cv{position:relative;width:min(100%,600px);aspect-ratio:210/297;border-radius:10px 22px 22px 10px;overflow:hidden;color:#fff;isolation:isolate;
+ box-shadow:0 30px 60px -28px rgba(20,18,26,.55),0 10px 22px -12px rgba(20,18,26,.3);display:flex;flex-direction:column;padding:clamp(22px,4.4vw,40px)}
+.cv::after{content:"";position:absolute;inset:0 auto 0 0;width:22px;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 45%,rgba(255,255,255,.12) 60%,rgba(255,255,255,0));pointer-events:none}
+.cv.sb{background:linear-gradient(160deg,#FF6A1A 0%,#F0359B 52%,#C81E86 100%)}
+.cv.wb{background:linear-gradient(165deg,#D9F0FF 0%,#A1D7F7 48%,#6BBDEB 100%);color:var(--ink)}
+.cv-top{position:relative;z-index:2;display:flex;align-items:center;gap:10px;font:800 clamp(20px,3.4vw,28px)/1 'Shantell Sans',cursive}
+.cv-top svg{width:clamp(30px,5vw,40px);height:auto}
+.cv-head{position:relative;z-index:2;margin-top:clamp(18px,4vw,34px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cv-en{font:800 clamp(50px,9.6vw,94px)/.9 'Shantell Sans',cursive;letter-spacing:-.01em}
+.cv-lv{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(86px,15vw,132px);aspect-ratio:1;border-radius:28%;background:#fff;color:#C81E86;font:800 clamp(40px,7.4vw,66px)/1 'Shantell Sans',cursive;box-shadow:0 16px 30px -16px rgba(20,18,26,.5);transform:rotate(-6deg)}
+.cv.wb .cv-lv{background:var(--ink);color:#fff}
+.cv-kind{position:relative;z-index:2;margin:clamp(12px,2.4vw,18px) 0 0;font:700 clamp(19px,3.4vw,27px)/1.15 Lexend,Inter,sans-serif}
+.cv-sub{position:relative;z-index:2;margin:6px 0 0;font:500 clamp(13px,2.2vw,16px)/1.4 Lexend,Inter,sans-serif;opacity:.9;max-width:30ch}
+.cv-pic{position:absolute;left:0;right:0;bottom:0;height:56%;z-index:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+.cv-pic img{width:100%;height:100%;object-fit:cover}
+.cv.sb .cv-pic img{object-position:74% 30%}
+.cv.wb .cv-pic img{object-position:50% 35%}
+.cv-foot{position:absolute;z-index:2;left:clamp(22px,4.4vw,40px);bottom:clamp(18px,3.4vw,30px);display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.92);color:var(--ink);font:600 13px/1 Lexend,Inter,sans-serif}
 /* opener */
 .opener{padding:0;overflow:hidden;position:relative;min-height:520px;display:flex;align-items:flex-end;background:#2b1a3a}
 .opener .pic{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}.opener .pic img{object-position:72% center}
-.opener .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,26,0) 52%,rgba(200,30,134,.82) 84%,#C81E86),linear-gradient(90deg,rgba(200,30,134,.35),rgba(200,30,134,0) 55%)}
+.opener .shade{position:absolute;inset:0;background:linear-gradient(100deg,#FF6A1A 0%,#F0359B 52%,#C81E86 100%);-webkit-mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%);mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%)}
 .opener .txt{position:relative;padding:32px clamp(18px,4vw,44px);color:#fff}
-.opener small{font:800 22px/1 'Shantell Sans',cursive;color:var(--sun)}
+.opener .otags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+.opener .otag{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:14px;background:#fff;color:var(--ink);font:800 21px/1 'Shantell Sans',cursive;box-shadow:0 10px 24px -14px rgba(20,18,26,.45)}
+.opener .otag.lv{background:var(--ink);color:#fff}
 .opener h1{font-size:clamp(46px,8vw,84px);margin:6px 0 10px;color:#fff}
 .opener p{margin:0;max-width:560px;font-weight:500;font-size:18px}
 .opener p.az{color:rgba(255,255,255,.85);font-weight:400;font-size:15px;margin-top:6px}
@@ -262,7 +285,8 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
  .opener{min-height:0;flex-direction:column;align-items:stretch;background:#C81E86}
  .opener .pic{position:relative;aspect-ratio:16/10}
  .opener .shade{display:none}
- .opener .txt{padding:20px 18px 24px;background:linear-gradient(160deg,#F0359B,#C81E86)}
+ .opener .txt{padding:20px 18px 24px;background:linear-gradient(110deg,#FF6A1A,#F0359B 55%,#C81E86)}
+ .opener .otag{height:36px;font-size:18px;padding:0 14px}
  .opener h1{font-size:44px}
 }
 </style>
@@ -344,9 +368,10 @@ function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=
 function track(id,label){return `<button class="play" type="button" data-tr="${id}" id="p_${id}"><i>${PLAY}</i><span>${esc(label)}</span><span class="b2"><b></b></span></button>`}
 function dlines(lines,tid){return lines.map((l,i)=>`<div class="dl" data-tl="${tid}:${i}"><b>${esc(l[0])}</b><p>${esc(l[2])}${l[3]?`<span>${esc(l[3])}</span>`:''}</p></div>`).join('')}
 
-function renderBook(){const b=D.book;let h='';
+const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k}"><div class="cv-top"><svg viewBox="17 14 56 66" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">English</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?'Danışmaqla başlayan ingilis dili. London və New York.':'Hər dərsdən sonra yazılı tapşırıqlar və dinləmə.'}</p><div class="cv-pic"><img src="img/${k==='sb'?'opener':'i_megan'}.webp" alt=""></div><span class="cv-foot">Beginner</span></div></section>`;
+function renderBook(){const b=D.book;let h=COVER('sb');
  // opener and overview
- h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><small>Unit ${b.unit.n}</small><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
+ h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">English A1</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
  h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;letter-spacing:.12em">IN THIS UNIT</p><h1>Three lessons, one goal: speak from day one</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
   <div class="dark" id="start_talk"><b>${esc(b.start[0])}</b><p>${esc(b.start[1])}</p><p class="az">${esc(b.start[2])}</p></div></section>`;
  // vocabulary
@@ -564,7 +589,7 @@ function finish(){hl(null);$('prog').style.width='100%';save({step:D.lesson.leng
 
 /* ---------- workbook ---------- */
 function gapLine(t,ids){let k=0;return esc(t).replace(/\{([^}]*)\}/g,()=>`<input class="gap" data-g="${ids}_${k++}" autocomplete="off" autocapitalize="off" aria-label="boşluq">`)}
-function renderWB(){const st=load().wb||{};let h='';
+function renderWB(){const st=load().wb||{};let h=COVER('wb');
  for(const pg of D.wb){h+=`<section class="page" id="wp_${pg.id}"><div class="ph"><span class="chip">1.1</span><b>Workbook</b><small>${esc(pg.kicker)}</small></div><h1>${esc(pg.title)}</h1>`;
   pg.ex.forEach((e,n)=>{h+=`<div class="ex" id="w_${e.id}">${exh('',n+1,e.en,e.az)}<div class="wbody">${wbBody(e)}</div><div class="score"><button class="btn" type="button" data-wc="${e.id}">Yoxla</button><b id="ws_${e.id}">${st[e.id]!=null?st[e.id]+'%':''}</b></div></div>`});h+='</section>'}
  h+=`<section class="total" id="wtot"></section>`;$('book').innerHTML=h;

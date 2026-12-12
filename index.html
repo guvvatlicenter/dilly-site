@@ -1579,7 +1579,7 @@ function hAv(){return (PROFILE&&PROFILE.avatar)||null}
 /* nothing of one person's session may reach the next one */
 function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
-function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');if(fresh)wipe(h,true);return h}
+function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');h.innerHTML=inner;{const tp=h.querySelector(':scope>.htop'),rest=[...h.children].filter(c=>c!==tp);if(rest.length){const pn=document.createElement('div');pn.className='hpanel';rest.forEach(c=>pn.appendChild(c));h.appendChild(pn)}}h.scrollTop=0;setCanvas('#FFFFFF');if(fresh)wipe(h,true);return h}
 /* the curtain: the new world wipes in over the old one, its content glides a little behind the edge */
 const WIPE='cubic-bezier(.76,0,.24,1)';
 function wipe(h,inn){const o={duration:950,easing:WIPE,fill:'forwards'};
@@ -1654,7 +1654,8 @@ function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)retur
 /* Dilly World and My World: two buttons on top. Switching wipes the new world in over the old one */
 function wswSet(w){const x=document.getElementById('wsw');if(!x)return;x.dataset.on=w;x.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===w))}
 function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsw';
- x.innerHTML=`<i class="wsw-k"></i><button type="button" data-w="dilly">${DI.globe}<span>Dilly World</span></button><button type="button" data-w="my" aria-expanded="false">${DI.me}<span>My World</span></button>`;
+ const WL={az:['Dilly Dünyası','Mənim Dünyam'],ru:['Мир Dilly','Мой мир'],en:['Dilly World','My World']}[ui]||['Dilly Dünyası','Mənim Dünyam'];
+ x.innerHTML=`<button type="button" data-w="dilly"><span>${WL[0]}</span></button><button type="button" data-w="my" aria-expanded="false"><span>${WL[1]}</span></button>`;
  document.body.appendChild(x);wswSet(document.getElementById('hall')?'dilly':'my');
  x.querySelector('[data-w=dilly]').onclick=()=>{if(document.getElementById('hall')&&!document.querySelector('#hall.out'))return;wswSet('dilly');showHall()};
  x.querySelector('[data-w=my]').onclick=()=>{const h=document.getElementById('hall');if(h&&!h.classList.contains('out')){hideHall(true);return}};
@@ -1835,7 +1836,7 @@ const DX_T={
   progT:'İrəliləyiş',week:'Həftə',month:'Ay',lessonsN:n=>n+' dərs',minN:n=>n+' dəqiqə',days:['B.e','Ç.a','Ç','C.a','C','Ş','B'],
   rankT:'Holda ən çox danışanlar',rankS:'Bu həftənin ilk üçlüyü',unitList:'Unit 1 dərsləri',min60:'60 dəq',
   todayT:'Bu günün dərsi hazırdır',todayS:'Gündə 20 dəqiqə kifayətdir',pathT:'Səviyyə yolu',pathS:'A1-dən C2-yə qədər sənin yolun',here:'Sən buradasan',
-  hallT:'Dilly World‑də danış',hallS:'Holda real insanlarla ingiliscə danış, səhvlərindən qorxma.',hallB:'Hola keç',booksT:'Sənin kitabların',locked:'Əvvəlki dərsdən sonra açılır'},
+  hallT:'Dilly Dünyasında danış',hallS:'Holda real insanlarla ingiliscə danış, səhvlərindən qorxma.',hallB:'Hola keç',booksT:'Sənin kitabların',locked:'Əvvəlki dərsdən sonra açılır'},
  ru:{hi:n=>'Привет, '+n,prog:p=>'Прогресс '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Знакомство, приветствия и рассказ о себе',
   lessons:'Уроков',lessonsOf:'из курса A1',minutes:'Минут',minutesOf:'за неделю',sb:"Student's Book",wb:'Workbook',speak:'Разговор',
   l11k:'Урок 1.1',l11:'Nice to Meet You',l11s:'Эмили начинает новую работу в Лондоне',start:'Начать урок',cont:'Продолжить',again:'Пройти снова',
@@ -1843,7 +1844,7 @@ const DX_T={
   progT:'Прогресс',week:'Неделя',month:'Месяц',lessonsN:n=>n+' ур.',minN:n=>n+' мин',days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
   rankT:'Больше всех говорят в Холле',rankS:'Тройка лидеров недели',unitList:'Уроки Unit 1',min60:'60 мин',
   todayT:'Урок на сегодня готов',todayS:'Достаточно 20 минут в день',pathT:'Путь по уровням',pathS:'Твой путь от A1 до C2',here:'Ты здесь',
-  hallT:'Говори в Dilly World',hallS:'Говори по-английски с живыми людьми в Холле и не бойся ошибок.',hallB:'В Холл',booksT:'Твои книги',locked:'Откроется после предыдущего урока'},
+  hallT:'Говори в мире Dilly',hallS:'Говори по-английски с живыми людьми в Холле и не бойся ошибок.',hallB:'В Холл',booksT:'Твои книги',locked:'Откроется после предыдущего урока'},
  en:{hi:n=>'Hello, '+n,prog:p=>'Progress '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Introductions, greetings and talking about yourself',
   lessons:'Lessons',lessonsOf:'of the A1 course',minutes:'Minutes',minutesOf:'this week',sb:"Student's Book",wb:'Workbook',speak:'Speaking',
   l11k:'Lesson 1.1',l11:'Nice to Meet You',l11s:'Emily starts a new job in London',start:'Start lesson',cont:'Continue',again:'Do it again',
@@ -3468,6 +3469,31 @@ html.resume body{background:#FFF6EA}
 
 .dxhero h2,.dxhero p,.dxhall b,.dxhall-t>span,.dxbk.sb .dxbk-logo,.dxbk.sb .dxbk-en,.dxbk.sb .dxbk-k,.dxprog b,.dxprog span,.dxles.dark h3{color:#fff!important}
 .dxbk.wb .dxbk-logo,.dxbk.wb .dxbk-en,.dxbk.wb .dxbk-k{color:#14121a!important}
+
+/* switch buttons: words only */
+.wsw button{font-size:15.5px;letter-spacing:.005em}
+/* wide screens: books and level path keep their size */
+.dxbk-row{grid-template-columns:repeat(2,minmax(0,200px))}
+.dxlvi{aspect-ratio:auto;height:68px}
+/* Dilly World: same frame as My World, inverted. White on top, the brand gradient inside the panel */
+.hall{display:flex;flex-direction:column;overflow:hidden!important;background:#fff!important}
+.hall .htop{position:relative;flex:none;min-height:88px;background:#fff!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hpanel{flex:1;min-height:0;overflow:auto;margin:0 12px 12px;border-radius:36px;background:linear-gradient(100deg,#FF6A1A 0%,#F0359B 58%,#C81E86 100%);color:#fff;padding:26px clamp(18px,2.6vw,40px) 40px;box-shadow:0 -10px 40px -26px rgba(90,10,60,.4)}
+.hpanel .hbody,.hpanel .hprof,.hpanel .hroomv{max-width:none;margin:0;padding:0}
+.hpanel .hroom,.hpanel .hpcard,.hpanel .hlist,.hpanel .hpv{color:#14121a}
+.hpanel .hagebar b,.hpanel .hagebar span,.hpanel h1,.hpanel>div>p,.hpanel .hprof>p{color:#fff}
+.hpanel .hagebar span{opacity:.9}
+.hpanel .hpv{background:rgba(255,255,255,.92)}
+.hpanel .lbtn.pri{background:#14121a!important;color:#fff!important}
+.hpanel .lbtn.pri:disabled{background:rgba(20,18,26,.35)!important}
+html:has(#hall) .wsw button:not(.on){background:#F5F2EF!important}
+@media (max-width:860px){
+ .hall .htop{min-height:0}
+ .hpanel{margin:0 8px 8px;border-radius:28px;padding:18px 14px 30px}
+}
+
+.hpanel .dseg button:not(.on){color:#14121a!important}
+.hpanel .dseg{background:#fff}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

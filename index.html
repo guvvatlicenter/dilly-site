@@ -1457,11 +1457,7 @@ function dPage(v){const t=VT[ui]||VT.az,L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" data-soon="1" type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
- if(v==='media'){DV.mAud=dAge()<13?'kids':'adults';const set=MEDIA[DV.mAud][DV.mTab]||[];const music=DV.mTab===0||DV.mTab===3;
-  return `<div class="dph"><h2>${esc(t.mediaT)}</h2><p>${esc(t.mediaS)}</p></div>
-  <div class="dmbar"><span class="dweek">${esc(t.week)}: ${esc(dWeek())}</span></div>
-  <div class="dtabs dmt">${t.mtabs.map((x,i)=>`<button class="dtab${i===DV.mTab?' on':''}" data-mt="${i}" type="button">${esc(x)}</button>`).join('')}</div>
-  <div class="dmlist">${set.map((s,i)=>{const q=s[0]+(s[1]&&!/^\d+$/.test(s[1])&&s[1]!=='Traditional'?' '+s[1]:'');return `<div class="dmi c${(i%5)+1}" data-mi="${i}"><div class="dmn" style="background:${dTile(s[0])}"><span>${esc(dWord(s[0]))}</span></div><div class="dmt2"><b>${esc(s[0])}</b><span>${esc(s[1]?s[1]+', ':'')}${esc(s[2][L]||s[2].az)}</span></div><div class="dsvc">${music?SVC.map(([n,u])=>`<a href="${u(q)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')+(s[3]?`<a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(s[3])}" target="_blank" rel="noopener">YouTube</a>`:`<a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q+' official')}" target="_blank" rel="noopener">YouTube</a>`):`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[0]+' trailer')}" target="_blank" rel="noopener">${esc(t.trailer)}</a>`}${LYR[s[0]]?`<button class="dlb" type="button" data-lyr="${i}">${esc(LYR[s[0]].pd?(LYT[ui]||LYT.az).lyr:(LYT[ui]||LYT.az).kw)}</button>`:''}</div>${LYR[s[0]]?dLyr(s[0]):''}</div>`}).join('')}</div>`}
+ if(v==='media')return mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
   <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="big">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="big">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="big">0</b></div></div>
   <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
@@ -1510,8 +1506,104 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
+ if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
+/* Multimedia: own covers, YouTube player inside the site */
+const MX_I='lesson/img/';
+const MXD=[
+ // [ytId,title,by,tab,cat,dur,kids,art,note{az,ru,en}]
+ ['yCjJyiqpAuU','Twinkle, Twinkle, Little Star','Super Simple Songs','s','kids','2:34',1,'',{az:'Yavaş temp, sadə sözlər',ru:'Медленный темп, простые слова',en:'Slow tempo, simple words'}],
+ ['GzrjwOQpAl0','The Wheels on the Bus','Super Simple Songs','s','kids','2:38',1,'',{az:'Təkrarlanan ifadələr, hərəkət sözləri',ru:'Повторы, слова-действия',en:'Repetition, action words'}],
+ ['ZanHgPprl-0','Head, Shoulders, Knees and Toes','Super Simple Songs','s','kids','1:01',1,'',{az:'Bədən üzvləri',ru:'Части тела',en:'Body parts'}],
+ ['_6HzoUcx3eo','Old MacDonald Had a Farm','Super Simple Songs','s','kids','3:18',1,'',{az:'Heyvanlar və onların səsləri',ru:'Животные и их голоса',en:'Animals and their sounds'}],
+ ['l4WNrvVjiTw','If You’re Happy and You Know It','Super Simple Songs','s','kids','2:04',1,'',{az:'Hisslər və hərəkətlər',ru:'Чувства и действия',en:'Feelings and actions'}],
+ ['XqZsoesa55w','Baby Shark','Pinkfong','s','kids','2:17',1,'',{az:'Ailə üzvləri, təkrar',ru:'Члены семьи, повторы',en:'Family words, repetition'}],
+ ['6k8cpUkKK4c','Count on Me','Bruno Mars','s','pop','3:13',0,'',{az:'Yavaş temp, sadə cümlələr',ru:'Медленный темп, простые фразы',en:'Slow tempo, simple sentences'}],
+ ['2Vv-BfVoq4g','Perfect','Ed Sheeran','s','pop','4:42',0,'',{az:'Yavaş, aydın səs',ru:'Медленно и чётко',en:'Slow and clear'}],
+ ['yKNxeF4KMsY','Yellow','Coldplay','s','pop','4:33',0,'',{az:'Az söz, çox təkrar',ru:'Мало слов, много повторов',en:'Few words, lots of repetition'}],
+ ['YQHsXMglC9A','Hello','Adele','s','pop','6:07',0,'',{az:'Gündəlik ifadələr, aydın tələffüz',ru:'Бытовые фразы, чёткое произношение',en:'Everyday phrases, clear pronunciation'}],
+ ['YkgkThdzX-8','Imagine','John Lennon','s','classic','3:54',0,'',{az:'Aydın tələffüz, az söz',ru:'Чёткое произношение, мало слов',en:'Clear pronunciation, few words'}],
+ ['QDYfEBY9NM4','Let It Be','The Beatles','s','classic','4:04',0,'',{az:'Təkrarlanan nəqərat',ru:'Повторяющийся припев',en:'Repeated chorus'}],
+ ['rKB1_wBueFM','Jack and the Beanstalk','British Council','v','story','3:25',1,'',{az:'Ekranda sözlərlə oxunan nağıl',ru:'Сказка с текстом на экране',en:'A story with the words on screen'}],
+ ['GbzMC6qAzVU','Little Red Riding Hood','British Council','v','story','2:00',1,'',{az:'Qısa nağıl, sadə dialoqlar',ru:'Короткая сказка, простые диалоги',en:'A short story, simple dialogue'}],
+ ['oepRTA4s4XM','The Princess and the Dragon','British Council','v','story','2:21',1,'',{az:'Yeni sözlər, yavaş oxunuş',ru:'Новые слова, медленное чтение',en:'New words, slow reading'}],
+ ['Db9vLf1MuPg','Superhero High','British Council','v','story','',1,'',{az:'Məktəb və dostluq haqqında',ru:'О школе и дружбе',en:'About school and friends'}],
+ ['aU0OqbP4JD8','The Twins’ Week','British Council','v','story','',1,'',{az:'Həftənin günləri',ru:'Дни недели',en:'Days of the week'}],
+ ['I_tRSrPru94','Introduce Yourself','BBC Learning English','v','talk','2:38',0,'i_megan',{az:'İlk tanışlıqda deyilən sözlər',ru:'Что говорят при знакомстве',en:'What people say when they first meet'}],
+ ['31y2Bq1RYQA','Where You’re From','BBC Learning English','v','talk','',0,'ov_13',{az:'Haradan olduğunu demək',ru:'Как сказать, откуда ты',en:'Saying where you are from'}],
+ ['on_1sS6Ii8M','Your Home Town','BBC Learning English','v','talk','',0,'v_ga',{az:'Şəhərini təsvir etmək',ru:'Рассказ о родном городе',en:'Describing your town'}],
+ ['bq6GBbh3uhU','Your Daily Routine','BBC Learning English','v','talk','4:57',0,'v_gm',{az:'Gündəlik işlər, sadə fellər',ru:'Распорядок дня, простые глаголы',en:'Daily routine, basic verbs'}],
+ ['v9EU41cuhHY','Your Family','BBC Learning English','v','talk','',0,'i_teacher',{az:'Ailə üzvləri haqqında danışmaq',ru:'Рассказ о семье',en:'Talking about your family'}],
+ ['Te-UyphkKRk','Your Home','BBC Learning English','v','talk','6:25',0,'ov_12',{az:'Evini və otaqlarını təsvir etmək',ru:'Описание дома и комнат',en:'Describing your home and rooms'}],
+ ['_5x_h23rXWE','Talking About Lunch','BBC Learning English','v','talk','5:43',0,'f_informal',{az:'Yemək haqqında real söhbət',ru:'Живой разговор о еде',en:'A real chat about food'}]
+];
+const MXH={ // hero banners: [ytId, art, kicker key, line]
+ s:[['6k8cpUkKK4c','i_friend','week',{az:'Bruno Mars dostluqdan sadə sözlərlə oxuyur.',ru:'Бруно Марс поёт о дружбе простыми словами.',en:'Bruno Mars sings about friendship in simple words.'}],
+    ['GzrjwOQpAl0','opener','kids',{az:'Avtobusun səslərini mahnı ilə öyrən.',ru:'Выучи звуки автобуса вместе с песней.',en:'Learn the sounds of the bus with a song.'}]],
+ sk:[['GzrjwOQpAl0','opener','kids',{az:'Avtobusun səslərini mahnı ilə öyrən.',ru:'Выучи звуки автобуса вместе с песней.',en:'Learn the sounds of the bus with a song.'}],
+    ['yCjJyiqpAuU','','kids',{az:'Ən sevilən uşaq mahnısını birlikdə oxuyaq.',ru:'Споём самую любимую детскую песню.',en:'Sing the best loved children’s song.'}]],
+ v:[['I_tRSrPru94','real_life','talk',{az:'BBC aparıcıları ilk tanışlıqda nə deyildiyini göstərir.',ru:'Ведущие BBC показывают, что говорят при знакомстве.',en:'BBC presenters show what people say when they first meet.'}],
+    ['bq6GBbh3uhU','scene_orbit','talk',{az:'Gündəlik işlərini ingiliscə danışmağı öyrən.',ru:'Научись рассказывать о своём дне по-английски.',en:'Learn to talk about your day in English.'}]],
+ vk:[['rKB1_wBueFM','','story',{az:'Nağılı dinlə, sözləri ekranda izlə.',ru:'Слушай сказку и следи за словами на экране.',en:'Listen to the story and follow the words.'}],
+    ['GbzMC6qAzVU','','story',{az:'Qısa nağıl, yavaş və aydın səslə.',ru:'Короткая сказка, медленно и чётко.',en:'A short story, slow and clear.'}]]
+};
+const MXT={
+ az:{tabs:{s:'Mahnılar',v:'Videolar',p:'Podkastlar'},soon:'Podkastları hazırlayırıq. Tezliklə burada olacaq.',all:'Hamısı',cats:{kids:'Uşaq mahnıları',pop:'Pop mahnılar',classic:'Əfsanəvi mahnılar',story:'Nağıllar',talk:'Danışıq'},pick:'A1 üçün seçdiklərimiz',watch:'İzlə',listen:'Dinlə',kick:{week:'Həftənin mahnısı',kids:'Uşaqlar üçün',talk:'Danışıq',story:'Nağıl'},kind:{s:'Mahnı',story:'Nağıl',talk:'Danışıq'},yt:'YouTube-da aç',b5:'5 saniyə geri',sp:'Sürət',play:'Oynat',pause:'Dayandır',close:'Bağla',err:'Bu video saytımızda açılmır. YouTube-da izləyə bilərsən.',more:'Növbəti'},
+ ru:{tabs:{s:'Песни',v:'Видео',p:'Подкасты'},soon:'Мы готовим подкасты. Скоро они появятся здесь.',all:'Все',cats:{kids:'Детские песни',pop:'Поп-песни',classic:'Легендарные песни',story:'Сказки',talk:'Разговор'},pick:'Наш выбор для A1',watch:'Смотреть',listen:'Слушать',kick:{week:'Песня недели',kids:'Для детей',talk:'Разговор',story:'Сказка'},kind:{s:'Песня',story:'Сказка',talk:'Разговор'},yt:'Открыть на YouTube',b5:'Назад на 5 секунд',sp:'Скорость',play:'Играть',pause:'Пауза',close:'Закрыть',err:'Это видео не открывается на нашем сайте. Его можно посмотреть на YouTube.',more:'Дальше'},
+ en:{tabs:{s:'Songs',v:'Videos',p:'Podcasts'},soon:'We are making the podcasts. They will be here soon.',all:'All',cats:{kids:'Kids songs',pop:'Pop songs',classic:'Timeless songs',story:'Stories',talk:'Conversation'},pick:'Our picks for A1',watch:'Watch',listen:'Listen',kick:{week:'Song of the week',kids:'For kids',talk:'Conversation',story:'Story'},kind:{s:'Song',story:'Story',talk:'Conversation'},yt:'Open on YouTube',b5:'Back 5 seconds',sp:'Speed',play:'Play',pause:'Pause',close:'Close',err:'This video can’t play on our site. You can watch it on YouTube.',more:'Up next'}
+};
+const MXP={kids:[['#FFC23D','#FF7A1A'],['#FF9F43','#FF4F6D'],['#FFD86B','#FF9A3D']],pop:[['#F0359B','#7B3FE4'],['#FF6A1A','#F0359B'],['#C13BD0','#5B2BD6']],classic:[['#2B82D8','#0B2756'],['#3F9AE4','#123C88']],story:[['#34CFA9','#0E7F73'],['#86DB8F','#239966'],['#4CC9C0','#1B6F9E']],talk:[['#5BB3EE','#2C5FD8'],['#8B7CF8','#3F3AB8']]};
+function mxL(){return ui in MXT?ui:'az'}
+function mxKid(){return dAge()<13}
+function mxList(tab){const k=mxKid();return MXD.filter(x=>x[3]===tab&&(!k||x[6]))}
+function mxCol(x){const p=MXP[x[4]]||MXP.pop;const i=MXD.filter(y=>y[4]===x[4]).indexOf(x);return p[(i<0?0:i)%p.length]}
+function mxPoster(x){const t=MXT[mxL()],[a,b]=mxCol(x);
+ return `<span class="mxa${x[7]?' img':''}" style="--a:${a};--b:${b}">${x[7]?`<img src="${MX_I+x[7]}.webp" alt="" loading="lazy">`:''}<span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(x[1])}</b><span class="mxa-k">${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</span></span>`}
+function mxPage(){const t=MXT[mxL()],L=mxL();DV.mxTab=DV.mxTab||'s';DV.mxCat=DV.mxCat||'all';
+ const tab=DV.mxTab,list=mxList(tab),cats=[...new Set(list.map(x=>x[4]))];if(DV.mxCat!=='all'&&!cats.includes(DV.mxCat))DV.mxCat='all';
+ const shown=DV.mxCat==='all'?list:list.filter(x=>x[4]===DV.mxCat);
+ const heroes=MXH[tab+(mxKid()?'k':'')];
+ const bar=`<div class="mx-bar"><div class="mx-seg" role="tablist">${['s','v','p'].map(k=>`<button type="button" role="tab" class="${k===tab?'on':''}" data-mxt="${k}">${esc(t.tabs[k])}</button>`).join('')}</div></div>`;
+ if(tab==='p')return `<div class="mx">${bar}<div class="mx-soon"><b>${esc(t.tabs.p)}</b><p>${esc(t.soon)}</p></div></div>`;
+ return `<div class="mx">
+ <div class="mx-bar"><div class="mx-seg" role="tablist">${['s','v','p'].map(k=>`<button type="button" role="tab" class="${k===tab?'on':''}" data-mxt="${k}">${esc(t.tabs[k])}</button>`).join('')}</div></div>
+ <div class="mx-hero">${heroes.map((h,i)=>{const x=MXD.find(y=>y[0]===h[0]);const[a,b]=mxCol(x);return `<button type="button" class="mxh${i?' b':''}${h[1]?' img':''}" data-mx="${esc(x[0])}" style="--a:${a};--b:${b}">${h[1]?`<img src="${MX_I+h[1]}.webp" alt="">`:`<span class="mxh-word">${esc(x[1])}</span>`}<span class="mxh-tx"><small>${esc(t.kick[h[2]])}</small><b>${esc(x[1])}</b><span>${esc(h[3][L]||h[3].az)}</span><em>${DI.play}${esc(tab==='s'?t.listen:t.watch)}</em></span></button>`}).join('')}</div>
+ <div class="mx-chips">${['all',...cats].map(c=>`<button type="button" class="${c===DV.mxCat?'on':''}" data-mxc="${c}">${esc(c==='all'?t.all:t.cats[c])}</button>`).join('')}</div>
+ <h3 class="mx-h">${esc(DV.mxCat==='all'?t.pick:t.cats[DV.mxCat])}</h3>
+ <div class="mx-grid">${shown.map(x=>`<button type="button" class="mxc" data-mx="${esc(x[0])}">${mxPoster(x)}<span class="mxc-t">${esc(x[1])}</span><span class="mxc-m"><span>${esc(x[2])}</span>${x[5]?`<span>${esc(x[5])}</span>`:''}</span></button>`).join('')}</div>
+ </div>`}
+function mxBind(pg){
+ pg.querySelectorAll('[data-mxt]').forEach(b=>b.onclick=()=>{DV.mxTab=b.dataset.mxt;DV.mxCat='all';dGo('media')});
+ pg.querySelectorAll('[data-mxc]').forEach(b=>b.onclick=()=>{DV.mxCat=b.dataset.mxc;const y=pg.scrollTop;dGo('media');pg.scrollTop=y});
+ pg.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>mxOpen(b.dataset.mx));
+}
+let MXY=null;
+function mxApi(){return new Promise(r=>{if(window.YT&&YT.Player)return r();const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{p&&p()}catch(e){}r()};if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}})}
+function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL()],L=mxL();mxClose(true);
+ const nxt=mxList(x[3]).filter(y=>y[4]===x[4]&&y!==x).slice(0,4);
+ const o=document.createElement('div');o.className='mxo';o.id='mxo';o.setAttribute('role','dialog');o.setAttribute('aria-label',x[1]);
+ o.innerHTML=`<div class="mxo-bg" style="--a:${mxCol(x)[0]};--b:${mxCol(x)[1]}"></div><div class="mxo-in">
+ <button type="button" class="mxo-x" aria-label="${esc(t.close)}">${DI.x}</button>
+ <div class="mxo-main"><div class="mxo-v"><div id="mxoP"></div><div class="mxo-err" hidden><p>${esc(t.err)}</p><a href="https://www.youtube.com/watch?v=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(t.yt)}</a></div></div>
+ <div class="mxo-ctl"><button type="button" class="pp" aria-label="${esc(t.pause)}">${DI.pause}</button><button type="button" class="b5" aria-label="${esc(t.b5)}">${DI.back}<span>5</span></button><button type="button" class="spd" aria-label="${esc(t.sp)}">1x</button><a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(t.yt)}</a></div></div>
+ <aside class="mxo-side"><small>${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</small><h2>${esc(x[1])}</h2><p class="by">${esc(x[2])}</p><p class="nt">${esc(x[8][L]||x[8].az)}</p>${LYR[x[1]]?`<div class="mxo-lyr">${dLyr(x[1])}</div>`:''}
+ ${nxt.length?`<h4>${esc(t.more)}</h4><div class="mxo-nx">${nxt.map(y=>`<button type="button" data-mxn="${esc(y[0])}">${mxPoster(y)}<span><b>${esc(y[1])}</b><em>${esc(y[2])}</em></span></button>`).join('')}</div>`:''}</aside></div>`;
+ document.body.appendChild(o);document.documentElement.classList.add('mxo-on');
+ o.querySelector('.mxo-x').onclick=()=>mxClose();o.querySelector('.mxo-bg').onclick=()=>mxClose();
+ o.querySelectorAll('[data-mxn]').forEach(b=>b.onclick=()=>mxOpen(b.dataset.mxn));
+ o._key=e=>{if(e.key==='Escape')mxClose()};document.addEventListener('keydown',o._key);
+ const pp=o.querySelector('.pp'),spd=o.querySelector('.spd');let rate=1;
+ const setPP=pl=>{pp.innerHTML=pl?DI.pause:DI.play;pp.setAttribute('aria-label',pl?t.pause:t.play)};setPP(false);
+ mxApi().then(()=>{if(!document.getElementById('mxoP'))return;
+  MXY=new YT.Player('mxoP',{videoId:x[0],playerVars:{autoplay:1,rel:0,playsinline:1,hl:L,cc_lang_pref:'en',cc_load_policy:x[3]==='v'?1:0,iv_load_policy:3},
+   events:{onStateChange:e=>setPP(e.data===1||e.data===3),onError:e=>{window.__mxErr=e.data;if(![100,101,150].includes(e.data))return;const er=o.querySelector('.mxo-err');er.hidden=false;o.querySelector('.mxo-ctl').classList.add('off')}}})});
+ pp.onclick=()=>{if(!MXY||!MXY.getPlayerState)return;MXY.getPlayerState()===1?MXY.pauseVideo():MXY.playVideo()};
+ o.querySelector('.b5').onclick=()=>{if(MXY&&MXY.getCurrentTime)MXY.seekTo(Math.max(0,MXY.getCurrentTime()-5),true)};
+ spd.onclick=()=>{if(!MXY||!MXY.setPlaybackRate)return;rate=rate===1?.75:rate===.75?.5:1;MXY.setPlaybackRate(rate);spd.textContent=rate+'x'};
+ o.querySelectorAll('[data-lyr]').forEach(b=>b.remove());
+}
+function mxClose(quick){const o=document.getElementById('mxo');if(!o)return;try{MXY&&MXY.destroy&&MXY.destroy()}catch(e){}MXY=null;document.removeEventListener('keydown',o._key);document.documentElement.classList.remove('mxo-on');if(quick){o.remove();return}o.classList.add('out');setTimeout(()=>o.remove(),260)}
 function dAge(){const b=PROFILE&&PROFILE.birth_date;/* not told yet: never treated as an adult */if(!b&&PROFILE&&PROFILE.age_group==='unknown')return 13;if(!b)return PROFILE&&PROFILE.age_group&&PROFILE.age_group!=='adult'?10:99;const d=new Date(b),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
 DI.globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 9 8.4 12s1 5.9 3.6 8.5"/></svg>';DI.me='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>';DI.hall='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V9l9-5 9 5v11"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg>';
 
@@ -3503,6 +3595,117 @@ html:has(#hall) .wsw button:not(.on){background:#F5F2EF!important}
 
 .hpanel .dseg button:not(.on){color:#14121a!important}
 .hpanel .dseg{background:#fff}
+/* Multimedia */
+.dash.v2 .dmain[data-v=media]{background:linear-gradient(165deg,#F4F1F6,#EEF2F8 60%,#F6EFF2)}
+.mx{max-width:1500px;margin:0 auto;color:#14121a}
+.mx-bar{display:flex;justify-content:center;margin:6px 0 18px}
+.mx-seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#14121a}
+.mx-seg button{border:0;border-radius:999px;padding:11px 26px;background:none;color:#A9A3AE;font:600 14px/1 Lexend,Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.mx-seg button.on{background:#2C2833;color:#fff}
+.mx-soon{max-width:560px;margin:40px auto;padding:44px 36px;border-radius:28px;text-align:center;background:linear-gradient(135deg,#FF6A1A,#F0359B 58%,#C81E86)}
+.mx .mx-soon *{color:#fff!important}.mx-soon b{font:800 30px/1.1 'Shantell Sans',cursive}.mx-soon p{margin:12px 0 0;font:400 15px/1.5 Inter,sans-serif;opacity:.92}
+.mx-hero{display:grid;grid-template-columns:1fr 1.55fr;gap:18px}
+.mxh{position:relative;overflow:hidden;border:0;border-radius:28px;height:clamp(210px,19vw,300px);padding:0;text-align:left;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 18px 40px -22px rgba(20,18,26,.45)}
+.mxh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mxh.img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--b) 0%,color-mix(in srgb,var(--b) 88%,transparent) 30%,color-mix(in srgb,var(--b) 45%,transparent) 52%,transparent 74%)}
+.mx .mxh,.mx .mxh *,.mx .mxa,.mx .mxa *,.mxo .mxa,.mxo .mxa *{color:#fff!important}.mx .mxa-lv,.mxo .mxa-lv{color:var(--b)!important}.mx .mx-seg button{color:#A9A3AE!important}.mx .mx-seg button.on{color:#fff!important}.mx .mx-chips button{color:#4A4450!important}.mx .mx-chips button.on{color:#fff!important}.mx .mxc-t{color:#14121a!important}.mx .mxc-m{color:#8A838F!important}
+.mxh:hover img{transform:scale(1.04)}
+.mxh-word{position:absolute;right:-4%;bottom:-14%;font:800 clamp(80px,9vw,150px)/.9 'Shantell Sans',cursive;color:rgba(255,255,255,.16);white-space:nowrap;pointer-events:none}
+.mxh-tx{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;height:100%;padding:0 clamp(22px,2.4vw,40px);max-width:min(440px,78%)}
+.mxh-tx small{font:600 12px/1 Lexend,Inter,sans-serif;opacity:.85;margin-bottom:12px}
+.mxh-tx b{font:700 clamp(28px,2.6vw,44px)/1.04 Lexend,Inter,sans-serif;letter-spacing:-.02em}
+.mxh-tx>span{margin-top:10px;font:400 14px/1.45 Inter,sans-serif;opacity:.92}
+.mxh-tx em{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font:600 14px/1 Inter,sans-serif;font-style:normal}
+.mxh-tx em svg{width:34px;height:34px;padding:9px;border-radius:50%;background:#14121a;color:#fff;box-sizing:border-box}
+.mx-chips{display:flex;gap:10px;margin:22px 0 26px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mx-chips::-webkit-scrollbar{display:none}
+.mx-chips button{flex:0 0 auto;border:0;border-radius:18px;padding:17px 26px;background:#fff;color:#4A4450;font:500 14px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 8px 22px -16px rgba(20,18,26,.35);transition:background .2s,color .2s}
+.mx-chips button.on{background:#14121a;color:#fff}
+.mx-h{margin:0 0 16px;font:600 clamp(20px,1.6vw,26px)/1.2 Lexend,Inter,sans-serif;letter-spacing:-.01em}
+.mx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:22px 18px}
+.mxc{border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;display:flex;flex-direction:column;min-width:0}
+.mxc .mxa{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.mxc:hover .mxa{transform:translateY(-4px);box-shadow:0 22px 36px -20px rgba(20,18,26,.5)}
+.mxc-t{margin-top:12px;font:600 14px/1.3 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mxc-m{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font:400 12px/1.3 Inter,sans-serif;color:#8A838F}
+.mxc-m span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mxa{position:relative;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:3/4;border-radius:22px;padding:14px;box-sizing:border-box;color:#fff;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 14px 28px -20px rgba(20,18,26,.45)}
+.mxa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mxa.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--b) 20%,color-mix(in srgb,var(--b) 40%,transparent) 52%,transparent 72%)}
+.mxa>span,.mxa>b{position:relative;z-index:1}
+.mxa-top{display:flex;align-items:center;justify-content:space-between}
+.mxa-logo{display:flex;align-items:center;gap:3px;font:800 13px/1 Inter,sans-serif;letter-spacing:-.4px}
+.mxa-logo svg{width:17px;height:17px}
+.mxa.img .mxa-logo{filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.mxa-lv{font:800 13px/1 Lexend,Inter,sans-serif;font-style:normal;background:#fff;color:var(--b);padding:6px 9px;border-radius:10px;transform:rotate(-8deg)}
+.mxa-t{margin-top:auto;font:800 clamp(19px,1.45vw,25px)/1.06 'Shantell Sans',cursive;overflow-wrap:anywhere}
+.mxa-k{margin-top:8px;font:500 12px/1 Inter,sans-serif;opacity:.88}
+/* player */
+html.mxo-on,html.mxo-on body{overflow:hidden}
+.mxo{position:fixed;inset:0;z-index:300;animation:mxoIn .32s cubic-bezier(.2,.7,.2,1)}
+.mxo.out{animation:mxoOut .26s ease forwards}
+@keyframes mxoIn{from{opacity:0}to{opacity:1}}
+@keyframes mxoOut{to{opacity:0}}
+.mxo-bg{position:absolute;inset:0;background:linear-gradient(140deg,color-mix(in srgb,var(--a) 42%,#0d0b12),color-mix(in srgb,var(--b) 30%,#0d0b12) 55%,#0d0b12)}
+.mxo-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;max-width:1320px;height:100%;margin:0 auto;padding:76px 32px 32px;box-sizing:border-box;color:#fff}
+.mxo-x{position:absolute;top:18px;right:24px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.mxo-x svg{width:22px;height:22px}
+.mxo-main{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.mxo-v{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.mxo-v iframe,#mxoP{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mxo-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#14121a}
+.mxo-err[hidden]{display:none}
+.mxo-err p{margin:0;max-width:420px;font:400 15px/1.5 Inter,sans-serif;opacity:.9}
+.mxo-err a,.mxo-ctl .yt{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#14121a;font:600 14px/1 Inter,sans-serif;text-decoration:none}
+.mxo-ctl{display:flex;align-items:center;gap:10px;margin-top:16px}
+.mxo-ctl.off button{opacity:.35;pointer-events:none}
+.mxo-ctl button{height:48px;min-width:48px;border:0;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 14px;font:600 14px/1 Inter,sans-serif}
+.mxo-ctl button svg{width:20px;height:20px}
+.mxo-ctl .b5 span{font-size:12px}
+.mxo-ctl .yt{margin-left:auto}
+.mxo-side{min-height:0;overflow:auto;align-self:center;max-height:100%;scrollbar-width:thin}
+.mxo-side small{font:600 12px/1 Lexend,Inter,sans-serif;opacity:.7}
+.mxo-side h2{margin:10px 0 6px;font:800 clamp(26px,2.2vw,34px)/1.08 'Shantell Sans',cursive}
+.mxo-side .by{margin:0;opacity:.75;font:500 14px/1.4 Inter,sans-serif}
+.mxo-side .nt{margin:14px 0 0;font:400 15px/1.5 Inter,sans-serif;opacity:.92}
+.mxo-lyr{margin-top:18px;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08)}
+.mxo-lyr .dlyr{background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+.mxo-lyr .dmx{display:block!important;padding:0!important;margin:0!important;border:0!important;background:none!important}
+.mxo-lyr *{color:inherit!important}
+.mxo-lyr .dlyr p{margin:0 0 10px;font:400 14px/1.45 Inter,sans-serif}
+.mxo-lyr .dlyr p b{display:block;font-weight:600}
+.mxo-lyr .dlyr p span{opacity:.7}
+.mxo-lyr .dkw{display:flex;flex-wrap:wrap;gap:8px}
+.mxo-lyr .dkw span{background:rgba(255,255,255,.12)!important;border-radius:12px;padding:8px 11px;font:400 13px/1.2 Inter,sans-serif}
+.mxo-lyr .dmxn{font:400 12px/1.45 Inter,sans-serif;opacity:.65}
+.mxo-side h4{margin:24px 0 12px;font:600 14px/1 Lexend,Inter,sans-serif;opacity:.8}
+.mxo-nx{display:flex;flex-direction:column;gap:10px}
+.mxo-nx button{display:flex;align-items:center;gap:14px;border:0;padding:8px;border-radius:18px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer}
+.mxo-nx button:hover{background:rgba(255,255,255,.13)}
+.mxo-nx .mxa{flex:0 0 58px;width:58px;border-radius:12px;padding:6px}
+.mxo-nx .mxa-top,.mxo-nx .mxa-k{display:none}
+.mxo-nx .mxa-t{font-size:9px}
+.mxo-nx span>b{display:block;font:600 14px/1.3 Inter,sans-serif}
+.mxo-nx span>em{font:400 12px/1.3 Inter,sans-serif;font-style:normal;opacity:.65}
+@media (max-width:1240px){.mxo-in{grid-template-columns:1fr;overflow:auto;align-content:start}.mxo-side{max-height:none;overflow:visible}}
+@media (max-width:860px){
+ .mx-bar{margin:4px 0 14px}
+ .mx-hero{grid-template-columns:1fr;gap:12px}
+ .mxh{height:190px;border-radius:24px}
+ .mxh.img::after{background:linear-gradient(90deg,var(--b) 0%,color-mix(in srgb,var(--b) 70%,transparent) 45%,transparent 85%)}
+ .mxh-tx{max-width:72%}
+ .mxh-tx b{font-size:26px}
+ .mxh-tx>span{font-size:13px}
+ .mx-chips{margin:18px -14px 20px;padding:0 14px 2px}
+ .mx-chips button{padding:15px 20px}
+ .mx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .mxa{border-radius:18px;padding:11px}
+ .mxa-t{font-size:19px}
+ .mxo-in{padding:68px 14px 28px;gap:18px}
+ .mxo-x{top:12px;right:12px}
+ .mxo-v{border-radius:16px}
+ .mxo-ctl .yt{padding:0 16px}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

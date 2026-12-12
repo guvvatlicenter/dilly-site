@@ -1579,8 +1579,14 @@ function hAv(){return (PROFILE&&PROFILE.avatar)||null}
 /* nothing of one person's session may reach the next one */
 function personReset(p){hMicStop();Object.assign(HS,{tab:'sp',g:(p&&p.gender)||'m',sel:null,room:null,warn:0,mod:0});Object.assign(DV,{view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}});Object.assign(DS,{tab:0,cur:1,t:323,playing:false});PL.st=null}
 function hGroup(){const a=dAge();return a<13?'kid':a<18?'teen':'adult'}
-function hShell(inner,cls){let h=document.getElementById('hall');if(!h){h=document.createElement('section');h.id='hall';document.body.appendChild(h);requestAnimationFrame(()=>h.classList.add('on'))}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');return h}
-function hideHall(){hMicStop();const h=document.getElementById('hall');if(h)h.remove();setCanvas('#F7F3F0')}
+function hShell(inner,cls){let h=document.getElementById('hall');if(h&&h.classList.contains('out')){h.remove();h=null}let fresh=false;if(!h){fresh=true;h=document.createElement('section');h.id='hall';document.body.appendChild(h);wswSet('dilly')}h.className='hall on '+(cls||'');h.innerHTML=inner;h.scrollTop=0;setCanvas('#FBF8F5');if(fresh)wipe(h,true);return h}
+/* the curtain: the new world wipes in over the old one, its content glides a little behind the edge */
+const WIPE='cubic-bezier(.76,0,.24,1)';
+function wipe(h,inn){const o={duration:950,easing:WIPE,fill:'forwards'};
+ if(inn){h.animate([{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)'}],o);[...h.children].forEach(c=>c.animate([{transform:'translateX(7vw)'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.2,.75,.2,1)'}));return null}
+ const a=h.animate([{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)'}],o);[...h.children].forEach(c=>c.animate([{transform:'none'},{transform:'translateX(-4vw)'}],{duration:950,easing:WIPE,fill:'forwards'}));
+ document.querySelectorAll('#dash .dside>*,#dash .dmain>*').forEach(c=>c.animate([{transform:'translateX(-5vw)'},{transform:'none'}],{duration:1150,easing:'cubic-bezier(.2,.75,.2,1)'}));return a}
+function hideHall(anim){hMicStop();const h=document.getElementById('hall');wswSet('my');if(!h)return;if(anim){h.classList.add('out');wipe(h,false).finished.then(()=>{h.remove();setCanvas('#FFF6EA')}).catch(()=>h.remove());return}h.remove();setCanvas('#F7F3F0')}
 function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
  plModal(`<h2>${esc(t[4])}</h2><p class="lsub">${esc(t[5])}</p><form id="bF" novalidate>${lfld('b_d',a.birth,'type="date" min="1940-01-01"','')}<p class="lerr" id="bE" role="alert" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button><button class="lbtn sec" type="button" id="bNo">${esc(a.back)}</button></div></form>`);
  bNo.onclick=plModalClose;bF.onsubmit=async e=>{e.preventDefault();const v=b_d.value,b=e.submitter;if(checkFields({first:'Aa',last:'Aa',birth:v}))return aErr('bE','bad_birth');aBusy(b,true);
@@ -1598,7 +1604,7 @@ function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){HS.g=cur[0];HS
  h.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{HS.g=b.dataset.g;if(HS.sel&&HS.sel[0]!==HS.g)HS.sel=null;hProfile()});
  h.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{HS.sel=b.dataset.av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===b));hPrev.innerHTML=dAvatar(HS.sel);hGo.disabled=false});
  hGo.onclick=async()=>{const av=HS.sel;if(!av)return;hGo.disabled=true;try{await API.rpc('set_avatar',{p_gender:av[0],p_avatar:av})}catch(e){hGo.disabled=false;dToast({az:'Avatar yadda saxlanmadı. Bir daha cəhd et.',ru:'Аватар не сохранился. Попробуй ещё раз.',en:'Your avatar was not saved. Try again.'}[ui]);return}if(PROFILE)PROFILE.avatar=av;dAvSync();hHome()}}
-function hBind(h){const b=h.querySelector('#hBack');if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall()};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
+function hBind(h){const b=h.querySelector('#hBack');if(b)b.hidden=!HS.room;if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall(true)};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
 function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicStop();
  const stack=(n,seed)=>Array.from({length:Math.min(n,4)},(_,k)=>`<span class="hst">${dAvatar((k+seed)%2?'f'+((seed*3+k*5)%24):'m'+((seed*7+k*3)%24))}</span>`).join('');
  const h=hShell(`${hTop(t)}<div class="hbody"><div class="hpv">${esc(t.pv)}</div>
@@ -1644,7 +1650,15 @@ async function hMicStart(){const t=HT[ui]||HT.az,b=document.getElementById('hMic
 function hMicStop(ui2){cancelAnimationFrame(HS.raf);if(HS.stream){HS.stream.getTracks().forEach(x=>x.stop());HS.stream=null}if(HS.ac){try{HS.ac.close()}catch(e){}HS.ac=null}
  const p=document.getElementById('hMeP');if(p)p.style.setProperty('--lv','0');if(ui2){const t=HT[ui]||HT.az,b=document.getElementById('hMic');if(b){b.textContent=t.micOff;b.classList.remove('on')}}}
 function dAvSync(){const b=document.getElementById('dAv'),av=hAv();if(b&&av){b.innerHTML=dAvatar(av);b.classList.add('img')}}
-function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);const b=r.querySelector('[data-w=my]');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
+function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)return;r.classList.toggle('open',open);const b=document.querySelector('#wsw [data-w=my]');if(b)b.setAttribute('aria-expanded',open?'true':'false')}
+/* Dilly World and My World: two buttons on top. Switching wipes the new world in over the old one */
+function wswSet(w){const x=document.getElementById('wsw');if(!x)return;x.dataset.on=w;x.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w===w))}
+function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsw';
+ x.innerHTML=`<i class="wsw-k"></i><button type="button" data-w="dilly">${DI.globe}<span>Dilly World</span></button><button type="button" data-w="my" aria-expanded="false">${DI.me}<span>My World</span></button>`;
+ document.body.appendChild(x);wswSet(document.getElementById('hall')?'dilly':'my');
+ x.querySelector('[data-w=dilly]').onclick=()=>{if(document.getElementById('hall')&&!document.querySelector('#hall.out'))return;wswSet('dilly');showHall()};
+ x.querySelector('[data-w=my]').onclick=()=>{const h=document.getElementById('hall');if(h&&!h.classList.contains('out')){hideHall(true);return}};
+ requestAnimationFrame(()=>x.classList.add('in'))}
 
 const PLT={
  az:{chT:'Səviyyəni müəyyən edək',chS:'Dərslərə hansı səviyyədən başlayacağını seç. Bu seçim bu hesabda bir dəfə edilir.',take:'Səviyyə imtahanı vermək istəyirəm',skip:'İmtahansız A1-dən başla',
@@ -1820,8 +1834,8 @@ function showDash(p){
  d=document.createElement('section');d.className='dash';d.id='dash';
  const L=t.lv[DS.cur];
  d.innerHTML=`<div class="dshell">
- <nav class="drail"><div class="dlogo">${DI.mark}</div>
-  <div class="dnav"><button class="dworld" data-w="dilly" type="button">${DI.globe}<small>Dilly World</small></button><button class="dworld on" data-w="my" type="button" aria-expanded="false">${DI.me}<small>My World</small></button><div class="dsubnav" id="dSub">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}<small>${esc((VT[ui]||VT.az).nav[n])}</small></button>`).join('')}</div></div>
+ <nav class="drail open"><div class="dlogo">${DI.mark}</div>
+  <div class="dnav"><div class="dsubnav" id="dSub">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" title="${esc((VT[ui]||VT.az).nav[n])}" aria-label="${esc((VT[ui]||VT.az).nav[n])}">${ic}<small>${esc((VT[ui]||VT.az).nav[n])}</small></button>`).join('')}</div></div>
   <button class="dnb" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></nav>
  <aside class="dside">
   <div class="dtop"><div><p class="dhi">${esc(t.hi(fn||''))}</p><h1 class="dtitle">${esc(t.title).replace('\n','<br>')}</h1></div><button class="dmore" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
@@ -1849,7 +1863,7 @@ function showDash(p){
  document.body.appendChild(d);setCanvas('#FFF6EA');requestAnimationFrame(()=>d.classList.add('on'));
  dList();dTime();
  d.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.i;d.querySelectorAll('.dtab').forEach(x=>x.classList.toggle('on',x===b));dList()});
- d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n);if(innerWidth<=860)dWorld(false)});d.querySelector('[data-w=dilly]').onclick=()=>{dWorld(false);showHall()};d.querySelector('[data-w=my]').onclick=()=>dWorld(!d.querySelector('.drail').classList.contains('open'));dUnit.onclick=()=>dGo('home');DV.view='home';
+ d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}if(b.dataset.n==='hall'){showHall();return}dGo(b.dataset.n)});wswMount();dUnit.onclick=()=>dGo('home');DV.view='home';
  d.querySelectorAll('.dur').forEach(b=>b.onclick=()=>dToast(t.lockMsg));
  d.querySelectorAll('.dtools button,.dexp,.dchip,.dvx,.dles .dmore,.dctrl .hm,.dsearch button').forEach(b=>b.onclick=()=>dToast(t.soon));
  dP.onclick=()=>dPlay(!DS.playing);dB.onclick=()=>{DS.t=Math.max(0,DS.t-15);dTime()};dF.onclick=()=>{DS.t=Math.min(DS.dur,DS.t+15);dTime()};
@@ -1896,7 +1910,7 @@ function dTime(){const tm=document.getElementById('dTm');if(!tm)return;tm.textCo
 function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getElementById('dP');if(!b)return;b.innerHTML=on?DI.pause:DI.play;
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
-function hideDash(){if(typeof hideHall==='function')hideHall();dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
+function hideDash(){if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff')}
 function authIn(p){personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#EC4E61');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
@@ -3121,6 +3135,35 @@ body{background:transparent!important}
 .film.out .fbtn{opacity:0;pointer-events:none}
 html.resume .wall,html.resume .lroom{visibility:hidden}
 html.resume body{background:#FFF6EA}
+
+/* ===== Dilly World / My World switch on top, worlds wipe in like a curtain ===== */
+.wsw{position:fixed;z-index:90;top:14px;left:96px;display:flex;gap:10px;padding:0;opacity:0;transform:translateY(-8px);transition:opacity .45s ease,transform .45s ease}
+.wsw.in{opacity:1;transform:none}
+.wsw button{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:176px;height:50px;border:0;border-radius:16px;background:#fff;color:var(--ink,#14121a);font:600 15px/1 Lexend,Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 22px -14px rgba(20,18,26,.35);transition:background .35s ease,color .35s ease,transform .18s ease,box-shadow .35s ease}
+.wsw button svg{width:20px;height:20px;flex:none}
+.wsw button:hover{transform:translateY(-1px)}
+.wsw button:active{transform:scale(.97)}
+.wsw button[data-w=dilly].on{background:linear-gradient(110deg,#FF6A1A,#F0359B);color:#fff;box-shadow:0 12px 26px -14px rgba(240,53,155,.6)}
+.wsw button[data-w=my].on{background:#14121a;color:#fff;box-shadow:0 12px 26px -14px rgba(20,18,26,.6)}
+.wsw-k{display:none}
+.dash .dside{padding-top:84px}
+.dash .dmain{padding-top:78px}
+.hall{opacity:1!important;transition:none!important}
+.hall.out{pointer-events:none}
+.hall .htop{padding-left:calc(96px + 362px + 24px);min-height:78px}
+@media (max-width:860px){
+ .wsw{top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px}
+ .wsw button{flex:1;width:auto;height:46px;font-size:14px;border-radius:15px}
+ .dash .dshell{padding-top:calc(66px + env(safe-area-inset-top,0px))}
+ .dash .dside,.dash .dmain{padding-top:0}
+ .hall .htop{padding-left:clamp(16px,3vw,40px);padding-top:calc(70px + env(safe-area-inset-top,0px))}
+ .dash .drail{justify-content:space-between;padding:6px 8px}
+ .dash .dsubnav,.dash .drail.open .dsubnav{position:static;display:flex;flex-direction:row;align-items:center;gap:0;max-height:none;opacity:1;transform:none;pointer-events:auto;background:none;box-shadow:none;padding:0;margin:0;border-radius:0}
+ .dash .drail .dnb{width:42px;height:42px;padding:0;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+ .dash .drail .dnb:not(.on){background:transparent!important}
+ .dash .drail .dnb small{display:none}
+ .dash .drail .dlogo{display:none}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

@@ -1586,7 +1586,7 @@ function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL(
  o.innerHTML=`<div class="mxo-bg" style="--a:${mxCol(x)[0]};--b:${mxCol(x)[1]}"></div><div class="mxo-in">
  <button type="button" class="mxo-x" aria-label="${esc(t.close)}">${DI.x}</button>
  <div class="mxo-main"><div class="mxo-v"><div id="mxoP"></div><div class="mxo-err" hidden><p>${esc(t.err)}</p><a href="https://www.youtube.com/watch?v=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(t.yt)}</a></div></div>
- <div class="mxo-ctl"><button type="button" class="pp" aria-label="${esc(t.pause)}">${DI.pause}</button><button type="button" class="b5" aria-label="${esc(t.b5)}">${DI.back}<span>5</span></button><button type="button" class="spd" aria-label="${esc(t.sp)}">1x</button><a class="yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(x[0])}" target="_blank" rel="noopener">${esc(t.yt)}</a></div></div>
+ <div class="mxo-ctl"><button type="button" class="pp" aria-label="${esc(t.pause)}">${DI.pause}</button><button type="button" class="b5" aria-label="${esc(t.b5)}">${DI.back}<span>5</span></button><button type="button" class="spd" aria-label="${esc(t.sp)}">1x</button></div></div>
  <aside class="mxo-side"><small>${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</small><h2>${esc(x[1])}</h2><p class="by">${esc(x[2])}</p><p class="nt">${esc(x[8][L]||x[8].az)}</p>${LYR[x[1]]?`<div class="mxo-lyr">${dLyr(x[1])}</div>`:''}
  ${nxt.length?`<h4>${esc(t.more)}</h4><div class="mxo-nx">${nxt.map(y=>`<button type="button" data-mxn="${esc(y[0])}">${mxPoster(y)}<span><b>${esc(y[1])}</b><em>${esc(y[2])}</em></span></button>`).join('')}</div>`:''}</aside></div>`;
  document.body.appendChild(o);document.documentElement.classList.add('mxo-on');

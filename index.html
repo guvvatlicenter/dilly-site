@@ -2307,7 +2307,7 @@ document.getElementById('home').addEventListener('click',showWorlds);
 
 
 /* someone who is already signed in skips the intro and goes straight to their workspace */
-const RESUME=(()=>{try{return !GRET0&&(DILLY_DEV||DILLY_OPEN||REG_ENABLED)&&(Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))||!!sessionStorage.getItem('dilly-pv-session'))}catch(e){return false}})();
+const RESUME=(()=>{try{return !GRET0&&(DILLY_DEV||DILLY_OPEN||REG_ENABLED)&&((!!localStorage.getItem('dilly-auth')||Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)))||!!sessionStorage.getItem('dilly-pv-session'))}catch(e){return false}})();
 if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last')||'{}')||{}}catch(e){}
  opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';
  document.documentElement.classList.add('resume');stage.hidden=true;app.classList.add('on','guest');

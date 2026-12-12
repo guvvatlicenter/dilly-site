@@ -2,6 +2,17 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
+<script>/* signed-in reload: paint the workspace frame at once instead of flashing the intro */
+try{var K=Object.keys(localStorage),S=localStorage.getItem('dilly-auth')||K.some(function(x){return /^sb-.+-auth-token$/.test(x)})||sessionStorage.getItem('dilly-pv-session');if(S&&!/^#(gcred=|gerr)/.test(location.hash)){var H=document.documentElement;H.classList.add('boot');var P='';try{P=decodeURIComponent(location.pathname)}catch(e){}if(/dilly-d(ü|u)nyas(ı|i)/.test(P+location.hash))H.classList.add('boot-hall');setTimeout(function(){H.classList.remove('boot','boot-hall')},3500)}}catch(e){}</script>
+<style>
+html.boot body,html.boot{background:linear-gradient(100deg,#FF6A1A,#F0359B 58%,#C81E86) fixed!important}
+html.boot body::after{content:"";position:fixed;inset:88px 12px 12px;border-radius:36px;background:#fff;z-index:0}
+html.boot.boot-hall body,html.boot.boot-hall{background:#fff!important}
+html.boot.boot-hall body::after{background:linear-gradient(100deg,#FF6A1A,#F0359B 58%,#C81E86)}
+@media (max-width:860px){html.boot body,html.boot{background:#fff!important}html.boot body::after{display:none}}
+html.boot body>*{visibility:hidden!important}
+html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible!important}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dilly</title>
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
@@ -2123,6 +2134,7 @@ function showDash(p){
  const want=ROUTE0;ROUTE0='';
  if(want===R_HALL){routeSet(R_HALL);window.__noWipe=true;try{showHall()}finally{window.__noWipe=false}}
  else{const sec=Object.keys(RSLUG).find(k=>want===RSLUG[k]);if(sec)dGo(sec);else routeSet(R_MY)}
+ document.documentElement.classList.remove('boot','boot-hall');
 }
 /* delete account: are you sure -> why -> delete for good */
 const DEL_T={
@@ -2505,6 +2517,7 @@ if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last'
 const GRET=GRET0;
 if(location.hash)history.replaceState(null,'',location.pathname+location.search);
 if(!RESUME&&!GRET0)routeClear();
+if(!RESUME)document.documentElement.classList.remove('boot','boot-hall');
 if(GRET)(async()=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('dilly-g')||'null');sessionStorage.removeItem('dilly-g')}catch(e){}
  if(!g||!DILLY_DEV&&!DILLY_OPEN&&!REG_ENABLED)return;
  opened=true;EV.forEach(ev=>removeEventListener(ev,open));setUI(['az','ru','en','zh'].includes(g.ui)?g.ui:'az');AU.k=g.k||'english';stage.hidden=true;app.classList.add('on','guest');

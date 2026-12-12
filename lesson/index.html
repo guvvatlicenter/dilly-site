@@ -58,14 +58,24 @@ h1,h2,h3{font-family:'Shantell Sans',cursive;font-weight:800;line-height:1.1;mar
 .cv{position:relative;width:min(100%,600px);aspect-ratio:210/297;border-radius:10px 22px 22px 10px;overflow:hidden;color:#fff;isolation:isolate;
  box-shadow:0 30px 60px -28px rgba(16,40,90,.6),0 10px 22px -12px rgba(16,40,90,.32);display:flex;flex-direction:column;padding:clamp(24px,4.6vw,42px)}
 .cv::after{content:"";position:absolute;inset:0 auto 0 0;width:22px;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.06) 45%,rgba(255,255,255,.12) 60%,rgba(255,255,255,0));pointer-events:none}
-.cv.sb{background:linear-gradient(170deg,#8FD2F7 0%,#5DB1EA 30%,#2C7BCF 64%,#123C88 100%)}
-.cv.wb{background:linear-gradient(170deg,#E3F4FF 0%,#B4E0FA 34%,#5FA9E4 70%,#235FB3 100%);color:var(--ink)}
+/* English books are always blue. Each level is a step darker: A1 lightest, C2 deepest.
+   --t top, --m middle, --b bottom of the Student's Book; the Workbook is the same level, lighter */
+.cv{--t:#8FD2F7;--m:#5FB4EC;--b:#2F80D2}
+.cv.lv-a1{--t:#8FD2F7;--m:#5FB4EC;--b:#2F80D2}
+.cv.lv-a2{--t:#6EC1F1;--m:#4199E0;--b:#2367BE}
+.cv.lv-b1{--t:#4FA9E8;--m:#2C80D0;--b:#1A52A6}
+.cv.lv-b2{--t:#3590DA;--m:#2067BD;--b:#14408C}
+.cv.lv-c1{--t:#2475C6;--m:#1A52A4;--b:#0F3174}
+.cv.lv-c2{--t:#1A5DAE;--m:#123F88;--b:#0A2458}
+.cv.sb{background:linear-gradient(170deg,var(--t) 0%,var(--m) 48%,var(--b) 100%)}
+.cv.wb{background:linear-gradient(170deg,color-mix(in srgb,var(--t) 22%,#fff) 0%,color-mix(in srgb,var(--t) 70%,#fff) 40%,var(--m) 78%,var(--b) 100%);color:var(--ink)}
+
 .cv-top{position:relative;z-index:2;display:flex;align-items:baseline;gap:10px;font:800 clamp(20px,3.4vw,28px)/1 'Shantell Sans',cursive}
 .cv-top svg{width:clamp(32px,5.2vw,42px);height:auto;overflow:visible}
 .cv-head{position:relative;z-index:2;margin-top:clamp(18px,4vw,34px);display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .cv-en{font:800 clamp(50px,9.6vw,94px)/.9 'Shantell Sans',cursive;letter-spacing:-.01em;text-shadow:0 6px 22px rgba(16,50,120,.22)}
 .cv.wb .cv-en{text-shadow:none}
-.cv-lv{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(86px,15vw,132px);aspect-ratio:1;border-radius:28%;background:#fff;color:#1D58B0;font:800 clamp(40px,7.4vw,66px)/1 'Shantell Sans',cursive;box-shadow:0 16px 30px -16px rgba(16,40,90,.55);transform:rotate(-6deg)}
+.cv-lv{flex:none;display:flex;align-items:center;justify-content:center;width:clamp(86px,15vw,132px);aspect-ratio:1;border-radius:28%;background:#fff;color:var(--b);font:800 clamp(40px,7.4vw,66px)/1 'Shantell Sans',cursive;box-shadow:0 16px 30px -16px rgba(16,40,90,.55);transform:rotate(-6deg)}
 .cv.wb .cv-lv{background:var(--ink);color:#fff}
 .cv-kind{position:relative;z-index:2;margin:clamp(12px,2.4vw,18px) 0 0;font:700 clamp(19px,3.4vw,27px)/1.15 Lexend,Inter,sans-serif}
 .cv-sub{position:relative;z-index:2;margin:6px 0 0;font:500 clamp(14px,2.4vw,18px)/1.4 Lexend,Inter,sans-serif;max-width:30ch}
@@ -367,7 +377,7 @@ function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=
 function track(id,label){return `<button class="play" type="button" data-tr="${id}" id="p_${id}"><i>${PLAY}</i><span>${esc(label)}</span><span class="b2"><b></b></span></button>`}
 function dlines(lines,tid){return lines.map((l,i)=>`<div class="dl" data-tl="${tid}:${i}"><b>${esc(l[0])}</b><p>${esc(l[2])}${l[3]?`<span>${esc(l[3])}</span>`:''}</p></div>`).join('')}
 
-const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">English</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?'İlk dərsdən ingiliscə danış.':'Hər dərsdən sonra yaz, dinlə və təkrarla.'}</p><div class="cv-pic"><img src="img/cover_london.webp" alt=""></div><p class="cv-foot">Beginner</p></div></section>`;
+const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-a1"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">English</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?'İlk dərsdən ingiliscə danış.':'Hər dərsdən sonra yaz, dinlə və təkrarla.'}</p><div class="cv-pic"><img src="img/cover_london.webp" alt=""></div><p class="cv-foot">Beginner</p></div></section>`;
 function renderBook(){const b=D.book;let h=COVER('sb');
  // opener and overview
  h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">English A1</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;

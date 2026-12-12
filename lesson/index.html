@@ -309,10 +309,38 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 ::-webkit-scrollbar-thumb:horizontal{background:linear-gradient(90deg,#FF6A1A 0%,#F0359B 58%,#C81E86 100%) padding-box}
 ::-webkit-scrollbar-thumb:hover{filter:brightness(1.06);box-shadow:inset 0 0 0 1px rgba(20,16,42,.5)}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:#F0359B transparent;scrollbar-width:thin}}
+
+/* back button and phone dock */
+.lbk{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border-radius:999px;background:#F1F4F7;color:var(--ink);font:600 14px/1 Lexend,sans-serif}
+.lbk svg{width:18px;height:18px}
+.lbk:active{transform:scale(.96)}
+@media(max-width:760px){
+ .bar{gap:10px;padding:0 12px}
+ .lbk span{display:none}
+ .lbk{width:40px;padding:0;justify-content:center}
+ .logo{font-size:0;gap:0}
+ .logo svg{width:26px;height:30px}
+ .tabs{padding:3px}
+ .tabs button{padding:0 11px}
+ .book{padding-bottom:calc(var(--dockh,240px) + 28px)!important}
+ .tch{top:auto!important;left:0;right:0;bottom:0;width:auto!important;height:auto;max-height:none;display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-areas:"ctl ctl" "fig say";column-gap:10px;align-items:start;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));background:#fff!important;border-radius:22px 22px 0 0;box-shadow:0 -12px 32px -18px rgba(20,18,26,.35);overflow:hidden}
+ .fig{grid-area:fig;flex:none;width:48px;height:48px;margin-top:2px;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#DDF0FC,#A1D7F7);align-self:start}
+ .rig{height:300%!important;bottom:auto!important;top:-6%;left:50%!important;animation:none!important}
+ .say{grid-area:say;margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0;min-width:0}
+ .line{font-size:15px!important;line-height:1.42;min-height:0!important;max-height:4.3em;overflow:auto}
+ .acts{margin-top:8px}
+ .dock{margin-top:10px}
+ .dock input{min-width:0}
+ .ctl{grid-area:ctl;position:static!important;display:flex;gap:6px;padding:0 0 10px!important;margin:0;top:auto;right:auto}
+ .ctl button{height:32px!important;padding:0 12px!important;border-radius:10px;background:#F1F4F7!important;font-size:13px}
+ .ctl .sp2{margin-left:auto}
+ .start{inset:var(--top) 0 0 0;align-items:end;padding:16px}
+}
 </style>
 </head>
 <body class="lesson">
 <header class="bar">
+ <button class="lbk" id="lBack" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Geri</span></button>
  <a class="logo" href="/" aria-label="Dilly ana səhifə"><svg viewBox="12 10 64 74" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="#14121a"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#14121a" transform="rotate(10 61 76)"/></svg>Dilly</a>
  <span class="crumb" id="crumb">English A1, Unit 1, 1.1</span>
  <nav class="tabs" role="tablist" aria-label="Bölmələr">
@@ -658,6 +686,9 @@ $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=
 fetch('u1-1.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
+
+{const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};
+ const t=document.getElementById('tch');if(t&&'ResizeObserver' in window){const set=()=>document.documentElement.style.setProperty('--dockh',(getComputedStyle(t).display!=='none'?t.offsetHeight:0)+'px');new ResizeObserver(set).observe(t);set()}}
 </script>
 </body>
 </html>

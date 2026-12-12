@@ -473,8 +473,8 @@ const R_ALL=[R_HALL,R_MY,...Object.values(RSLUG)];
 const R_OLD={'dilly-dunyasi':R_HALL,'menim-dunyam':R_MY,'menim-dunyam/klublar':'klublar','menim-dunyam/muellimler':'müəllimlər','menim-dunyam/kitablar':'kitablar','menim-dunyam/multimedia':'multimedia','menim-dunyam/irelileyis':'irəliləyiş'};
 function routePath(){try{return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').normalize('NFC')}catch(e){return ''}}
 let ROUTE0=(()=>{const hh=/^#\//.test(location.hash)?decodeURIComponent(location.hash.slice(2)):'';if(hh)return R_OLD[hh]||(R_ALL.includes(hh)?hh:'');const p=routePath();return R_ALL.includes(p)?p:''})();
-function routeSet(r){try{if(!document.getElementById('dash'))return;if(routePath()===r)return;history.replaceState(null,'','/'+r+location.search)}catch(e){}}
-function routeClear(){try{if(R_ALL.includes(routePath()))history.replaceState(null,'','/'+location.search)}catch(e){}}
+function routeSet(r){try{if(!document.getElementById('dash'))return;if(routePath()===r)return;history.replaceState(history.state,'','/'+r+location.search)}catch(e){}}
+function routeClear(){try{if(R_ALL.includes(routePath()))history.replaceState(history.state,'','/'+location.search)}catch(e){}}
 function routeHere(){if(document.querySelector('#hall:not(.out)'))return R_HALL;const v=(typeof DV!=='undefined'&&DV.view)||'home';return v!=='home'&&RSLUG[v]?RSLUG[v]:R_MY}
 const LANGS={
   english:{img:'en.jpg',hi:'Hello',zh:false,
@@ -1521,13 +1521,26 @@ function dWord(t){const w=t.replace(/[^A-Za-z' ]/g,' ').split(/\s+/).filter(x=>x
 function dWeek(){const d=new Date(),day=(d.getDay()+6)%7,a=new Date(d);a.setDate(d.getDate()-day);const b=new Date(a);b.setDate(a.getDate()+6);
  const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
  const f=x=>x.getDate()+' '+(M[x.getMonth()]||'');return a.getMonth()===b.getMonth()?a.getDate()+'–'+f(b):f(a)+' – '+f(b)}
-function dGo(v){const d=document.getElementById('dash');if(!d)return;const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;DV.view=v;routeSet(routeHere());
+/* phone back: every step deeper adds one history entry, so the back gesture, the Android back key and our Geri buttons all step up one level */
+let NAVPOP=false,NAVEXIT=false;
+function navPush(k){try{history.pushState({dl:k},'',location.pathname+location.search)}catch(e){}}
+function navTop(){return history.state&&history.state.dl}
+function navUp(){if(navTop())history.back();else navStep()}
+function navStep(){NAVPOP=true;try{
+ document.querySelectorAll('.hmodal').forEach(m=>m.remove());
+ if(document.getElementById('mxo')){mxClose();return}
+ const h=document.getElementById('hall');
+ if(h&&!h.classList.contains('out')){if(HS.room&&!NAVEXIT){hLeave();return}NAVEXIT=false;if(HS.room){clearInterval(HS.modT);hMicStop();HS.room=null}hideHall(true);return}
+ if(DV.view&&DV.view!=='home'){dGo('home');return}
+}finally{NAVPOP=false}}
+addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
+function dGo(v){const d=document.getElementById('dash');if(!d)return;if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
  if(DS.playing)dPlay(false);
  if(!pg){pg=document.createElement('div');pg.className='dpage';main.appendChild(pg)}
- pg.innerHTML=dPage(v);pg.scrollTop=0;if(innerWidth<=860)d.scrollTop=0;
+ pg.innerHTML=`<button class="dbk" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>${{az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri'}</span></button>`+dPage(v);pg.querySelector('.dbk').onclick=()=>dGo('home');pg.scrollTop=0;if(innerWidth<=860)d.scrollTop=0;
  pg.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>{const i=+b.dataset.club;DV.booked[i]=!DV.booked[i];dGo('clubs');if(DV.booked[i])dToast(t.clubSoon)});
  pg.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{DV.picked=b.dataset.pick;dGo('teachers')});
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
@@ -1640,7 +1653,7 @@ function mxOwnOn(){return typeof DILLY_DEV!=='undefined'&&DILLY_DEV}
 function mxOwnPoster(o,big){return `<span class="mxa own${big?' bigc':''}"><span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(o.title)}</b><span class="mxa-k">${esc((MXOT[mxL()]||MXOT.az).kind)}</span></span>`}
 function mxOwnCards(){if(!mxOwnOn())return '';return MXO.map(o=>`<button type="button" class="mxc" data-mxown="${esc(o.id)}">${mxOwnPoster(o)}<span class="mxc-t">${esc(o.title)}</span><span class="mxc-m"><span>${esc(o.by)}</span>${o.dur?`<span>${esc(o.dur)}</span>`:''}</span></button>`).join('')}
 function mxFmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function mxOwnOpen(id){const o=MXO.find(x=>x.id===id);if(!o)return;const t=MXOT[mxL()]||MXOT.az,L=mxL();mxClose(true);
+function mxOwnOpen(id){const o=MXO.find(x=>x.id===id);if(!o)return;if(!NAVPOP&&!document.getElementById('mxo'))navPush('mx');const t=MXOT[mxL()]||MXOT.az,L=mxL();mxClose(true);
  const w=document.createElement('div');w.className='mxo mxw';w.id='mxo';w.setAttribute('role','dialog');w.setAttribute('aria-label',o.title);
  let sec='';const rows=o.lines.map((l,i)=>{const head=l[2]&&l[2]!==sec?(sec=l[2],`<em class="mxw-sec">${esc(l[2])}</em>`):'';return `${head}<p data-i="${i}"><b>${l[3].split(' ').map((x,j)=>`<i data-t="${l[5][j]}">${esc(x)}</i>`).join(' ')}</b><span>${esc(L==='en'?'':l[4])}</span></p>`}).join('');
  w.innerHTML=`<div class="mxw-bg"></div><div class="mxw-in">
@@ -1657,7 +1670,7 @@ function mxOwnOpen(id){const o=MXO.find(x=>x.id===id);if(!o)return;const t=MXOT[
  const au=w.querySelector('audio'),pp=w.querySelector('.pp'),rng=w.querySelector('input[type=range]'),fill=w.querySelector('.mxw-fill'),buf=w.querySelector('.mxw-buf'),cur=w.querySelector('.cur'),tot=w.querySelector('.tot'),lyr=w.querySelector('.mxw-lyr'),ps=[...lyr.querySelectorAll('p')];
  let act=-1,drag=false,userScroll=0,rate=1;
  const setPP=()=>{const on=!au.paused;pp.innerHTML=on?DI.pause:DI.play;pp.setAttribute('aria-label',on?t.pause:t.play);w.classList.toggle('playing',on)};
- const close=()=>{au.pause();mxClose()};
+ const close=()=>{au.pause();navUp()};
  w.querySelector('.mxo-x').onclick=close;
  w._key=e=>{if(e.key==='Escape')close();else if(e.key===' '&&e.target===document.body){e.preventDefault();au.paused?au.play():au.pause()}};document.addEventListener('keydown',w._key);
  pp.onclick=()=>au.paused?au.play():au.pause();
@@ -1682,7 +1695,7 @@ function mxOwnOpen(id){const o=MXO.find(x=>x.id===id);if(!o)return;const t=MXOT[
  au.play().catch(()=>{});setPP();
 }
 
-function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL()],L=mxL();mxClose(true);
+function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;if(!NAVPOP&&!document.getElementById('mxo'))navPush('mx');const t=MXT[mxL()],L=mxL();mxClose(true);
  const nxt=mxList(x[3]).filter(y=>y[4]===x[4]&&y!==x).slice(0,4);
  const o=document.createElement('div');o.className='mxo';o.id='mxo';o.setAttribute('role','dialog');o.setAttribute('aria-label',x[1]);
  o.innerHTML=`<div class="mxo-bg" style="--a:${mxCol(x)[0]};--b:${mxCol(x)[1]}"></div><div class="mxo-in">
@@ -1692,9 +1705,9 @@ function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;const t=MXT[mxL(
  <aside class="mxo-side"><small>${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</small><h2>${esc(x[1])}</h2><p class="by">${esc(x[2])}</p><p class="nt">${esc(x[8][L]||x[8].az)}</p>${mxScript(x)||(LYR[x[1]]?`<div class="mxo-lyr">${dLyr(x[1])}</div>`:'')}
  ${nxt.length?`<h4>${esc(t.more)}</h4><div class="mxo-nx">${nxt.map(y=>`<button type="button" data-mxn="${esc(y[0])}">${mxPoster(y)}<span><b>${esc(y[1])}</b><em>${esc(y[2])}</em></span></button>`).join('')}</div>`:''}</aside></div>`;
  document.body.appendChild(o);document.documentElement.classList.add('mxo-on');
- o.querySelector('.mxo-x').onclick=()=>mxClose();o.querySelector('.mxo-bg').onclick=()=>mxClose();
+ o.querySelector('.mxo-x').onclick=navUp;o.querySelector('.mxo-bg').onclick=navUp;
  o.querySelectorAll('[data-mxn]').forEach(b=>b.onclick=()=>mxOpen(b.dataset.mxn));
- o._key=e=>{if(e.key==='Escape')mxClose()};document.addEventListener('keydown',o._key);
+ o._key=e=>{if(e.key==='Escape')navUp()};document.addEventListener('keydown',o._key);
  const pp=o.querySelector('.pp'),spd=o.querySelector('.spd');let rate=1;
  const setPP=pl=>{pp.innerHTML=pl?DI.pause:DI.play;pp.setAttribute('aria-label',pl?t.pause:t.play)};setPP(false);
  mxApi().then(()=>{if(!document.getElementById('mxoP'))return;
@@ -1758,7 +1771,7 @@ function dAvatarSvg(id){const g=id[0],i=+id.slice(1)||0;const S=AVS.skin[(i*3+1)
  const bd=beard?`<path d="M40 58C42 76 50 82 60 82C70 82 78 76 80 58C76 68 70 72 60 72C50 72 44 68 40 58Z" fill="${H}" opacity=".92"/>`:'';
  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="60" fill="${B}"/>${hijab?'':back}<path d="M18 122C20 94 40 84 60 84C80 84 100 94 102 122Z" fill="${C}"/>${hijab?'':`<rect x="52" y="70" width="16" height="16" rx="6" fill="${S}"/>`}${face}${front?`<path d="${front}" fill="${H}"/>`:''}${extra}${eyes}${bd}${gl}</svg>`}
 const HT={
- az:{hall:'Dilly Hol',hallS:'İngilis dili öyrənənlərin toplaşdığı yer',back:'Dashboard',pvShort:'Önizləmə',pv:'Önizləmə: canlı səsli otaqlar tezliklə açılacaq. Hazırda otaqların necə işləyəcəyini görürsən.',
+ az:{hall:'Dilly Hol',hallS:'İngilis dili öyrənənlərin toplaşdığı yer',back:'Geri',pvShort:'Önizləmə',pv:'Önizləmə: canlı səsli otaqlar tezliklə açılacaq. Hazırda otaqların necə işləyəcəyini görürsən.',
   ages:{kid:'Sənin otaqların: 7–12 yaş',teen:'Sənin otaqların: 13–17 yaş',adult:'Sənin otaqların: 18 yaş və yuxarı'},ageNote:'Otaqlar yaş qrupuna görə ayrılıb, hər kəs yalnız öz yaşıdları ilə danışır.',
   sp:'Danışıq və dinləmə',rw:'Oxu və yazı',live:'İndi canlı',spk:'danışır',lst:'dinləyir',asL:'Dinləyici kimi gir',asS:'Danışmağa gir',open:'Gir',host:'Moderator',
   profT:'Hol profilin',profS:'Holda hamı səni adın və avatarınla görəcək. Ləqəb yoxdur, hər kəs öz adı ilə danışır.',nameNote:'Ad və soyad qeydiyyatdan götürülür.',boy:'Oğlan',girl:'Qız',man:'Kişi',woman:'Qadın',enter:'Hola daxil ol',photo:'Öz şəklin',photoNote:'Öz şəklini də qoya bilərsən. Üzün aydın görünən şəkil seç.',photoKid:'Şəkil yükləmək 13 yaşdan sonra mümkündür. İndilik avatar seç.',photoBad:'Bu fayl şəkil deyil. JPG və ya PNG seç.',photoErr:'Şəkil yüklənmədi. Bir daha cəhd et.',change:'Avatarı dəyiş',
@@ -1766,7 +1779,7 @@ const HT={
   topic:'Mövzu',warn:'Xəbərdarlıq',stage:'Səhnə',listeners:'Dinləyicilər',mic:'Mikrofon',micOn:'Mikrofon açıqdır',micOff:'Mikrofon bağlıdır',hand:'Əl qaldır',handUp:'Əlin qalxıb',invited:'Moderator səni səhnəyə dəvət etdi',leave:'Otaqdan çıx',you:'Sən',micErr:'Mikrofona icazə verilmədi',
   rwTask:'Tapşırıq',send:'AI yoxlasın',sent:'Mətnin qəbul olundu. AI yoxlaması otaqlar açılanda işə düşəcək.',ph:'Burada yaz',
   sm:['Welcome everyone! Today we talk only about this topic.','Please answer in short, simple sentences.','Remember: if we leave the topic, I will give a warning.','Who wants to start? Raise your hand.']},
- ru:{hall:'Dilly Холл',hallS:'Место, где собираются изучающие английский',back:'Дашборд',pvShort:'Предпросмотр',pv:'Предпросмотр: живые голосовые комнаты скоро откроются. Сейчас ты видишь, как они будут работать.',
+ ru:{hall:'Dilly Холл',hallS:'Место, где собираются изучающие английский',back:'Назад',pvShort:'Предпросмотр',pv:'Предпросмотр: живые голосовые комнаты скоро откроются. Сейчас ты видишь, как они будут работать.',
   ages:{kid:'Твои комнаты: 7–12 лет',teen:'Твои комнаты: 13–17 лет',adult:'Твои комнаты: 18+'},ageNote:'Комнаты разделены по возрасту, каждый говорит только со сверстниками.',
   sp:'Разговор и аудирование',rw:'Чтение и письмо',live:'Сейчас в эфире',spk:'говорят',lst:'слушают',asL:'Войти слушателем',asS:'Войти, чтобы говорить',open:'Войти',host:'Модератор',
   profT:'Профиль в Холле',profS:'В Холле тебя видят по имени и аватару. Никнеймов нет, каждый говорит под своим именем.',nameNote:'Имя и фамилия берутся из регистрации.',boy:'Мальчик',girl:'Девочка',man:'Мужчина',woman:'Женщина',enter:'Войти в Холл',photo:'Своё фото',photoNote:'Можно поставить своё фото. Выбери снимок, где хорошо видно лицо.',photoKid:'Загружать фото можно с 13 лет. Пока выбери аватар.',photoBad:'Это не изображение. Выбери JPG или PNG.',photoErr:'Фото не загрузилось. Попробуй ещё раз.',change:'Сменить аватар',
@@ -1774,7 +1787,7 @@ const HT={
   topic:'Тема',warn:'Предупреждения',stage:'Сцена',listeners:'Слушатели',mic:'Микрофон',micOn:'Микрофон включён',micOff:'Микрофон выключен',hand:'Поднять руку',handUp:'Рука поднята',invited:'Модератор пригласил тебя на сцену',leave:'Выйти',you:'Ты',micErr:'Нет доступа к микрофону',
   rwTask:'Задание',send:'Проверить AI',sent:'Текст принят. Проверка AI заработает, когда откроются комнаты.',ph:'Пиши здесь',
   sm:['Welcome everyone! Today we talk only about this topic.','Please answer in short, simple sentences.','Remember: if we leave the topic, I will give a warning.','Who wants to start? Raise your hand.']},
- en:{hall:'Dilly Hall',hallS:'Where English learners meet',back:'Dashboard',pvShort:'Preview',pv:'Preview: live voice rooms open soon. You are seeing how the rooms will work.',
+ en:{hall:'Dilly Hall',hallS:'Where English learners meet',back:'Back',pvShort:'Preview',pv:'Preview: live voice rooms open soon. You are seeing how the rooms will work.',
   ages:{kid:'Your rooms: ages 7–12',teen:'Your rooms: ages 13–17',adult:'Your rooms: 18+'},ageNote:'Rooms are split by age, everyone talks only with people their own age.',
   sp:'Speaking and listening',rw:'Reading and writing',live:'Live now',spk:'speaking',lst:'listening',asL:'Join as listener',asS:'Join to speak',open:'Join',host:'Host',
   profT:'Your Hall profile',profS:'In the Hall everyone sees your name and avatar. No nicknames, everyone talks under their own name.',nameNote:'Your name comes from your registration.',boy:'Boy',girl:'Girl',man:'Man',woman:'Woman',photo:'Your photo',photoNote:'You can use your own photo too. Pick one where your face is clear.',photoKid:'Photos are allowed from age 13. Pick an avatar for now.',photoBad:'This file is not an image. Choose a JPG or PNG.',photoErr:'The photo did not upload. Try again.',enter:'Enter the Hall',change:'Change avatar',
@@ -1815,7 +1828,7 @@ function askBirth(then){const t=GO_T[ui]||GO_T.az,a=aT();
  bNo.onclick=plModalClose;bF.onsubmit=async e=>{e.preventDefault();const v=b_d.value,b=e.submitter;if(checkFields({first:'Aa',last:'Aa',birth:v}))return aErr('bE','bad_birth');aBusy(b,true);
   try{await API.rpc('set_birth',{p_birth:v});const p=await API.rpc('my_profile',{});if(!p||!p.birth_date)throw new Error('bad_birth');PROFILE=p;plModalClose();then()}catch(x){aBusy(b,false);aErr('bE',aKey(x.message))}}}
 function showHall(){if(PROFILE&&PROFILE.age_group==='unknown')return askBirth(showHall);const av=hAv();if(!av){hProfile();return}hHome()}
-function hTop(t,sub){const av=hAv();return `<header class="htop"><button class="hback" id="hBack" type="button">${esc(t.back)}</button><div class="hbrand"><span class="hlogo">${DI.mark}</span><div><b>${esc(t.hall)}</b><small>${esc(sub||t.hallS)}</small></div></div><button class="hme" id="hMe" type="button" title="${esc(t.change)}">${av?dAvatar(av):''}</button></header>`}
+function hTop(t,sub){const av=hAv();return `<header class="htop"><button class="hback" id="hBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>${esc(t.back)}</span></button><div class="hbrand"><span class="hlogo">${DI.mark}</span><div><b>${esc(t.hall)}</b><small>${esc(sub||t.hallS)}</small></div></div><button class="hme" id="hMe" type="button" title="${esc(t.change)}">${av?dAvatar(av):''}</button></header>`}
 function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){if(/^[mf]/.test(cur))HS.g=cur[0];else if(PROFILE&&/^[mf]$/.test(PROFILE.avatar_gender||''))HS.g=PROFILE.avatar_gender;HS.sel=cur}else if(!HS.sel)HS.sel=null;
  const fn=((PROFILE&&PROFILE.first_name)||'')+' '+((PROFILE&&PROFILE.last_name)||'');
  const h=hShell(`${hTop(t)}<div class="hprof"><h1>${esc(t.profT)}</h1><p>${esc(t.profS)}</p>
@@ -1828,7 +1841,7 @@ function hProfile(){const t=HT[ui]||HT.az;const cur=hAv();if(cur){if(/^[mf]/.tes
  h.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{HS.sel=b.dataset.av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===b));hPrev.innerHTML=dAvatar(HS.sel);hGo.disabled=false});
  const hf=h.querySelector('#hFile');if(hf)hf.onchange=async()=>{const f=hf.files&&hf.files[0];hf.value='';if(!f)return;const up=hf.closest('.hup');up.classList.add('busy');const av=await avPhoto(f,t);up.classList.remove('busy');if(!av)return;HS.sel=av;h.querySelectorAll('.hav').forEach(x=>x.classList.toggle('on',x===up));up.innerHTML='';up.appendChild(hf);up.insertAdjacentHTML('beforeend',dAvatar(av));hPrev.innerHTML=dAvatar(av);hGo.disabled=false};
  hGo.onclick=async()=>{const av=HS.sel;if(!av)return;hGo.disabled=true;try{await API.rpc('set_avatar',{p_gender:av.startsWith('p:')?HS.g:av[0],p_avatar:av})}catch(e){hGo.disabled=false;dToast(/photo_age/.test(e&&e.message||'')?t.photoKid:{az:'Avatar yadda saxlanmadı. Bir daha cəhd et.',ru:'Аватар не сохранился. Попробуй ещё раз.',en:'Your avatar was not saved. Try again.'}[ui]);return}if(PROFILE)PROFILE.avatar=av;dAvSync();hHome()}}
-function hBind(h){const b=h.querySelector('#hBack');if(b)b.hidden=!HS.room;if(b)b.onclick=()=>{if(HS.room){hLeave();return}hideHall(true)};const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
+function hBind(h){const b=h.querySelector('#hBack');if(b)b.hidden=!HS.room;if(b)b.onclick=navUp;const m=h.querySelector('#hMe');if(m)m.onclick=()=>{hMicStop();HS.room=null;hProfile()}}
 function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicStop();
  const stack=(n,seed)=>Array.from({length:Math.min(n,4)},(_,k)=>`<span class="hst">${dAvatar((k+seed)%2?'f'+((seed*3+k*5)%24):'m'+((seed*7+k*3)%24))}</span>`).join('');
  const h=hShell(`${hTop(t)}<div class="hbody"><div class="hpv">${esc(t.pv)}</div>
@@ -1843,7 +1856,7 @@ function hHome(){const t=HT[ui]||HT.az,g=hGroup(),R=HROOMS[g];HS.room=null;hMicS
 function hRules(next){const t=HT[ui]||HT.az;const m=document.createElement('div');m.className='hmodal';
  m.innerHTML=`<div class="hmc"><h2>${esc(t.rulesT)}</h2><ul>${t.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><label class="lchk"><input type="checkbox" id="hAg"><span>${esc(t.agree)}</span></label><div class="hmb"><button class="lbtn sec" type="button" id="hNo">×</button><button class="lbtn pri" type="button" id="hYes" disabled>${esc(t.go)}</button></div></div>`;
  document.body.appendChild(m);hAg.onchange=()=>hYes.disabled=!hAg.checked;hNo.onclick=()=>m.remove();hYes.onclick=()=>{m.remove();next()}}
-function hRoom(kind,i,speaker){const t=HT[ui]||HT.az,g=hGroup(),r=HROOMS[g][kind][i];HS.room={kind,i,speaker,hand:false};HS.warn=0;HS.mod=0;
+function hRoom(kind,i,speaker){if(!NAVPOP&&!HS.room)navPush('room');const t=HT[ui]||HT.az,g=hGroup(),r=HROOMS[g][kind][i];HS.room={kind,i,speaker,hand:false};HS.warn=0;HS.mod=0;
  const me=hAv(),myName=((PROFILE&&PROFILE.first_name)||t.you);
  const names={m:['Elvin','Murad','Kamran','Orxan','Rauf','Nicat','Fərid','Ramil','Səmid','Emin','Vüsal','Anar','Rəşad','Toğrul'],f:['Aysel','Leyla','Nərmin','Günay','Səbinə','Aytən','Lalə','Fidan','Aynur','Nigar','Ülviyyə','Kamilə','Röya','Zəhra']};
  const used=new Set([myName]),cnt={m:0,f:0};
@@ -1864,7 +1877,7 @@ function hRoom(kind,i,speaker){const t=HT[ui]||HT.az,g=hGroup(),r=HROOMS[g][kind
  const mic=document.getElementById('hMic');if(mic)mic.onclick=()=>HS.stream?hMicStop(true):hMicStart();
  const hand=document.getElementById('hHand');if(hand)hand.onclick=()=>{if(HS.room.hand)return;HS.room.hand=true;hand.textContent=t.handUp;hand.classList.add('on');setTimeout(()=>{if(!HS.room||HS.room.kind!=='sp')return;dToast(t.invited);hRoom('sp',i,true)},2200)};
  const send=document.getElementById('hSend');if(send)send.onclick=()=>{if(!hTx.value.trim())return;dToast(t.sent)}}
-function hLeaveB(){const b=document.getElementById('hLeave');if(b)b.onclick=hLeave}
+function hLeaveB(){const b=document.getElementById('hLeave');if(b)b.onclick=navUp}
 function hLeave(){clearInterval(HS.modT);hMicStop();HS.room=null;hHome()}
 async function hMicStart(){const t=HT[ui]||HT.az,b=document.getElementById('hMic');
  try{HS.stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){dToast(t.micErr);return}
@@ -1883,12 +1896,12 @@ function wswSet(w){const x=document.getElementById('wsw');if(!x)return;const was
  const lead=toMy?(av?`<i class="wsb-l av">${dAvatar(av)}</i>`:`<i class="wsb-l av me">${((document.getElementById('dAv')||{}).textContent||'').trim().slice(0,2)}</i>`):`<i class="wsb-l mk">${DI.mark}</i>`;
  b.innerHTML=`<span class="wsb-in${was&&was!==w?' flip':''}">${lead}<b>${toMy?L[0]:L[1]}</b><i class="wsb-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>`}
 function wswGo(){const x=document.getElementById('wsw');if(!x||x.classList.contains('busy'))return;const h=document.getElementById('hall'),inHall=h&&!h.classList.contains('out');x.classList.add('busy');setTimeout(()=>x.classList.remove('busy'),900);
- if(inHall){hideHall(true)}else{wswSet('dilly');showHall()}}
+ if(inHall){const k=navTop();if(k==='room'){NAVEXIT=true;history.go(-2)}else if(k==='hall')history.back();else hideHall(true)}else{if(DV.view&&DV.view!=='home'&&navTop()==='v'){NAVPOP=true;dGo('home');NAVPOP=false;history.replaceState({dl:'hall'},'',location.pathname+location.search)}else navPush('hall');wswSet('dilly');showHall()}}
 function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsx';
  x.innerHTML=`<button type="button" class="wsb"></button>`;
  document.body.appendChild(x);wswSet(document.getElementById('hall')?'dilly':'my');
  x.querySelector('button').onclick=wswGo;
- requestAnimationFrame(()=>x.classList.add('in'))}
+ requestAnimationFrame(()=>x.classList.add('in'));clearTimeout(window.__dset);window.__dset=setTimeout(()=>{if(document.getElementById('dash'))document.documentElement.classList.add('dsettled')},700)}
 
 const PLT={
  az:{chT:'Səviyyəni müəyyən edək',chS:'Dərslərə hansı səviyyədən başlayacağını seç. Bu seçim bu hesabda bir dəfə edilir.',take:'Səviyyə imtahanı vermək istəyirəm',skip:'İmtahansız A1-dən başla',
@@ -2193,7 +2206,7 @@ function dTime(){const tm=document.getElementById('dTm');if(!tm)return;tm.textCo
 function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getElementById('dP');if(!b)return;b.innerHTML=on?DI.pause:DI.play;
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
-function hideDash(){if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff');routeClear()}
+function hideDash(){clearTimeout(window.__dset);document.documentElement.classList.remove('dsettled');if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff');routeClear()}
 function authIn(p){personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#EC4E61');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
@@ -3966,8 +3979,8 @@ html.mxo-on,html.mxo-on body{overflow:hidden}
 .wsb-l.av.me{background:#FBC84B!important;color:#14121a;font:800 14px/1 Lexend,Inter,sans-serif;font-style:normal}
 .wsb-r svg{width:20px;height:20px;transition:transform .3s ease}
 .wsb:hover .wsb-r svg{transform:translateX(3px)}
-.wsb::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:wsbShine 5.5s ease-in-out infinite;pointer-events:none}
-@keyframes wsbShine{0%,62%{left:-40%}100%{left:130%}}
+.wsb::after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:0;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-150%) skewX(-18deg);animation:wsbShine 5.5s ease-in-out infinite;pointer-events:none;will-change:transform}
+@keyframes wsbShine{0%,62%{transform:translateX(-150%) skewX(-18deg)}100%{transform:translateX(480%) skewX(-18deg)}}
 .wsb.to-my{background:#14121a;color:#fff;box-shadow:0 14px 30px -16px rgba(20,18,26,.7)}
 .wsb.to-my .wsb-l{box-shadow:0 0 0 2px rgba(255,255,255,.22);background:#2a2530}
 .wsb.to-my .wsb-r{background:linear-gradient(135deg,#FF6A1A,#F0359B);color:#fff}
@@ -3986,6 +3999,34 @@ html.mxo-on,html.mxo-on body{overflow:hidden}
  .wsb{width:100%;height:54px;font-size:15px}
  .wsb-l,.wsb-r{width:40px;height:40px}
 }
+
+/* ===== mobile pass: calm layers, solid top bar, back buttons, no overlaps ===== */
+html.dsettled #stage,html.dsettled #wall,html.dsettled #app,html.dsettled #ipage{display:none!important}
+.dbk{display:none}
+@media (max-width:860px){
+ .wsx{background:#fff;padding-bottom:10px;box-shadow:0 10px 24px -22px rgba(20,18,26,.5)}
+ html:has(#hall:not(.out)) .wsx{background:#fff}
+ .dbk{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;margin:0 0 14px;border:0;border-radius:999px;background:#F5F2EF;color:#14121a;font:600 14px/1 Lexend,Inter,sans-serif;cursor:pointer}
+ .dbk svg{width:18px;height:18px}
+ .dbk:active{transform:scale(.97)}
+ .dash .dmain{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+ .hall .hbrand small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:11.5px;line-height:1.3}
+ .mxo-in{grid-auto-rows:max-content;grid-template-rows:none}
+ .mxo-side{align-self:start}
+ .mxo-x{top:calc(12px + env(safe-area-inset-top,0px))}
+ *{-webkit-tap-highlight-color:transparent}
+}
+@media (max-width:1240px){.mxo-in{grid-auto-rows:max-content}.mxo-side{align-self:start}}
+@media (max-width:860px){.mxh.img::after{background:linear-gradient(90deg,var(--b) 0%,color-mix(in srgb,var(--b) 86%,transparent) 48%,color-mix(in srgb,var(--b) 35%,transparent) 76%,transparent 100%)!important}.mxh-tx{text-shadow:0 1px 12px rgba(0,0,0,.25)}.mxh-tx{z-index:1}}
+@media (max-width:860px){html,body{touch-action:manipulation}.dash,.hall .hpanel,.mxo-in{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
+
+/* hall room: white cards need dark text */
+.hall .hstage,.hall .hstage .hp b,.hall .hcap p,.hall .hlvl,.hall .hwarn,.hall #hMic{color:#14121a!important}
+.hall .hcap p{opacity:1}
+.hall #hBack{display:inline-flex;align-items:center;gap:6px}
+.hall #hBack[hidden]{display:none}
+.hall #hBack svg{width:18px;height:18px;flex:none}
+@media (max-width:860px){.hall #hBack{width:42px;height:42px;padding:0;justify-content:center;flex:none}.hall #hBack span{display:none}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

@@ -1529,7 +1529,7 @@ function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
- if(v==='media')return CK()==='chinese'?`<div class="dph"><h2>${esc(t.mediaT)}</h2><p>${esc(t.mediaS)}</p></div><div class="dcard plain dzsoon">${ZH_WORD}<p>${esc(t.mediaSoon)}</p></div>`:mxPage();
+ if(v==='media')return mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
   <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
   <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
@@ -1594,7 +1594,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
  pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.href=lessonUrl(b.dataset.open)});
- if(v==='media'&&CK()!=='chinese')mxBind(pg);
+ if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
 /* Multimedia: own covers, YouTube player inside the site */
@@ -1636,30 +1636,60 @@ const MXH={ // hero banners: [ytId, art, kicker key, line]
  vk:[['rKB1_wBueFM','','story',{az:'Nağılı dinlə, sözləri ekranda izlə.',ru:'Слушай сказку и следи за словами на экране.',en:'Listen to the story and follow the words.'}],
     ['GbzMC6qAzVU','','story',{az:'Qısa nağıl, yavaş və aydın səslə.',ru:'Короткая сказка, медленно и чётко.',en:'A short story, slow and clear.'}]]
 };
-const MXT={
- az:{tabs:{s:'Mahnılar',v:'Videolar',p:'Podkastlar'},soon:'Podkastları hazırlayırıq. Tezliklə burada olacaq.',all:'Hamısı',cats:{kids:'Uşaq mahnıları',pop:'Pop mahnılar',classic:'Əfsanəvi mahnılar',story:'Nağıllar',talk:'Danışıq'},pick:'A1 üçün seçdiklərimiz',watch:'İzlə',listen:'Dinlə',kick:{week:'Həftənin mahnısı',kids:'Uşaqlar üçün',talk:'Danışıq',story:'Nağıl'},kind:{s:'Mahnı',story:'Nağıl',talk:'Danışıq'},yt:'YouTube-da aç',b5:'5 saniyə geri',sp:'Sürət',play:'Oynat',pause:'Dayandır',close:'Bağla',err:'Bu video saytımızda açılmır. YouTube-da izləyə bilərsən.',more:'Növbəti'},
- ru:{tabs:{s:'Песни',v:'Видео',p:'Подкасты'},soon:'Мы готовим подкасты. Скоро они появятся здесь.',all:'Все',cats:{kids:'Детские песни',pop:'Поп-песни',classic:'Легендарные песни',story:'Сказки',talk:'Разговор'},pick:'Наш выбор для A1',watch:'Смотреть',listen:'Слушать',kick:{week:'Песня недели',kids:'Для детей',talk:'Разговор',story:'Сказка'},kind:{s:'Песня',story:'Сказка',talk:'Разговор'},yt:'Открыть на YouTube',b5:'Назад на 5 секунд',sp:'Скорость',play:'Играть',pause:'Пауза',close:'Закрыть',err:'Это видео не открывается на нашем сайте. Его можно посмотреть на YouTube.',more:'Дальше'},
- en:{tabs:{s:'Songs',v:'Videos',p:'Podcasts'},soon:'We are making the podcasts. They will be here soon.',all:'All',cats:{kids:'Kids songs',pop:'Pop songs',classic:'Timeless songs',story:'Stories',talk:'Conversation'},pick:'Our picks for A1',watch:'Watch',listen:'Listen',kick:{week:'Song of the week',kids:'For kids',talk:'Conversation',story:'Story'},kind:{s:'Song',story:'Story',talk:'Conversation'},yt:'Open on YouTube',b5:'Back 5 seconds',sp:'Speed',play:'Play',pause:'Pause',close:'Close',err:'This video can’t play on our site. You can watch it on YouTube.',more:'Up next'}
+/* Chinese media: real YouTube picks for A1 learners */
+const MXD_ZH=[
+ ['0P0aApWogd0','两只老虎','贝乐虎 Baby Tiger','s','kids','',1,'',{az:'İki pələng: ən məşhur çin uşaq mahnısı',ru:'Два тигра: самая известная детская песня',en:'Two Tigers: the best known Chinese kids song'}],
+ ['Ap3cDy74p1w','小星星','Stars Kingdom','s','kids','',1,'',{az:'“Twinkle, Twinkle” mahnısının çincəsi',ru:'«Twinkle, Twinkle» по-китайски',en:'“Twinkle, Twinkle” in Chinese'}],
+ ['7_9eZubA7X8','找朋友','贝瓦 Beva','s','kids','',1,'',{az:'Dost tapmaq: 你好 və salamlaşma',ru:'Найди друга: 你好 и приветствия',en:'Find a friend: 你好 and greetings'}],
+ ['gM_QSDCjHKY','新年好','Little Fox Chinese','s','kids','',1,'',{az:'Çin Yeni ili mahnısı, sadə sözlər',ru:'Песня к Китайскому Новому году',en:'A Chinese New Year song, simple words'}],
+ ['sHD_z90ZKV0','稻香','周杰伦 Jay Chou','s','pop','',0,'',{az:'Yavaş temp, aydın tələffüz',ru:'Медленный темп, чёткое произношение',en:'Slow tempo, clear pronunciation'}],
+ ['DYptgVvkVLQ','晴天','周杰伦 Jay Chou','s','pop','',0,'',{az:'Çinin ən sevilən mahnılarından biri',ru:'Одна из самых любимых песен в Китае',en:'One of China’s best loved songs'}],
+ ['Kg-mW8SyNVg','小幸运','田馥甄 Hebe Tien','s','pop','',0,'',{az:'Filmin mahnısı, sadə və təkrarlanan nəqərat',ru:'Песня из фильма, простой припев',en:'A film song with a simple chorus'}],
+ ['znX5F09ysr0','月亮代表我的心','邓丽君 Teresa Teng','s','classic','',0,'',{az:'Əfsanəvi mahnı, pinyin ilə sözlər',ru:'Легендарная песня, текст с пиньинем',en:'A timeless song with pinyin lyrics'}],
+ ['HhDYpjld-b4','Easy Chinese Songs & Conversations 1','Little Fox Chinese','v','story','',1,'',{az:'Sadə dialoqlar və mahnılar',ru:'Простые диалоги и песни',en:'Simple dialogues and songs'}],
+ ['VxAImi0LsS8','我看到','Little Fox Chinese','v','story','',1,'',{az:'Qısa hekayə, “mən görürəm” cümlələri',ru:'Короткая история, «я вижу»',en:'A short story with “I see”'}],
+ ['8MTp5dZoFGM','用中文介绍自己','Chinese Daily Podcast','v','talk','',0,'',{az:'Özünü çincə təqdim etmək, HSK 1-2',ru:'Как представиться, HSK 1-2',en:'Introducing yourself, HSK 1-2'}],
+ ['yGHm45c-aaQ','HSK 1: 介绍自己','Mandarin Village 中文村','v','talk','',0,'',{az:'Yavaş dialoq, sonra normal sürət',ru:'Медленный диалог, потом обычная скорость',en:'Slow dialogue, then normal speed'}],
+ ['OapHOYtNY9w','50 Chinese Sentences for Small Talk','Mandarin Corner','v','talk','',0,'',{az:'Gündəlik söhbət üçün 50 cümlə',ru:'50 фраз для разговора',en:'50 sentences for small talk'}],
+ ['6rBdlcV3Ank','100 Sentence Starters','Mandarin Corner','v','talk','',0,'',{az:'Söhbətə başlamaq üçün cümlələr',ru:'Как начать разговор',en:'How to start a conversation'}],
+ ['n_Cj3aOSI1w','Master Chinese Tones','Grace Mandarin Chinese','v','tones','',0,'',{az:'Dörd tonu məşq etmək',ru:'Тренировка четырёх тонов',en:'Practise the four tones'}],
+ ['5oDbcbyx7sk','Train Your Ears to Hear Chinese Tones','Grace Mandarin Chinese','v','tones','',0,'',{az:'Tonları qulaqla ayırmaq',ru:'Учимся слышать тоны',en:'Learn to hear the tones'}]
+];
+const MXH_ZH={
+ s:[['sHD_z90ZKV0','','week',{az:'Jay Chou çin dilinin ən sevilən səsidir. Yavaş və aydın oxuyur.',ru:'Джей Чоу поёт медленно и чётко.',en:'Jay Chou sings slowly and clearly.'}],
+    ['0P0aApWogd0','','kids',{az:'Hər çin uşağının bildiyi mahnı.',ru:'Песня, которую знает каждый ребёнок в Китае.',en:'The song every child in China knows.'}]],
+ sk:[['0P0aApWogd0','','kids',{az:'Hər çin uşağının bildiyi mahnı.',ru:'Песня, которую знает каждый ребёнок в Китае.',en:'The song every child in China knows.'}],
+    ['7_9eZubA7X8','','kids',{az:'Dost tap, salam ver: 你好!',ru:'Найди друга и скажи 你好!',en:'Find a friend and say 你好!'}]],
+ v:[['8MTp5dZoFGM','','talk',{az:'Bu dərsdə öyrəndiyin kimi özünü çincə təqdim et.',ru:'Представься по-китайски, как на уроке.',en:'Introduce yourself in Chinese, like in the lesson.'}],
+    ['n_Cj3aOSI1w','','tones',{az:'Dörd tonu müəllimlə birlikdə məşq et.',ru:'Тренируй четыре тона с учителем.',en:'Practise the four tones with a teacher.'}]],
+ vk:[['HhDYpjld-b4','','story',{az:'Mahnı və dialoqlarla ilk çin sözləri.',ru:'Первые китайские слова в песнях и диалогах.',en:'First Chinese words in songs and dialogues.'}],
+    ['VxAImi0LsS8','','story',{az:'Qısa hekayə, yavaş və aydın səslə.',ru:'Короткая история, медленно и чётко.',en:'A short story, slow and clear.'}]]
 };
-const MXP={kids:[['#FFC23D','#3B163A'],['#3B163A','#FF4F6D'],['#FFD86B','#FF9A3D']],pop:[['#3B163A','#7B3FE4'],['#3B163A','#3B163A'],['#C13BD0','#5B2BD6']],classic:[['#2B82D8','#0B2756'],['#3F9AE4','#123C88']],story:[['#34CFA9','#0E7F73'],['#86DB8F','#239966'],['#4CC9C0','#1B6F9E']],talk:[['#5BB3EE','#2C5FD8'],['#8B7CF8','#3F3AB8']]};
+const mxData=()=>typeof CK==='function'&&CK()==='chinese'?MXD_ZH:MXD,mxHeroes=()=>typeof CK==='function'&&CK()==='chinese'?MXH_ZH:MXH;
+const MXT={
+ az:{tabs:{s:'Mahnılar',v:'Videolar',p:'Podkastlar'},soon:'Podkastları hazırlayırıq. Tezliklə burada olacaq.',all:'Hamısı',cats:{kids:'Uşaq mahnıları',pop:'Pop mahnılar',classic:'Əfsanəvi mahnılar',story:'Nağıllar',talk:'Danışıq',tones:'Tonlar'},pick:'A1 üçün seçdiklərimiz',watch:'İzlə',listen:'Dinlə',kick:{week:'Həftənin mahnısı',kids:'Uşaqlar üçün',talk:'Danışıq',story:'Nağıl',tones:'Tonlar'},kind:{s:'Mahnı',story:'Nağıl',talk:'Danışıq',tones:'Tonlar'},yt:'YouTube-da aç',b5:'5 saniyə geri',sp:'Sürət',play:'Oynat',pause:'Dayandır',close:'Bağla',err:'Bu video saytımızda açılmır. YouTube-da izləyə bilərsən.',more:'Növbəti'},
+ ru:{tabs:{s:'Песни',v:'Видео',p:'Подкасты'},soon:'Мы готовим подкасты. Скоро они появятся здесь.',all:'Все',cats:{kids:'Детские песни',pop:'Поп-песни',classic:'Легендарные песни',story:'Сказки',talk:'Разговор',tones:'Тоны'},pick:'Наш выбор для A1',watch:'Смотреть',listen:'Слушать',kick:{week:'Песня недели',kids:'Для детей',talk:'Разговор',story:'Сказка',tones:'Тоны'},kind:{s:'Песня',story:'Сказка',talk:'Разговор',tones:'Тоны'},yt:'Открыть на YouTube',b5:'Назад на 5 секунд',sp:'Скорость',play:'Играть',pause:'Пауза',close:'Закрыть',err:'Это видео не открывается на нашем сайте. Его можно посмотреть на YouTube.',more:'Дальше'},
+ en:{tabs:{s:'Songs',v:'Videos',p:'Podcasts'},soon:'We are making the podcasts. They will be here soon.',all:'All',cats:{kids:'Kids songs',pop:'Pop songs',classic:'Timeless songs',story:'Stories',talk:'Conversation',tones:'Tones'},pick:'Our picks for A1',watch:'Watch',listen:'Listen',kick:{week:'Song of the week',kids:'For kids',talk:'Conversation',story:'Story',tones:'Tones'},kind:{s:'Song',story:'Story',talk:'Conversation',tones:'Tones'},yt:'Open on YouTube',b5:'Back 5 seconds',sp:'Speed',play:'Play',pause:'Pause',close:'Close',err:'This video can’t play on our site. You can watch it on YouTube.',more:'Up next'}
+};
+const MXP={kids:[['#FFC23D','#3B163A'],['#3B163A','#FF4F6D'],['#FFD86B','#FF9A3D']],pop:[['#3B163A','#7B3FE4'],['#3B163A','#3B163A'],['#C13BD0','#5B2BD6']],classic:[['#2B82D8','#0B2756'],['#3F9AE4','#123C88']],story:[['#34CFA9','#0E7F73'],['#86DB8F','#239966'],['#4CC9C0','#1B6F9E']],talk:[['#5BB3EE','#2C5FD8'],['#8B7CF8','#3F3AB8']],tones:[['#FF6B5E','#C81E1E'],['#FEC40B','#E62727']]};
 function mxL(){return ui in MXT?ui:'az'}
 function mxKid(){return dAge()<13}
-function mxList(tab){const k=mxKid();return MXD.filter(x=>x[3]===tab&&(!k||x[6]))}
-function mxCol(x){const p=MXP[x[4]]||MXP.pop;const i=MXD.filter(y=>y[4]===x[4]).indexOf(x);return p[(i<0?0:i)%p.length]}
+function mxList(tab){const k=mxKid();return mxData().filter(x=>x[3]===tab&&(!k||x[6]))}
+function mxCol(x){const p=MXP[x[4]]||MXP.pop;const i=mxData().filter(y=>y[4]===x[4]).indexOf(x);return p[(i<0?0:i)%p.length]}
 function mxPoster(x){const t=MXT[mxL()],[a,b]=mxCol(x);
  return `<span class="mxa${x[7]?' img':''}" style="--a:${a};--b:${b}">${x[7]?`<img src="${MX_I+x[7]}.webp" alt="" loading="lazy">`:''}<span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(x[1])}</b><span class="mxa-k">${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</span></span>`}
 function mxPage(){const t=MXT[mxL()],L=mxL();DV.mxTab=DV.mxTab||'s';DV.mxCat=DV.mxCat||'all';
  const tab=DV.mxTab,list=mxList(tab),cats=[...new Set(list.map(x=>x[4]))];if(DV.mxCat!=='all'&&!cats.includes(DV.mxCat))DV.mxCat='all';
  const shown=DV.mxCat==='all'?list:list.filter(x=>x[4]===DV.mxCat);
- const heroes=MXH[tab+(mxKid()?'k':'')];
+ const heroes=mxHeroes()[tab+(mxKid()?'k':'')];
  const bar=`<div class="mx-bar"><div class="mx-seg" role="tablist">${['s','v','p'].map(k=>`<button type="button" role="tab" class="${k===tab?'on':''}" data-mxt="${k}">${esc(t.tabs[k])}</button>`).join('')}</div></div>`;
  if(tab==='p')return `<div class="mx">${bar}<div class="mx-soon"><b>${esc(t.tabs.p)}</b><p>${esc(t.soon)}</p></div></div>`;
  return `<div class="mx">
  <div class="mx-bar"><div class="mx-seg" role="tablist">${['s','v','p'].map(k=>`<button type="button" role="tab" class="${k===tab?'on':''}" data-mxt="${k}">${esc(t.tabs[k])}</button>`).join('')}</div></div>
- <div class="mx-hero">${heroes.map((h,i)=>{const x=MXD.find(y=>y[0]===h[0]);const[a,b]=mxCol(x);return `<button type="button" class="mxh${i?' b':''}${h[1]?' img':''}" data-mx="${esc(x[0])}" style="--a:${a};--b:${b}">${h[1]?`<img src="${MX_I+h[1]}.webp" alt="">`:`<span class="mxh-word">${esc(x[1])}</span>`}<span class="mxh-tx"><small>${esc(t.kick[h[2]])}</small><b>${esc(x[1])}</b><span>${esc(h[3][L]||h[3].az)}</span><em>${DI.play}${esc(tab==='s'?t.listen:t.watch)}</em></span></button>`}).join('')}</div>
+ <div class="mx-hero">${heroes.map((h,i)=>{const x=mxData().find(y=>y[0]===h[0]);const[a,b]=mxCol(x);return `<button type="button" class="mxh${i?' b':''}${h[1]?' img':''}" data-mx="${esc(x[0])}" style="--a:${a};--b:${b}">${h[1]?`<img src="${MX_I+h[1]}.webp" alt="">`:`<span class="mxh-word">${esc(x[1])}</span>`}<span class="mxh-tx"><small>${esc(t.kick[h[2]])}</small><b>${esc(x[1])}</b><span>${esc(h[3][L]||h[3].az)}</span><em>${DI.play}${esc(tab==='s'?t.listen:t.watch)}</em></span></button>`}).join('')}</div>
  <div class="mx-chips">${['all',...cats].map(c=>`<button type="button" class="${c===DV.mxCat?'on':''}" data-mxc="${c}">${esc(c==='all'?t.all:t.cats[c])}</button>`).join('')}</div>
  <h3 class="mx-h">${esc(DV.mxCat==='all'?t.pick:t.cats[DV.mxCat])}</h3>
- <div class="mx-grid">${tab==='s'&&DV.mxCat==='all'?mxOwnCards():''}${shown.map(x=>`<button type="button" class="mxc" data-mx="${esc(x[0])}">${mxPoster(x)}<span class="mxc-t">${esc(x[1])}</span><span class="mxc-m"><span>${esc(x[2])}</span>${x[5]?`<span>${esc(x[5])}</span>`:''}</span></button>`).join('')}</div>
+ <div class="mx-grid">${tab==='s'&&DV.mxCat==='all'&&mxData()===MXD?mxOwnCards():''}${shown.map(x=>`<button type="button" class="mxc" data-mx="${esc(x[0])}">${mxPoster(x)}<span class="mxc-t">${esc(x[1])}</span><span class="mxc-m"><span>${esc(x[2])}</span>${x[5]?`<span>${esc(x[5])}</span>`:''}</span></button>`).join('')}</div>
  </div>`}
 function mxBind(pg){
  pg.querySelectorAll('[data-mxt]').forEach(b=>b.onclick=()=>{DV.mxTab=b.dataset.mxt;DV.mxCat='all';dGo('media')});
@@ -1743,7 +1773,7 @@ function mxOwnOpen(id){const o=MXO.find(x=>x.id===id);if(!o)return;if(!NAVPOP&&!
  au.play().catch(()=>{});setPP();
 }
 
-function mxOpen(id){const x=MXD.find(y=>y[0]===id);if(!x)return;if(!NAVPOP&&!document.getElementById('mxo'))navPush('mx');const t=MXT[mxL()],L=mxL();mxClose(true);
+function mxOpen(id){const x=mxData().find(y=>y[0]===id);if(!x)return;if(!NAVPOP&&!document.getElementById('mxo'))navPush('mx');const t=MXT[mxL()],L=mxL();mxClose(true);
  const nxt=mxList(x[3]).filter(y=>y[4]===x[4]&&y!==x).slice(0,4);
  const o=document.createElement('div');o.className='mxo';o.id='mxo';o.setAttribute('role','dialog');o.setAttribute('aria-label',x[1]);
  o.innerHTML=`<div class="mxo-bg" style="--a:${mxCol(x)[0]};--b:${mxCol(x)[1]}"></div><div class="mxo-in">

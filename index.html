@@ -4309,11 +4309,12 @@ html{transition:--sec .55s ease}
 .wv-fly svg circle,.wv-fly svg rect{transition:fill .85s ease}
 .wv-fly.navy svg circle,.wv-fly.navy svg rect{fill:#04123F}
 
-.wsplit.pre{animation:wspIn .62s cubic-bezier(.65,0,.25,1) both}
-@keyframes wspIn{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.wsplit.pre{animation:wspIn .55s ease both}
+@keyframes wspIn{from{opacity:0}to{opacity:1}}
 .wv.split{background:#3B163A}
-.wsplit.shrink{animation:wspOut .8s cubic-bezier(.65,0,.25,1) both}
-@keyframes wspOut{from{clip-path:circle(75% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+.wsplit.shrink{animation:wspOut .7s ease both}
+@keyframes wspOut{from{opacity:1}to{opacity:0}}
+.big svg,.stage .big svg{filter:none!important}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

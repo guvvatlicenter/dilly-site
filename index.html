@@ -334,7 +334,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .city:not(.deep) .cityback{display:none!important}
 @media (max-width:760px){.place{display:none!important}}
 .cityback{position:absolute;top:max(3vh,16px);right:max(3vw,14px);z-index:2;display:none;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:999px;background:rgba(20,10,30,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:15px;cursor:pointer}
-.city.deep .desk{position:absolute;inset:0;z-index:3;background:#F0E8EF;animation:deskin .45s ease both}
+.city.deep .desk{position:absolute;inset:0;z-index:3;background:color-mix(in srgb,var(--sec) 9%,#fff);animation:deskin .45s ease both}
 @keyframes deskin{from{opacity:0}to{opacity:1}}
 .desk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:50% 45%}
 .desk img.seatzoom{transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}
@@ -549,7 +549,18 @@ function diveIn(){
   big.style.transform='translateZ(0) scale(1)';requestAnimationFrame(step);
 }
 function arm(){EV.forEach(e=>addEventListener(e,open))}
-function setCanvas(c){document.documentElement.style.background=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
+const PAL={plum:'#3B163A',blue:'#0245EC',coral:'#FF6332',gold:'#FEC40B',dawn:'#F0C986',navy:'#04123F',emerald:'#203D43',maroon:'#5E0000',red:'#E62727',lime:'#D9FF3A',yellow:'#FFDE00',leaf:'#CDFF9B',cream:'#FBF4E8'};
+/* preview deployments (*.pages.dev) never touch the real database: everything runs on the local preview backend */
+const PREVIEW_ONLY=/\.pages\.dev$/.test(location.hostname);
+/* a new page colour grows as a circle from the pressed button and fills the screen */
+function paint(c,from){const de=document.documentElement;if(de.dataset.paint===c)return;de.dataset.paint=c;
+ const apply=()=>{setCanvas(c);const w=document.getElementById('wall');if(w&&!w.hidden)w.style.backgroundColor=c};
+ if(reduce||!document.body.animate){apply();return}
+ const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():null,x=r?r.left+r.width/2:innerWidth/2,y=r?r.top+r.height/2:innerHeight*.6;
+ const R=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+ const o=document.createElement('div');o.className='paintw';o.style.background=c;document.body.appendChild(o);
+ o.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:540,easing:'cubic-bezier(.65,0,.25,1)'}).onfinish=()=>{apply();o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>o.remove()}}
+function setCanvas(c){document.documentElement.dataset.paint=c;document.documentElement.style.setProperty('--pagec',c);document.documentElement.style.background=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
 function replay(){
   setCanvas('#3B163A');
   endScene();hideAcct();hideCity();hideWall();opened=false;busy=false;
@@ -747,6 +758,7 @@ const errKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_bir
 const API={mode:null,sb:null,
  async init(){
   if(this.mode)return this.mode;
+  if(PREVIEW_ONLY){this.mode='preview';return this.mode}
   try{
    if(!window.supabase)throw 0;
    const ctl=new AbortController();setTimeout(()=>ctl.abort(),5000);
@@ -797,9 +809,13 @@ const PV={
   if(a.p_owner==='parent'){const kids=all.filter(p=>p.owner==='parent'&&p.fin===fin);if(kids.some(p=>p.first.toLowerCase()===a.p_first.trim().toLowerCase()&&p.last.toLowerCase()===a.p_last.trim().toLowerCase()&&p.birth===a.p_birth))throw new Error('child_taken');if(kids.length>=5)throw new Error('parent_limit')}
   return {ok:true}},
  set_avatar(a){const d=this._db(),me=this._me();if(!d.users[me]||!d.users[me].profile)throw new Error('no_profile');d.users[me].profile.avatar=a.p_avatar;this._save(d);return null},
+ _age(a){if(a.p_parent==null)return;if(!a.p_birth)throw new Error('bad_birth');const g=ageOf(a.p_birth);if(g<6)throw new Error('too_young');if(g<13&&!emailOk(String(a.p_parent)))throw new Error('need_parent');if(g<13&&String(a.p_parent).toLowerCase()===this._me())throw new Error('parent_same')},
+ register_google(a){const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};this._age(a);
+  d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first||'Dilly',last:a.p_last||'',birth:a.p_birth,gender:a.p_gender,ui:a.p_ui,langs:[a.p_lang],parent:a.p_parent||null},tests:{}};this._save(d);return {ok:true,existing:false}},
+ notify_lang(a){const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile){d.users[me].profile.notify=[a.p_lang];this._save(d)}return null},
  register_basic(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
-  const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);
+  const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);this._age(a);
   d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first.trim(),last:a.p_last.trim(),birth:a.p_birth,gender:a.p_gender,ui:a.p_ui,langs:[a.p_lang]},tests:{}};this._save(d);return {ok:true,existing:false}},
  register_profile(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
@@ -1199,7 +1215,7 @@ const WALL_T={
   picked:n=>'已选择'+n,ready:'开始之前，先做一个简短的水平测试，让课程更适合你。',start:'开始测试',other:'选择其他语言',
   soonB:n=>n+'即将开放',soon:'我们正在准备这门语言。目前可以先选择英语。',test:'水平测试',close:'关闭',change:'更换语言',back:'返回'}};
 /* language rooms: clicking a poster with a room opens it on its own light background */
-const LANG_ROOMS={english:{bg:'#A1D7F7'}};
+const LANG_ROOMS={english:{bg:'#FF6332'}};
 const AUTH_T={
  az:{lang:{english:'İngilis dili'},hi:'Xoş gəldin',aT:'Özün haqqında',cT:'Hesab məlumatları',pass2:'Şifrəni təkrar yaz',passNote:'Ən azı 8 simvol, içində həm hərf, həm rəqəm olsun.',
   consent:'Şəxsi məlumatlarımın Dilly tərəfindən emalına razıyam. 18 yaşım yoxdursa, valideynim bundan xəbərdardır və razıdır.',send:'Kodu göndər',
@@ -1212,7 +1228,7 @@ const AUTH_T={
    weak_pass:'Şifrə ən azı 8 simvol olmalıdır, içində həm hərf, həm rəqəm olsun.',pass_mismatch:'Şifrələr eyni deyil.',login_bad:'E-poçt və ya şifrə yanlışdır.',
    email_taken:'Bu e-poçtla artıq hesab var. Daxil ol və ya şifrəni yenilə.',generic:'Xəta baş verdi, yenidən yoxla.'},sub:'Dərslərə başlamaq üçün hesabına daxil ol. Hesabın yoxdursa, qeydiyyatdan keç.',login:'Daxil ol',reg:'Qeydiyyatdan keç',
   email:'E-poçt',pass:'Şifrə',forgot:'Şifrəni unutmusan?',noAcc:'Hesabın yoxdur?',haveAcc:'Hesabın var?',lT:'Hesabına daxil ol',rT:'Qeydiyyat',
-  rSub:'Bir şəxs yalnız bir hesab aça bilər. Adını, soyadını və doğum tarixini düzgün yaz.',first:'Ad',last:'Soyad',birth:'Doğum tarixi',next:'Davam et',back:'Geri',
+  rSub:'Bir şəxs yalnız bir hesab aça bilər. Adını və soyadını düzgün yaz.',first:'Ad',last:'Soyad',birth:'Doğum tarixi',next:'Davam et',back:'Geri',
   pv:'Bu önizləmədir, giriş hələ işləmir.'},
  ru:{lang:{english:'Английский язык'},hi:'Добро пожаловать',aT:'О себе',cT:'Данные аккаунта',pass2:'Повтори пароль',passNote:'Не меньше 8 символов, обязательно буквы и цифры.',
   consent:'Я согласен(на) на обработку моих персональных данных Dilly. Если мне нет 18 лет, мои родители знают об этом и согласны.',send:'Отправить код',
@@ -1225,7 +1241,7 @@ const AUTH_T={
    weak_pass:'Пароль должен быть не короче 8 символов, с буквами и цифрами.',pass_mismatch:'Пароли не совпадают.',login_bad:'Неверная почта или пароль.',
    email_taken:'С этой почтой уже есть аккаунт. Войди или восстанови пароль.',generic:'Произошла ошибка, попробуй ещё раз.'},sub:'Чтобы начать занятия, войди в аккаунт. Если аккаунта нет, зарегистрируйся.',login:'Войти',reg:'Зарегистрироваться',
   email:'Эл. почта',pass:'Пароль',forgot:'Забыл(а) пароль?',noAcc:'Нет аккаунта?',haveAcc:'Уже есть аккаунт?',lT:'Вход в аккаунт',rT:'Регистрация',
-  rSub:'Один человек может открыть только один аккаунт. Укажи настоящие имя, фамилию и дату рождения.',first:'Имя',last:'Фамилия',birth:'Дата рождения',next:'Продолжить',back:'Назад',
+  rSub:'Один человек может открыть только один аккаунт. Укажи настоящие имя и фамилию.',first:'Имя',last:'Фамилия',birth:'Дата рождения',next:'Продолжить',back:'Назад',
   pv:'Это предпросмотр, вход пока не работает.'},
  en:{lang:{english:'English'},hi:'Welcome',aT:'About you',cT:'Account details',pass2:'Repeat the password',passNote:'At least 8 characters, with both letters and numbers.',
   consent:'I agree to Dilly processing my personal data. If I am under 18, my parent knows and agrees.',send:'Send code',
@@ -1238,7 +1254,7 @@ const AUTH_T={
    weak_pass:'The password needs at least 8 characters, with letters and numbers.',pass_mismatch:'The passwords do not match.',login_bad:'Wrong email or password.',
    email_taken:'An account with this email already exists. Log in or reset your password.',generic:'Something went wrong, please try again.'},sub:'Log in to start your lessons. No account yet? Sign up.',login:'Log in',reg:'Sign up',
   email:'Email',pass:'Password',forgot:'Forgot your password?',noAcc:'No account?',haveAcc:'Already have an account?',lT:'Log in to your account',rT:'Sign up',
-  rSub:'Each person can open only one account. Please use your real name and date of birth.',first:'First name',last:'Last name',birth:'Date of birth',next:'Continue',back:'Back',
+  rSub:'Each person can open only one account. Please use your real first and last name.',first:'First name',last:'Last name',birth:'Date of birth',next:'Continue',back:'Back',
   pv:'This is a preview, login does not work yet.'},
  zh:{lang:{english:'英语'},hi:'欢迎',aT:'关于你',cT:'账户信息',pass2:'再次输入密码',passNote:'至少 8 个字符，需同时包含字母和数字。',
   consent:'我同意 Dilly 处理我的个人信息。如果我未满 18 岁，我的父母知情并同意。',send:'发送验证码',
@@ -1256,10 +1272,10 @@ const AUTH_T={
 const LOGO_SVG='<svg viewBox="2 5 94 82" aria-hidden="true"><defs><linearGradient id="lg_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B163A"/><stop offset="1" stop-color="#3B163A"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#lg_a)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#lg_a)" transform="rotate(10 67.5 80)"/></svg>';
 function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
- wall.style.backgroundColor=LANG_ROOMS[k].bg;setCanvas(LANG_ROOMS[k].bg);
+ paint(LANG_ROOMS[k].bg,f&&document.getElementById('wvGo'));
  const room=document.createElement('div');room.className='lroom';room.id='lroom';room.dataset.k=k;
  room.innerHTML=`<div class="lpost"><img src="${f.dataset.big||f.querySelector('img').src}" style="object-position:${f.style.getPropertyValue('--pos')||'50% 50%'}" alt="${esc(t.names[k])}"></div>
-  <div class="lauth"><button class="wback lback" type="button">${esc(t.other)}</button><div class="lcard" id="lcard"></div></div>`;
+  <div class="lauth"><button class="wback lback" type="button">${esc({az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}</button><div class="lcard" id="lcard"></div></div>`;
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();
 }
@@ -1272,10 +1288,10 @@ const GO_RETURN='https://spsnnnoanxiidwisuqor.supabase.co/functions/v1/google-re
 const GOOGLE_ID='202323662892-280k1r004ehkrihv1ontkuf74lau94f8.apps.googleusercontent.com';
 const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.','Google ilə davam edəndə şəxsi məlumatlarının Dilly tərəfindən emalına razılıq verirsən. 18 yaşın yoxdursa, valideynin bundan xəbərdar olmalı və razılıq verməlidir.','Cinsini seç, bələdçin səni qarşılasın.','Doğum tarixini yaz','Dilly Hall-da hər kəs öz yaşıdları ilə danışır. Bunu yalnız bir dəfə soruşuruq.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.','Продолжая через Google, ты соглашаешься на обработку персональных данных Dilly. Если тебе нет 18 лет, родители должны об этом знать и быть согласны.','Осталось выбрать пол.','Укажи дату рождения','В Dilly Hall каждый говорит со своими ровесниками. Мы спрашиваем это только один раз.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.','By continuing with Google you agree to Dilly processing your personal data. If you are under 18, your parent must know and agree.','One last thing: choose your gender.','Enter your date of birth','In Dilly Hall everyone talks with people their own age. We ask this only once.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。','使用 Google 继续即表示你同意 Dilly 处理你的个人信息。未满 18 岁者须经父母知情并同意。','最后一步：请选择性别。','请填写出生日期','在 Dilly Hall，大家与同龄人交流。我们只询问一次。']};
 const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
-const goHtml=()=>goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" ${AU.goErr?'':'hidden'}>${AU.goErr?esc((GO_T[ui]||GO_T.az)[1]):''}</p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
+const goHtml=()=>(API.mode==='preview'&&!goOn())?`<div class="lgo"><button type="button" class="lgofake" id="aGoFake"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span>Google</span></button><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" ${AU.goErr?'':'hidden'}>${AU.goErr?esc((GO_T[ui]||GO_T.az)[1]):''}</p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
 let goLib=null;
 function goLoad(){return goLib||(goLib=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{goLib=null;x.remove();no(new Error('gsi'))};document.head.appendChild(x)}))}
-async function goMount(kind){if(!goOn())return;const el=document.getElementById('aGo');
+async function goMount(kind){const fk=document.getElementById('aGoFake');if(fk)fk.onclick=()=>{LS.set('dilly-pv-session',{email:'google.preview@gmail.com'});authAbout({g:['Tural','Qüvvətli']},fk)};if(!goOn())return;const el=document.getElementById('aGo');
  try{await goLoad();const raw=[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   if(!el||!document.body.contains(el))return;
@@ -1293,13 +1309,7 @@ async function goDone(token,nonce){const box=document.querySelector('.lgo');if(b
   goSex(c.given_name||c.name||'',c.family_name||'')}
  catch(e){if(box)box.classList.remove('wait');const m=document.getElementById('aGoE');if(m){m.textContent=(GO_T[ui]||GO_T.az)[1];m.hidden=false}}}
 const goUser=s=>{const u=s&&s.user,m=(u&&u.app_metadata)||{};return m.provider==='google'||(m.providers||[]).includes('google')?(u.user_metadata||{}):null};
-function goSex(first,last){const a=aT(),x=SEX_T[ui]||SEX_T.az,t=GO_T[ui]||GO_T.az;
- lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.inT(first||'Dilly'))}</h2><p class="lsub">${esc(t[3])}</p><p class="lerr" id="aE" role="alert" hidden></p>
-  <div class="lsexb"><button type="button" data-g="f">${esc(x[1])}</button><button type="button" data-g="m">${esc(x[2])}</button></div>`);
- aBack.onclick=async()=>{await API.signOut();authGate()};
- const bs=document.querySelectorAll('.lsexb button');bs.forEach(b=>b.onclick=async()=>{if(DG()){DG().preload(b.dataset.g);DG().unlock()}bs.forEach(z=>z.disabled=true);b.classList.add('on');
-  try{await API.rpc('register_google',{p_first:first,p_last:last,p_gender:b.dataset.g,p_ui:ui,p_lang:AU.k,p_consent:true});const p=await API.rpc('my_profile',{});if(!p)throw new Error('no_profile');AU.form={};AU.fresh=true;authIn(p)}
-  catch(e){bs.forEach(z=>z.disabled=false);b.classList.remove('on');aErr('aE','generic')}})}
+function goSex(first,last){return authAbout({g:[first,last]})}
 const DG=()=>null; // old guide removed; the new one comes with the intro film
 const aT=()=>AUTH_T[ui]||AUTH_T.az;
 function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.innerHTML=(API.mode==='preview'?`<p class="lpv">${esc(aT().pvNote)}</p>`:'')+h;flipCard(c);
@@ -1336,16 +1346,13 @@ function authLogin(msg){const a=aT();
 function authReg(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(AU.verified?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>${AU.verified?'':goHtml()}
   <form id="aF" novalidate><div class="lrow">${lfld('a_first',a.first,'autocomplete="given-name" maxlength="40"',f.first)}${lfld('a_last',a.last,'autocomplete="family-name" maxlength="40"',f.last)}</div>
-  ${lfld('a_birth',a.birth,'type="date" min="1940-01-01"',f.birth)}${lsex(f.sex)}${AU.verified?`<label class="lchk"><input type="checkbox" id="a_ok" ${f.consent?'checked':''}><span>${esc(a.consent)}</span></label>`:''}<p class="lerr" id="aE" hidden></p>
+  ${AU.verified?`<label class="lchk"><input type="checkbox" id="a_ok" ${f.consent?'checked':''}><span>${esc(a.consent)}</span></label>`:''}<p class="lerr" id="aE" hidden></p>
   <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button></div></form>
   ${AU.verified?'':`<p class="lswitch">${esc(a.haveAcc)} <button type="button" id="aSw">${esc(a.login)}</button></p>`}`);
  if(!AU.verified)goMount('signup_with');aBack.onclick=async()=>{if(AU.verified){await API.signOut();AU.verified=false;return authGate()}hadAcct()?authGate():leaveLang()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
- aF.querySelectorAll('[name=sex]').forEach(r=>r.onchange=()=>{f.sex=r.value;a_sex.classList.remove('bad');aE.hidden=true;if(DG())DG().preload(f.sex)});
- aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();f.birth=a_birth.value;const r=aF.elements.sex.value;f.sex=r==='f'||r==='m'?r:'';
-  const v=checkFields({first:f.first,last:f.last,birth:f.birth});if(v)return aErr('aE',v);
-  if(!f.sex){a_sex.classList.add('bad');return aErr('aE','bad_gender')}
-  if(DG())DG().unlock();
-  if(AU.verified){f.consent=a_ok.checked;if(!f.consent)return aErr('aE','no_consent');return authFinish(e.submitter)}authAccount()}}
+ aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();
+  const v=checkFields({first:f.first,last:f.last});if(v)return aErr('aE',v);
+  if(AU.verified){f.consent=a_ok.checked;if(!f.consent)return aErr('aE','no_consent');return authAbout({},e.submitter)}authAccount()}}
 function authAccount(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.cT)}</h2>
   <form id="aF" novalidate>${lfld('a_email',a.email,'type="email" autocomplete="email" inputmode="email"',AU.email)}
@@ -1376,11 +1383,44 @@ function authCode(){const a=aT(),rec=AU.flow==='recovery';let left=60;
   aBusy(b,true);try{await API.verify(AU.email,code,rec?'recovery':'signup')}catch(x){aBusy(b,false);return aErr('aE','otp_bad')}
   if(rec){try{await API.setPass(p1)}catch(x){aBusy(b,false);return aErr('aE','weak_pass')}}
   let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}
-  if(p)return authIn(p);AU.verified=true;if(!AU.form.first||!AU.form.sex)return authReg();authFinish(b)}}
+  if(p)return authIn(p);AU.verified=true;if(!AU.form.first)return authReg();authAbout({},b)}}
 async function authFinish(b){const f=AU.form;aBusy(b,true);
- try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent,p_gender:f.sex||null})}
- catch(x){aBusy(b,false);const k=aKey(x.message);if(['bad_first','bad_last','bad_birth','bad_gender'].includes(k)){authReg();return aErr('aE',k)}return aErr('aE',k)}
- let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;AU.fresh=true;authIn(p||{first_name:f.first,gender:f.sex})}
+ try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent,p_gender:f.sex||null,p_parent:f.parent||''})}
+ catch(x){aBusy(b,false);const m=String(x.message||''),k=aKey(m);if(['bad_first','bad_last'].includes(k)){authReg();return aErr('aE',k)}return aboutErr(m,k)}
+ await notifyFlush();let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;AU.fresh=true;authIn(p||{first_name:f.first,gender:f.sex})}
+/* step 4 for everyone (email and Google): date of birth, gender, and a parent's email for 6 to 12 year olds */
+const ABOUT_T={
+ az:{t:'Özün haqqında',s:'Bələdçini və sənə uyğun otaqları buna görə seçirik. Doğum tarixini yalnız bir dəfə soruşuruq, sonra dəyişmir.',b:'Doğum tarixi',d:'Gün',m:'Ay',y:'İl',mo:['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'],kid:'6–12 yaşlılar Dilly-yə valideyn razılığı ilə qoşulur. Valideyninin e-poçtunu yaz, ona razılıq məktubu göndərəcəyik.',pe:'Valideynin e-poçtu',go:'Davam et',young:'Dilly 6 yaşdan başlayır. Bir az böyüyəndə səni gözləyirik.',need:'Valideynin e-poçtunu düzgün yaz.',same:'Valideynin e-poçtu sənin e-poçtundan fərqli olmalıdır.',miss:'Doğum tarixini tam seç: gün, ay və il.'},
+ ru:{t:'О себе',s:'По этим данным мы подбираем гида и подходящие комнаты. Дату рождения спрашиваем один раз, потом её нельзя изменить.',b:'Дата рождения',d:'День',m:'Месяц',y:'Год',mo:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],kid:'Дети 6–12 лет присоединяются к Dilly с согласия родителей. Напиши почту родителя, мы отправим ему письмо для согласия.',pe:'Почта родителя',go:'Продолжить',young:'Dilly начинается с 6 лет. Ждём тебя чуть позже.',need:'Напиши почту родителя правильно.',same:'Почта родителя должна отличаться от твоей.',miss:'Выбери дату полностью: день, месяц и год.'},
+ en:{t:'About you',s:'We use this to pick your guide and the right rooms for you. We ask your date of birth only once and it cannot be changed later.',b:'Date of birth',d:'Day',m:'Month',y:'Year',mo:['January','February','March','April','May','June','July','August','September','October','November','December'],kid:'Children aged 6 to 12 join Dilly with a parent’s consent. Enter your parent’s email and we will send them a consent letter.',pe:'Parent’s email',go:'Continue',young:'Dilly starts at age 6. We will be waiting for you a little later.',need:'Enter your parent’s email correctly.',same:'Your parent’s email must be different from yours.',miss:'Choose the full date: day, month and year.'}};
+function ageOf(ymd){const b=new Date(ymd+'T00:00:00'),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a}
+function aErrT(msg){const e=document.getElementById('aE');if(e){e.textContent=msg;e.hidden=false}}
+function aboutErr(m,k){const t=ABOUT_T[ui]||ABOUT_T.az;if(/too_young/.test(m))return aErrT(t.young);if(/need_parent/.test(m))return aErrT(t.need);if(/parent_same/.test(m))return aErrT(t.same);if(k==='bad_birth')return aErrT(t.miss);return aErr('aE',k)}
+function authAbout(o,from){o=o||{};const a=aT(),t=ABOUT_T[ui]||ABOUT_T.az,f=AU.form;paint(PAL.gold,from);
+ const y0=new Date().getFullYear(),[by,bm,bd]=(f.birth||'--').split('-');
+ const opt=(arr,v)=>arr.map(([val,lab])=>`<option value="${val}" ${val!==''&&String(v)===String(val)?'selected':''}>${esc(String(lab))}</option>`).join('');
+ const days=[['',t.d]].concat([...Array(31)].map((_,i)=>[String(i+1).padStart(2,'0'),i+1]));
+ const mons=[['',t.m]].concat(t.mo.map((n,i)=>[String(i+1).padStart(2,'0'),n]));
+ const yrs=[['',t.y]].concat([...Array(y0-5-1940+1)].map((_,i)=>[String(y0-5-i),y0-5-i]));
+ const c=lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(o.g?a.inT(o.g[0]||'Dilly'):t.t)}</h2><p class="lsub">${esc(t.s)}</p>
+  <form id="aF" novalidate><fieldset class="lbd"><legend>${esc(t.b)}</legend><div class="lbdr"><select id="a_d" aria-label="${esc(t.d)}">${opt(days,bd)}</select><select id="a_m" aria-label="${esc(t.m)}">${opt(mons,bm)}</select><select id="a_y" aria-label="${esc(t.y)}">${opt(yrs,by)}</select></div></fieldset>
+  ${lsex(f.sex)}<div class="lkid" id="aKid" hidden><p class="lhint">${esc(t.kid)}</p>${lfld('a_par',t.pe,'type="email" autocomplete="off" inputmode="email"',f.parent)}</div>
+  ${o.g?`<p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p>`:''}<p class="lerr" id="aE" role="alert" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(t.go)}</button></div></form>`);
+ if(c)c.classList.add('labout');
+ const kid=()=>{const d=a_d.value,m=a_m.value,y=a_y.value;if(!d||!m||!y){aKid.hidden=true;return}const g=ageOf(`${y}-${m}-${d}`);aKid.hidden=!(g>=6&&g<13)};
+ [a_d,a_m,a_y].forEach(x=>x.onchange=()=>{aE.hidden=true;kid()});kid();
+ aF.querySelectorAll('[name=sex]').forEach(r=>r.onchange=()=>{a_sex.classList.remove('bad');aE.hidden=true});
+ aBack.onclick=async()=>{if(o.g){await API.signOut();paint(PAL.coral,aBack);return authGate()}paint(PAL.coral,aBack);authReg()};
+ aF.onsubmit=async e=>{e.preventDefault();const d=a_d.value,m=a_m.value,y=a_y.value;if(!d||!m||!y)return aErrT(t.miss);
+  const b=`${y}-${m}-${d}`,dt=new Date(b+'T00:00:00');if(dt.getMonth()+1!==+m)return aErrT(t.miss);
+  const g=ageOf(b);if(g<6)return aErrT(t.young);
+  const r=aF.elements.sex.value,sex=r==='f'||r==='m'?r:'';if(!sex){a_sex.classList.add('bad');return aErr('aE','bad_gender')}
+  let par='';if(g<13){par=a_par.value.trim().toLowerCase();if(!emailOk(par))return aErrT(t.need);if(AU.email&&par===AU.email.toLowerCase())return aErrT(t.same)}
+  f.birth=b;f.sex=sex;f.parent=par;if(o.g)return goFinish(o.g,e.submitter);authFinish(e.submitter)}}
+async function goFinish(g,b){const f=AU.form;aBusy(b,true);
+ try{await API.rpc('register_google',{p_first:g[0],p_last:g[1],p_gender:f.sex,p_ui:ui,p_lang:AU.k,p_consent:true,p_birth:f.birth,p_parent:f.parent||''});
+  await notifyFlush();const p=await API.rpc('my_profile',{});if(!p)throw new Error('no_profile');AU.form={};AU.fresh=true;authIn(p)}
+ catch(x){aBusy(b,false);const m=String(x.message||'');aboutErr(m,aKey(m))}}
 
 const DASH_T={
  az:{hi:n=>'Salam, '+n,title:'Sənin dərs\nplanın',search:'Dərs, söz və ya mövzu axtar',lvl:'A1 Başlanğıc',course:'Ümumi ingilis',
@@ -1537,7 +1577,9 @@ function navStep(){NAVPOP=true;try{
  if(DV.view&&DV.view!=='home'){dGo('home');return}
 }finally{NAVPOP=false}}
 addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
-function dGo(v){const d=document.getElementById('dash');if(!d)return;if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
+const SEC={home:PAL.blue,clubs:PAL.coral,teachers:PAL.navy,books:PAL.emerald,media:PAL.maroon,progress:PAL.plum};
+function secSet(v){document.documentElement.style.setProperty('--sec',SEC[v]||PAL.blue)}
+function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
@@ -1979,7 +2021,7 @@ function plFmt(iso){const d=new Date(iso);const M={az:['yanvar','fevral','mart',
  return d.getDate()+' '+(M[d.getMonth()]||'')+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 async function plStatus(){try{PL.st=await API.rpc('placement_status',{p_lang:PL.lang})}catch(e){PL.st=PL.st||null}return PL.st}
 async function plGate(p){PL.lang=AU.k||'english';const st=await plStatus();if(st){AU.fresh=false;showDash(p);return}plChoice()}
-function plChoice(back){const g=DG();if(g&&PROFILE&&PROFILE.gender){const mode=AU.fresh?'intro':'choice';AU.fresh=false;g.open({gender:PROFILE.gender,mode,quiet:back===true,onTest:plInfo,onA1:plSkipConfirm});return}
+function plChoice(back){paint(PAL.navy);const g=DG();if(g&&PROFILE&&PROFILE.gender){const mode=AU.fresh?'intro':'choice';AU.fresh=false;g.open({gender:PROFILE.gender,mode,quiet:back===true,onTest:plInfo,onA1:plSkipConfirm});return}
  const t=plT();lcard(`<h2>${esc(t.chT)}</h2><p class="lsub">${esc(t.chS)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="plTake">${esc(t.take)}</button><button class="lbtn sec" type="button" id="plSkip">${esc(t.skip)}</button></div>`);
  plTake.onclick=plInfo;plSkip.onclick=plSkipConfirm}
 function plSkipConfirm(){const t=plT();lcard(`<h2>${esc(t.skT)}</h2><p class="lsub">${esc(t.skS)}</p><p class="lerr" id="plE"></p><div class="lbtns"><button class="lbtn pri" type="button" id="plYes">${esc(t.skYes)}</button><button class="lbtn sec" type="button" id="plBack">${esc(t.back)}</button></div>`);
@@ -2183,7 +2225,7 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
  </div>
 </div>`}
 function showDash(p){
- const t=DASH_T[ui]||DASH_T.az,a=DX_T[ui]||DX_T.az,vt=VT[ui]||VT.az;PROFILE=p||PROFILE||{};
+ const t=DASH_T[ui]||DASH_T.az,a=DX_T[ui]||DX_T.az,vt=VT[ui]||VT.az;PROFILE=p||PROFILE||{};secSet('home');
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
  const ini=((fn[0]||'')+(ln[0]||'')).toUpperCase()||'D';
  let d=document.getElementById('dash');if(d)d.remove();
@@ -2256,7 +2298,7 @@ function hideWall(){setCanvas('#3B163A');clearInterval(WV.auto);document.querySe
 /* the English course is open to everyone: start label, intro film, sign up and the workspace */
 const DILLY_OPEN=true;
 const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');if(q){history.replaceState(null,'',location.pathname)}return localStorage.getItem('dilly-dev')==='1'}catch(e){return false}})();
-const WV_CITY={english:['en','50% 100%',5504,'#A1D7F7'],chinese:['zh','50% 100%',5504,'#3B163A'],german:['de','50% 100%',5504,'#FBC84B'],french:['fr','50% 100%',5504,'#FBA9CD'],russian:['ru','50% 100%',5504,'#FFFFFF'],spanish:['es','50% 100%',5504,'#F96966']};
+const WV_CITY={english:['en','50% 100%',5504,'#0245EC'],chinese:['zh','50% 100%',5504,'#3B163A'],german:['de','50% 100%',5504,'#FBC84B'],french:['fr','50% 100%',5504,'#FBA9CD'],russian:['ru','50% 100%',5504,'#FFFFFF'],spanish:['es','50% 100%',5504,'#F96966']};
 const WV_NATIVE={english:'English',chinese:'中文',german:'Deutsch',french:'Français',russian:'Русский',spanish:'Español'};
 const WV_T={
  az:{eye:'Xoş gəldin',hi:'Hansı dili öyrənmək istəyirsən?',sub:'Bir karta toxun, həmin dilin şəhərinə keç və proqramlarına bax.',go:'Öyrənməyə başla',soon:'Çox yaxında',note:'Hazırda ingilis dili açıqdır',prev:'Əvvəlki',next:'Növbəti',
@@ -2323,9 +2365,9 @@ function wvDots(){const a=WV.sel!==null?WV.sel:WV.rot%WV.keys.length;wall.queryS
 function wvLayoutNow(){const g=wvSlots(),o=wvOrder();wvFit();wvCardFit();wall.querySelectorAll('.wv-card').forEach(c=>{const n=+c.dataset.n;if(n===WV.sel&&n!==WV.pin){wvPlace(c,-1,g);c.classList.add('gone')}else wvPlace(c,o.indexOf(n),g)})}
 function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
- const langs=WALL_LANGS.filter(x=>x[2]!==ui);WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
+ const langs=WALL_LANGS.filter(x=>x[0]==='english');WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
  const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
- wall.innerHTML=`<div class="wallin wv" id="wv">
+ wall.innerHTML=`<div class="wallin wv solo" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
    <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Əlaqə'],en:['About','Contact'],ru:['О нас','Контакты']})[ui]||['About','Contact']).map((n,i)=>`<button type="button" data-p="${i?'contact':'about'}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
@@ -2356,6 +2398,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
   setTimeout(()=>wall.querySelector('#wvCopy').classList.remove('pre'),flyMs?flyMs*.55:150);
   const t0=flyMs?flyMs*.7:250;
   wall.querySelectorAll('.wv-card').forEach((c,n)=>{c.style.transition=`opacity .7s ease ${t0+n*90}ms, transform 1.1s cubic-bezier(.16,.9,.2,1) ${t0+n*90}ms`;c.classList.remove('gone');c.style.transform='';setTimeout(()=>{c.style.transition=''},t0+n*90+1200)});
+  setTimeout(()=>{if(WV.sel===null)wvSelect(0,1)},Math.max(120,t0-200));
   setTimeout(()=>{wv.classList.add('ready');wvAuto();setTimeout(()=>WV.keys.forEach((_,i)=>wvPreload(i)),300)},t0+900);
  }));
  wall.querySelectorAll('.wv-card').forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>{const n=+c.dataset.n;if(n===WV.sel)return;wvSelect(n,1)};c.onmouseenter=()=>{WV.hover=true};c.onmouseleave=()=>{WV.hover=false}});
@@ -2388,7 +2431,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
    requestAnimationFrame(()=>fly.remove())};
  },260);
 }
-function wvAuto(){clearInterval(WV.auto);WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
+function wvAuto(){clearInterval(WV.auto);if(WV.keys.length<2)return;WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
 function wvHush(){WV.quiet=Date.now()+9000}
 function wvStep(d){wvHush();const L=WV.keys.length;if(WV.sel===null)return wvRotate(d);wvSelect((WV.sel+d+L)%L,d)}
 /* rotate the row of cards: one card leaves on the left and comes back at the end */
@@ -2436,12 +2479,19 @@ function wvUp(x){try{return x.toLocaleUpperCase(ui==='az'?'az':ui)}catch(e){retu
 function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
   const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&(DILLY_DEV||DILLY_OPEN);
-  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button" style="--n:${[...v.go].length}"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>`;
-  const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);if(f.dataset.k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)}};wvFit();wvCardFit()};
+  box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button" style="--n:${[...v.go].length}"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>${k==='english'?wvNextHtml():''}`;
+  wvNextWire(box);const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);if(f.dataset.k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
 addEventListener('resize',()=>{if(wvActive()){const wv=wall.querySelector('#wv');wv.classList.add('still');wvLayoutNow();requestAnimationFrame(()=>wv.classList.remove('still'))}});
 addEventListener('keydown',e=>{if(!wvActive()||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key==='ArrowRight')wvStep(1);else if(e.key==='ArrowLeft')wvStep(-1)});
+
+/* the next language, shown as "coming soon" so people keep an eye on it */
+const NEXT_T={az:['Tezliklə','Çin dili','Gələndə xəbər ver','Gələndə xəbər verəcəyik'],ru:['Скоро','Китайский язык','Сообщить о запуске','Сообщим о запуске'],en:['Coming soon','Chinese','Tell me when it opens','We will tell you']};
+const nextOn=()=>{try{return !!localStorage.getItem('dilly-notify-zh')}catch(e){return false}};
+function wvNextHtml(){const t=NEXT_T[ui]||NEXT_T.az,on=nextOn();return `<span class="ln"><div class="wv-next"><span class="wv-nxl"><i>${esc(t[0])}</i><b>${esc(t[1])}</b></span><button type="button" id="wvNx" class="${on?'on':''}" ${on?'disabled':''}>${esc(on?t[3]:t[2])}</button></div></span>`}
+function wvNextWire(box){const b=box.querySelector('#wvNx');if(!b)return;b.onclick=()=>{try{localStorage.setItem('dilly-notify-zh','1')}catch(e){}b.textContent=(NEXT_T[ui]||NEXT_T.az)[3];b.classList.add('on');b.disabled=true}}
+async function notifyFlush(){if(!nextOn())return;try{await API.rpc('notify_lang',{p_lang:'chinese'});localStorage.removeItem('dilly-notify-zh')}catch(e){}}
 
 /* English intro film. Shown once, the first time someone presses the start label on the English card */
 const FILM_SUB={
@@ -2899,14 +2949,14 @@ body{background:transparent!important}
 .dash button{font:inherit;color:inherit}
 .dshell{width:100%;height:100%;display:grid;grid-template-columns:78px minmax(300px,360px) 1fr;background:#fff;overflow:hidden}
 .drail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 0;background:#F7F3F0;border-right:1px solid #EFE8E3}
-.dlogo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#3B163A,#3B163A);margin-bottom:auto}
+.dlogo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sec),var(--sec));margin-bottom:auto}
 .dlogo svg{width:26px;height:26px}
 .dnav{display:flex;flex-direction:column;gap:10px;margin-bottom:auto}
 .dnb{width:46px;height:46px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;color:#5b5560;transition:background .2s,color .2s}
 .dnb svg{width:20px;height:20px}
 .dnb.on{background:#26212b;color:#fff}
 .dnb:hover:not(.on){background:#F5EEF4}
-.dav{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff!important;background:linear-gradient(135deg,#3B163A,#3B163A);cursor:pointer}
+.dav{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff!important;background:linear-gradient(135deg,var(--sec),var(--sec));cursor:pointer}
 .dside{display:flex;flex-direction:column;gap:16px;padding:26px 22px 22px;background:#F7F3F0;overflow:auto;min-height:0}
 .dtop{display:flex;justify-content:space-between;align-items:flex-start}
 .dhi{font-size:15px;color:#6f6873;margin:0 0 6px}
@@ -2921,7 +2971,7 @@ body{background:transparent!important}
 .dchip{border:1px solid #E2DAD4;background:none;border-radius:999px;padding:9px 14px;font-size:13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
 .dchip i{font-style:normal;color:#9a929e}
 .dchip.f{width:42px;justify-content:center;padding:9px 0;background:#fff;border-color:#fff}
-.dunit{border-radius:26px;padding:20px;background:linear-gradient(140deg,#F4ECF3,#E7DBE6);position:relative;overflow:hidden;cursor:pointer;flex:none}
+.dunit{border-radius:26px;padding:20px;background:linear-gradient(140deg,color-mix(in srgb,var(--sec) 8%,#fff),color-mix(in srgb,var(--sec) 14%,#fff));position:relative;overflow:hidden;cursor:pointer;flex:none}
 .dunit h3{margin:0 0 6px;font-size:22px;font-weight:600}
 .dunit p{margin:0;font-size:13px;color:#5d5560;max-width:80%;line-height:1.45}
 .dustats{display:flex;gap:0;margin-top:16px;background:rgba(255,255,255,.55);border-radius:18px;width:max-content;max-width:62%}
@@ -2932,7 +2982,7 @@ body{background:transparent!important}
 .dutime{font-size:11px;color:#6f6873;padding:0 16px 12px}
 .duimg{position:absolute;right:-14px;bottom:-10px;width:44%;height:72%;border-radius:22px 0 0 0;background:url(poster_en.jpg) 50% 88%/cover;box-shadow:-10px -10px 30px -18px rgba(0,0,0,.35)}
 .dprog{height:5px;border-radius:5px;background:rgba(38,33,43,.08);margin-top:14px;max-width:56%;overflow:hidden}
-.dprog i{display:block;height:100%;width:28%;border-radius:5px;background:linear-gradient(90deg,#3B163A,#3B163A)}
+.dprog i{display:block;height:100%;width:28%;border-radius:5px;background:linear-gradient(90deg,var(--sec),var(--sec))}
 .dulist{display:flex;flex-direction:column;gap:10px}
 .dur{display:flex;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:22px;border:0;text-align:left;cursor:pointer;width:100%}
 .dur .th{width:42px;height:42px;border-radius:50%;flex:none;background:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;color:#6f6873}
@@ -2940,7 +2990,7 @@ body{background:transparent!important}
 .dur span{display:block;font-size:12px;color:#6f6873;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dur div{min-width:0;flex:1}
 .dur em{font-style:normal;font-size:11px;color:#9a929e;flex:none}
-.c1{background:#EFE6EE}.c2{background:#DDF1F7}.c3{background:#FFE9D6}.c4{background:#EDE6F7}.c5{background:#E1F3E8}
+.c1{background:color-mix(in srgb,var(--sec) 10%,#fff)}.c2{background:#DDF1F7}.c3{background:#FFE9D6}.c4{background:#EDE6F7}.c5{background:#E1F3E8}
 .dmain{display:grid;grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:14px;padding:14px;min-height:0;background:#fff}
 .dvideo{position:relative;border-radius:28px;overflow:hidden;background:#1d1a20 url(poster_en.jpg) 50% 96%/cover;min-height:220px}
 .dvideo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,24,.7) 0%,rgba(20,16,24,0) 50%,rgba(20,16,24,0) 60%,rgba(20,16,24,.5) 100%)}
@@ -2950,7 +3000,7 @@ body{background:transparent!important}
 .dvx{position:absolute;right:20px;top:20px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
 .dvx svg{width:20px;height:20px}
 .dteach{position:absolute;left:26px;bottom:96px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:6px 14px 6px 6px;color:#fff;font-size:13px}
-.dteach i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3B163A,#3B163A);display:grid;place-items:center;font-style:normal;font-weight:700}
+.dteach i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sec),var(--sec));display:grid;place-items:center;font-style:normal;font-weight:700}
 .dctrl{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:13px}
 .dctrl button{border:0;background:none;color:#fff!important;cursor:pointer;display:grid;place-items:center;padding:0}
 .dctrl svg{width:20px;height:20px}
@@ -2966,7 +3016,7 @@ body{background:transparent!important}
 .dexp svg{width:18px;height:18px}
 .dmsgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:14px 2px;min-height:60px}
 .dm{display:flex;gap:10px;align-items:flex-end;max-width:86%}
-.dm i{width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(135deg,#3B163A,#3B163A);color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}
+.dm i{width:30px;height:30px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--sec),var(--sec));color:#fff;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center}
 .dm p{margin:0;padding:11px 14px;border-radius:18px 18px 18px 6px;background:#F5F1EE;font-size:13px;line-height:1.5}
 .dm.me{align-self:flex-end}
 .dm.me p{background:#F5EEF4;border-radius:18px 18px 6px 18px}
@@ -2977,7 +3027,7 @@ body{background:transparent!important}
 @keyframes dty{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 .din{display:flex;align-items:center;border:1px solid #E2DAD4;border-radius:999px;padding:5px 5px 5px 18px}
 .din input{flex:1;border:0;outline:0;font:inherit;font-size:13px;background:none;min-width:0;color:#26212b}
-.din button{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(120deg,#3B163A,#3B163A);color:#fff!important;cursor:pointer;display:grid;place-items:center}
+.din button{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(120deg,var(--sec),var(--sec));color:#fff!important;cursor:pointer;display:grid;place-items:center}
 .din svg{width:17px;height:17px}
 .dtools{display:flex;gap:8px;margin-top:10px}
 .dtools button{flex:1;border:1px solid #E2DAD4;background:#fff;border-radius:999px;padding:10px 0;font-size:12px;cursor:pointer}
@@ -2998,9 +3048,9 @@ body{background:transparent!important}
 .dli b{display:block;font-size:13px;font-weight:500}
 .dli span{display:block;font-size:11px;color:#6f6873;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dli em{font-style:normal;font-size:12px;color:#4d4751;flex:none}
-.dmenu{position:absolute;z-index:5;background:#fff;border-radius:18px;box-shadow:0 18px 50px -20px rgba(42,15,41,.35);padding:8px;min-width:200px}
+.dmenu{position:absolute;z-index:5;background:#fff;border-radius:18px;box-shadow:0 18px 50px -20px color-mix(in srgb,var(--sec) 35%,transparent);padding:8px;min-width:200px}
 .dmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 14px;border-radius:12px;font-size:14px;cursor:pointer}
-.dmenu button:hover{background:#FAF5F9}
+.dmenu button:hover{background:color-mix(in srgb,var(--sec) 4%,#fff)}
 .dmenu button.dng,.dash .dmenu button.dng{color:#D3202F;font-weight:600}
 .dash .dmenu button.dng:hover{background:#FDECEC}
 .lbtn.dngb{border:0;background:#D3202F;color:#fff;box-shadow:none}
@@ -3017,7 +3067,7 @@ body{background:transparent!important}
 @media (max-width:860px){
   .dash{display:block;padding:0;overflow:auto;background:#F7F3F0}
   .dshell{display:flex;flex-direction:column;gap:14px;height:auto;min-height:100%;border-radius:0;box-shadow:none;background:#F7F3F0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-  .drail{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;flex-direction:row;justify-content:space-around;padding:8px 10px;border-radius:999px;border:0;background:#fff;box-shadow:0 14px 40px -18px rgba(42,15,41,.4)}
+  .drail{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;flex-direction:row;justify-content:space-around;padding:8px 10px;border-radius:999px;border:0;background:#fff;box-shadow:0 14px 40px -18px color-mix(in srgb,var(--sec) 40%,transparent)}
   .dlogo{display:none}
   .dnav{flex-direction:row;margin:0;gap:6px}
   .drail>.dnb{display:none}
@@ -3062,15 +3112,15 @@ body{background:transparent!important}
 .dbtns{display:flex;gap:8px;flex-wrap:wrap}
 .dbtns .dbtn{margin-top:0}
 .tchead{display:flex;gap:12px;align-items:center}
-.tav{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,#3B163A,#3B163A)}
+.tav{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--sec),var(--sec))}
 .tc small{display:block;margin-top:2px}
 .d18{font-style:normal;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#26212b;color:#fff;vertical-align:middle}
 .tc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0 0;font-size:13px}
 .tc dt{color:#6f6873}.tc dd{margin:0}
 .tprice{font-weight:600;font-size:14px!important;color:#26212b!important;flex:none!important;margin-top:6px!important}
-.bcover{height:150px;border-radius:18px;background:linear-gradient(140deg,#3B163A,#3B163A);display:flex;align-items:flex-end;padding:16px;margin-bottom:6px}
+.bcover{height:150px;border-radius:18px;background:linear-gradient(140deg,var(--sec),var(--sec));display:flex;align-items:flex-end;padding:16px;margin-bottom:6px}
 .bk.c2 .bcover{background:linear-gradient(140deg,#4FB9E8,#8BD3F0)}
-.bk.c1 .bcover{background:linear-gradient(140deg,#3B163A,#3B163A)}
+.bk.c1 .bcover{background:linear-gradient(140deg,var(--sec),var(--sec))}
 .bcover span{color:#fff;font-weight:600;font-size:18px;line-height:1.2}
 .dmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .dseg{display:inline-flex;background:#F2EDE9;border-radius:999px;padding:4px}
@@ -3082,7 +3132,7 @@ body{background:transparent!important}
 .dmt .dtab.on{background:#26212b}
 .dmlist{display:flex;flex-direction:column;gap:10px}
 .dmi{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:22px}
-.dmn{width:58px;height:58px;border-radius:14px;display:flex;align-items:flex-end;padding:7px;box-sizing:border-box;flex:none;overflow:hidden;box-shadow:0 8px 18px -12px rgba(42,15,41,.5)}.dmn span{color:#fff;font-weight:700;font-size:10px;line-height:1.05;word-break:normal;overflow-wrap:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}.dsvc a.yt{background:#26212b;color:#fff}.dsvc a.yt:hover{background:#000}
+.dmn{width:58px;height:58px;border-radius:14px;display:flex;align-items:flex-end;padding:7px;box-sizing:border-box;flex:none;overflow:hidden;box-shadow:0 8px 18px -12px color-mix(in srgb,var(--sec) 50%,transparent)}.dmn span{color:#fff;font-weight:700;font-size:10px;line-height:1.05;word-break:normal;overflow-wrap:normal;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}.dsvc a.yt{background:#26212b;color:#fff}.dsvc a.yt:hover{background:#000}
 .dmt2{flex:1;min-width:0}
 .dmt2 b{display:block;font-size:15px;font-weight:500}
 .dmt2 span{display:block;font-size:12px;color:#5d5560}
@@ -3122,7 +3172,7 @@ body{background:transparent!important}
 .dworld{width:62px;border:0;border-radius:20px;padding:10px 0 8px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;color:#5b5560;transition:background .2s,color .2s}
 .dworld svg{width:22px;height:22px}
 .dworld small{font-size:9.5px;font-weight:600;letter-spacing:.01em;line-height:1.1;text-align:center}
-.dworld[data-w=dilly]{background:linear-gradient(135deg,#3B163A,#3B163A);color:#fff!important}
+.dworld[data-w=dilly]{background:linear-gradient(135deg,var(--sec),var(--sec));color:#fff!important}
 .dworld[data-w=my].on{background:#26212b;color:#fff!important}
 .dsubnav{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s ease,margin .3s ease}
 .drail.open .dsubnav{max-height:420px;opacity:1;margin-top:4px}
@@ -3131,7 +3181,7 @@ body{background:transparent!important}
 @media (max-width:860px){
   .dworld{width:auto;flex-direction:row;padding:10px 16px;gap:8px;border-radius:999px}
   .dworld small{font-size:12px}
-  .dsubnav{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border-radius:26px;padding:0 10px;box-shadow:0 18px 40px -18px rgba(42,15,41,.45);max-height:0;transform:translateY(10px);pointer-events:none}
+  .dsubnav{position:fixed;left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border-radius:26px;padding:0 10px;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--sec) 45%,transparent);max-height:0;transform:translateY(10px);pointer-events:none}
   .drail.open .dsubnav{max-height:320px;padding:12px 10px;transform:none;pointer-events:auto;margin:0}
   .dsubnav .dnb{width:auto;height:auto;border-radius:18px;padding:12px 4px;display:flex;flex-direction:column;gap:6px;background:#F7F3F0}
   .dsubnav .dnb.on{background:#26212b}
@@ -3175,7 +3225,7 @@ body{background:transparent!important}
 .plbn span{font-size:13px;opacity:.85}
 .plbn .dbtn{margin-top:8px;background:#fff;color:#26212b!important}
 .plbn .dbtn.ghost{background:rgba(255,255,255,.14);color:#fff!important}
-.plbn .plgo{background:linear-gradient(120deg,#3B163A,#3B163A);color:#fff!important}
+.plbn .plgo{background:linear-gradient(120deg,var(--sec),var(--sec));color:#fff!important}
 .pllvl{font-size:30px!important}
 .exam{position:fixed;inset:0;z-index:96;background:#FBF8F5;color:#26212b;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;overflow:auto}
 .exam button{font:inherit}
@@ -3183,7 +3233,7 @@ body{background:transparent!important}
 .exsteps{display:flex;gap:6px;flex-wrap:wrap}
 .exsteps span{font-size:12px;padding:7px 12px;border-radius:999px;background:#F2EDE9;color:#8a8290}
 .exsteps span.on{background:#26212b;color:#fff}
-.exsteps span.done{background:#F4ECF3;color:#7a4a2a}
+.exsteps span.done{background:color-mix(in srgb,var(--sec) 8%,#fff);color:#7a4a2a}
 .extm{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;min-width:60px;text-align:right}
 .extm.low{color:#3B163A}
 .exb{max-width:760px;margin:0 auto;padding:24px clamp(16px,4vw,32px) 60px}
@@ -3299,7 +3349,7 @@ body{background:transparent!important}
 .hcb.leave{background:#26212b;color:#fff!important}
 .dav.img{padding:0;overflow:hidden;background:#F2EDE9}
 .dhall{position:relative}
-.dhall::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#3B163A;box-shadow:0 0 0 2px #F7F3F0}
+.dhall::after{content:'';position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--sec);box-shadow:0 0 0 2px #F7F3F0}
 @media (max-width:860px){
   .hbrand{justify-content:flex-start}
   .hbrand small{max-width:40vw}
@@ -3487,7 +3537,7 @@ html.resume body{background:#FBF7FA}
 .wsw button svg{width:20px;height:20px;flex:none}
 .wsw button:hover{transform:translateY(-1px)}
 .wsw button:active{transform:scale(.97)}
-.wsw button[data-w=dilly].on{background:linear-gradient(110deg,#3B163A,#3B163A);color:#fff;box-shadow:0 12px 26px -14px rgba(59,22,58,.6)}
+.wsw button[data-w=dilly].on{background:linear-gradient(110deg,var(--sec),var(--sec));color:#fff;box-shadow:0 12px 26px -14px color-mix(in srgb,var(--sec) 60%,transparent)}
 .wsw button[data-w=my].on{background:#14121a;color:#fff;box-shadow:0 12px 26px -14px rgba(20,18,26,.6)}
 .wsw-k{display:none}
 .dash .dside{padding-top:84px}
@@ -3513,7 +3563,7 @@ html.resume body{background:#FBF7FA}
 .dash.v2{background:#fff!important;overflow:hidden}
 .dash.v2 .dx{position:absolute;inset:0;display:flex;flex-direction:column;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#14121a}
 .dx-top{flex:none;height:78px;display:flex;align-items:center;padding:0 24px}
-.dx-logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#3B163A,#3B163A);display:flex;align-items:center;justify-content:center;flex:none}
+.dx-logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--sec),var(--sec));display:flex;align-items:center;justify-content:center;flex:none}
 .dx-logo svg{width:30px;height:30px}
 .dx-nav{margin-left:406px;display:flex;align-items:center;gap:4px;height:50px;padding:4px;border-radius:16px;background:#14121a}
 .dx-nav .dnb{height:42px;min-width:42px;padding:0 11px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.62);display:flex;align-items:center;gap:8px;cursor:pointer;transition:background .25s,color .25s}
@@ -3526,7 +3576,7 @@ html.resume body{background:#FBF7FA}
 .dx-hi{text-align:right;margin-right:4px;line-height:1.25}
 .dx-hi b{display:block;font:700 16px/1.2 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
 .dx-hi span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6a6470}
-.dx-hi span i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#3B163A,#3B163A)}
+.dx-hi span i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--sec),var(--sec))}
 .dash.v2 .dav{width:48px;height:48px;border-radius:50%;border:0;background:#FBC84B;color:#14121a;font:700 16px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;cursor:pointer;overflow:hidden;padding:0;flex:none}
 .dash.v2 .dav.img svg{width:100%;height:100%;display:block}
 .dx-bell,.dx-more{width:48px;height:48px;border-radius:50%!important;border:0;background:#fff!important;color:#14121a!important;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -14px rgba(20,18,26,.35);flex:none;padding:0}
@@ -3556,11 +3606,11 @@ html.resume body{background:#FBF7FA}
 /* stats */
 .dxstats{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:none}
 .dxst{border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
-.dxst.s1{background:#F4ECF3}
+.dxst.s1{background:color-mix(in srgb,var(--sec) 8%,#fff)}
 .dxst.s2{background:#DDF1FB}
 .dxst small{font-size:13px;font-weight:600;color:#6a6470}
 .dxst b{font:700 46px/1.05 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
-.dxst.s1 b{color:#3B163A}
+.dxst.s1 b{color:var(--sec)}
 .dxst.s2 b{color:#2C85D8}
 .dxst b em{font-style:normal;font-size:22px;opacity:.55;margin-left:2px}
 .dxst span{font-size:12.5px;color:#6a6470}
@@ -3570,15 +3620,15 @@ html.resume body{background:#FBF7FA}
 .dxchips button:hover{transform:translateY(-1px)}
 .dxchips i{width:22px;height:28px;border-radius:3px 6px 6px 3px;background:linear-gradient(170deg,#9AD7F9,#5FB6EE);box-shadow:inset 3px 0 0 rgba(0,0,0,.12)}
 .dxchips i.w{background:linear-gradient(170deg,#E9F6FF,#7CC8F4)}
-.dxchips i.sp{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#3B163A,#3B163A);box-shadow:none}
+.dxchips i.sp{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--sec),var(--sec));box-shadow:none}
 /* lesson cards */
 .dxles{position:relative;flex:none;border-radius:28px;padding:22px 22px 24px;overflow:hidden;min-height:200px;transition:transform .25s ease}
 .dxles:hover{transform:translateY(-2px)}
 .dxles.dark{background:#14121a;color:#fff}
-.dxles.dark::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(59,22,58,.55),rgba(59,22,58,.25) 50%,transparent 70%)}
-.dxles.soft{background:linear-gradient(150deg,#EFE6EE,#F4ECF3);min-height:150px}
-.dxles-k{position:relative;font:700 15px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#E9C9E5}
-.dxles.soft .dxles-k{color:#2A0F29}
+.dxles.dark::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sec) 55%,transparent),color-mix(in srgb,var(--sec) 25%,transparent) 50%,transparent 70%)}
+.dxles.soft{background:linear-gradient(150deg,color-mix(in srgb,var(--sec) 10%,#fff),color-mix(in srgb,var(--sec) 8%,#fff));min-height:150px}
+.dxles-k{position:relative;font:700 15px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:color-mix(in srgb,var(--sec) 30%,#fff)}
+.dxles.soft .dxles-k{color:color-mix(in srgb,var(--sec) 78%,#000)}
 .dxles h3{position:relative;margin:8px 0 6px;font:700 26px/1.05 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
 .dxles p{position:relative;margin:0;font-size:13.5px;line-height:1.45;opacity:.75;max-width:80%}
 .dxppl{position:relative;display:flex;align-items:center;margin-top:16px}
@@ -3586,11 +3636,11 @@ html.resume body{background:#FBF7FA}
 .dxppl img:first-child{margin-left:0}
 .dxppl em{font-style:normal;font-size:12.5px;opacity:.7;margin-left:10px}
 .dxles-go{position:absolute;right:18px;bottom:22px;display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 18px;border-radius:16px;background:#fff;color:#14121a;font-weight:700;font-size:14px}
-.dxles-go i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#3B163A,#3B163A);color:#fff;display:flex;align-items:center;justify-content:center}
+.dxles-go i{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--sec),var(--sec));color:#fff;display:flex;align-items:center;justify-content:center}
 .dxles-go i svg{width:18px;height:18px}
 .dxbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.08)}
-.dxbar i{display:block;height:100%;background:linear-gradient(90deg,#3B163A,#3B163A)}
-.dxles-lock{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:32px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:#2A0F29}
+.dxbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sec),var(--sec))}
+.dxles-lock{position:relative;display:inline-flex;align-items:center;gap:6px;margin-top:14px;height:32px;padding:0 12px;border-radius:11px;background:rgba(255,255,255,.7);font-size:13px;font-weight:600;color:color-mix(in srgb,var(--sec) 78%,#000)}
 .dxles-lock svg{width:16px;height:16px}
 /* middle */
 .dxhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
@@ -3600,7 +3650,7 @@ html.resume body{background:#FBF7FA}
 .dxseg{display:flex;padding:4px;border-radius:14px;background:#fff;box-shadow:0 8px 20px -16px rgba(20,18,26,.4)}
 .dxseg button{height:36px;padding:0 16px;border-radius:10px;background:none;font-size:13.5px;font-weight:600;color:#6a6470}
 .dxseg button.on{background:#14121a;color:#fff}
-.dxprog{flex:none;border-radius:30px;padding:24px 24px 18px;background:linear-gradient(150deg,#3B163A 0%,#3B163A 38%,#3B163A 100%);color:#fff;box-shadow:0 24px 44px -30px rgba(59,22,58,.8)}
+.dxprog{flex:none;border-radius:30px;padding:24px 24px 18px;background:linear-gradient(150deg,var(--sec) 0%,var(--sec) 38%,var(--sec) 100%);color:#fff;box-shadow:0 24px 44px -30px color-mix(in srgb,var(--sec) 80%,transparent)}
 .dxprog-top{display:flex;gap:28px}
 .dxprog-top b{font:700 46px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;margin-right:6px}
 .dxprog-top span{font-size:15px;font-weight:600;opacity:.9}
@@ -3608,7 +3658,7 @@ html.resume body{background:#FBF7FA}
 .dxb{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
 .dxb-col{position:relative;flex:1;width:100%;max-width:54px;border-radius:999px;background:rgba(255,255,255,.2);display:flex;align-items:flex-end;overflow:visible}
 .dxb-col i{position:relative;display:block;width:100%;border-radius:999px;background:rgba(255,255,255,.9);transition:height .8s cubic-bezier(.2,.8,.2,1)}
-.dxb-col em{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:700 13px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;font-style:normal;color:#3B163A}
+.dxb-col em{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:700 13px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;font-style:normal;color:var(--sec)}
 .dxb.today .dxb-col i{background:#14121a}
 .dxb.today .dxb-col em{color:#fff}
 .dxb.fut .dxb-col{background:rgba(255,255,255,.1)}
@@ -3629,7 +3679,7 @@ html.resume body{background:#FBF7FA}
 .dxrow div span{display:block;font-size:12.5px;color:#6a6470;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dxic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;font:700 16px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;flex:none}
 .dxic.c1{background:#A1D7F7;color:#1A5FB6}
-.dxic.c2{background:#F4ECF3;color:#3B163A}
+.dxic.c2{background:color-mix(in srgb,var(--sec) 8%,#fff);color:var(--sec)}
 .dxic.c3{background:#FFF1C9;color:#B07A00}
 .dxrow em{font-style:normal;font-size:13px;font-weight:700;color:#14121a;background:#F4EEE8;height:32px;padding:0 12px;border-radius:11px;display:flex;align-items:center}
 .dxrow em.lk{padding:0 8px;color:#a39ca8}
@@ -3646,7 +3696,7 @@ html.resume body{background:#FBF7FA}
 .dxd.miss i{background:#F7B6CF}
 .dxd.today{background:#14121a;color:#fff}
 .dxd.today small{color:rgba(255,255,255,.7)}
-.dxd.today i{background:linear-gradient(135deg,#3B163A,#3B163A)}
+.dxd.today i{background:linear-gradient(135deg,var(--sec),var(--sec))}
 .dxpath{flex:none;border-radius:24px;padding:18px;background:#fff;box-shadow:0 10px 24px -20px rgba(20,18,26,.45)}
 .dxlv{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
 .dxlvi{position:relative;aspect-ratio:1/1.2;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;opacity:.4}
@@ -3661,7 +3711,7 @@ html.resume body{background:#FBF7FA}
 .dxlvi.b2{background:linear-gradient(170deg,#1A56B0,#11408C)}
 .dxlvi.c1{background:linear-gradient(170deg,#123C88,#0B2A62)}
 .dxlvi.c2{background:linear-gradient(170deg,#0B2756,#061430)}
-.dxhall{flex:none;position:relative;display:flex;align-items:center;gap:10px;border-radius:26px;padding:20px;background:linear-gradient(130deg,#3B163A,#3B163A 60%,#2A0F29);color:#fff;overflow:hidden;transition:transform .25s}
+.dxhall{flex:none;position:relative;display:flex;align-items:center;gap:10px;border-radius:26px;padding:20px;background:linear-gradient(130deg,var(--sec),var(--sec) 60%,color-mix(in srgb,var(--sec) 78%,#000));color:#fff;overflow:hidden;transition:transform .25s}
 .dxhall:hover{transform:translateY(-2px)}
 .dxhall-t{flex:1;min-width:0;display:block}
 .dxhall b{display:block;font:700 22px/1.1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
@@ -3739,9 +3789,9 @@ html.resume body{background:#FBF7FA}
 
 /* web: brand gradient frame on top, content sits in a big white panel */
 @media (min-width:861px){
- .dash.v2{background:linear-gradient(100deg,#3B163A 0%,#3B163A 58%,#2A0F29 100%)!important}
+ .dash.v2{background:linear-gradient(100deg,var(--sec) 0%,var(--sec) 58%,color-mix(in srgb,var(--sec) 78%,#000) 100%)!important}
  .dash.v2 .dx-top{height:88px;padding:0 28px}
- .dash.v2 .dmain{margin:0 12px 12px;border-radius:36px;background:#fff;box-shadow:0 -10px 40px -24px rgba(42,15,41,.45)}
+ .dash.v2 .dmain{margin:0 12px 12px;border-radius:36px;background:#fff;box-shadow:0 -10px 40px -24px color-mix(in srgb,var(--sec) 45%,transparent)}
  .dx-home{padding:22px 22px 18px}
  .dash.v2 .dx-logo{background:rgba(255,255,255,.2);width:50px;height:50px}
  .dash.v2 .dx-nav{background:rgba(20,18,26,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -3795,7 +3845,7 @@ html:has(#hall) .wsw button:not(.on){background:#F5F2EF!important}
 .mx-seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:#14121a}
 .mx-seg button{border:0;border-radius:999px;padding:11px 26px;background:none;color:#A9A3AE;font:600 14px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .mx-seg button.on{background:#2C2833;color:#fff}
-.mx-soon{max-width:560px;margin:40px auto;padding:44px 36px;border-radius:28px;text-align:center;background:linear-gradient(135deg,#3B163A,#3B163A 58%,#2A0F29)}
+.mx-soon{max-width:560px;margin:40px auto;padding:44px 36px;border-radius:28px;text-align:center;background:linear-gradient(135deg,var(--sec),var(--sec) 58%,color-mix(in srgb,var(--sec) 78%,#000))}
 .mx .mx-soon *{color:#fff!important}.mx-soon b{font:700 30px/1.1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}.mx-soon p{margin:12px 0 0;font:400 15px/1.5 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;opacity:.92}
 .mx-hero{display:grid;grid-template-columns:1fr 1.55fr;gap:18px}
 .mxh{position:relative;overflow:hidden;border:0;border-radius:28px;height:clamp(210px,18vw,380px);padding:0;text-align:left;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 18px 40px -22px rgba(20,18,26,.45)}
@@ -3926,7 +3976,7 @@ html.mxo-on,html.mxo-on body{overflow:hidden;background:#1a1020!important}
 .mxs-l{display:flex;flex-direction:column;gap:clamp(4px,.3vw,8px)}
 .mxs-l p{margin:0;padding:clamp(10px,.7vw,14px) clamp(12px,.8vw,16px);border-radius:clamp(14px,1vw,20px);transition:background .2s}
 .mxs-l p:hover{background:rgba(255,255,255,.07)}
-.mxs-l small{display:block;margin-bottom:4px;font:600 clamp(11px,.72vw,14px)/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#E9C9E5}
+.mxs-l small{display:block;margin-bottom:4px;font:600 clamp(11px,.72vw,14px)/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:color-mix(in srgb,var(--sec) 30%,#fff)}
 .mxs-l b{display:block;font:600 clamp(15px,1.05vw,21px)/1.4 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
 .mxs-l span{display:block;margin-top:3px;font:400 clamp(13px,.9vw,18px)/1.45 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;opacity:.68}
 .mxs.notr .mxs-l span{display:none}
@@ -4028,10 +4078,10 @@ html.mxo-on,html.mxo-on body{overflow:hidden;background:#1a1020!important}
 @keyframes wsbShine{0%,62%{transform:translateX(-150%) skewX(-18deg)}100%{transform:translateX(480%) skewX(-18deg)}}
 .wsb.to-my{background:#14121a;color:#fff;box-shadow:0 14px 30px -16px rgba(20,18,26,.7)}
 .wsb.to-my .wsb-l{box-shadow:0 0 0 2px rgba(255,255,255,.22);background:#2a2530}
-.wsb.to-my .wsb-r{background:linear-gradient(135deg,#3B163A,#3B163A);color:#fff}
-.wsb.to-dilly{background:linear-gradient(105deg,#3B163A,#3B163A 70%,#2A0F29);color:#fff;box-shadow:0 14px 30px -14px rgba(59,22,58,.7)}
+.wsb.to-my .wsb-r{background:linear-gradient(135deg,var(--sec),var(--sec));color:#fff}
+.wsb.to-dilly{background:linear-gradient(105deg,var(--sec),var(--sec) 70%,color-mix(in srgb,var(--sec) 78%,#000));color:#fff;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--sec) 70%,transparent)}
 .wsb.to-dilly .wsb-l{background:rgba(255,255,255,.22)}
-.wsb.to-dilly .wsb-r{background:#fff;color:#3B163A}
+.wsb.to-dilly .wsb-r{background:#fff;color:var(--sec)}
 @media (min-width:861px){
  html:has(#dash.v2) .wsx{top:16px;left:100px}
  html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly{background:#fff;color:#14121a;box-shadow:0 16px 34px -18px rgba(42,15,41,.6)}
@@ -4120,11 +4170,11 @@ h3{letter-spacing:-.01em}
 
 /* phones: floating gradient tab bar, like the iOS 26 pill (Tural's reference) */
 @media (max-width:860px){
- .dash.v2 .dx-nav,.dx-nav{left:14px!important;right:14px!important;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 4px))!important;height:auto!important;padding:6px!important;gap:2px!important;border-radius:999px!important;background:linear-gradient(100deg,#3B163A 0%,#3B163A 48%,#3B163A 78%,#2A0F29 100%)!important;box-shadow:0 18px 36px -16px rgba(59,22,58,.65),0 6px 14px -8px rgba(59,22,58,.45),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(42,15,41,.18)!important;border:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+ .dash.v2 .dx-nav,.dx-nav{left:14px!important;right:14px!important;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 4px))!important;height:auto!important;padding:6px!important;gap:2px!important;border-radius:999px!important;background:linear-gradient(100deg,var(--sec) 0%,var(--sec) 48%,var(--sec) 78%,color-mix(in srgb,var(--sec) 78%,#000) 100%)!important;box-shadow:0 18px 36px -16px color-mix(in srgb,var(--sec) 65%,transparent),0 6px 14px -8px color-mix(in srgb,var(--sec) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 color-mix(in srgb,var(--sec) 18%,transparent)!important;border:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
  .dash.v2 .dx-nav .dnb{flex:1 1 0!important;height:52px!important;min-width:0!important;padding:0!important;border-radius:999px!important;color:rgba(255,255,255,.9)!important;background:transparent!important;transition:background .25s ease,transform .15s ease!important}
  .dash.v2 .dx-nav .dnb svg{width:24px!important;height:24px!important;stroke-width:2!important}
- .dash.v2 .dx-nav .dnb.on{flex:1 1 0!important;background:radial-gradient(circle at 50% 50%,#fff 0 25px,rgba(255,255,255,0) 25.6px)!important;color:#3B163A!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 6px 10px rgba(42,15,41,.25))}
- .dash.v2 .dx-nav .dnb.on svg{color:#3B163A}
+ .dash.v2 .dx-nav .dnb.on{flex:1 1 0!important;background:radial-gradient(circle at 50% 50%,#fff 0 25px,rgba(255,255,255,0) 25.6px)!important;color:var(--sec)!important;box-shadow:none!important;padding:0!important;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--sec) 25%,transparent))}
+ .dash.v2 .dx-nav .dnb.on svg{color:var(--sec)}
  .dash.v2 .dx-nav .dnb:active{transform:scale(.94)}
  .dash .dmain{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
 }
@@ -4157,6 +4207,45 @@ html,body,button,input,textarea,select{font-family:'Shantell Sans','Noto Sans SC
 
 /* own song cover: lighter plum so it reads on the dark player */
 .mxa.own{background:#6E2C68!important}
+/* ===== Onboarding v2: one colour per page from Dilly's palette ===== */
+@property --sec{syntax:'<color>';inherits:true;initial-value:#0245EC}
+.paintw{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+/* step 2: English on Royal Blue, the London drawing in white lines */
+.wv.solo .wv-card,.wv.solo .wv-nav{display:none!important}
+.wv.solo.city .wv-copy,.wv.solo.city .wv-name,.wv.solo.city .wv-soon{color:#fff}
+.wv.solo.city .wv-about{color:rgba(255,255,255,.86)}
+.wv.solo.city .wv-wm text,.wv.solo.city .wv-mk circle,.wv.solo.city .wv-mk rect{fill:#fff}
+.wv.solo.city .wback,.wv.solo.city .wback:hover,.wv.solo.city .wv-inav button{color:#fff}
+.wv.solo .wv-bgl{isolation:isolate}
+.wv.solo .wv-bgl img{filter:grayscale(1) contrast(1.7) brightness(1.06) invert(1);mix-blend-mode:screen}
+.wv.solo.city .wv-go span{color:#04123F!important;background:#D9FF3A!important;-webkit-text-fill-color:#04123F!important;padding:.18em .7em .24em;border-radius:999px;display:inline-block}
+.wv-next{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:clamp(16px,2.6vh,28px);padding:10px 10px 10px 16px;border-radius:999px;background:rgba(255,255,255,.14);width:fit-content;max-width:100%}
+.wv-nxl{display:flex;flex-direction:column;line-height:1.15;color:#fff}
+.wv-nxl i{font-style:normal;font-size:12px;opacity:.8}
+.wv-nxl b{font-size:16px;font-weight:700}
+#wvNx{font:600 14px 'Shantell Sans',sans-serif;border:0;border-radius:999px;padding:9px 15px;background:#E62727;color:#fff;cursor:pointer}
+#wvNx.on{background:rgba(255,255,255,.9);color:#04123F;cursor:default}
+/* steps 3 and 4: the room takes the page colour; the drawing turns into white lines on it */
+.lroom,.lroom .lpost{background:var(--pagec,#FF6332)!important;transition:background-color .2s}
+.lroom .lpost{isolation:isolate}
+.lroom .lpost img{filter:grayscale(1) contrast(1.7) brightness(1.06) invert(1);mix-blend-mode:screen}
+.lroom .lback.wback{color:#14121a!important;background:rgba(255,255,255,.92)!important;padding:9px 14px!important;border-radius:999px!important;opacity:1!important}
+.lbd{border:0;padding:0;margin:0 0 14px}
+.lbd legend{font-size:13px;color:#6f6873;margin-bottom:6px;padding:0}
+.lbdr{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px}
+.lbdr select{font:500 16px 'Shantell Sans',sans-serif;height:50px;border-radius:14px;border:1.5px solid #E2DAD4;background:#F7F3F0;padding:0 10px;color:#14121a;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6f6873 50%),linear-gradient(135deg,#6f6873 50%,transparent 50%);background-position:calc(100% - 16px) 22px,calc(100% - 11px) 22px;background-size:5px 5px;background-repeat:no-repeat}
+.lbdr select:focus{outline:2px solid #FEC40B;outline-offset:1px}
+.lkid{margin:4px 0 6px;padding:12px 14px;border-radius:16px;background:#FFF6D6}
+.lkid .lhint{margin:0 0 8px}
+.lgofake{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;border-radius:999px;border:1.5px solid #dadce0;background:#fff;font:600 15px 'Shantell Sans',sans-serif;color:#3c4043;cursor:pointer}
+.lgofake svg{width:20px;height:20px}
+/* dashboard: each section has its own colour, it flows from one to the next */
+html{transition:--sec .55s ease}
+#dash{--coral:var(--sec);--m:var(--sec);--f:var(--sec)}
+.wall::before,.wall.inroom::before{background:var(--pagec,#3B163A)!important}
+@media(max-width:760px){.wv.solo .wv-copy{bottom:calc(var(--sb,0px) + 34px)!important}}
+.dash.v2{background:#FBF4E8!important}
+@media(min-width:761px){.wv.solo .wv-copy{top:14vh!important;height:72vh!important}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

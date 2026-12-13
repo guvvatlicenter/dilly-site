@@ -4315,6 +4315,17 @@ html{transition:--sec .55s ease}
 .wsplit.shrink{animation:wspOut .7s ease both}
 @keyframes wspOut{from{opacity:1}to{opacity:0}}
 .big svg,.stage .big svg{filter:none!important}
+
+/* sign-up cards: bigger, light yellow instead of light blue */
+.lroom{--sky:#FEC40B;--sky2:#FFE27A;--sky3:#FFF3C4}
+@media(min-width:761px){.lroom .lauth{width:min(58vw,900px)}}
+.lroom .lcard{width:min(600px,100%);padding:clamp(40px,3.6vw,60px) clamp(34px,3.4vw,58px)}
+.lroom .lcard h2{font-size:clamp(40px,3.4vw,58px)}
+.lroom .lcard .lsub{font-size:clamp(16px,1.15vw,19px)}
+.lroom .lbtn{padding:21px 24px;font-size:20px}
+.lroom .lf input,.lroom .lf select{height:56px;font-size:17px}
+.lroom .lpv{background:#FFF8DD!important}
+@media(max-width:760px){.lroom .lcard{padding:30px 22px}.lroom .lcard h2{font-size:36px}.lroom .lbtn{padding:19px 20px;font-size:18px}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

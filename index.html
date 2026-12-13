@@ -1525,9 +1525,11 @@ const MEDIA={
   [['6 Minute English','BBC Learning English',{az:'Qısa mövzular, A2 səviyyəsinə keçid üçün',ru:'Короткие темы, переход к A2',en:'Short topics, a step towards A2'}]]]
 };
 const DV={view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}};
+/* real teacher faces (AI teachers), the rest still show an initial */
+const TPH={'Emma':'tch_f2','James':'tch_m1','李老师 Li':'tch_f1','王老师 Wang':'tch_m2'};
 function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
- if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
+ if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead">${TPH[x[0]]?`<span class="tav ph"><img src="img/teachers/${TPH[x[0]]}_av.webp" alt=""></span>`:`<span class="tav">${esc(x[0][0])}</span>`}<div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
  if(v==='media')return mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
@@ -3195,6 +3197,7 @@ body{background:transparent!important}
 .dbtns{display:flex;gap:8px;flex-wrap:wrap}
 .dbtns .dbtn{margin-top:0}
 .tchead{display:flex;gap:12px;align-items:center}
+.tav.ph{padding:0;overflow:hidden;background:#F5F2EF}.tav.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .tav{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--sec),var(--sec))}
 .tc small{display:block;margin-top:2px}
 .d18{font-style:normal;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#26212b;color:#fff;vertical-align:middle}

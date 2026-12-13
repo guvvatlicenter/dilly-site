@@ -1523,11 +1523,11 @@ const MEDIA={
   [['6 Minute English','BBC Learning English',{az:'Qısa mövzular, A2 səviyyəsinə keçid üçün',ru:'Короткие темы, переход к A2',en:'Short topics, a step towards A2'}]]]
 };
 const DV={view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}};
-function dPage(v){const t=VT[ui]||VT.az,L=ui in VT?ui:'az';
+function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead"><span class="tav">${esc(x[0][0])}</span><div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
- if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" data-soon="1" type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
- if(v==='media')return mxPage();
+ if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
+ if(v==='media')return CK()==='chinese'?`<div class="dph"><h2>${esc(t.mediaT)}</h2><p>${esc(t.mediaS)}</p></div><div class="dcard plain dzsoon">${ZH_WORD}<p>${esc(t.mediaSoon)}</p></div>`:mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
   <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
   <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
@@ -1578,8 +1578,8 @@ function navStep(){NAVPOP=true;try{
 }finally{NAVPOP=false}}
 addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
 const SEC={home:PAL.blue,clubs:PAL.coral,teachers:PAL.navy,books:PAL.emerald,media:PAL.maroon,progress:PAL.plum};
-function secSet(v){document.documentElement.style.setProperty('--sec',SEC[v]||PAL.blue)}
-function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VT[ui]||VT.az,dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
+function secSet(v){document.documentElement.style.setProperty('--sec',v==='home'&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
+function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VTX(),dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
@@ -1591,7 +1591,8 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
- if(v==='media')mxBind(pg);
+ pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.href=lessonUrl(b.dataset.open)});
+ if(v==='media'&&CK()!=='chinese')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
 /* Multimedia: own covers, YouTube player inside the site */
@@ -2020,7 +2021,7 @@ function plErr(e){const m=String(e&&e.message||e);const t=plT();const k=Object.k
 function plFmt(iso){const d=new Date(iso);const M={az:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['January','February','March','April','May','June','July','August','September','October','November','December']}[ui]||[];
  return d.getDate()+' '+(M[d.getMonth()]||'')+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 async function plStatus(){try{PL.st=await API.rpc('placement_status',{p_lang:PL.lang})}catch(e){PL.st=PL.st||null}return PL.st}
-async function plGate(p){PL.lang=AU.k||'english';const st=await plStatus();if(st){AU.fresh=false;showDash(p);return}plChoice()}
+async function plGate(p){PL.lang=AU.k||'english';if(PL.lang==='chinese'){AU.fresh=false;showDash(p);return}const st=await plStatus();if(st){AU.fresh=false;showDash(p);return}plChoice()}
 function plChoice(back){paint(PAL.navy);const g=DG();if(g&&PROFILE&&PROFILE.gender){const mode=AU.fresh?'intro':'choice';AU.fresh=false;g.open({gender:PROFILE.gender,mode,quiet:back===true,onTest:plInfo,onA1:plSkipConfirm});return}
  const t=plT();lcard(`<h2>${esc(t.chT)}</h2><p class="lsub">${esc(t.chS)}</p><div class="lbtns"><button class="lbtn pri" type="button" id="plTake">${esc(t.take)}</button><button class="lbtn sec" type="button" id="plSkip">${esc(t.skip)}</button></div>`);
  plTake.onclick=plInfo;plSkip.onclick=plSkipConfirm}
@@ -2040,7 +2041,7 @@ function plSchedule(fromDash){const t=plT();const now=new Date();const d0=new Da
   try{PL.st=await API.rpc('placement_schedule',{p_lang:PL.lang,p_at:a.toISOString()});if(fromDash){plModalClose();plBanner()}else showDash(PROFILE)}catch(e){plE.textContent=plErr(e);plOk.disabled=false}}}
 function plModal(html){let m=document.getElementById('plM');if(m)m.remove();m=document.createElement('div');m.className='hmodal';m.id='plM';m.innerHTML=`<div class="hmc plmc">${html}</div>`;document.body.appendChild(m)}
 function plModalClose(){const m=document.getElementById('plM');if(m)m.remove()}
-async function plBanner(){const box=document.getElementById('plBn');if(!box)return;PL.lang=AU.k||'english';const st=await plStatus();const t=plT();clearInterval(PL.timer);
+async function plBanner(){const box=document.getElementById('plBn');if(!box)return;PL.lang=AU.k||'english';if(PL.lang==='chinese'){box.hidden=true;return}const st=await plStatus();const t=plT();clearInterval(PL.timer);
  const chip=document.querySelector('.dchips .dchip:not(.f)');if(chip&&st&&st.level)chip.innerHTML=`${esc(st.level)} <i>×</i>`;
  if(!st||st.mode==='declined'){box.innerHTML='';box.hidden=true;return}box.hidden=false;
  const render=()=>{const now=Date.now(),at=st.scheduled_at?new Date(st.scheduled_at).getTime():0,win=(st.window_min||30)*6e4;let h='';
@@ -2181,12 +2182,49 @@ const DXI={
 };
 Object.assign(DI,DXI);
 
-function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem('dilly-u11v2')||'{}')||{}}catch(e){}
- const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/187*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
+/* each language has its own world: course, colours, books, people */
+const COURSE={
+ english:{key:'dilly-u11v2',steps:187,lesson:'lesson/',word:'English',img:'lesson/img/cover_london.webp',ppl:['lesson/img/p_emily.webp','lesson/img/p_jack.webp','lesson/img/p_megan.webp'],names:'Emily, Jack, Megan',home:PAL.blue,lv:'Beginner'},
+ chinese:{key:'dilly-zh1-1-v1',steps:180,lesson:'lesson/?l=zh1-1',word:'中文',img:'city/zh-line.png',ppl:['艾','雨','陈'],names:'艾丽, 王小雨, 陈老师',home:PAL.red,lv:'初级'}};
+const CK=()=>COURSE[AU.k]?AU.k:'english',CRS=()=>COURSE[CK()];
+const DX_ZH={
+ az:{unitT:'你好！',unitS:'Salamlaşma, tanışlıq və dörd ton',l11:'很高兴认识你',l11s:'Aysel Pekində universitetə gəlir',l12:'你叫什么名字？',l12s:'Adını və soyadını soruşmaq',l13:'我的名片',l13s:'Çincə qısa vizit kartı',hallS:'Holda real insanlarla çincə danış, səhvlərindən qorxma.',sb:'Kitab',wb:'Workbook'},
+ ru:{unitT:'你好！',unitS:'Приветствия, знакомство и четыре тона',l11:'很高兴认识你',l11s:'Айсель приезжает в университет в Пекине',l12:'你叫什么名字？',l12s:'Спросить имя и фамилию',l13:'我的名片',l13s:'Короткая визитка на китайском',hallS:'Говори по-китайски с живыми людьми в Холле, не бойся ошибок.',sb:'Учебник',wb:'Рабочая тетрадь'},
+ en:{unitT:'你好！',unitS:'Greetings, introductions and the four tones',l11:'很高兴认识你',l11s:'Aysel arrives at a university in Beijing',l12:'你叫什么名字？',l12s:'Asking for a name',l13:'我的名片',l13s:'A short business card in Chinese',hallS:'Speak Chinese with real people in the Hall. Mistakes are fine.',sb:'Student Book',wb:'Workbook'}};
+const VT_ZH={
+ az:{clubsS:'Bu həftənin çin dili görüşləri. Hamısı A1 səviyyəsinə uyğundur.',
+  clubs:[['Danışıq klubu','我的家','Çərşənbə, 19:00','60 dəqiqə, 10 nəfərlik qrup. AI moderator hər kəsə növbə ilə söz verir və tonları yerində düzəldir.','c1'],['Heroqlif saatı','汉字','Cümə, 20:00','Hər dəfə 5 yeni heroqlif. Müəllim cizgilərin ardıcıllığını göstərir, sən də yazırsan.','c3'],['Çay evi','喝茶','Bazar, 11:00','Çay süfrəsində sadə dialoqlar: sifariş vermək, təşəkkür etmək, tanış olmaq.','c2'],['Ton dueli','妈 麻 马 骂','Şənbə, 17:00','İki şagird eyni hecanı dörd tonla deyir, AI hakim xal verir.','c4']],
+  teachS:'Hamısı AI müəllimdir. Hər birinin öz üslubu və yönümü var.',
+  teachers:[['李老师 Li','Ümumi çin dili','Pekin','Səbirli, hər tonu ayrıca məşq etdirir','Hamı üçün, kitab üzrə',0,'c1'],['王老师 Wang','Danışıq məşqçisi','Şanxay','Enerjili, çox danışdırır','Danışmaqdan çəkinənlər',15,'c3'],['陈老师 Chen','HSK hazırlığı','Pekin','Dəqiq, imtahan formatında işləyir','HSK 1 və 2 imtahanına gedənlər',20,'c4'],['张老师 Zhang','Uşaqlar üçün','Çenqdu','Oyunlarla, mahnılarla','6–11 yaş',0,'c2']],
+  booksS:'Dilly çin dili kitabları. Dərslər bu kitablarla eyni ardıcıllıqla gedir.',
+  books:[['Student Book A1','Dərs mətnləri, pinyin, ton qaydaları və dialoqlar','c3','book'],['e-Workbook A1','Hər dərsdən sonra interaktiv məşqlər, avtomatik yoxlanılır','c2','workbook'],['Heroqlif dəftəri','Hər dərsin heroqlifləri cizgi ardıcıllığı ilə','c1']],
+  mediaS:'Çin dili üçün musiqi, cizgi film və seriallar hazırlanır.',mediaSoon:'Çin dilinin multimedia bölməsi tezliklə açılacaq.',
+  progS:'Unit 1-i bitirəndə tonlar, heroqliflər və danışıq üzrə nəticələrin burada görünəcək.',words:'Öyrənilən heroqlif',skills:['Dinləmə','Danışıq','Tonlar','Heroqlif','Lüğət']},
+ ru:{clubsS:'Встречи недели по китайскому. Все подходят для уровня A1.',
+  clubs:[['Разговорный клуб','我的家','Среда, 19:00','60 минут, группа из 10 человек. AI-модератор даёт слово по очереди и сразу поправляет тоны.','c1'],['Час иероглифов','汉字','Пятница, 20:00','5 новых иероглифов за раз. Учитель показывает порядок черт, ты пишешь.','c3'],['Чайный домик','喝茶','Воскресенье, 11:00','Простые диалоги за чаем: заказать, поблагодарить, познакомиться.','c2'],['Дуэль тонов','妈 麻 马 骂','Суббота, 17:00','Двое произносят один слог четырьмя тонами, AI-судья ставит баллы.','c4']],
+  teachS:'Все учителя AI. У каждого свой стиль и направление.',
+  teachers:[['李老师 Li','Общий китайский','Пекин','Терпеливая, отрабатывает каждый тон','Для всех, по учебнику',0,'c1'],['王老师 Wang','Тренер по разговору','Шанхай','Энергичный, много разговаривает','Тем, кто стесняется говорить',15,'c3'],['陈老师 Chen','Подготовка к HSK','Пекин','Точный, работает в формате экзамена','Тем, кто сдаёт HSK 1 и 2',20,'c4'],['张老师 Zhang','Для детей','Чэнду','Игры и песни','6–11 лет',0,'c2']],
+  booksS:'Книги Dilly по китайскому. Уроки идут в том же порядке.',
+  books:[['Student Book A1','Тексты уроков, пиньинь, тоны и диалоги','c3','book'],['e-Workbook A1','Интерактивные задания после каждого урока, проверяются автоматически','c2','workbook'],['Тетрадь иероглифов','Иероглифы каждого урока с порядком черт','c1']],
+  mediaS:'Музыка, мультфильмы и сериалы для китайского готовятся.',mediaSoon:'Мультимедиа для китайского скоро откроется.',
+  progS:'Когда закончишь Unit 1, здесь появятся результаты по тонам, иероглифам и разговору.',words:'Выучено иероглифов',skills:['Аудирование','Разговор','Тоны','Иероглифы','Лексика']},
+ en:{clubsS:'This week’s Chinese meetups. All fit level A1.',
+  clubs:[['Speaking club','我的家','Wednesday, 19:00','60 minutes, groups of 10. The AI host gives everyone a turn and fixes tones on the spot.','c1'],['Character hour','汉字','Friday, 20:00','5 new characters each time. The teacher shows the stroke order, you write along.','c3'],['Tea house','喝茶','Sunday, 11:00','Simple talks over tea: ordering, thanking, meeting people.','c2'],['Tone duel','妈 麻 马 骂','Saturday, 17:00','Two students say one syllable in four tones, the AI judge scores them.','c4']],
+  teachS:'All teachers are AI. Each has their own style and focus.',
+  teachers:[['李老师 Li','General Chinese','Beijing','Patient, drills every tone','Everyone, follows the book',0,'c1'],['王老师 Wang','Speaking coach','Shanghai','Energetic, gets you talking','Shy speakers',15,'c3'],['陈老师 Chen','HSK prep','Beijing','Precise, works in exam format','HSK 1 and 2 candidates',20,'c4'],['张老师 Zhang','For kids','Chengdu','Games and songs','Ages 6–11',0,'c2']],
+  booksS:'Dilly Chinese books. Lessons follow the same order.',
+  books:[['Student Book A1','Lesson texts, pinyin, tone rules and dialogues','c3','book'],['e-Workbook A1','Interactive practice after every lesson, checked automatically','c2','workbook'],['Character notebook','Each lesson’s characters with stroke order','c1']],
+  mediaS:'Music, cartoons and series for Chinese are on the way.',mediaSoon:'The Chinese media section opens soon.',
+  progS:'When you finish Unit 1, your tones, characters and speaking results show up here.',words:'Characters learned',skills:['Listening','Speaking','Tones','Characters','Vocabulary']}};
+const VTX=()=>Object.assign({},VT[ui]||VT.az,CK()==='chinese'?(VT_ZH[ui]||VT_ZH.az):{});
+const DXX=()=>Object.assign({},DX_T[ui]||DX_T.az,CK()==='chinese'?(DX_ZH[ui]||DX_ZH.az):{});
+const lessonUrl=g=>{const c=CRS();return g==='lesson'?c.lesson:c.lesson+'#'+g};
+function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem(CRS().key)||'{}')||{}}catch(e){}
+ const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/CRS().steps*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
 function dxWeek(){/* minutes per weekday; days after today stay empty */
  const sample=[18,0,32,12,25,40,22],now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
  return sample.map((m,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<wd?m:i===wd?Math.min(m,14):0,date:d.getDate(),past:i<wd,today:i===wd}})}
-function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">English</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="lesson/img/cover_london.webp" alt=""><span class="dxbk-b">Beginner</span></button>`}
+function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${CK()==='chinese'?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="${CRS().img}" alt=""><span class="dxbk-b">${CRS().lv}</span></button>`}
 function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0),mx=Math.max(40,...W.map(x=>x.m)),lessonsDone=L.done?1:0;
  const ring=(p)=>{const c=2*Math.PI*27;return `<svg class="dxring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bg"/><circle cx="32" cy="32" r="27" class="fg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`};
  const btn=L.done?a.again:L.started?a.cont:a.start;
@@ -2194,12 +2232,12 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
  <div class="dx-col dx-c1">
   <div class="plbn" id="plBn" hidden></div>
   <button type="button" class="dxhero" data-go="lesson"><span class="dxhero-k">${esc(a.unit)}</span><h2>${esc(a.unitT)}</h2><p>${esc(a.unitS)}</p>
-   <span class="dxhero-go">${ring(L.pct)}<i>${DI.arrow}</i></span><img src="lesson/img/cover_london.webp" alt=""></button>
+   <span class="dxhero-go">${ring(L.pct)}<i>${DI.arrow}</i></span><img src="${CRS().img}" alt=""></button>
   <div class="dxstats"><div class="dxst s1"><small>${esc(a.lessons)}</small><b>${lessonsDone}<em>/36</em></b><span>${esc(a.lessonsOf)}</span></div>
    <div class="dxst s2"><small>${esc(a.minutes)}</small><b>${tot}</b><span>${esc(a.minutesOf)}</span></div></div>
   <div class="dxchips"><button type="button" data-go="book"><i class="bk"></i>${esc(a.sb)}</button><button type="button" data-go="workbook"><i class="bk w"></i>${esc(a.wb)}</button><button type="button" data-go="hall"><i class="sp"></i>${esc(a.speak)}</button></div>
   <button type="button" class="dxles dark" data-go="lesson"><span class="dxles-k">${esc(a.l11k)}</span><h3>${esc(a.l11)}</h3><p>${esc(a.l11s)}</p>
-   <span class="dxppl"><img src="lesson/img/p_emily.webp" alt=""><img src="lesson/img/p_jack.webp" alt=""><img src="lesson/img/p_megan.webp" alt=""><em>Emily, Jack, Megan</em></span>
+   <span class="dxppl">${CRS().ppl.map(x=>x.length>2?`<img src="${x}" alt="">`:`<b class="dxzi">${x}</b>`).join('')}<em>${esc(CRS().names)}</em></span>
    <span class="dxles-go">${btn}<i>${DI.arrow}</i></span><span class="dxbar"><i style="width:${L.pct}%"></i></span></button>
   <button type="button" class="dxles soft" data-lock="1"><span class="dxles-k">${esc(a.l12k)}</span><h3>${esc(a.l12)}</h3><p>${esc(a.l12s)}</p><span class="dxles-lock">${DI.lock}${esc(a.soon)}</span></button>
  </div>
@@ -2225,22 +2263,22 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
  </div>
 </div>`}
 function showDash(p){
- const t=DASH_T[ui]||DASH_T.az,a=DX_T[ui]||DX_T.az,vt=VT[ui]||VT.az;PROFILE=p||PROFILE||{};secSet('home');
+ const t=DASH_T[ui]||DASH_T.az,a=DXX(),vt=VTX();PROFILE=p||PROFILE||{};secSet('home');
  const fn=(PROFILE.first_name||'').trim(),ln=(PROFILE.last_name||'').trim();
  const ini=((fn[0]||'')+(ln[0]||'')).toUpperCase()||'D';
  let d=document.getElementById('dash');if(d)d.remove();
- d=document.createElement('section');d.className='dash v2';d.id='dash';
+ d=document.createElement('section');d.className='dash v2 L-'+CK();d.id='dash';
  const L=dxLesson(),pct=Math.round(((L.done?1:0)+(L.done?0:L.pct/100))/36*100);
  d.innerHTML=`<div class="dx">
  <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
   <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
-  <div class="dx-me"><div class="dx-hi"><b>${esc(a.hi(fn||''))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
+  <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(a.hi(fn||''))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
    <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dnb dx-bell" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dx-more" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
  </header>
  <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;
  document.body.appendChild(d);setCanvas('#FFFFFF');requestAnimationFrame(()=>d.classList.add('on'));
  d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});wswMount();DV.view='home';
- d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const h=document.getElementById('hall');if(!h||h.classList.contains('out'))wswGo();return}location.href=g==='lesson'?'lesson/':'lesson/#'+g});
+ d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const h=document.getElementById('hall');if(!h||h.classList.contains('out'))wswGo();return}location.href=lessonUrl(g)});
  d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
@@ -2248,7 +2286,7 @@ function showDash(p){
   const r=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-210,innerWidth-220))+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
   dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
- dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);
+ dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);dLang.onclick=()=>{hideDash();leaveLang()};
  dAvSync();PL.lang=AU.k||'english';plBanner();
  const want=ROUTE0;ROUTE0='';
  if(want===R_HALL){routeSet(R_HALL);window.__noWipe=true;try{showHall()}finally{window.__noWipe=false}}
@@ -3748,6 +3786,47 @@ html.resume body{background:#FBF7FA}
 .dxbk img{position:absolute;left:50%;bottom:16%;height:42%;transform:translateX(-50%)}
 .dxbk-b{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 12px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#fff}
 .dash.v2 .plbn{flex:none}
+/* Chinese world: blue and red swap */
+.dash.L-chinese .dxhero{background:linear-gradient(160deg,#FF8A78 0%,#F2453B 48%,#E62727 100%);box-shadow:0 22px 40px -28px rgba(180,30,30,.7)}
+.dash.L-chinese .dxhero-k{color:#C81E1E}
+.dash.L-chinese .dxhero h2{text-shadow:0 4px 18px rgba(170,30,30,.18)}
+.dash.L-chinese .dxhero img{filter:drop-shadow(0 14px 20px rgba(110,15,15,.25))}
+.dash.L-chinese .dxst.s2{background:#FDE3DE}
+.dash.L-chinese .dxst.s2 b{color:#C81E1E}
+.dash.L-chinese .dxchips i{background:linear-gradient(170deg,#FF8A78,#E62727)}
+.dash.L-chinese .dxchips i.w{background:linear-gradient(170deg,#FFF0EC,#F2453B)}
+.dash.L-chinese .dxic.c1{background:#FFB3A6;color:#A51818}
+.dash.L-chinese .dxlvi.on{box-shadow:0 10px 18px -10px rgba(180,30,30,.7)}
+.dash.L-chinese .dxlvi.a1{background:linear-gradient(170deg,#FF8A78,#E62727)}
+.dash.L-chinese .dxlvi.a2{background:linear-gradient(170deg,#EF4B3E,#C81E1E)}
+.dash.L-chinese .dxlvi.b1{background:linear-gradient(170deg,#D02424,#A51818)}
+.dash.L-chinese .dxlvi.b2{background:linear-gradient(170deg,#B01C1C,#8E1616)}
+.dash.L-chinese .dxlvi.c1{background:linear-gradient(170deg,#8A1515,#6A1010)}
+.dash.L-chinese .dxlvi.c2{background:linear-gradient(170deg,#5E0E0E,#3A0808)}
+.dash.L-chinese .dxbk{box-shadow:0 18px 30px -20px rgba(90,16,16,.6)}
+.dash.L-chinese .dxbk.sb{background:linear-gradient(170deg,#FF8A78,#F2453B 48%,#E62727)}
+.dash.L-chinese .dxbk.wb{background:linear-gradient(170deg,#FFF1EC,#FFC9BC 40%,#F2453B 78%,#E62727)}
+.dash.L-chinese .dxbk-lv{color:#C81E1E}
+
+.dx-lang{flex:none;margin-left:10px;height:38px;padding:0 16px;border-radius:999px;border:0;background:var(--sec,#0245EC);color:#fff;font:700 16px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;display:inline-flex;align-items:center;cursor:pointer;transition:transform .2s}
+.dx-lang:hover{transform:translateY(-1px)}
+.dx-lang svg{height:18px;width:auto;display:block;color:#fff!important;stroke:#fff}
+.dash.L-chinese .dxhero{background:linear-gradient(160deg,#FF6B5E 0%,#F2453B 48%,#E62727 100%);box-shadow:0 22px 40px -28px rgba(180,30,30,.7)}
+.dash.L-chinese .dxhero img{filter:none;opacity:.95;height:80%;right:2%}
+.dash.L-chinese .dxhero h2,.dash.L-chinese .dxhero p{max-width:48%;position:relative;z-index:2}
+.dash.L-chinese .dxbk.sb{background:linear-gradient(170deg,#FF6B5E,#F2453B 48%,#E62727)}
+.dash.L-chinese .dxbk.wb{background:linear-gradient(170deg,#FFF1EC,#FFC9BC 40%,#FF8A78 78%,#E62727)}
+.dash.L-chinese .dxbk-lv{color:#E62727}
+.dash.L-chinese .dxbk.wb img{filter:invert(1) brightness(.3)}
+.dash.L-chinese .dxbk-en svg{height:.95em;width:auto;display:block}
+.dash.L-chinese .dxbk-b{font-family:'Noto Sans SC',sans-serif}
+.dxzi{width:38px;height:38px;border-radius:50%;border:2.5px solid #14121a;margin-left:-8px;background:#E62727;color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 'Noto Sans SC',sans-serif}
+.dxzi:first-child{margin-left:0}
+.dxzi:nth-child(2){background:#FEC40B;color:#14121a}.dxzi:nth-child(3){background:#0245EC}
+.dzsoon{display:flex;flex-direction:column;align-items:center;gap:14px;padding:48px 20px;text-align:center;color:#E62727}
+.dzsoon svg{height:70px;width:auto}.dzsoon p{color:#14121a;font-weight:700}
+@media(max-width:760px){.dx-lang{height:32px;padding:0 12px;font-size:14px;margin-left:8px}.dx-lang svg{height:15px}}
+
 /* tablet: two columns, the third goes below */
 @media (max-width:1240px){
  .dash.v2{overflow:auto}
@@ -4258,6 +4337,13 @@ html{transition:--sec .55s ease}
 .wall::before,.wall.inroom::before{background:var(--pagec,#3B163A)!important}
 @media(max-width:760px){.wv.solo .wv-copy{bottom:calc(var(--sb,0px) + 34px)!important}}
 .dash.v2{background:#FBF4E8!important}
+@media(min-width:861px){
+ .dash.v2.L-english{background:#0245EC!important}
+ .dash.v2.L-chinese{background:#E62727!important}
+ .dash.v2 .dx-lang{background:#fff!important;color:#14121a}
+ .dash.v2.L-english .dx-lang{color:#0245EC}
+ .dash.v2.L-chinese .dx-lang svg{color:#E62727!important;stroke:#E62727}
+}
 @media(min-width:761px){.wv.solo .wv-copy{top:14vh!important;height:72vh!important}}
 /* step 2: English and Chinese side by side */
 .wv.split .wv-card,.wv.split .wv-nav,.wv.split .wv-copy,.wv.split .wv-bg,.wv.split .wv-shade{display:none!important}

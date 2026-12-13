@@ -1215,7 +1215,7 @@ const WALL_T={
   picked:n=>'已选择'+n,ready:'开始之前，先做一个简短的水平测试，让课程更适合你。',start:'开始测试',other:'选择其他语言',
   soonB:n=>n+'即将开放',soon:'我们正在准备这门语言。目前可以先选择英语。',test:'水平测试',close:'关闭',change:'更换语言',back:'返回'}};
 /* language rooms: clicking a poster with a room opens it on its own light background */
-const LANG_ROOMS={english:{bg:'#FF6332'}};
+const LANG_ROOMS={english:{bg:'#FF6332'},chinese:{bg:'#E62727'}};
 const AUTH_T={
  az:{lang:{english:'İngilis dili'},hi:'Xoş gəldin',aT:'Özün haqqında',cT:'Hesab məlumatları',pass2:'Şifrəni təkrar yaz',passNote:'Ən azı 8 simvol, içində həm hərf, həm rəqəm olsun.',
   consent:'Şəxsi məlumatlarımın Dilly tərəfindən emalına razıyam. 18 yaşım yoxdursa, valideynim bundan xəbərdardır və razıdır.',send:'Kodu göndər',
@@ -1272,9 +1272,9 @@ const AUTH_T={
 const LOGO_SVG='<svg viewBox="2 5 94 82" aria-hidden="true"><defs><linearGradient id="lg_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B163A"/><stop offset="1" stop-color="#3B163A"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#lg_a)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#lg_a)" transform="rotate(10 67.5 80)"/></svg>';
 function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
- paint(LANG_ROOMS[k].bg,f&&document.getElementById('wvGo'));
+ paint(LANG_ROOMS[k].bg,WV.from||null);
  const room=document.createElement('div');room.className='lroom';room.id='lroom';room.dataset.k=k;
- room.innerHTML=`<div class="lpost"><img src="${f.dataset.big||f.querySelector('img').src}" style="object-position:${f.style.getPropertyValue('--pos')||'50% 50%'}" alt="${esc(t.names[k])}"></div>
+ room.innerHTML=`<div class="lpost"><img class="lline" src="city/${(WV_CITY[k]||['en'])[0]}-line.png" alt="${esc(t.names[k])}"></div>
   <div class="lauth"><button class="wback lback" type="button">${esc({az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}</button><div class="lcard" id="lcard"></div></div>`;
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();
@@ -2365,12 +2365,13 @@ function wvDots(){const a=WV.sel!==null?WV.sel:WV.rot%WV.keys.length;wall.queryS
 function wvLayoutNow(){const g=wvSlots(),o=wvOrder();wvFit();wvCardFit();wall.querySelectorAll('.wv-card').forEach(c=>{const n=+c.dataset.n;if(n===WV.sel&&n!==WV.pin){wvPlace(c,-1,g);c.classList.add('gone')}else wvPlace(c,o.indexOf(n),g)})}
 function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
- const langs=WALL_LANGS.filter(x=>x[0]==='english');WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
+ const langs=WALL_LANGS.filter(x=>x[0]==='english'||x[0]==='chinese');WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
  const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
- wall.innerHTML=`<div class="wallin wv solo" id="wv">
+ wall.innerHTML=`<div class="wallin wv split" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
    <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Əlaqə'],en:['About','Contact'],ru:['О нас','Контакты']})[ui]||['About','Contact']).map((n,i)=>`<button type="button" data-p="${i?'contact':'about'}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
+  ${wsplitHtml()}
   <div class="wv-copy pre" id="wvCopy"></div>
   ${langs.map(([k],n)=>{const im=wvSrc(k);return `<button class="frame wv-card gone" data-k="${k}" data-n="${n}" data-big="${im.md}" style="--pos:${im.pos}" type="button" aria-label="${esc(t.names[k])}"><span class="wv-ci"><img src="${im.sm}" srcset="${im.set}" sizes="(max-width:760px) 132px, 250px" alt="" draggable="false"></span><span class="wv-cm"><b>${esc(t.names[k])}</b></span></button>`}).join('')}
   <div class="wv-nav"><button class="wv-arw" id="wvPrev" type="button" aria-label="${esc(v.prev)}">${arrow('M15 6l-6 6 6 6')}</button><button class="wv-arw" id="wvNext" type="button" aria-label="${esc(v.next)}">${arrow('M9 6l6 6-6 6')}</button></div>
@@ -2398,7 +2399,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
   setTimeout(()=>wall.querySelector('#wvCopy').classList.remove('pre'),flyMs?flyMs*.55:150);
   const t0=flyMs?flyMs*.7:250;
   wall.querySelectorAll('.wv-card').forEach((c,n)=>{c.style.transition=`opacity .7s ease ${t0+n*90}ms, transform 1.1s cubic-bezier(.16,.9,.2,1) ${t0+n*90}ms`;c.classList.remove('gone');c.style.transform='';setTimeout(()=>{c.style.transition=''},t0+n*90+1200)});
-  setTimeout(()=>{if(WV.sel===null)wvSelect(0,1)},Math.max(120,t0-200));
+  wsplitWire();
   setTimeout(()=>{wv.classList.add('ready');wvAuto();setTimeout(()=>WV.keys.forEach((_,i)=>wvPreload(i)),300)},t0+900);
  }));
  wall.querySelectorAll('.wv-card').forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>{const n=+c.dataset.n;if(n===WV.sel)return;wvSelect(n,1)};c.onmouseenter=()=>{WV.hover=true};c.onmouseleave=()=>{WV.hover=false}});
@@ -2431,7 +2432,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
    requestAnimationFrame(()=>fly.remove())};
  },260);
 }
-function wvAuto(){clearInterval(WV.auto);if(WV.keys.length<2)return;WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
+function wvAuto(){clearInterval(WV.auto);if(WV.keys.length<2||document.querySelector('#wv.split'))return;WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
 function wvHush(){WV.quiet=Date.now()+9000}
 function wvStep(d){wvHush();const L=WV.keys.length;if(WV.sel===null)return wvRotate(d);wvSelect((WV.sel+d+L)%L,d)}
 /* rotate the row of cards: one card leaves on the left and comes back at the end */
@@ -2485,6 +2486,13 @@ function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
 addEventListener('resize',()=>{if(wvActive()){const wv=wall.querySelector('#wv');wv.classList.add('still');wvLayoutNow();requestAnimationFrame(()=>wv.classList.remove('still'))}});
 addEventListener('keydown',e=>{if(!wvActive()||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key==='ArrowRight')wvStep(1);else if(e.key==='ArrowLeft')wvStep(-1)});
+
+/* step 2: the languages open today side by side, English on the left and Chinese on the right */
+const SPLIT_COL={english:'#0245EC',chinese:'#E62727'};
+function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az;
+ return `<div class="wsplit" id="wsplit">${['english','chinese'].map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><p class="wsp-city">${esc((v.city||{})[k]||'')}</p><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
+function wsplitWire(){wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
+ if(k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)})}
 
 /* the next language, shown as "coming soon" so people keep an eye on it */
 const NEXT_T={az:['Tezliklə','Çin dili','Gələndə xəbər ver','Gələndə xəbər verəcəyik'],ru:['Скоро','Китайский язык','Сообщить о запуске','Сообщим о запуске'],en:['Coming soon','Chinese','Tell me when it opens','We will tell you']};
@@ -4228,7 +4236,7 @@ html,body,button,input,textarea,select{font-family:'Shantell Sans','Noto Sans SC
 /* steps 3 and 4: the room takes the page colour; the drawing turns into white lines on it */
 .lroom,.lroom .lpost{background:var(--pagec,#FF6332)!important;transition:background-color .2s}
 .lroom .lpost{isolation:isolate}
-.lroom .lpost img{filter:grayscale(1) contrast(1.7) brightness(1.06) invert(1);mix-blend-mode:screen}
+.lroom .lpost img.lline{filter:none!important;mix-blend-mode:normal!important;object-fit:contain!important;object-position:50% 100%!important;padding-top:clamp(20px,8vh,90px);box-sizing:border-box}
 .lroom .lback.wback{color:#14121a!important;background:rgba(255,255,255,.92)!important;padding:9px 14px!important;border-radius:999px!important;opacity:1!important}
 .lbd{border:0;padding:0;margin:0 0 14px}
 .lbd legend{font-size:13px;color:#6f6873;margin-bottom:6px;padding:0}
@@ -4246,6 +4254,32 @@ html{transition:--sec .55s ease}
 @media(max-width:760px){.wv.solo .wv-copy{bottom:calc(var(--sb,0px) + 34px)!important}}
 .dash.v2{background:#FBF4E8!important}
 @media(min-width:761px){.wv.solo .wv-copy{top:14vh!important;height:72vh!important}}
+/* step 2: English and Chinese side by side */
+.wv.split .wv-card,.wv.split .wv-nav,.wv.split .wv-copy,.wv.split .wv-bg,.wv.split .wv-shade{display:none!important}
+.wv.split .wv-top{z-index:6}
+.wsplit{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:4}
+.wsp{position:relative;background:var(--c);overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(env(safe-area-inset-top,0px) + clamp(110px,15vh,170px)) clamp(24px,4.4vw,84px) 0}
+.wsp-art{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:-1}
+.wsp-art img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.wsp-copy{position:relative;max-width:620px;color:#fff}
+.wsp-city{margin:0 0 6px;font-size:clamp(13px,1vw,16px);opacity:.82}
+.wsp h2{margin:0 0 clamp(10px,1.6vh,18px);font:800 clamp(40px,5.4vw,92px)/1.02 'Shantell Sans',sans-serif;color:#fff;letter-spacing:-.01em}
+.wsp-ab{margin:0 0 clamp(16px,2.6vh,30px);font-size:clamp(14px,1.05vw,18px);line-height:1.5;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wsp-go{font:800 clamp(18px,1.7vw,28px)/1 'Shantell Sans',sans-serif;border:0;border-radius:999px;padding:.6em 1.15em .7em;background:#D9FF3A;color:#04123F;cursor:pointer;box-shadow:0 14px 34px -16px rgba(0,0,0,.45);transition:transform .18s}
+.wsp-go:hover{transform:translateY(-2px) scale(1.02)}
+.wsp[data-k=chinese] .wsp-go{background:#FFDE00}
+@media(max-width:760px){
+ .wsplit{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+ .wsp{padding:calc(env(safe-area-inset-top,0px) + 84px) 20px 0}
+ .wsp+.wsp{padding-top:22px}
+ .wsp-art{height:58%;left:42%}
+ .wsp-art img{object-position:70% 100%}
+ .wsp-copy{max-width:64%}
+ .wsp h2{font-size:clamp(30px,9vw,40px)}
+ .wsp-ab{-webkit-line-clamp:3;font-size:13px;margin-bottom:14px}
+ .wsp-go{font-size:17px}
+ .wsp-city{font-size:12px}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

@@ -28,7 +28,6 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Shantell+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cinematic and confident, like the opening of an open-world game.
    IDEA: the mark is a child; the first touch makes its hand move, the camera dives into the mark and its white light opens two worlds.
@@ -1275,7 +1274,7 @@ function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
  paint(LANG_ROOMS[k].bg,WV.from||null);
  const room=document.createElement('div');room.className='lroom';room.id='lroom';room.dataset.k=k;
- room.innerHTML=`<div class="lpost"><p class="lnative" lang="${(WV_CITY[k]||['en'])[0]}">${esc(WV_NATIVE[k]||'')}</p><img class="lline" src="city/${(WV_CITY[k]||['en'])[0]}-line.png" alt="${esc(t.names[k])}"></div>
+ room.innerHTML=`<div class="lpost"><p class="lnative" lang="${(WV_CITY[k]||['en'])[0]}">${k==='chinese'?ZH_WORD:esc(WV_NATIVE[k]||'')}</p><img class="lline" src="city/${(WV_CITY[k]||['en'])[0]}-line.png" alt="${esc(t.names[k])}"></div>
   <div class="lauth"><button class="wback lback" type="button">${esc({az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}</button><div class="lcard" id="lcard"></div></div>`;
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();
@@ -2491,6 +2490,8 @@ addEventListener('keydown',e=>{if(!wvActive()||(e.target.closest&&e.target.close
 
 /* step 2: the languages open today side by side, English on the left and Chinese on the right */
 const SPLIT_COL={english:'#0245EC',chinese:'#E62727'};
+/* 中文 drawn in the same round, hand-written strokes as Shantell Sans (the font has no Chinese characters) */
+const ZH_WORD='<svg class="zhw" viewBox="0 0 224 112" role="img" aria-label="中文" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M15 29 Q16 52 18 76"/><path d="M18 27 Q54 23 86 24 Q95 24.5 94.5 33 Q93 54 91 73"/><path d="M20 74 Q55 73 89 71"/><path d="M54 6 Q55.5 54 57 105"/><path d="M162 7 Q166 13 169 19"/><path d="M121 31 Q166 27 211 29"/><path d="M191 35 Q178 82 127 103"/><path d="M139 37 Q162 80 211 100"/></svg>';
 /* someone using the site in English is not offered English: only Chinese is shown */
 const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
@@ -4330,8 +4331,7 @@ html{transition:--sec .55s ease}
 
 /* the language's own name above a smaller drawing */
 .lroom .lnative{position:absolute;left:0;right:0;top:clamp(90px,15vh,190px);margin:0;text-align:center;color:#fff;font:800 clamp(64px,7.4vw,150px)/1 'Shantell Sans',sans-serif;letter-spacing:-.01em;z-index:2;pointer-events:none;opacity:0;transform:translateY(14px);transition:opacity .7s ease .25s,transform .9s cubic-bezier(.16,.9,.2,1) .25s}
-.lroom .lnative[lang=zh]{font-family:'Noto Sans SC',sans-serif;font-weight:900;letter-spacing:.02em;font-size:clamp(70px,8vw,160px)}
-@media(max-width:760px){.lroom .lnative[lang=zh]{font-size:50px}}
+.lroom .lnative .zhw{height:1.08em;width:auto;display:inline-block;vertical-align:top;overflow:visible}
 .lroom.on .lnative{opacity:1;transform:none}
 @media(min-width:761px){.lroom .lpost img.lline{top:auto!important;height:56%!important;padding:0 clamp(60px,6vw,130px)!important}}
 @media(max-width:760px){.lroom .lnative{top:calc(env(safe-area-inset-top,0px) + 66px);font-size:46px}.lroom .lpost img.lline{padding-top:calc(env(safe-area-inset-top,0px) + 128px)!important}}

@@ -2391,6 +2391,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
   const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=bigSvg.outerHTML.replace(/ id="[^"]*"/g,'');
   Object.assign(fly.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px'});document.body.appendChild(fly);
   flyMs=1050;
+  if(wall.querySelector('#wsplit'))requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.add('navy')));
   fly.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${r1.left-r0.left}px,${r1.top-r0.top}px) scale(${r1.width/r0.width})`}],{duration:flyMs,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'})
    .onfinish=()=>{logo.classList.remove('hold');fly.remove();wvType(true)};
  }else{logo.classList.remove('hold');setTimeout(()=>wvType(true),300)}
@@ -2399,7 +2400,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
   setTimeout(()=>wall.querySelector('#wvCopy').classList.remove('pre'),flyMs?flyMs*.55:150);
   const t0=flyMs?flyMs*.7:250;
   wall.querySelectorAll('.wv-card').forEach((c,n)=>{c.style.transition=`opacity .7s ease ${t0+n*90}ms, transform 1.1s cubic-bezier(.16,.9,.2,1) ${t0+n*90}ms`;c.classList.remove('gone');c.style.transform='';setTimeout(()=>{c.style.transition=''},t0+n*90+1200)});
-  wsplitWire();
+  wsplitWire();{const sp=wall.querySelector('#wsplit');if(sp)setTimeout(()=>sp.classList.remove('pre'),flyMs?flyMs*.82:150)}
   setTimeout(()=>{wv.classList.add('ready');wvAuto();setTimeout(()=>WV.keys.forEach((_,i)=>wvPreload(i)),300)},t0+900);
  }));
  wall.querySelectorAll('.wv-card').forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>{const n=+c.dataset.n;if(n===WV.sel)return;wvSelect(n,1)};c.onmouseenter=()=>{WV.hover=true};c.onmouseleave=()=>{WV.hover=false}});
@@ -2413,7 +2414,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
 }
 function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clearInterval(WV.auto);wvTick(true);
  const wv=wall.querySelector('#wv'),logo=wall.querySelector('#wvLogo'),mk=logo.querySelector('.wv-mk');
- wvType(false);
+ wvType(false);const sp=wall.querySelector('#wsplit');if(sp)sp.classList.add('out');
  wall.querySelector('#wvCopy').classList.add('out');wv.classList.remove('ready','city');
  wall.querySelectorAll('.wv-bgl').forEach(l=>l.classList.remove('on'));
  const W=innerWidth;wall.querySelectorAll('.wv-card').forEach((c,i)=>{c.style.transition=`opacity .45s ease ${i*35}ms, transform .7s cubic-bezier(.7,0,.3,1) ${i*35}ms`;c.style.transform=`translateX(${W*.6}px)`;c.classList.add('gone')});
@@ -2422,7 +2423,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
   const H=innerHeight,bw=Math.min(.606*Math.min(W,H),424),bh=bw*82/94,r1={left:(W-bw)/2,top:(H-bh)/2,width:bw};
   const r0=mk.getBoundingClientRect(),src=document.querySelector('#big svg');
   const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=(src?src.outerHTML:mk.outerHTML).replace(/ id="[^"]*"/g,'');
-  Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px'});document.body.appendChild(fly);logo.classList.add('hold');
+  Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px'});if(sp){fly.classList.add('navy');sp.classList.add('shrink');requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.remove('navy')))}document.body.appendChild(fly);logo.classList.add('hold');
   const D=reduce?0:820;
   const a=fly.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`},{transform:'translate(0,0) scale(1)'}],{duration:D,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
   a.onfinish=()=>{const times=[...wall.querySelectorAll('.wv-grad .mesh i')].map(m=>{try{return m.getAnimations()[0].currentTime}catch(e){return null}});
@@ -2430,7 +2431,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
    const big=document.getElementById('big');if(big){big.style.animation='none';big.style.opacity='1'}
    [...stage.querySelectorAll('.mesh i')].forEach((m,j)=>{try{const an=m.getAnimations()[0];if(an&&times[j]!=null)an.currentTime=times[j]}catch(e){}});
    requestAnimationFrame(()=>fly.remove())};
- },260);
+ },sp?440:260);
 }
 function wvAuto(){clearInterval(WV.auto);if(WV.keys.length<2||document.querySelector('#wv.split'))return;WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
 function wvHush(){WV.quiet=Date.now()+9000}
@@ -2492,8 +2493,8 @@ const SPLIT_COL={english:'#0245EC',chinese:'#E62727'};
 /* someone using the site in English is not offered English: only Chinese is shown */
 const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
- return `<div class="wsplit${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><p class="wsp-city">${esc((v.city||{})[k]||'')}</p><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
-function wsplitWire(){setCanvas(PAL.gold);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
+ return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><p class="wsp-city">${esc((v.city||{})[k]||'')}</p><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
+function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas(PAL.gold)},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
  if(k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)})}
 
 /* the next language, shown as "coming soon" so people keep an eye on it */
@@ -4298,6 +4299,21 @@ html{transition:--sec .55s ease}
 .wsplit.one .wsp-art{left:auto;right:4%;width:56%;height:78%}
 .wsplit.one .wsp-copy{max-width:min(620px,40%)}
 @media(max-width:760px){.wsplit.one .wsp-art{left:0;right:0;width:auto;height:48%}.wsplit.one .wsp-copy{max-width:none}.wsplit.one .wsp-art img{object-position:50% 100%}.wsplit.one .wsp-ab{-webkit-line-clamp:6}}
+
+/* the logo flies over the empty yellow page; the cards rise only after it has landed, and leave before it flies back */
+.wsp{transition:opacity .6s ease,transform .95s cubic-bezier(.16,.9,.2,1)}
+.wsp+.wsp{transition-delay:.09s}
+.wsplit.pre .wsp{opacity:0;transform:translateY(70px) scale(.97)}
+.wsplit.out .wsp{opacity:0;transform:translateY(50px) scale(.98);transition:opacity .32s ease,transform .42s cubic-bezier(.7,0,.3,1)}
+.wsplit.out+.wv-copy{opacity:0}
+.wv-fly svg circle,.wv-fly svg rect{transition:fill .85s ease}
+.wv-fly.navy svg circle,.wv-fly.navy svg rect{fill:#04123F}
+
+.wsplit.pre{animation:wspIn .62s cubic-bezier(.65,0,.25,1) both}
+@keyframes wspIn{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.wv.split{background:#3B163A}
+.wsplit.shrink{animation:wspOut .8s cubic-bezier(.65,0,.25,1) both}
+@keyframes wspOut{from{clip-path:circle(75% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

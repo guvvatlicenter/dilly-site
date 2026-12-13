@@ -393,6 +393,19 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
  .hasvoc .voc{display:flex;flex-direction:column;position:fixed;z-index:15;left:0;top:var(--top);bottom:0;width:var(--vp);background:#fff;box-shadow:1px 0 0 var(--line)}
  .tch{box-shadow:-1px 0 0 var(--line)}
 }
+.voc .gr,.voc .vs{flex:1 1 50%;min-height:0;display:flex;flex-direction:column}
+.voc .vs{border-top:1px solid var(--line)}
+.gr-l{flex:1;min-height:0;overflow:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:12px}
+.gr-i{background:#F8F6FA;border-radius:16px;padding:14px 14px 12px}
+.gr-i h4{margin:0 0 10px;font:700 16px/1.25 'Shantell Sans','Noto Sans SC',sans-serif;color:var(--ink)}
+.gr-r{border-radius:12px;padding:9px 11px;margin-top:6px;background:#fff}
+.gr-r em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8fa3;margin-bottom:3px}
+.gr-r.x em{color:var(--g1)}
+.gr-r p{margin:0;font-size:13.5px;line-height:1.45;color:#3d3744}
+.gr-r q{display:block;margin-top:5px;font-weight:700;font-size:14.5px;color:var(--ink);quotes:none}
+.gr-r q.hz{font-family:'Noto Sans SC',sans-serif;font-size:16px}
+.gr-r q small{display:block;font:500 12.5px/1.4 'Shantell Sans',sans-serif;color:#7a6f80;margin-top:2px}
+.gr-n{margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6f6875}
 .voc-h{display:flex;align-items:baseline;gap:10px;padding:20px 20px 12px;border-bottom:1px solid var(--line)}
 .voc-h b{font:700 20px/1.1 'Shantell Sans','Noto Sans SC',sans-serif}
 .voc-h span{margin-left:auto;font-size:13px;color:var(--soft)}
@@ -511,8 +524,11 @@ function mouth(v){if(!P){const r=document.getElementById('rig');if(r)r.classList
 /* ---------- word list beside the book ---------- */
 function vocList(){const v=$('voc');if(!v||!D.vocab||!D.vocab.length){if(v)v.remove();document.documentElement.classList.remove('hasvoc');return}
  document.documentElement.classList.add('hasvoc');const zh=ZH();
- v.innerHTML=`<div class="voc-h"><b>${zh?'Lüğət 词汇':'Lüğət'}</b><span>${D.vocab.length} söz</span></div><div class="voc-l">${D.vocab.map(([w,p,t])=>{const C=w.charAt(0).toUpperCase()+w.slice(1).replace(/\?$/,'');const say=[w,w+'！',w+'。',C,C+'!',C+'.',C+'?',w.replace(/\?$/,'')].find(x=>D.map[x])||'';
-  return `<button type="button" class="vw${say?' a':''}" ${say?`data-vsay="${esc(say)}"`:''}><b${zh?' class="hz"':''}>${esc(w)}</b><i>${zh?esc(p):'['+esc(p)+']'}</i><span>${esc(t)}</span></button>`}).join('')}</div>`;
+ const G=D.grammar||[],XL=zh?'Çin dili':'İngilis dili';
+ const ex=e=>{const[a,b]=String(e).split('|');return `<q${zh?' class="hz"':''}>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</q>`};
+ const gr=G.length?`<section class="gr"><div class="voc-h"><b>${zh?'Qrammatika 语法':'Qrammatika'}</b><span>${G.length} qayda</span></div><div class="gr-l">${G.map(r=>`<article class="gr-i"><h4>${esc(r.t)}</h4><div class="gr-r az"><em>Azərbaycan dili</em><p>${esc(r.az[0])}</p><q>${esc(r.az[1])}</q></div><div class="gr-r x"><em>${XL}</em><p>${esc(r.x[0])}</p>${ex(r.x[1])}</div>${r.n?`<p class="gr-n">${esc(r.n)}</p>`:''}</article>`).join('')}</div></section>`:'';
+ v.innerHTML=gr+`<section class="vs"><div class="voc-h"><b>${zh?'Lüğət 词汇':'Lüğət'}</b><span>${D.vocab.length} söz</span></div><div class="voc-l">${D.vocab.map(([w,p,t])=>{const C=w.charAt(0).toUpperCase()+w.slice(1).replace(/\?$/,'');const say=[w,w+'！',w+'。',C,C+'!',C+'.',C+'?',w.replace(/\?$/,'')].find(x=>D.map[x])||'';
+  return `<button type="button" class="vw${say?' a':''}" ${say?`data-vsay="${esc(say)}"`:''}><b${zh?' class="hz"':''}>${esc(w)}</b><i>${zh?esc(p):'['+esc(p)+']'}</i><span>${esc(t)}</span></button>`}).join('')}</div></section>`;
  v.querySelectorAll('[data-vsay]').forEach(b=>b.onclick=()=>{v.querySelectorAll('.vw.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');sayOne(b.dataset.vsay,b)})}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;

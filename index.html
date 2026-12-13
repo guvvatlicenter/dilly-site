@@ -1270,11 +1270,14 @@ const AUTH_T={
   rSub:'每人只能开设一个账户，请使用真实姓名和出生日期。',first:'名字',last:'姓氏',birth:'出生日期',next:'继续',back:'返回',
   pv:'这是预览版，暂时无法登录。'}};
 const LOGO_SVG='<svg viewBox="2 5 94 82" aria-hidden="true"><defs><linearGradient id="lg_a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B163A"/><stop offset="1" stop-color="#3B163A"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#lg_a)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#lg_a)" transform="rotate(10 67.5 80)"/></svg>';
+/* the sign-in page of a language can show its own drawing (English: New York street corner); the language page keeps its city */
+const ROOM_ART={english:'city/ny'};
 function enterLang(f,k){
  const t=WALL_T[ui],a=AUTH_T[ui]||AUTH_T.az;wall.classList.add('picked','inroom');wall.querySelectorAll('.frame').forEach(x=>x.classList.toggle('sel',x===f));
  paint(LANG_ROOMS[k].bg,f&&document.getElementById('wvGo'));
  const room=document.createElement('div');room.className='lroom';room.id='lroom';room.dataset.k=k;
- room.innerHTML=`<div class="lpost"><img src="${f.dataset.big||f.querySelector('img').src}" style="object-position:${f.style.getPropertyValue('--pos')||'50% 50%'}" alt="${esc(t.names[k])}"></div>
+ const rart=ROOM_ART[k],rq='.jpg?v=1';
+ room.innerHTML=`<div class="lpost"><img src="${rart?rart+'-1600'+rq:(f.dataset.big||f.querySelector('img').src)}"${rart?` srcset="${rart}-640${rq} 640w, ${rart}-1600${rq} 1600w, ${rart}-4k${rq} 3840w" sizes="(max-width:860px) 100vw, 60vw"`:''} style="object-position:${f.style.getPropertyValue('--pos')||'50% 50%'}" alt="${esc(t.names[k])}"></div>
   <div class="lauth"><button class="wback lback" type="button">${esc({az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}</button><div class="lcard" id="lcard"></div></div>`;
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
  room.querySelector('.lback').onclick=()=>leaveLang();

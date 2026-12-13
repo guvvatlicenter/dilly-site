@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-v3.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shantell+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Shantell+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Dilly lesson 1.1. Left: the electronic textbook, built from u1-1.json. Right: the talking teacher.
    In lesson mode only the item the teacher asks about is active; in book mode every item checks itself. */
@@ -352,6 +352,17 @@ h1,h2,h3,.logo,.chip,.ph b,.num,.cv-top,.cv-en,.cv-lv,.cv-foot,.opener .otag,.da
 
 /* every text and button in Dilly's handwriting font */
 html,body,button,input,textarea,select{font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif}
+
+/* Chinese lessons: pinyin over the characters, red books */
+ruby{ruby-position:over;ruby-align:center}
+rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing:0;padding-bottom:.12em}
+.zh .page{line-height:2}
+.zh .card b,.zh .op,.zh .chipw,.zh .dl p,.zh .tr b{line-height:2.1}
+.zh .op{padding-top:10px;padding-bottom:6px}
+.cv.zh,.cv.zh.lv-a1{--t:#FF7A6B;--m:#F04438;--b:#C8201E}
+.cv.zh .cv-en{font-family:'Noto Sans SC',sans-serif;font-weight:700;letter-spacing:.04em}
+.cv.zh .cv-pic img{filter:none}
+.cv-en svg{height:.95em}
 </style>
 </head>
 <body class="lesson">
@@ -384,7 +395,21 @@ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>(
 let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q)history.replaceState(null,'',location.pathname+location.hash);dev=localStorage.getItem('dilly-dev')==='1'}catch(e){}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
-const KEY='dilly-u11v2';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
+/* one page for every course: ?l=zh1-1 opens the Chinese lesson, no parameter the English one */
+const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^[a-z]{2}\d-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();
+const ZH=()=>!!(D&&D.meta&&D.meta.lang==='zh');
+/* interface words: the JSON can replace any English heading or instruction by its own (ui: {"Vocabulary":"Lüğət"}) */
+const U=t=>(D&&D.ui&&D.ui[t]!=null)?D.ui[t]:t;
+/* Chinese: pinyin over every word the lesson knows (py: {"你好":"nǐ hǎo"}), longest match first */
+function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((a,b)=>b.length-a.length);if(!keys.length)return;
+ const re=new RegExp(keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(RT|RUBY|SCRIPT|STYLE|TEXTAREA|OPTION|SELECT)$/.test(p.nodeName))return 2;return /[\u4e00-\u9fff]/.test(n.nodeValue)?1:2}});
+ const list=[];while(w.nextNode())list.push(w.currentNode);
+ for(const n of list){const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))continue;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
+  while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const r=document.createElement('ruby');r.textContent=m[0];const rt=document.createElement('rt');rt.textContent=D.py[m[0]];r.appendChild(rt);f.appendChild(r);i=m.index+m[0].length}
+  if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
+const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ \?/,'?');
+const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
 const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 
 /* ---------- audio ---------- */
@@ -410,7 +435,7 @@ async function playClip(k,txt,en){
    if(paused&&ok&&!au.paused)au.pause();if(!paused&&ok&&au.paused&&!au.ended)au.play().catch(()=>{});
    requestAnimationFrame(f)};f()});
 }
-async function speak(parts){const id=run;for(const [kind,txt] of parts||[]){if(id!==run)return;await playClip(D.map[txt],txt,kind==='en');await wait(kind==='en'?350:180)}}
+async function speak(parts){const id=run;for(const [kind,txt] of parts||[]){if(id!==run)return;await playClip(D.map[txt],txt,kind!=='az');await wait(kind!=='az'?350:180)}}
 async function pool(n){await speak([['az',pick(D.pool[n])]])}
 
 /* ---------- teacher figure ---------- */
@@ -424,70 +449,70 @@ function mouth(v){if(!P)return;P.m1.style.visibility=v===1?'':'hidden';P.m2.styl
 
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
-function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(kicker)}</small></div>`}
-function exh(id,n,en,az){return `<div class="exh"><span class="num">${n}</span><p>${esc(en)}${az?`<span>${esc(az)}</span>`:''}</p></div>`}
+function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}
+function exh(id,n,en,az){en=U(en);az=az?U(az):az;return `<div class="exh"><span class="num">${n}</span><p>${esc(en)}${az?`<span>${esc(az)}</span>`:''}</p></div>`}
 function choice(id,q,ops,a,n,extra){return `<div class="it" id="i_${id}" data-a="${a}" data-k="c">${q!==null?`<div class="q">${n?`<span class="n">${n}</span>`:''}${extra||''}<span>${esc(q)}</span></div>`:''}<div class="ops">${ops.map((o,i)=>`<button class="op" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}
 function order(id,words,ans,n){const sh=shuffle(words.map((w,i)=>i),id.length*7+3);return `<div class="it" id="i_${id}" data-k="o" data-ans="${esc(ans)}"><div class="q"><span class="n">${n}</span><span>${esc(words.join(' / '))}</span></div><div class="ans"></div><div class="ops">${sh.map(i=>`<button class="chipw" type="button" data-w="${esc(words[i])}">${esc(words[i])}</button>`).join('')}</div></div>`}
 function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&a.length>1)a.push(a.shift());return a}
 function track(id,label){return `<button class="play" type="button" data-tr="${id}" id="p_${id}"><i>${PLAY}</i><span>${esc(label)}</span><span class="b2"><b></b></span></button>`}
 function dlines(lines,tid){return lines.map((l,i)=>`<div class="dl" data-tl="${tid}:${i}"><b>${esc(l[0])}</b><p>${esc(l[2])}${l[3]?`<span>${esc(l[3])}</span>`:''}</p></div>`).join('')}
 
-const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-a1"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">English</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?'İlk dərsdən ingiliscə danış.':'Hər dərsdən sonra yaz, dinlə və təkrarla.'}</p><div class="cv-pic"><img src="img/cover_london.webp" alt=""></div><p class="cv-foot">Beginner</p></div></section>`;
+const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-a1${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?U('İlk dərsdən ingiliscə danış.'):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${U('Beginner')}</p></div></section>`;
 function renderBook(){const b=D.book;let h=COVER('sb');
  // opener and overview
- h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">English A1</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
- h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;">In this unit</p><h1>Three lessons, one goal: speak from day one</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
+ h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">${esc(U('English A1'))}</span><span class="otag">${esc(U('Unit'))} ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
+ h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;">${esc(U('In this unit'))}</p><h1>${esc(U('Three lessons, one goal: speak from day one'))}</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
   <div class="dark" id="start_talk"><b>${esc(b.start[0])}</b><p>${esc(b.start[1])}</p><p class="az">${esc(b.start[2])}</p></div></section>`;
  // vocabulary
- h+=`<section class="page" id="s_vocab">${head('Vocabulary')}<h1>Say hello</h1>${exh('ex_cards',1,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}
+ h+=`<section class="page" id="s_vocab">${head('Vocabulary')}<h1>${esc(U('Say hello'))}</h1>${exh('ex_cards',1,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}
   <div class="cards">${b.vocab.map(([id,img,en,az,w])=>`<button class="card" type="button" id="v_${id}" data-say="${esc(en)}">${IMG(img)}<b>${pl(en)} ${esc(en)}</b><span>${esc(az)}</span><em>${esc(w)}</em></button>`).join('')}</div>
   <div class="ex" id="ex_match">${exh('',2,'Match the greetings with the answers.','Salamlara uyğun cavabı seç.')}<div class="its">${b.match.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_clock">${exh('',3,'Look at the time. Choose the right greeting.','Saata və vəziyyətə bax, uyğun salamı seç.')}<div class="its two">${b.clock.map(([id,t,s,o,a])=>choice(id,s,o,a,'',`<b>${esc(t)}</b>`)).join('')}</div></div>
-  <div class="dark" id="vocab_speak"><b>Speak up</b><p>Say hello to the teacher, say your name and ask: How are you?</p><p class="az">Müəllimə salam ver, adını de və "How are you?" soruş.</p></div></section>`;
+  <div class="dark" id="vocab_speak"><b>${esc(U('Speak up'))}</b><p>${esc(U('Say hello to the teacher, say your name and ask: How are you?'))}</p><p class="az">${esc(U('Müəllimə salam ver, adını de və "How are you?" soruş.'))}</p></div></section>`;
  // listening
- h+=`<section class="page" id="s_listen">${head('Listening')}<h1>First day at Orbit</h1><div class="scene"><div>${IMG('scene_orbit')}<p class="cap">Orbit is an app company in London.</p></div><div><div class="people" id="people">${b.people.map(([n,img,c])=>`<div class="person">${IMG(img)}<b>${esc(n)}</b><span>${esc(c)}</span></div>`).join('')}</div><div class="note">It's Emily's first day at work. She meets two people.<br><span class="az">Bu gün Emilinin işdə ilk günüdür. O, iki nəfərlə tanış olur.</span></div></div></div>
-  <div class="ex" id="ex_who">${exh('',1,'Listen. Who is new? Who is from New York? Who is from London?','Qulaq as və cavab ver.')}<p>${track('d1','Dialoq 1.1')}</p><div class="its">${b.who.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
+ h+=`<section class="page" id="s_listen">${head('Listening')}<h1>${esc(U('First day at Orbit'))}</h1><div class="scene"><div>${IMG(U('scene_orbit'))}<p class="cap">${esc(U('Orbit is an app company in London.'))}</p></div><div><div class="people" id="people">${b.people.map(([n,img,c])=>`<div class="person">${IMG(img)}<b>${esc(n)}</b><span>${esc(c)}</span></div>`).join('')}</div><div class="note">${esc(U("It's Emily's first day at work. She meets two people."))}<br><span class="az">${esc(U('Bu gün Emilinin işdə ilk günüdür. O, iki nəfərlə tanış olur.'))}</span></div></div></div>
+  <div class="ex" id="ex_who">${exh('',1,'Listen. Who is new? Who is from New York? Who is from London?','Qulaq as və cavab ver.')}<p>${track('d1',U('Dialoq 1.1'))}</p><div class="its">${b.who.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="d1_text">${exh('',2,'Listen again and read. Then practise the conversation.','Bir də qulaq as və oxu. Sətrə toxunsan, həmin cümləni eşidəcəksən.')}<div class="dlg">${dlines(b.d1,'d1')}</div></div>
-  <div class="ex" id="ex_tf">${exh('',3,'True or false?','Doğru (True), yoxsa yanlış (False)?')}<div class="its">${b.tf.map(([id,q,a],k)=>choice(id,q,['True','False'],a,k+1)).join('')}</div></div></section>`;
+  <div class="ex" id="ex_tf">${exh('',3,'True or false?','Doğru (True), yoxsa yanlış (False)?')}<div class="its">${b.tf.map(([id,q,a],k)=>choice(id,q,[U('True'),U('False')],a,k+1)).join('')}</div></div></section>`;
  // grammar 1
  const tb=(rows)=>rows.map(([a,c,az])=>`<div class="tr"><b>${esc(a)}</b><b>${esc(c)}</b><span>${esc(az)}</span></div>`).join('');
- h+=`<section class="page" id="s_be">${head('Grammar')}<h1>be: I and you</h1><div class="gram"><div class="tbox">
+ h+=`<section class="page" id="s_be">${head('Grammar')}<h1>${esc(U('be: I and you'))}</h1><div class="gram"><div class="tbox">
    <div id="be_pos"><h3>${esc(b.be_table[0][0])}</h3>${tb(b.be_table[0][1])}</div><div id="be_neg"><h3>${esc(b.be_table[1][0])}</h3>${tb(b.be_table[1][1])}</div><div id="be_q"><h3>${esc(b.be_table[2][0])}</h3>${tb(b.be_table[2][1])}</div>
-   <div class="watch" id="be_watch"><b>Watch out</b>${b.be_watch.map(([x,y])=>`Not: <s>${esc(x)}</s> Say: <b style="display:inline;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:var(--ink)">${esc(y)}</b>`).join('<br>')}<p class="az" style="margin:8px 0 0">${esc(b.be_note)}</p></div></div>
+   <div class="watch" id="be_watch"><b>${esc(U('Watch out'))}</b>${b.be_watch.map(([x,y])=>`${esc(U('Not:'))} <s>${esc(x)}</s> ${esc(U('Say:'))} <b style="display:inline;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:var(--ink)">${esc(y)}</b>`).join('<br>')}<p class="az" style="margin:8px 0 0">${esc(b.be_note)}</p></div></div>
    <div><div class="ex" id="ex_be1" style="margin-top:0">${exh('',1,"Complete with 'm, 're, 'm not or aren't.",'Uyğun formanı seç.')}<div class="its">${b.be1.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div></div></div>
   <div class="ex" id="ex_be2">${exh('',2,'Make questions. Then answer for you.','Sözlərdən sual qur, sonra öz haqqında cavab ver.')}<div class="its two">${b.be2.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_short">${exh('',3,'Pronunciation. Listen and repeat. Notice the short forms.','Qulaq as və təkrar et.')}<div class="sfs">${b.short_forms.map(([f,s])=>`<span class="sf">${pl(s)}${esc(f)} → ${esc(s)}</span>`).join('')}</div></div>
   <div class="dark" id="be_speak"><b>${esc(b.be_speak[0])}</b><p>${esc(b.be_speak[1])}</p><p class="az">${esc(b.be_speak[2])}</p></div>
   <div class="ex" id="ex_be4">${exh('',4,'Put the words in order.','Sözlərə ardıcıl toxun və cümləni qur.')}<div class="its two">${b.be4.map(([id,w,a],k)=>order(id,w,a,k+1)).join('')}</div></div></section>`;
  // grammar 2
- h+=`<section class="page" id="s_my">${head('Grammar')}<h1>my, your and this is</h1><div class="gram"><div class="tbox">
+ h+=`<section class="page" id="s_my">${head('Grammar')}<h1>${esc(U('my, your and this is'))}</h1><div class="gram"><div class="tbox">
    <div id="my_tbl"><h3>${esc(b.my_table[0][0])}</h3>${b.my_table[0][1].map(([a,c,az])=>`<div class="tr"><b>${esc(a)}</b><b>${esc(c)}</b><span>${esc(az)}</span></div>`).join('')}</div>
    <div id="this_tbl"><h3>${esc(b.my_table[1][0])}</h3>${b.my_table[1][1].map(([a,c,az])=>`<div class="tr"><b>${pl(a)} ${esc(a)}</b><span style="grid-column:auto">${esc(az)}</span></div>`).join('')}</div>
-   <div class="watch" id="my_watch"><b>Watch out</b>${esc(b.my_watch)}</div></div>
+   <div class="watch" id="my_watch"><b>${esc(U('Watch out'))}</b>${esc(b.my_watch)}</div></div>
    <div><div class="ex" id="ex_my1" style="margin-top:0">${exh('',1,'Complete the conversation with my or your.','Dialoqu my və ya your ilə tamamla.')}<div class="its">${b.my1.map(([id,q,o,a])=>choice(id,q,o,a,'')).join('')}</div></div></div></div>
   <div class="ex" id="ex_my2">${exh('',2,'Choose the right English sentence.','Azərbaycanca cümləyə uyğun ingilis cümləsini seç.')}<div class="its two">${b.my2.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_intro">${exh('',3,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}<div class="ipics">${b.intro.map(([id,img,en,az])=>`<div class="ipic" id="${id}">${IMG(img)}<p>${pl(en)}<span style="margin:0;font-size:inherit;color:inherit">${esc(en)}</span></p><span>${esc(az)}</span></div>`).join('')}</div></div>
   <div class="dark" id="my_speak"><b>${esc(b.my_speak[0])}</b><p>${esc(b.my_speak[1])}</p><p class="az">${esc(b.my_speak[2])}</p></div></section>`;
  // sounds
- h+=`<section class="page" id="s_rules">${head('Sounds')}<h1>How do we read it?</h1><p class="lead">Oxunuş qaydaları. İngilis dilində söz həmişə yazıldığı kimi oxunmur. Hərf birləşmələri yeni səslər yaradır.</p>
+ h+=`<section class="page" id="s_rules">${head('Sounds')}<h1>${esc(U('How do we read it?'))}</h1><p class="lead">${esc(U('Oxunuş qaydaları. İngilis dilində söz həmişə yazıldığı kimi oxunmur. Hərf birləşmələri yeni səslər yaradır.'))}</p>
   <div class="rules">${b.rules.map(([id,lt,snd,rule,ws])=>`<div class="rule" id="${id}"><div class="lt"><b>${esc(lt)}</b><span>${esc(snd)}</span></div><p>${esc(rule)}</p><div class="ws">${ws.map(([w,hnt])=>`<span class="w">${pl(w)}${esc(w)} <small>${esc(hnt)}</small></span>`).join('')}</div></div>`).join('')}</div>
   <div class="ex" id="ex_sound1">${exh('',1,'Choose the right word.','Düzgün sözü seç.')}<div class="its two">${b.sound1.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_read">${exh('',2,'Read the words aloud.','Sözləri ucadan oxu, müəllim səni dinləyəcək.')}<div class="sfs">${b.sound_read.map(w=>`<span class="sf">${pl(w)}${esc(w)}</span>`).join('')}</div></div></section>`;
  // everyday english
- h+=`<section class="page" id="s_formal">${head('Everyday English')}<h1>Formal or informal?</h1><div class="convs" id="f_pics"><div>${IMG('f_formal')}<p class="cap">A morning meeting at work</p></div><div>${IMG('f_informal')}<p class="cap">Tea with a friend</p></div></div>
+ h+=`<section class="page" id="s_formal">${head('Everyday English')}<h1>${esc(U('Formal or informal?'))}</h1><div class="convs" id="f_pics"><div>${IMG(U('f_formal'))}<p class="cap">${esc(U('A morning meeting at work'))}</p></div><div>${IMG(U('f_informal'))}<p class="cap">${esc(U('Tea with a friend'))}</p></div></div>
   <div class="ex">${exh('',1,'Listen to two conversations. Which one is at work? Which one is with a friend?','İki dialoqa qulaq as: hansı iş yerindədir, hansı dostla?')}
-   <div class="convs"><div class="conv" id="cf"><h3>Conversation 1</h3><p>${track('cf','Dinlə')}</p>${dlines(b.conv_f,'cf')}</div><div class="conv" id="ci"><h3>Conversation 2</h3><p>${track('ci','Dinlə')}</p>${dlines(b.conv_i,'ci')}</div></div>
+   <div class="convs"><div class="conv" id="cf"><h3>${esc(U('Conversation 1'))}</h3><p>${track('cf','Dinlə')}</p>${dlines(b.conv_f,'cf')}</div><div class="conv" id="ci"><h3>${esc(U('Conversation 2'))}</h3><p>${track('ci','Dinlə')}</p>${dlines(b.conv_i,'ci')}</div></div>
    <div class="its two" style="margin-top:12px">${b.formal_q.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
-  <div class="ex" id="ex_sort">${exh('',2,'Formal or informal? Choose for each phrase.','Hər ifadə rəsmidir (formal), yoxsa səmimi (informal)?')}<div class="its two">${b.sort.map(([ph,a],k)=>choice('so'+k,ph,['Formal','Informal'],a,'')).join('')}</div></div>
+  <div class="ex" id="ex_sort">${exh('',2,'Formal or informal? Choose for each phrase.','Hər ifadə rəsmidir (formal), yoxsa səmimi (informal)?')}<div class="its two">${b.sort.map(([ph,a],k)=>choice('so'+k,ph,[U('Formal'),U('Informal')],a,'')).join('')}</div></div>
   <div class="watch" id="time_note" style="margin-top:20px"><b>${esc(b.time_note[0])}</b>${esc(b.time_note[1])}<p class="az" style="margin:6px 0 0">${esc(b.time_note[2])}</p></div></section>`;
  // speaking
- h+=`<section class="page" id="s_speak">${head('Speaking')}<h1>New team, new faces</h1><p class="lead">It's Monday at Orbit. There are six new people today. You are one of them.<br><span class="az">Bazar ertəsidir. Orbitə altı yeni işçi gəlib. Sən də onlardan birisən.</span></p>
-  <div class="ex" id="roles" style="margin-top:14px">${exh('',1,'Read the cards.','Kartları oxu: ad və şəhər.')}<div class="rolebox"><div class="roles">${b.roles.map(([n,c])=>`<div class="role"><b>${esc(n)}</b><span>City: ${esc(c)}</span></div>`).join('')}</div></div></div>
+ h+=`<section class="page" id="s_speak">${head('Speaking')}<h1>${esc(U('New team, new faces'))}</h1><p class="lead">${esc(U("It's Monday at Orbit. There are six new people today. You are one of them."))}<br><span class="az">${esc(U('Bazar ertəsidir. Orbitə altı yeni işçi gəlib. Sən də onlardan birisən.'))}</span></p>
+  <div class="ex" id="roles" style="margin-top:14px">${exh('',1,'Read the cards.','Kartları oxu: ad və şəhər.')}<div class="rolebox"><div class="roles">${b.roles.map(([n,c])=>`<div class="role"><b>${esc(n)}</b><span>${esc(U('City: '))}${esc(c)}</span></div>`).join('')}</div></div></div>
   <div class="ex" id="conv_map">${exh('',2,'Meet the new people. Use the conversation map.','Danışıq xəritəsindən istifadə et. Müəllim kartlardakı insanlardan biri olacaq.')}<div class="map">${b.conv_map.map(([t,ps])=>`<div class="mc"><b>${esc(t)}</b>${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`).join('')}</div></div>
   <div class="ex" id="ex_mem">${exh('',3,'Who do you remember?','Kim haradandır, yadında qaldı?')}<div class="its two">${b.memory.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="write">${exh('',4,'Write a hello message to the new team.',b.write_task)}<textarea id="wtext" placeholder="${esc(b.write_model)}" aria-label="Salam mesajı">${esc(load().wtext||'')}</textarea><div class="acts" style="margin-top:10px"><button class="btn" type="button" id="wcheck">Yoxla</button></div><ul class="fb" id="wfb"></ul></div>
-  <div class="real" id="real_life"><div class="dark"><b>${esc(b.real_life[0])}</b><p>${esc(b.real_life[1])}</p><p class="az">${esc(b.real_life[2])}</p></div>${IMG('real_life')}</div></section>`;
- $('book').innerHTML=h;bindBook()}
+  <div class="real" id="real_life"><div class="dark"><b>${esc(b.real_life[0])}</b><p>${esc(b.real_life[1])}</p><p class="az">${esc(b.real_life[2])}</p></div>${IMG(U('real_life'))}</div></section>`;
+ $('book').innerHTML=h;rubyfy($('book'));bindBook()}
 
 function bindBook(){const bk=$('book');
  bk.querySelectorAll('[data-say]').forEach(e=>{e.onclick=ev=>{ev.stopPropagation();sayOne(e.dataset.say,e.classList.contains('pl')?e:e.querySelector('.pl'))};if(e.classList.contains('pl'))e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click()}}});
@@ -497,13 +522,13 @@ function bindBook(){const bk=$('book');
  bk.querySelectorAll('.it[data-k="o"]').forEach(bindOrder);
  const w=$('wtext');if(w){w.oninput=e=>save({wtext:e.target.value});$('wcheck').onclick=()=>checkWrite()}}
 function bindOrder(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');
- const chk=()=>{if(ops.querySelector('.chipw'))return;const built=[...ans.children].map(c=>c.dataset.w).join(' ').replace(/ \?/,'?');const want=it.dataset.ans.replace(/[.]$/,'');const good=built.toLowerCase()===want.toLowerCase();tryAnswer(it,good,null)};
+ const chk=()=>{if(ops.querySelector('.chipw'))return;const built=joinW([...ans.children].map(c=>c.dataset.w));const cmp=x=>x.toLowerCase().replace(/[.。]$/,'').replace(ZH()?/\s+/g:/$^/,'');const good=cmp(built)===cmp(it.dataset.ans);tryAnswer(it,good,null)};
  it.addEventListener('click',e=>{const c=e.target.closest('.chipw');if(!c||it.classList.contains('done'))return;(c.parentNode===ops?ans:ops).appendChild(c);ans.classList.remove('no');chk()})}
 function orderReset(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');[...ans.children].forEach(c=>ops.appendChild(c));ans.classList.remove('no','ok')}
 function orderSolve(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');orderReset(it);
  // place the chips greedily along the answer text, so chips with two words (New York) work too
- let rest=it.dataset.ans.replace(/[.]$/,'').replace('?',' ?').toLowerCase().trim();
- while(rest){const c=[...ops.children].sort((x,y)=>y.dataset.w.length-x.dataset.w.length).find(x=>rest.startsWith(x.dataset.w.toLowerCase()));if(!c)break;ans.appendChild(c);rest=rest.slice(c.dataset.w.length).trim()}
+ let rest=ZH()?it.dataset.ans.replace(/[。.]$/,''):it.dataset.ans.replace(/[.]$/,'').replace('?',' ?').toLowerCase().trim();
+ while(rest){const c=[...ops.children].sort((x,y)=>y.dataset.w.length-x.dataset.w.length).find(x=>rest.startsWith(x.dataset.w.toLowerCase()));if(!c)break;ans.appendChild(c);rest=rest.slice(c.dataset.w.length).trim();if(ZH()&&rest.startsWith(c.dataset.w)===false&&false)break}
  ans.classList.add('ok')}
 async function sayOne(txt,el){const k=D.map[txt];if(!k)return;tr.pause();au.src=src(k);el&&el.classList.add('on');try{await au.play()}catch(e){}au.onended=()=>el&&el.classList.remove('on')}
 function toggleTrack(id){if(curTrack===id&&!tr.paused){tr.pause();return}if(curTrack!==id){tr.src=src(D.tracks[id]);curTrack=id;tr.playbackRate=FAST}au.pause();tr.play().catch(()=>{})}
@@ -522,7 +547,7 @@ function tryAnswer(it,good,o){
  o.classList.add(good?'ok':'no');if(good)closeIt(it);else o.disabled=true}
 
 /* ---------- writing check (rules now, AI later) ---------- */
-function rulesFor(t){const fb=[];const ss=t.split(/(?<=[.!?])\s+/).filter(Boolean);const low=t.toLowerCase();
+function rulesFor(t){if(ZH())return rulesZh(t);const fb=[];const ss=t.split(/(?<=[.!?])\s+/).filter(Boolean);const low=t.toLowerCase();
  if(ss.length<3)fb.push(['no','Ən azı üç cümlə yaz. İndi '+ss.length+' cümlə var.']);else fb.push(['ok','Cümlə sayı yaxşıdır.']);
  if(/\b(hello|hi|hey|good (morning|afternoon|evening))\b/.test(low))fb.push(['ok','Salam var.']);else fb.push(['no','Salam ver: Hello! və ya Hi!']);
  if(/\b(my name is|my name's|i'm|i am)\s+[a-zəığöşüç]/i.test(t))fb.push(['ok','Adını yazmısan.']);else fb.push(['no','Adını yaz: My name is ... və ya I\'m ...']);
@@ -532,13 +557,21 @@ function rulesFor(t){const fb=[];const ss=t.split(/(?<=[.!?])\s+/).filter(Boolea
  if(t&&/[.!?]$/.test(t))fb.push(['ok','Sonda durğu işarəsi var.']);else fb.push(['no','Sonda nöqtə və ya nida işarəsi qoy.']);
  if(/\bI\s+(?!am\b|'m\b|’m\b)[a-z]+\s/i.test(t)&&!/\bI (am|'m)\b/.test(t))fb.push(['no','"I" sözündən sonra "am" lazımdır: I am ...']);
  return fb}
+function rulesZh(t){const fb=[];const ss=t.split(/(?<=[。！？!?.])/).map(x=>x.trim()).filter(Boolean);
+ if(ss.length<3)fb.push(['no','Ən azı üç cümlə yaz. İndi '+ss.length+' cümlə var.']);else fb.push(['ok','Cümlə sayı yaxşıdır.']);
+ if(/(你好|大家好|您好|嗨|早上好|下午好|晚上好|nǐ hǎo|ni hao|dàjiā hǎo|dajia hao)/i.test(t))fb.push(['ok','Salam var.']);else fb.push(['no','Salam ver: 大家好！ və ya 你好！']);
+ if(/(我叫|我是|wǒ jiào|wo jiao|wǒ shì|wo shi)\s*\S/i.test(t))fb.push(['ok','Adını yazmısan.']);else fb.push(['no','Adını yaz: 我叫……']);
+ if(/(人|来自|rén\b|ren\b)/i.test(t))fb.push(['ok','Haradan olduğunu yazmısan.']);else fb.push(['no','Haradan olduğunu yaz: 我是……人。']);
+ if(/(很高兴认识|hěn gāoxìng rènshi|hen gaoxing renshi)/i.test(t))fb.push(['ok','"很高兴认识你们" var.']);else fb.push(['no','"很高兴认识你们" yazmağı unutma.']);
+ if(t&&/[。！？!?.]$/.test(t))fb.push(['ok','Sonda durğu işarəsi var.']);else fb.push(['no','Sonda nöqtə (。) və ya nida işarəsi qoy.']);
+ return fb}
 function showFb(ul,fb){ul.innerHTML=fb.map(([c,s])=>`<li class="${c}">${c==='ok'?'Düzdür: ':'Düzəlt: '}${esc(s)}</li>`).join('')}
 function checkWrite(){const fb=rulesFor($('wtext').value.trim());showFb($('wfb'),fb);const good=fb.every(x=>x[0]==='ok');if(writer)writer(good);return good}
 let writer=null;
 
 /* ---------- student voice: record in the browser, recognise on the server ---------- */
-function norm(s){return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
-function sim(a,b){const A=norm(a).split(' '),Bw=norm(b).split(' ');let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}
+function norm(s){if(ZH())return String(s).replace(/[^\u4e00-\u9fff]/g,'');return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
+function sim(a,b){if(ZH()){const A=[...norm(a)],B=norm(b);if(!A.length)return 0;return A.filter(c=>B.includes(c)).length/A.length}const A=norm(a).split(' '),Bw=norm(b).split(' ');let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'dilly-auth'}})}catch(e){}
 async function token(){try{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token}catch(e){return null}}
@@ -573,7 +606,7 @@ async function listen(){
  if(how==='cancel')return {cancel:true};
  if(an&&!heard&&how!=='manual')return {silent:true};
  return {blob:new Blob(ch,{type:mr.mimeType||MIME||'audio/webm'})}}
-async function stt(blob){const tk=await token();if(!tk)return {err:'auth'};const fd=new FormData();const ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';fd.append('file',blob,'clip.'+ext);fd.append('lang','en');
+async function stt(blob){const tk=await token();if(!tk)return {err:'auth'};const fd=new FormData();const ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';fd.append('file',blob,'clip.'+ext);fd.append('lang',ZH()?'zh':'en');
  try{const r=await fetch(SB_URL+'/functions/v1/stt',{method:'POST',headers:{Authorization:'Bearer '+tk,apikey:SB_KEY},body:fd});const d=await r.json().catch(()=>({}));return r.ok?{text:d.text||''}:{err:d.error||'stt'}}catch(e){return {err:'net'}}}
 function micStop(){if(cur)cur.stop('cancel')}
 function askVoice(typing){return new Promise(res=>{let over=false;
@@ -607,7 +640,7 @@ function progress(){const done=D.lesson.slice(0,step).filter(s=>s.t==='sec').red
 async function runStep(){
  const id=++run;acts([]);if(step>=D.lesson.length)return finish();save({step});progress();
  const s=D.lesson[step];const next=()=>{if(id===run){step++;runStep()}};
- if(s.t==='sec'){$('crumb').textContent='Dərs 1.1: '+s.name;return next()}
+ if(s.t==='sec'){$('crumb').textContent='Dərs '+D.book.unit.lesson+': '+s.name;return next()}
  hl(s.hl);
  if(s.t==='say'){await speak(s.p);if(id!==run)return;await wait(350);return next()}
  if(s.t==='go'){await speak(s.p);if(id!==run)return;return acts([[esc(s.label),'btn',next]])}
@@ -639,7 +672,7 @@ async function runStep(){
    if(r.denied||r.rec){if(r.rec)await playBlob(r.rec);await speak([['az',pick(D.pool.rep_self)]]);break}
    if(!r.text){await pool('rep_unheard');n++;continue}
    $('line').className='line';$('line').textContent='Sən dedin: "'+r.text+'"';await wait(900);
-   const ok=s.need.every(p=>new RegExp('\\b('+p+')').test(norm(r.text)));
+   const ok=s.need.every(p=>new RegExp((ZH()?'':'\\b')+'('+p+')').test(norm(r.text)));
    if(ok){await speak(s.ok);break}n++;await speak(s.miss)}
   if(id!==run)return;return next()}
  if(s.t==='write'){let res=null,wake=null,skip=false;writer=g=>{res=g;wake&&wake()};
@@ -654,9 +687,9 @@ function finish(){hl(null);$('prog').style.width='100%';save({step:D.lesson.leng
 /* ---------- workbook ---------- */
 function gapLine(t,ids){let k=0;return esc(t).replace(/\{([^}]*)\}/g,()=>`<input class="gap" data-g="${ids}_${k++}" autocomplete="off" autocapitalize="off" aria-label="boşluq">`)}
 function renderWB(){const st=load().wb||{};let h=COVER('wb');
- for(const pg of D.wb){h+=`<section class="page" id="wp_${pg.id}"><div class="ph"><span class="chip">1.1</span><b>Workbook</b><small>${esc(pg.kicker)}</small></div><h1>${esc(pg.title)}</h1>`;
+ for(const pg of D.wb){h+=`<section class="page" id="wp_${pg.id}"><div class="ph"><span class="chip">${esc(D.book.unit.lesson)}</span><b>Workbook</b><small>${esc(pg.kicker)}</small></div><h1>${esc(pg.title)}</h1>`;
   pg.ex.forEach((e,n)=>{h+=`<div class="ex" id="w_${e.id}">${exh('',n+1,e.en,e.az)}<div class="wbody">${wbBody(e)}</div><div class="score"><button class="btn" type="button" data-wc="${e.id}">Yoxla</button><b id="ws_${e.id}">${st[e.id]!=null?st[e.id]+'%':''}</b></div></div>`});h+='</section>'}
- h+=`<section class="total" id="wtot"></section>`;$('book').innerHTML=h;
+ h+=`<section class="total" id="wtot"></section>`;$('book').innerHTML=h;rubyfy($('book'));
  const bk=$('book');bk.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>wbCheck(b.dataset.wc));
  bk.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>toggleTrack(b.dataset.tr));
  bk.querySelectorAll('.it[data-k="c"] .op').forEach(o=>o.onclick=()=>{const it=o.closest('.it');it.querySelectorAll('.op').forEach(x=>x.classList.remove('sel','ok','no'));o.classList.add('sel');it.dataset.v=o.dataset.i});
@@ -667,7 +700,7 @@ function wbBody(e){const K=e.kind,I=e.items||[];
  if(K==='conv')return `<div class="dlg">${I.map(([w,t],i)=>`<div class="dl"><b>${esc(w)}</b><p class="gl" style="margin:0">${gapLine(t,e.id+'_'+i)}</p></div>`).join('')}</div>`;
  if(K==='choice')return `<div class="its two">${I.map(([q,o,a],i)=>choice(e.id+'_'+i,q,o,a,i+1)).join('')}</div>`;
  if(K==='pics')return `<div class="picq">${I.map(([img,o,a],i)=>`<div class="it" id="i_${e.id}_${i}" data-k="c" data-a="${a}">${IMG(img)}<div class="ops">${o.map((x,j)=>`<button class="op" type="button" data-i="${j}">${esc(x)}</button>`).join('')}</div></div>`).join('')}</div>`;
- if(K==='fi')return `<div class="its two">${I.map(([q,a],i)=>choice(e.id+'_'+i,q,['Formal','Informal'],a,i+1)).join('')}</div>`;
+ if(K==='fi')return `<div class="its two">${I.map(([q,a],i)=>choice(e.id+'_'+i,q,[U('Formal'),U('Informal')],a,i+1)).join('')}</div>`;
  if(K==='neg')return I.map(([q],i)=>`<div style="margin-bottom:12px"><b>${i+1}. ${esc(q)}</b> →<input class="tx" data-t="${e.id}_${i}" autocomplete="off" autocapitalize="off" aria-label="inkar cümlə"></div>`).join('');
  if(K==='order')return `<div class="its two">${I.map(([w,a],i)=>order(e.id+'_'+i,w,a,i+1)).join('')}</div>`;
  if(K==='match'){const opts=shuffle(I.map(x=>x[1]),11);return I.map(([q],i)=>`<div class="mrow" data-n="${i}"><b>${esc(q)}</b><select aria-label="${esc(q)}"><option value="">Seç</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`).join('')}
@@ -680,12 +713,12 @@ function wbCheck(id){let e;for(const pg of D.wb)for(const x of pg.ex)if(x.id===i
  if(e.kind==='gaps'||e.kind==='conv'){e.items.forEach((itm,i)=>{const acc=e.kind==='conv'?itm[2]:itm[1];sec.querySelectorAll(`[data-g^="${id}_${i}_"]`).forEach((g,k)=>{n++;const want=e.kind==='conv'?acc[k]:acc;const good=want.some(w=>cl(g.value)===cl(w)||cl(g.value)===cl(w).trim());g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good})})}
  if(['choice','pics','fi','listen','odd'].includes(e.kind))sec.querySelectorAll('.it').forEach(it=>{n++;const v=it.dataset.v,a=it.dataset.a;it.querySelectorAll('.op').forEach(x=>x.classList.remove('ok','no'));if(v==null)return;const o=it.querySelector(`.op[data-i="${v}"]`);o.classList.remove('sel');o.classList.add(v===a?'ok':'no');ok+=v===a});
  if(e.kind==='neg')e.items.forEach(([q,acc],i)=>{n++;const g=sec.querySelector(`[data-t="${id}_${i}"]`);const good=acc.some(w=>cl(g.value)===cl(w));g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good});
- if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=[...it.querySelector('.ans').children].map(c=>c.dataset.w).join(' ').replace(/ \?/,'?');const good=cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
+ if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=joinW([...it.querySelector('.ans').children].map(c=>c.dataset.w));const good=ZH()?built.replace(/[。.\s]/g,'')===it.dataset.ans.replace(/[。.\s]/g,''):cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
  if(e.kind==='match')sec.querySelectorAll('.mrow').forEach(r=>{n++;const s=r.querySelector('select');const good=s.value===e.items[+r.dataset.n][1];s.classList.toggle('ok',good);s.classList.toggle('no',!good);ok+=good});
  if(e.kind==='write'){const fb=rulesFor($('wbtext').value.trim());showFb($('wbfb'),fb);n=1;ok=fb.every(x=>x[0]==='ok')?1:0}
  const p=Math.round(ok/Math.max(1,n)*100);$('ws_'+id).textContent=p+'%';const st=load().wb||{};st[id]=p;save({wb:st});total2()}
 function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),done=ids.filter(i=>st[i]!=null);const avg=done.length?Math.round(done.reduce((a,i)=>a+st[i],0)/done.length):0;
- const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: 1.2 How Do You Spell That?':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
+ const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
@@ -699,7 +732,7 @@ $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et
 $('cAgain').onclick=()=>{if(mode!=='L')return;run++;micStop();dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
 $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
-fetch('u1-1.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
+fetch(LESSON+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 

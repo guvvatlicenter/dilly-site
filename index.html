@@ -2365,7 +2365,7 @@ function wvDots(){const a=WV.sel!==null?WV.sel:WV.rot%WV.keys.length;wall.queryS
 function wvLayoutNow(){const g=wvSlots(),o=wvOrder();wvFit();wvCardFit();wall.querySelectorAll('.wv-card').forEach(c=>{const n=+c.dataset.n;if(n===WV.sel&&n!==WV.pin){wvPlace(c,-1,g);c.classList.add('gone')}else wvPlace(c,o.indexOf(n),g)})}
 function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
- const langs=WALL_LANGS.filter(x=>x[0]==='english'||x[0]==='chinese');WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
+ const langs=WALL_LANGS.filter(x=>splitKeys().includes(x[0]));WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
  const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
  wall.innerHTML=`<div class="wallin wv split" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
@@ -2489,8 +2489,10 @@ addEventListener('keydown',e=>{if(!wvActive()||(e.target.closest&&e.target.close
 
 /* step 2: the languages open today side by side, English on the left and Chinese on the right */
 const SPLIT_COL={english:'#0245EC',chinese:'#E62727'};
-function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az;
- return `<div class="wsplit" id="wsplit">${['english','chinese'].map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><p class="wsp-city">${esc((v.city||{})[k]||'')}</p><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
+/* someone using the site in English is not offered English: only Chinese is shown */
+const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
+function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
+ return `<div class="wsplit${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><p class="wsp-city">${esc((v.city||{})[k]||'')}</p><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
 function wsplitWire(){setCanvas(PAL.gold);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
  if(k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)})}
 
@@ -4291,6 +4293,11 @@ html{transition:--sec .55s ease}
  .wsplit{gap:12px;padding:calc(env(safe-area-inset-top,0px) + 70px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
  .wsp,.wsp+.wsp{padding:22px 18px 0;border-radius:28px}
 }
+
+.wsplit.one{grid-template-columns:1fr;grid-template-rows:1fr}
+.wsplit.one .wsp-art{left:auto;right:4%;width:56%;height:78%}
+.wsplit.one .wsp-copy{max-width:min(620px,40%)}
+@media(max-width:760px){.wsplit.one .wsp-art{left:0;right:0;width:auto;height:48%}.wsplit.one .wsp-copy{max-width:none}.wsplit.one .wsp-art img{object-position:50% 100%}.wsplit.one .wsp-ab{-webkit-line-clamp:6}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

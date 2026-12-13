@@ -269,8 +269,9 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 .tch.ask .recb:not(:disabled):not(.on){animation:pulse 1.6s ease-in-out infinite}
 .recb.on{background:var(--no);transform:scale(1.08)}
 .dock input{flex:1;height:40px;border:0;background:transparent;font:15px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;padding:0 6px;outline:0}
-.sendb{flex:none;height:40px;padding:0 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px}
-.sendb:disabled{opacity:.45}
+.sendb{flex:none;width:36px;height:36px;padding:0!important;border-radius:50%!important;background:var(--g1);color:#fff;display:grid;place-items:center}
+.sendb svg{width:18px;height:18px}
+.sendb:disabled{background:#c9ced4;opacity:1}
 .hint{margin:6px 4px 0;font-size:13px;color:var(--soft)}
 .hint:empty{display:none}
 .ctl{display:flex;gap:6px;padding:0 14px 14px;position:relative;z-index:2}
@@ -396,7 +397,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
  .book{max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
  .hasvoc .voc{display:flex;flex-direction:column;position:fixed;z-index:15;left:0;top:var(--top);bottom:0;width:var(--vp);background:#fff;box-shadow:1px 0 0 var(--line)}
  .tch{box-shadow:-1px 0 0 var(--line)}
- .tch .say{margin:0 10px 10px;padding:14px 14px}.tch .dock{gap:4px}.tch .recb{width:38px;height:38px}.tch .sendb{padding:0 11px;height:36px}.tch .dock input{font-size:14px;padding:0 4px;min-width:0}
+ .tch .say{margin:0 10px 10px;padding:14px 14px}.tch .dock{gap:4px}.tch .recb{width:38px;height:38px}.tch .dock input{font-size:14px;padding:0 4px;min-width:0}
 }
 .voc .gr,.voc .vs{flex:1 1 100%;min-height:0;display:flex;flex-direction:column}
 .voc .vs{border-top:1px solid var(--line)}
@@ -453,7 +454,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 <aside class="tch" id="tch" aria-label="Müəllim">
  <div class="tlog-h"><b>Müəllim</b><span>dərsin yazısı</span></div><div class="tlog" id="tlog"></div><div id="rig" hidden></div>
  <div class="say"><p class="line" id="line" aria-live="polite"></p><div class="acts" id="acts"></div>
-  <div class="dock"><button type="button" class="recb" id="rec" disabled aria-label="Mikrofon: danış"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="typed" type="text" autocomplete="off" disabled aria-label="Cavabını yaz" placeholder="Növbən gələndə danış"><button type="button" class="sendb" id="send" disabled>Göndər</button></div>
+  <div class="dock"><button type="button" class="recb" id="rec" disabled aria-label="Mikrofon: danış"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="typed" type="text" autocomplete="off" disabled aria-label="Cavabını yaz" placeholder="Növbən gələndə danış"><button type="button" class="sendb" id="send" disabled aria-label="Göndər"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
   <p class="hint" id="hint" aria-live="polite"></p></div>
  <div class="ctl"><button type="button" id="cBack">Geri</button><button type="button" id="cPause">Pauza</button><button type="button" id="cAgain">Təkrar</button><button type="button" id="cSkip">Keç</button></div>
 </aside>

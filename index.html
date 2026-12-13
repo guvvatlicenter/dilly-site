@@ -4415,6 +4415,11 @@ html{transition:--sec .55s ease}
 .lroom .lbtn{padding:21px 24px;font-size:20px}
 .lroom .lf input,.lroom .lf select{height:56px;font-size:17px}
 .lroom .lpv{background:#FFF8DD!important}
+/* bigger sign-in card on large screens, so nobody has to lean in to read */
+@media(min-width:1600px) and (min-height:860px){.lroom .lauth{width:min(50vw,1100px)}.lroom .lpost{right:min(50vw,1100px)!important}}
+@media(min-width:1920px) and (min-height:980px){}
+@media(min-width:2240px) and (min-height:1100px){.lroom .lauth{width:min(50vw,1400px)}.lroom .lpost{right:min(50vw,1400px)!important}}
+@media(min-width:2500px) and (min-height:1200px){}
 @media(max-width:760px){.lroom .lcard{padding:30px 22px}.lroom .lcard h2{font-size:36px}.lroom .lbtn{padding:19px 20px;font-size:18px}}
 
 /* the language's own name above a smaller drawing */
@@ -4422,6 +4427,12 @@ html{transition:--sec .55s ease}
 .lroom .lnative .zhw{height:1.08em;width:auto;display:inline-block;vertical-align:top;overflow:visible}
 .lroom.on .lnative{opacity:1;transform:none}
 @media(min-width:761px){.lroom .lpost img.lline{top:auto!important;height:56%!important;padding:0 clamp(60px,6vw,130px)!important}}
+/* desktop: the language's name and its drawing fill the free space on the left, never touching */
+@media(min-width:761px){
+ .lroom .lpost{--fs:clamp(64px,min(9.5vw,15vh),250px)}
+ .lroom .lnative{top:clamp(70px,9vh,150px);font-size:var(--fs)}
+ .lroom .lpost img.lline{top:calc(clamp(70px,9vh,150px) + var(--fs)*1.25 + 3vh)!important;bottom:auto!important;height:calc(100% - clamp(70px,9vh,150px) - var(--fs)*1.25 - 3vh)!important;width:100%!important;object-fit:contain!important;object-position:50% 100%!important;box-sizing:border-box!important;padding:0 clamp(24px,3vw,80px)!important}
+}
 @media(max-width:760px){.lroom .lnative{top:calc(env(safe-area-inset-top,0px) + 66px);font-size:46px}.lroom .lpost img.lline{padding-top:calc(env(safe-area-inset-top,0px) + 128px)!important}}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
@@ -4471,6 +4482,13 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  top.addEventListener('pointerdown',e=>e.stopPropagation());
  top.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();pick(b.dataset.l)});
 })();
+
+/* sign-in card grows with big screens but always fits the height */
+(function(){let busy=false;const fit=()=>{const c=document.querySelector('.lroom .lcard');if(!c||busy||!c.offsetParent)return;busy=true;
+ if(innerWidth<761){c.style.zoom='';busy=false;return}
+ c.style.zoom='1';const h=c.offsetHeight;const byW=innerWidth/1440*1.04,byH=(innerHeight-150)/Math.max(h,1);
+ const z=Math.max(1,Math.min(1.8,byW,byH));c.style.zoom=z.toFixed(3);busy=false};
+ addEventListener('resize',fit);let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fit()})}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 </body>
 </html>

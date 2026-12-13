@@ -388,6 +388,18 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 }
 
 /* three columns on wide screens: word list, book, teacher; only a hairline between them */
+.opener.noimg{background:linear-gradient(140deg,#123C88 0%,#0B2756 55%,#061430 100%);min-height:420px}
+.opener.noimg .txt{position:relative}
+.gp{font-size:16.5px;line-height:1.6;margin:10px 0}
+.gh{font-size:19px;margin:22px 0 8px;color:var(--g3)}
+.gq{margin:14px 0;padding:18px 22px;background:#F7F5FA;border-left:4px solid var(--g1);border-radius:0 18px 18px 0;font-family:Georgia,'Times New Roman',serif;font-size:17.5px;line-height:1.65;color:#2b2430}
+.gq p{margin:0 0 12px}.gq cite{display:block;font-style:normal;font-family:inherit;font-size:13px;color:var(--soft);font-family:'Shantell Sans',sans-serif}
+.gt{overflow-x:auto;margin:12px 0}.gt table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.gt th{background:#F3EEF5;text-align:left;padding:10px 12px;font-family:'Shantell Sans',sans-serif;font-size:14px;color:var(--g3)}
+.gt td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+.gl{margin:8px 0 12px;padding-left:22px;line-height:1.6;font-size:16px}.gl li{margin:4px 0}
+.gd{background:#F7F9FB;border-radius:18px;padding:10px 16px;margin:12px 0}.gd .dl{padding:7px 0}
+.gm{background:#FFFDF6;border:1px solid #EFE6CC;border-radius:16px;padding:16px 18px;margin:12px 0;font-size:15px;line-height:1.55}.gm div{color:#555}.gm p{margin:10px 0 0}
 .voc{display:none}
 @media(min-width:1200px){
  :root{--vp:380px;--tp:300px;--gap:6px;--z:1}
@@ -499,6 +511,8 @@ let lastLog='';
 function logLine(L){const t=(L.textContent||'').replace(/\s+/g,' ').trim();if(!t||t===lastLog)return;lastLog=t;const g=$('tlog');if(!g)return;
  const p=document.createElement('p');p.textContent=t;if(L.classList.contains('en'))p.className='en';if(/^Sən dedin/.test(t))p.className='me';
  g.appendChild(p);while(g.children.length>80)g.firstChild.remove();g.scrollTop=g.scrollHeight}
+function demoTalk(){document.body.className='lesson';const g=$('tlog');if(!g)return;g.innerHTML='';const T=D.demoTalk;
+ T.slice(0,-1).forEach(([c,t])=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;g.appendChild(p)});const [c,t]=T[T.length-1];const L=$('line');L.className='line'+(c==='en'?' en':'');L.textContent=t}
 async function playClip(k,txt,en){
  const c=D.clips[k];if(!c)return;tr.pause();
  const L=$('line');logLine(L);L.className='line'+(en?' en':'');const words=c.w;
@@ -547,8 +561,29 @@ function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=
 function track(id,label){return `<button class="play" type="button" data-tr="${id}" id="p_${id}"><i>${PLAY}</i><span>${esc(label)}</span><span class="b2"><b></b></span></button>`}
 function dlines(lines,tid){return lines.map((l,i)=>`<div class="dl" data-tl="${tid}:${i}"><b>${esc(l[0])}</b><p>${esc(l[2])}${l[3]?`<span>${esc(l[3])}</span>`:''}</p></div>`).join('')}
 
-const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-a1${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">A1</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?U('İlk dərsdən ingiliscə danış.'):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${U('Beginner')}</p></div></section>`;
-function renderBook(){const b=D.book;let h=COVER('sb');
+const MD=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>');
+function pageBlock(B,pid,i){const t=B.t;
+ if(t==='p')return `<p class="gp">${MD(B.text)}</p>`;
+ if(t==='lead')return `<p class="lead">${MD(B.text)}</p>`;
+ if(t==='h')return `<h3 class="gh">${MD(B.text)}</h3>`;
+ if(t==='ex')return exh('',B.n,B.en,B.az);
+ if(t==='quote')return `<blockquote class="gq">${B.text.split('\n\n').map(x=>`<p>${MD(x)}</p>`).join('')}${B.src?`<cite>${MD(B.src)}</cite>`:''}</blockquote>`;
+ if(t==='table')return `<div class="gt"><table><thead><tr>${B.head.map(x=>`<th>${MD(x)}</th>`).join('')}</tr></thead><tbody>${B.rows.map(r=>`<tr>${r.map(x=>`<td>${MD(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ if(t==='list')return `<${B.ordered?'ol':'ul'} class="gl">${B.items.map(x=>`<li>${MD(x)}</li>`).join('')}</${B.ordered?'ol':'ul'}>`;
+ if(t==='watch')return `<div class="watch"><b>${MD(B.title||'Watch out')}</b>${MD(B.text)}</div>`;
+ if(t==='note')return `<div class="note">${MD(B.text)}</div>`;
+ if(t==='dark')return `<div class="dark"><b>${MD(B.title)}</b><p>${MD(B.text)}</p>${B.az?`<p class="az">${MD(B.az)}</p>`:''}</div>`;
+ if(t==='dlg')return `<div class="gd">${B.lines.map(([w,x])=>`<div class="dl"><b>${esc(w)}</b><p>${MD(x)}</p></div>`).join('')}</div>`;
+ if(t==='mcq')return B.items.map(([q,o,a],j)=>choice(pid+'_'+i+'_'+j,q,o,a,j+1)).join('');
+ if(t==='memo')return `<div class="gm">${B.head.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('')}<p>${MD(B.text)}</p></div>`;
+ return ''}
+function renderPages(){const b=D.book;let h=COVER('sb');
+ h+=`<section class="page opener noimg" id="opener"><div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
+ for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>pageBlock(B,P.id,i)).join('')}</section>`}
+ return h}
+
+const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-${(D.meta&&D.meta.level||'A1').toLowerCase()}${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">${D.meta&&D.meta.level||'A1'}</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?(D.meta&&D.meta.slogan||U('İlk dərsdən ingiliscə danış.')):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${D.meta&&D.meta.levelName||U('Beginner')}</p></div></section>`;
+function renderBook(){if(D.pages){$('book').innerHTML=renderPages();try{bindBook()}catch(e){console.warn(e)}return}const b=D.book;let h=COVER('sb');
  // opener and overview
  h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">${esc(U('English A1'))}</span><span class="otag">${esc(U('Unit'))} ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
  h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;">${esc(U('In this unit'))}</p><h1>${esc(U('Three lessons, one goal: speak from day one'))}</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
@@ -825,7 +860,7 @@ $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=
 
 fetch(LESSON+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  const noVoice=D.lesson.length<3;if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

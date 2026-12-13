@@ -27,7 +27,7 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 <meta name="apple-mobile-web-app-title" content="Dilly">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Shantell+Sans:wght@600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cinematic and confident, like the opening of an open-world game.
    IDEA: the mark is a child; the first touch makes its hand move, the camera dives into the mark and its white light opens two worlds.
@@ -2361,7 +2361,7 @@ function showWall(opt){opt=opt||{};setCanvas('#EC4E61');
  wall.querySelector('#wvNext').onclick=()=>wvStep(1);
  wall.querySelector('#wvPrev').onclick=()=>wvStep(-1);
  wall.querySelector('#wback').onclick=()=>wvBack();wall.querySelectorAll('.wv-inav button').forEach(b=>b.onclick=()=>{if(window.dillyPage)dillyPage.show(b.dataset.p,ui)});
- const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('700 40px Inter'),document.fonts.load('400 40px Inter'),document.fonts.load('600 40px Inter')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
+ const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('700 40px Inter'),document.fonts.load('400 40px Inter'),document.fonts.load('800 40px "Shantell Sans"')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
  let sx=null,sy=0;wv.addEventListener('touchstart',e=>{if(e.target.closest('.wv-copy button,.wv-top'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)wvStep(dx<0?1:-1)},{passive:true});
  WV.keys.forEach((k,n)=>{if(n<3)wvPreload(n)});
@@ -4127,6 +4127,9 @@ h3{letter-spacing:-.01em}
  .dash.v2 .dx-nav .dnb:active{transform:scale(.94)}
  .dash .dmain{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* main headings in Dilly's handwriting font, body text stays in the system font */
+.ip-h,.ip-soon,.lsexb button,.wv-name,.wv-hi,.wv-eye,.wv-card b,.wv-go,.wv-soon,.lroom .lcard h2,.lroom .lbtn,.dash .dav,.dash .dtitle,.dash .plbn b,.dash .dunit h3,.dash .dustat b,.dash .dlab,.dash .dur .th,.dash .dvhead h2,.dash .dteach i,.dash .dm i,.dash .dch h3,.dash .dles h3,.dash .dtab.on,.dash.v2 .dav,.dxhero-k,.dxhero h2,.dxst b,.dxles-k,.dxles h3,.dxhead h2,.dxprog-top b,.dxb-col em,.dxlab,.dxtoday h2,.dxd b,.dxlvi b,.dxhall b,.dxbk-logo,.dxbk-en,.dxbk-lv,.dxbk-b,.mx-soon b,.mxh-word,.mxa-t,.mxo-side h2,.mxw-meta h2,.mxw-lyr p b,.dph h2,.dash h1,.dash h2,.dash h3,.hall h1,.hall h2,.hall h3,.hmodal h2,.hmodal h3,.ipage h1,.ipage h2,.lroom h2,.mxh h2,.mxh-tx h2,.mxc-t,.dx-hi b,.plq h2,.plq h3,.mxh-tx b,.dxrank b,.hall .hbrand b,.hagebar b,.mxc-t,.hmodal b{font-family:'Shantell Sans','Noto Sans SC',-apple-system,BlinkMacSystemFont,Inter,sans-serif!important;letter-spacing:0!important}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

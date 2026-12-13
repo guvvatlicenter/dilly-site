@@ -277,6 +277,8 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 .ctl{display:flex;gap:6px;padding:0 14px 14px;position:relative;z-index:2}
 .ctl button{height:38px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.8);font-size:14px;font-weight:500}
 .ctl .sp2{margin-left:auto}
+#cPause.go{background:var(--g1)!important;color:#fff!important;font-size:12.5px!important;font-weight:700;text-overflow:clip!important;padding:0 2px!important;letter-spacing:-.01em}
+.ctl button:focus{outline:none}.ctl button:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
 @media(min-width:981px){.ctl{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .ctl button{padding:0 6px!important;font-size:13.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .dock input{font-size:13px!important;min-width:0;text-overflow:ellipsis}
@@ -816,7 +818,7 @@ function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter
 $('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');
 $('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
-$('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';if(paused){au.pause();micStop()}};
+$('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';$('cPause').classList.toggle('go',paused);if(paused){au.pause();micStop()}};
 $('cAgain').onclick=()=>{if(mode!=='L')return;run++;micStop();dockState(false);recBusy=false;au.pause();asker=null;waiter=null;setTimeout(runStep,50)};
 $('cBack').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;let k=step-1;while(k>0&&D.lesson[k].t==='sec')k--;step=Math.max(0,k);setTimeout(runStep,50)};
 $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};

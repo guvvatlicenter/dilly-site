@@ -749,7 +749,8 @@ $('cAgain').onclick=()=>{if(mode!=='L')return;run++;micStop();dockState(false);r
 $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
 fetch(LESSON+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();
- const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ const noVoice=D.lesson.length<3;if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
+ const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L')}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

@@ -555,7 +555,7 @@ function renderBook(){const b=D.book;let h=COVER('sb');
   <div class="dark" id="start_talk"><b>${esc(b.start[0])}</b><p>${esc(b.start[1])}</p><p class="az">${esc(b.start[2])}</p></div></section>`;
  // vocabulary
  h+=`<section class="page" id="s_vocab">${head('Vocabulary')}<h1>${esc(U('Say hello'))}</h1>${exh('ex_cards',1,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}
-  <div class="cards">${b.vocab.map(([id,img,en,az,w])=>`<button class="card" type="button" id="v_${id}" data-say="${esc(en)}">${IMG(img)}<b>${pl(en)} ${esc(en)}</b><span>${esc(az)}</span><em>${esc(w)}</em></button>`).join('')}</div>
+  <div class="cards">${b.vocab.map(([id,img,en,az,w,sk])=>`<button class="card" type="button" id="v_${id}" data-say="${esc(sk||en)}">${IMG(img)}<b>${pl(sk||en)} ${esc(en)}</b><span>${esc(az)}</span><em>${esc(w)}</em></button>`).join('')}</div>
   <div class="ex" id="ex_match">${exh('',2,'Match the greetings with the answers.','Salamlara uyğun cavabı seç.')}<div class="its">${b.match.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="ex_clock">${exh('',3,'Look at the time. Choose the right greeting.','Saata və vəziyyətə bax, uyğun salamı seç.')}<div class="its two">${b.clock.map(([id,t,s,o,a])=>choice(id,s,o,a,'',`<b>${esc(t)}</b>`)).join('')}</div></div>
   <div class="dark" id="vocab_speak"><b>${esc(U('Speak up'))}</b><p>${esc(U('Say hello to the teacher, say your name and ask: How are you?'))}</p><p class="az">${esc(U('Müəllimə salam ver, adını de və "How are you?" soruş.'))}</p></div></section>`;
@@ -581,7 +581,7 @@ function renderBook(){const b=D.book;let h=COVER('sb');
    <div class="watch" id="my_watch"><b>${esc(U('Watch out'))}</b>${esc(b.my_watch)}</div></div>
    <div><div class="ex" id="ex_my1" style="margin-top:0">${exh('',1,'Complete the conversation with my or your.','Dialoqu my və ya your ilə tamamla.')}<div class="its">${b.my1.map(([id,q,o,a])=>choice(id,q,o,a,'')).join('')}</div></div></div></div>
   <div class="ex" id="ex_my2">${exh('',2,'Choose the right English sentence.','Azərbaycanca cümləyə uyğun ingilis cümləsini seç.')}<div class="its two">${b.my2.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
-  <div class="ex" id="ex_intro">${exh('',3,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}<div class="ipics">${b.intro.map(([id,img,en,az])=>`<div class="ipic" id="${id}">${IMG(img)}<p>${pl(en)}<span style="margin:0;font-size:inherit;color:inherit">${esc(en)}</span></p><span>${esc(az)}</span></div>`).join('')}</div></div>
+  <div class="ex" id="ex_intro">${exh('',3,'Look at the pictures. Listen and repeat.','Şəkillərə bax, qulaq as və təkrar et.')}<div class="ipics">${b.intro.map(([id,img,en,az,sk])=>`<div class="ipic" id="${id}">${IMG(img)}<p>${pl(sk||en)}<span style="margin:0;font-size:inherit;color:inherit">${esc(en)}</span></p><span>${esc(az)}</span></div>`).join('')}</div></div>
   <div class="dark" id="my_speak"><b>${esc(b.my_speak[0])}</b><p>${esc(b.my_speak[1])}</p><p class="az">${esc(b.my_speak[2])}</p></div></section>`;
  // sounds
  h+=`<section class="page" id="s_rules">${head('Sounds')}<h1>${esc(U('How do we read it?'))}</h1><p class="lead">${esc(U('Oxunuş qaydaları. İngilis dilində söz həmişə yazıldığı kimi oxunmur. Hərf birləşmələri yeni səslər yaradır.'))}</p>

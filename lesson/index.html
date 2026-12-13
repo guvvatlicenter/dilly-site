@@ -363,6 +363,22 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 .cv.zh .cv-en{font-family:'Noto Sans SC',sans-serif;font-weight:700;letter-spacing:.04em}
 .cv.zh .cv-pic img{filter:none}
 .cv-en svg{height:.95em}
+
+/* wide screens: the book fills the width, the covers are as wide as the pages */
+.book{max-width:2000px}
+.cover{padding:0}
+.cv{width:100%}
+@media(min-width:900px){
+ .cv{aspect-ratio:auto;min-height:clamp(440px,38vw,620px);border-radius:14px 28px 28px 14px;padding:clamp(34px,3.6vw,60px) clamp(40px,4.4vw,76px)}
+ .cv-head{justify-content:flex-start;gap:clamp(22px,2.4vw,40px);max-width:58%}
+ .cv-en{font-size:clamp(84px,8.4vw,150px)}
+ .cv-lv{width:clamp(110px,9.6vw,160px);font-size:clamp(52px,4.8vw,84px)}
+ .cv-kind{font-size:clamp(26px,2.2vw,38px);margin-top:clamp(18px,2vw,30px)}
+ .cv-sub{font-size:clamp(17px,1.4vw,22px);max-width:40ch}
+ .cv-pic{left:auto;right:7%;bottom:0;height:88%;transform:none}
+ .cv-foot{left:clamp(40px,4.4vw,76px);right:auto;text-align:left;bottom:clamp(30px,3.2vw,52px)}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
 </style>
 </head>
 <body class="lesson">

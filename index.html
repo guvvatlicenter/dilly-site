@@ -2331,7 +2331,7 @@ function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.cre
 function hideDash(){clearTimeout(window.__dset);document.documentElement.classList.remove('dsettled');if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff');routeClear()}
 function authIn(p){personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
-function leaveLang(){setCanvas(document.getElementById('wsplit')?PAL.gold:WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#3B163A');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
+function leaveLang(){setCanvas(document.getElementById('wsplit')?'#FFFFFF':WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#3B163A');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
 const wall=document.createElement('section');wall.className='wall';wall.id='wall';wall.hidden=true;document.body.appendChild(wall);
 function hideWall(){setCanvas('#3B163A');clearInterval(WV.auto);document.querySelectorAll('.wv-fly').forEach(x=>x.remove());wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
@@ -2536,7 +2536,7 @@ const ZH_WORD='<svg class="zhw" viewBox="0 0 224 112" role="img" aria-label="中
 const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
  return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
-function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas(PAL.gold)},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
+function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas('#FFFFFF')},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
  if(k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)})}
 
 /* the next language, shown as "coming soon" so people keep an eye on it */
@@ -4375,7 +4375,7 @@ html{transition:--sec .55s ease}
 }
 
 /* step 2 as two rounded cards on a Honey Gold page */
-.wsplit{background:#FEC40B;gap:clamp(14px,1.4vw,24px);padding:calc(env(safe-area-inset-top,0px) + clamp(76px,9vh,96px)) clamp(14px,1.4vw,24px) calc(env(safe-area-inset-bottom,0px) + clamp(14px,1.4vw,24px))}
+.wsplit{background:#FFFFFF;gap:clamp(14px,1.4vw,24px);padding:calc(env(safe-area-inset-top,0px) + clamp(76px,9vh,96px)) clamp(14px,1.4vw,24px) calc(env(safe-area-inset-bottom,0px) + clamp(14px,1.4vw,24px))}
 .wsp{border-radius:clamp(28px,2.6vw,44px);padding-top:clamp(48px,8vh,110px)}
 .wv.split .wv-mk circle,.wv.split .wv-mk rect{fill:#04123F}
 .wv.split .wv-wm text{fill:#04123F}

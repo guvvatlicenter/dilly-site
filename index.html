@@ -1651,7 +1651,7 @@ const MXO=[
 const MXOT={az:{ai:'Bu mahnı Dilly üçün süni intellektlə hazırlanıb.',cat:'Dilly mahnıları',lyr:'Sözlər',tr:'Tərcümə',b5:'5 saniyə geri',f5:'5 saniyə irəli',play:'Oynat',pause:'Dayandır',sp:'Sürət',close:'Bağla',kind:'Dilly mahnısı'},
  ru:{ai:'Эта песня создана для Dilly с помощью ИИ.',cat:'Песни Dilly',lyr:'Текст',tr:'Перевод',b5:'Назад на 5 секунд',f5:'Вперёд на 5 секунд',play:'Играть',pause:'Пауза',sp:'Скорость',close:'Закрыть',kind:'Песня Dilly'},
  en:{ai:'This song was made for Dilly with AI.',cat:'Dilly songs',lyr:'Lyrics',tr:'Translation',b5:'Back 5 seconds',f5:'Forward 5 seconds',play:'Play',pause:'Pause',sp:'Speed',close:'Close',kind:'Dilly song'}};
-function mxOwnOn(){return typeof DILLY_DEV!=='undefined'&&DILLY_DEV}
+function mxOwnOn(){return true}
 function mxOwnPoster(o,big){return `<span class="mxa own${big?' bigc':''}"><span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(o.title)}</b><span class="mxa-k">${esc((MXOT[mxL()]||MXOT.az).kind)}</span></span>`}
 function mxOwnCards(){if(!mxOwnOn())return '';return MXO.map(o=>`<button type="button" class="mxc" data-mxown="${esc(o.id)}">${mxOwnPoster(o)}<span class="mxc-t">${esc(o.title)}</span><span class="mxc-m"><span>${esc(o.by)}</span>${o.dur?`<span>${esc(o.dur)}</span>`:''}</span></button>`).join('')}
 function mxFmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}

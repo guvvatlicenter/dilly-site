@@ -383,7 +383,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 /* three columns on wide screens: word list, book, teacher; only a hairline between them */
 .voc{display:none}
 @media(min-width:1200px){
- :root{--vp:300px;--gap:6px;--z:1}
+ :root{--vp:380px;--tp:300px;--gap:6px;--z:1}
  .hasvoc .wrap{padding-left:calc(var(--vp) * var(--z) + var(--gap))}
  .wrap{padding-right:var(--gap)}
  .lesson .wrap{padding-right:calc(var(--tp) * var(--z) + var(--gap))}
@@ -392,8 +392,9 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
  .book{max-width:none!important;margin:0!important;padding-left:0!important;padding-right:0!important}
  .hasvoc .voc{display:flex;flex-direction:column;position:fixed;z-index:15;left:0;top:var(--top);bottom:0;width:var(--vp);background:#fff;box-shadow:1px 0 0 var(--line)}
  .tch{box-shadow:-1px 0 0 var(--line)}
+ .tch .say{margin:0 10px 10px;padding:14px 14px}.tch .dock{gap:4px}.tch .recb{width:38px;height:38px}.tch .sendb{padding:0 11px;height:36px}.tch .dock input{font-size:14px;padding:0 4px;min-width:0}
 }
-.voc .gr,.voc .vs{flex:1 1 50%;min-height:0;display:flex;flex-direction:column}
+.voc .gr,.voc .vs{flex:1 1 100%;min-height:0;display:flex;flex-direction:column}
 .voc .vs{border-top:1px solid var(--line)}
 .gr-l{flex:1;min-height:0;overflow:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:12px}
 .gr-i{background:#F8F6FA;border-radius:16px;padding:14px 14px 12px}
@@ -444,7 +445,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
 <div class="wrap"><main class="book" id="book"><p style="color:#5d5864">Kitab yüklənir...</p></main></div>
-<aside class="voc" id="voc" aria-label="Lüğət"></aside>
+<aside class="voc" id="voc" aria-label="Qrammatika"></aside>
 <aside class="tch" id="tch" aria-label="Müəllim">
  <div class="tlog-h"><b>Müəllim</b><span>dərsin yazısı</span></div><div class="tlog" id="tlog"></div><div id="rig" hidden></div>
  <div class="say"><p class="line" id="line" aria-live="polite"></p><div class="acts" id="acts"></div>
@@ -522,13 +523,12 @@ function mouth(v){if(!P){const r=document.getElementById('rig');if(r)r.classList
 
 
 /* ---------- word list beside the book ---------- */
-function vocList(){const v=$('voc');if(!v||!D.vocab||!D.vocab.length){if(v)v.remove();document.documentElement.classList.remove('hasvoc');return}
+function vocList(){const v=$('voc');if(!v||!D.grammar||!D.grammar.length){if(v)v.remove();document.documentElement.classList.remove('hasvoc');return}
  document.documentElement.classList.add('hasvoc');const zh=ZH();
  const G=D.grammar||[],XL=zh?'Çin dili':'İngilis dili';
  const ex=e=>{const[a,b]=String(e).split('|');return `<q${zh?' class="hz"':''}>${esc(a)}${b?`<small>${esc(b)}</small>`:''}</q>`};
  const gr=G.length?`<section class="gr"><div class="voc-h"><b>${zh?'Qrammatika 语法':'Qrammatika'}</b><span>${G.length} qayda</span></div><div class="gr-l">${G.map(r=>`<article class="gr-i"><h4>${esc(r.t)}</h4><div class="gr-r az"><em>Azərbaycan dili</em><p>${esc(r.az[0])}</p><q>${esc(r.az[1])}</q></div><div class="gr-r x"><em>${XL}</em><p>${esc(r.x[0])}</p>${ex(r.x[1])}</div>${r.n?`<p class="gr-n">${esc(r.n)}</p>`:''}</article>`).join('')}</div></section>`:'';
- v.innerHTML=gr+`<section class="vs"><div class="voc-h"><b>${zh?'Lüğət 词汇':'Lüğət'}</b><span>${D.vocab.length} söz</span></div><div class="voc-l">${D.vocab.map(([w,p,t])=>{const C=w.charAt(0).toUpperCase()+w.slice(1).replace(/\?$/,'');const say=[w,w+'！',w+'。',C,C+'!',C+'.',C+'?',w.replace(/\?$/,'')].find(x=>D.map[x])||'';
-  return `<button type="button" class="vw${say?' a':''}" ${say?`data-vsay="${esc(say)}"`:''}><b${zh?' class="hz"':''}>${esc(w)}</b><i>${zh?esc(p):'['+esc(p)+']'}</i><span>${esc(t)}</span></button>`}).join('')}</div></section>`;
+ v.innerHTML=gr;
  v.querySelectorAll('[data-vsay]').forEach(b=>b.onclick=()=>{v.querySelectorAll('.vw.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');sayOne(b.dataset.vsay,b)})}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
@@ -665,7 +665,7 @@ async function micStream(){if(stream&&stream.active)return stream;stream=await n
 function micOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
 async function micWarm(){try{await micStream()}catch(e){}if(!cur)micOff()}
 const dock={rec:$('rec'),txt:$('typed'),send:$('send'),hint:$('hint')};
-function dockState(on,typing,hint){dock.rec.disabled=!on;dock.txt.disabled=dock.send.disabled=!(on&&typing);dock.txt.placeholder=on&&typing?'Danış və ya cavabını yaz':(on?'Mikrofon açılır, danış':'Müəllim səndən cavab istəyəndə mikrofon özü açılacaq');dock.hint.textContent=hint||'';$('tch').classList.toggle('ask',!!on)}
+function dockState(on,typing,hint){dock.rec.disabled=!on;dock.txt.disabled=dock.send.disabled=!(on&&typing);dock.txt.placeholder=on&&typing?'Danış və ya yaz':(on?'Mikrofon açılır, danış':'Müəllim səndən cavab istəyəndə mikrofon özü açılacaq');dock.hint.textContent=hint||'';$('tch').classList.toggle('ask',!!on)}
 let recBusy=false;
 /* records one answer; opens by itself, stops by itself when the student goes quiet */
 async function listen(){

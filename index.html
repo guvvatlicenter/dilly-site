@@ -2418,7 +2418,7 @@ function showDash(p){
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dPrice">${esc(t.subs||'Abunəlik və qiymətlər')}</button><button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
   const r=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-210,innerWidth-220))+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
-  dPrice.onclick=()=>{location.href='/qiymetler'};dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
+  dPrice.onclick=()=>{location.href='/qiymətlər'};dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);dLang.onclick=()=>{hideDash();leaveLang()};
  dAvSync();PL.lang=AU.k||'english';plBanner();
@@ -2578,7 +2578,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  wall.querySelectorAll('.wv-card').forEach(c=>{c.onmousedown=e=>e.preventDefault();c.onclick=()=>{const n=+c.dataset.n;if(n===WV.sel)return;wvSelect(n,1)};c.onmouseenter=()=>{WV.hover=true};c.onmouseleave=()=>{WV.hover=false}});
  wall.querySelector('#wvNext').onclick=()=>wvStep(1);
  wall.querySelector('#wvPrev').onclick=()=>wvStep(-1);
- wall.querySelector('#wback').onclick=()=>wvBack();wall.querySelectorAll('.wv-inav button').forEach(b=>b.onclick=()=>{if(b.dataset.p==='price'){location.href='/qiymetler';return}if(window.dillyPage)dillyPage.show(b.dataset.p,ui)});
+ wall.querySelector('#wback').onclick=()=>wvBack();wall.querySelectorAll('.wv-inav button').forEach(b=>b.onclick=()=>{if(b.dataset.p==='price'){location.href='/qiymətlər';return}if(window.dillyPage)dillyPage.show(b.dataset.p,ui)});
  const refit=()=>{if(!wvActive())return;wvWordFit();wvFit();wvCardFit()};if(document.fonts){Promise.all([document.fonts.load('700 40px Inter'),document.fonts.load('400 40px Inter'),document.fonts.load('800 40px "Shantell Sans"')]).then(refit).catch(()=>{});document.fonts.ready.then(refit);try{document.fonts.addEventListener('loadingdone',refit)}catch(e){}}wvWordFit();wvCardFit();
  let sx=null,sy=0;wv.addEventListener('touchstart',e=>{if(e.target.closest('.wv-copy button,.wv-top'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)wvStep(dx<0?1:-1)},{passive:true});
@@ -4791,7 +4791,7 @@ function show(p,lang){page=p;if(lang)L=IP_T[lang]?lang:'en';fill();ip.hidden=fal
  document.documentElement.style.background='#9DD6BD';requestAnimationFrame(()=>requestAnimationFrame(()=>ip.classList.add('on')));setTimeout(()=>x.focus({preventScroll:true}),50)}
 function hide(){ip.classList.remove('on');const m=document.querySelector('meta[name=theme-color]');if(m&&prevBg)m.content=prevBg;document.documentElement.style.background=prevHtml;document.documentElement.classList.remove('ipopen');setTimeout(()=>{ip.hidden=true},400)}
 window.dillyPage={show};
-document.querySelectorAll('.inav button').forEach(b=>{b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',()=>{if(b.dataset.p==='price'){location.href='/qiymetler';return}show(b.dataset.p)})});
+document.querySelectorAll('.inav button').forEach(b=>{b.addEventListener('pointerdown',ev=>ev.stopPropagation());b.addEventListener('click',()=>{if(b.dataset.p==='price'){location.href='/qiymətlər';return}show(b.dataset.p)})});
 x.onclick=hide;
 lb.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;L=b.dataset.l;body.style.opacity='0';setTimeout(()=>{fill();body.style.opacity=''},200)});
 body.style.transition='opacity .2s ease';

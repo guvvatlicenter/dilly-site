@@ -4748,6 +4748,16 @@ html{transition:--sec .55s ease}
  .lroom .lpost img.lline{top:calc(clamp(70px,9vh,150px) + var(--fs)*1.25 + 3vh)!important;bottom:auto!important;height:calc(100% - clamp(70px,9vh,150px) - var(--fs)*1.25 - 3vh)!important;width:100%!important;object-fit:contain!important;object-position:50% 100%!important;box-sizing:border-box!important;padding:0 clamp(24px,3vw,80px)!important}
 }
 @media(max-width:760px){.lroom .lnative{top:calc(env(safe-area-inset-top,0px) + 66px);font-size:46px}.lroom .lpost img.lline{padding-top:calc(env(safe-area-inset-top,0px) + 128px)!important}}
+
+/* dashboard header: lang pill white bold, avatar after the name next to the bell */
+.dash.v2 .dav{font-size:22px!important;font-weight:800!important}
+@media(max-width:860px){
+ .dash.v2 .dx-lang{color:#fff!important;font-weight:800!important}
+ .dash.v2 .dx-lang svg{color:#fff!important;stroke:#fff!important}
+ .dx-me .dx-hi{order:1}
+ .dx-me .dav{order:2}
+ .dx-me .dx-bell{order:3}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

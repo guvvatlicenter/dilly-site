@@ -2461,7 +2461,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  let flyMs=0;
  if(opt.intro&&bigSvg&&!stage.hidden&&!reduce){
   const r0=bigSvg.getBoundingClientRect(),r1=logo.querySelector('svg').getBoundingClientRect();
-  const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=bigSvg.outerHTML.replace(/ id="[^"]*"/g,'');
+  const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=flyMark(bigSvg);
   Object.assign(fly.style,{left:r0.left+'px',top:r0.top+'px',width:r0.width+'px'});document.body.appendChild(fly);
   flyMs=1050;
   if(wall.querySelector('#wsplit'))requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.add('navy')));
@@ -2485,6 +2485,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2)wvStep(dx<0?1:-1)},{passive:true});
  WV.keys.forEach((k,n)=>{if(n<3)wvPreload(n)});
 }
+function flyMark(svg){return svg.outerHTML.replace(/ id="[^"]*"/g,'').replace('<image','<circle cx=\"40\" cy=\"60\" r=\"20\" fill=\"#fff\"/><rect x=\"61.5\" y=\"12\" width=\"12\" height=\"68\" rx=\"6\" fill=\"#fff\" transform=\"rotate(10 67.5 80)\"/><image')}
 function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clearInterval(WV.auto);wvTick(true);
  const wv=wall.querySelector('#wv'),logo=wall.querySelector('#wvLogo'),mk=logo.querySelector('.wv-mk');
  wvType(false);const sp=wall.querySelector('#wsplit');if(sp)sp.classList.add('out');
@@ -2495,7 +2496,7 @@ function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clear
  setTimeout(()=>{
   const H=innerHeight,bw=Math.min(.606*Math.min(W,H),424),bh=bw*82/94,r1={left:(W-bw)/2,top:(H-bh)/2,width:bw};
   const r0=mk.getBoundingClientRect(),src=document.querySelector('#big svg');
-  const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=(src?src.outerHTML:mk.outerHTML).replace(/ id="[^"]*"/g,'');
+  const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=src?flyMark(src):mk.outerHTML.replace(/ id="[^"]*"/g,'');
   Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px'});if(sp){fly.classList.add('navy');sp.classList.add('shrink');requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.remove('navy')))}document.body.appendChild(fly);logo.classList.add('hold');
   const D=reduce?0:820;
   const a=fly.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`},{transform:'translate(0,0) scale(1)'}],{duration:D,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
@@ -4411,9 +4412,9 @@ html{transition:--sec .55s ease}
 /* step 2 as two rounded cards on a Honey Gold page */
 .wsplit{background:#FFFFFF;gap:clamp(14px,1.4vw,24px);padding:calc(env(safe-area-inset-top,0px) + clamp(76px,9vh,96px)) clamp(14px,1.4vw,24px) calc(env(safe-area-inset-bottom,0px) + clamp(14px,1.4vw,24px))}
 .wsp{border-radius:clamp(28px,2.6vw,44px);padding-top:clamp(48px,8vh,110px)}
-.wv.split .wv-mk circle,.wv.split .wv-mk rect{fill:#04123F}
-.wv.split .wv-wm text{fill:#04123F}
-.wv.split .wv-inav button,.wv.split .wback{color:#04123F!important}
+.wv.split .wv-mk circle,.wv.split .wv-mk rect{fill:#3B163A}
+.wv.split .wv-wm text{fill:#3B163A}
+.wv.split .wv-inav button,.wv.split .wback{color:#3B163A!important}
 @media(max-width:760px){
  .wsplit{gap:12px;padding:calc(env(safe-area-inset-top,0px) + 70px) 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
  .wsp,.wsp+.wsp{padding:22px 18px 0;border-radius:28px}
@@ -4431,7 +4432,8 @@ html{transition:--sec .55s ease}
 .wsplit.out .wsp{opacity:0;transform:translateY(50px) scale(.98);transition:opacity .32s ease,transform .42s cubic-bezier(.7,0,.3,1)}
 .wsplit.out+.wv-copy{opacity:0}
 .wv-fly svg circle,.wv-fly svg rect{transition:fill .85s ease}
-.wv-fly.navy svg circle,.wv-fly.navy svg rect{fill:#04123F}
+.wv-fly.navy svg circle,.wv-fly.navy svg rect{fill:#3B163A}
+.wv-fly svg image{transition:opacity .85s ease}.wv-fly.navy svg image{opacity:0}
 
 .wsplit.pre{animation:wspIn .55s ease both}
 @keyframes wspIn{from{opacity:0}to{opacity:1}}

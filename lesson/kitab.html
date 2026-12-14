@@ -21,7 +21,7 @@ main{max-width:1100px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 60px;displ
 .u li a:hover{background:#fff}.u li b{color:var(--c);min-width:34px}
 .u li>span{opacity:.45}.u .nm{display:flex;flex-direction:column}.u .nm small{color:#6B6375;font-size:13px}
 </style></head><body>
-<header><div class="top"><a href="/">Dilly</a></div>
+<header><div class="top"><a href="/">Dilly</a><a id="gl" href="qrammatika">Qrammatika kitabı</a></div>
 <h1 id="t"></h1><p>Student's Book və Workbook. Dərsi açıb yuxarıdakı sekmədən Workbook-a keçə bilərsən.</p></header>
 <main id="m"></main>
 <script>
@@ -35,6 +35,7 @@ document.documentElement.style.setProperty('--c',d==='zh'?'#E62727':'#0245EC');
 document.querySelectorAll('.sw a').forEach(a=>a.classList.toggle('on',a.dataset.d===d));
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('t').textContent=T.title;
+document.getElementById('gl').href='qrammatika?d='+d;
 document.getElementById('m').innerHTML=T.units.map(([n,t,az,ls])=>`<section class="u"><h2>Unit ${n}. ${e(t)}</h2>${az?`<small>${e(az)}</small>`:''}<ol>${ls.map(([id,num,nm,ok,az])=>{const t=`<b>${num}</b><span class="nm">${e(nm)}${az?`<small>${e(az)}</small>`:''}</span>`;return ok?`<li><a href="./?l=${id}#book">${t}</a></li>`:`<li><span>${t}</span></li>`}).join('')}</ol></section>`).join('');
 }
 </script></body></html>

@@ -15,6 +15,7 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dilly</title>
+<link rel="preload" as="image" href="img/logo3d-ball.webp"><link rel="preload" as="image" href="img/logo3d-arm.webp">
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
 <meta name="theme-color" content="#3B163A">
@@ -165,8 +166,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div>
   <div class="big" id="big">
     <svg viewBox="2 5 94 82" role="img" aria-label="Dilly" shape-rendering="geometricPrecision">
-      <circle cx="40" cy="60" r="20" fill="#fff"/>
-      <rect class="arm" id="arm" x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/>
+      <image href="img/logo3d-ball.webp" x="12" y="32" width="58" height="58"/>
+      <g class="arm" id="arm" transform="rotate(10 67.5 80)"><image href="img/logo3d-arm.webp" x="55.5" y="4" width="26" height="88"/></g>
     </svg>
   </div>
   <div class="ltop" role="group" aria-label="Dil"><button type="button" data-l="az" lang="az" class="on">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button></div>

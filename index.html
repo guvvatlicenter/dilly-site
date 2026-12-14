@@ -1531,7 +1531,7 @@ const TPH={'Emma':'tch_f2','James':'tch_m1','李老师 Li':'tch_f1','王老师 W
 function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead">${TPH[x[0]]?`<span class="tav ph"><img src="img/teachers/${TPH[x[0]]}_av.webp" alt=""></span>`:`<span class="tav">${esc(x[0][0])}</span>`}<div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
- if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid books">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover">${bkCover(b[3])}</div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
+ if(v==='books')return shelfHTML(t);
  if(v==='media')return mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
   <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">${CK()==='chinese'?hzCount('dilly-hz'):hzCount('dilly-vocab')}</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
@@ -1596,7 +1596,8 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
- pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const o=b.dataset.open;location.href=o==='hanzi'?'lesson/hanzi':o==='vocab'?'lesson/sozler':o==='grammar'?'lesson/qrammatika?d='+(CK()==='chinese'?'zh':'en'):lessonUrl(o)});
+ pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openBook(b.dataset.open));
+ if(v==='books')shelfBind(pg,VTX());
  if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
@@ -2260,6 +2261,93 @@ function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem(CRS().key)||'
 function dxWeek(){/* minutes per weekday; days after today stay empty */
  const sample=[18,0,32,12,25,40,22],now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
  return sample.map((m,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<wd?m:i===wd?Math.min(m,14):0,date:d.getDate(),past:i<wd,today:i===wd}})}
+/* ---------- books shelf (minimal bookshelf) and page-turning preview ---------- */
+const SH_T={az:{feat:'Seçilmiş kitab',shelf:'Rəfdəki kitablar',pv:'Önizlə',count:n=>n+' kitab, A1 səviyyəsi',hint:'Kitaba bas, vərəqlərini çevir',pages:(a,b)=>a+' / '+b,close:'Bağla',lessons:'dərs',units:'Mündəricat',notes:'Qeydlər'},
+ ru:{feat:'Выбранная книга',shelf:'На полке',pv:'Просмотр',count:n=>n+' книги, уровень A1',hint:'Нажми на книгу и листай страницы',pages:(a,b)=>a+' / '+b,close:'Закрыть',lessons:'уроков',units:'Содержание',notes:'Заметки'},
+ en:{feat:'Selected book',shelf:'On the shelf',pv:'Preview',count:n=>n+' books, level A1',hint:'Tap a book to turn its pages',pages:(a,b)=>a+' / '+b,close:'Close',lessons:'lessons',units:'Contents',notes:'Notes'}};
+let SH_SEL=0;
+function openBook(o){location.href=o==='hanzi'?'lesson/hanzi':o==='vocab'?'lesson/sozler':o==='grammar'?'lesson/qrammatika?d='+(CK()==='chinese'?'zh':'en'):lessonUrl(o)}
+function shelfHTML(t){const s=SH_T[ui]||SH_T.az,B=t.books,f=B[SH_SEL]||B[0];
+ return `<div class="shf">
+ <div class="shf-hero">
+  <div class="shf-l"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p><span class="shf-n">${esc(s.count(B.length))}</span><span class="shf-hint">${esc(s.hint)}</span></div>
+  <div class="shf-c"><button type="button" class="b3 b3x" data-pv="${SH_SEL}" aria-label="${esc(s.pv+': '+f[0])}">${bkCover(f[3])}</button></div>
+  <div class="shf-r"><small>${esc(s.feat)}</small><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><div class="shf-btn"><button type="button" class="shf-pv" data-pv="${SH_SEL}">${esc(s.pv)}</button><button type="button" class="shf-op" data-open="${f[3]}">${esc(t.open)}</button></div></div>
+ </div>
+ <div class="plank"></div>
+ <div class="shf-row"><span class="shf-lab">${esc(s.shelf)}</span>
+  ${B.map((b,i)=>`<div class="sbk${i===SH_SEL?' on':''}"><button type="button" class="b3" data-pv="${i}" aria-label="${esc(s.pv+': '+b[0])}">${bkCover(b[3])}</button><div class="sbk-t"><b>${esc(b[0])}</b><span>${esc(b[1])}</span><div><button type="button" class="sbk-pv" data-pv="${i}">${esc(s.pv)}</button><button type="button" class="sbk-op" data-open="${b[3]}">${esc(t.open)}</button></div></div></div>`).join('')}
+ </div>
+ <div class="plank low"></div>
+</div>`}
+function shelfBind(pg,t){pg.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv;if(i!==SH_SEL&&b.closest('.sbk')){SH_SEL=i;dGo('books')}openPreview(t.books[i])})}
+/* preview: a real book whose pages turn (StPageFlip, MIT) */
+let PV_DATA=null,PF_LIB=null,PF=null;
+const pvJSON=u=>fetch(u).then(r=>r.json());
+function pfLib(){return PF_LIB||(PF_LIB=new Promise((res,rej)=>{const s=document.createElement('script');s.src='js/page-flip.browser.js';s.onload=()=>res(window.St);s.onerror=rej;document.head.appendChild(s)}))}
+const pvMD=x=>esc(String(x||'')).replace(/&lt;(\/?)(ruby|rt)&gt;/g,'<$1$2>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\{([^{}]*)\}/g,'<u>$1</u>');
+const pvPlain=x=>String(x||'').replace(/^\*\*Azərbaycanca\.\*\*\s*/,'');
+function pvPage(inner,cls=''){return `<div class="pvp ${cls}"><div class="pvp-in">${inner}</div></div>`}
+function pvHead(k,t){return `<div class="pvk">${esc(k)}</div><h4>${esc(t)}</h4>`}
+function pvBlock(b){switch(b.t){
+ case 'lead':case 'p':return `<p>${pvMD(b.text)}</p>`;
+ case 'note':return `<p class="pvn">${pvMD(pvPlain(b.text))}</p>`;
+ case 'dark':return `<div class="pvbox"><b>${esc(b.title||'')}</b><span>${pvMD(b.text)}</span></div>`;
+ case 'watch':return `<div class="pvbox w"><b>${esc(b.title||'')}</b><span>${pvMD(b.text)}</span></div>`;
+ case 'ex':return `<p class="pvex"><i>${b.n||''}</i>${pvMD(b.en)}</p>`;
+ case 'table':return `<table class="pvt"><tr>${b.head.map(h=>`<th>${pvMD(h)}</th>`).join('')}</tr>${b.rows.slice(0,6).map(r=>`<tr>${r.map(c=>`<td>${pvMD(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+ case 'dlg':return `<div class="pvd">${(b.lines||[]).slice(0,5).map(l=>`<p><b>${esc(l[0])}</b>${pvMD(l[1])}</p>`).join('')}</div>`;
+ case 'mcq':return `<ol class="pvq">${b.items.slice(0,2).map(q=>`<li>${pvMD(q[0])}<span>${q[1].map(esc).join('<em></em>')}</span></li>`).join('')}</ol>`;
+ case 'quote':return `<p class="pvquo">${pvMD(String(b.text).split('\n')[0])}</p>`;
+ default:return ''}}
+function pvCover(o,back){return back?`<div class="pvp pvback hard ${o}" data-density="hard"><div class="pvback-in"><b>Dilly</b><span>dilly.az</span></div></div>`:`<div class="pvp hard pvcv" data-density="hard"><div class="pvcv-in">${bkCover(o)}</div></div>`}
+function pvTitle(b,line){const zh=CK()==='chinese';return pvPage(`<div class="pvtl"><span class="pvlogo">Dilly</span><b>${esc(b[0])}</b><span>${zh?'Çin dili':'English'} A1</span><em>${esc(line)}</em></div>`)}
+async function pvPages(b){const o=b[3],zh=CK()==='chinese',L=zh?'zh':'en',s=SH_T[ui]||SH_T.az;
+ if(!PV_DATA)PV_DATA=await pvJSON('lesson/preview.json');
+ const P=[pvCover(o)];
+ if(o==='book'||o==='workbook'){const toc=PV_DATA.toc[L];
+  P.push(pvTitle(b,'12 unit, 36 '+s.lessons));
+  for(const half of [toc.slice(0,6),toc.slice(6)])P.push(pvPage(pvHead(s.units,'')+`<ol class="pvtoc">${half.map(u=>`<li><b>${u[0]}</b><span>${esc(u[1])}${u[2]?`<small>${esc(u[2])}</small>`:''}<em>${u[3].map(esc).join(', ')}</em></span></li>`).join('')}</ol>`));
+  const D=await pvJSON('lesson/'+(zh?'zh1-2':'u1-2')+'.json');
+  if(o==='book')(D.pages||[]).slice(0,4).forEach(p=>P.push(pvPage(pvHead(p.kicker,p.title)+p.blocks.map(pvBlock).join(''),'fade')));
+  else (D.wb||[]).slice(0,4).forEach(sec=>P.push(pvPage(pvHead(sec.kicker||'Workbook',sec.title)+sec.ex.slice(0,3).map((e,i)=>`<p class="pvex"><i>${i+1}</i>${pvMD(e.en)}</p>`+pvWb(e)).join(''),'fade')));
+ }else if(o==='grammar'){const G=PV_DATA.gr[L];
+  P.push(pvTitle(b,G.length+' mövzu'));
+  for(const half of [G.slice(0,18),G.slice(18)])P.push(pvPage(pvHead(s.units,'')+`<ol class="pvtoc g">${half.map(u=>`<li><b>${u[0]}</b><span>${esc(u[1])}<small>${esc(u[2])}</small></span></li>`).join('')}</ol>`));
+  for(const n of [1,2]){const U=await pvJSON(`lesson/gr/${L}-${n}.json`);
+   P.push(pvPage(`<div class="pvun"><i>${n}</i><div><h4>${esc(U.title)}</h4><small>${esc(U.az)}</small></div></div>`+U.left.map(x=>x.t==='h'?`<h5>${esc(x.x)}</h5>`:x.t==='p'?`<p>${pvMD(x.x)}</p>`:x.t==='az'?`<div class="pvbox az"><span>${pvMD(x.x)}</span></div>`:x.t==='note'?`<div class="pvbox w"><span>${pvMD(x.x)}</span></div>`:x.t==='ex'?`<div class="pvd">${x.r.slice(0,3).map(r=>`<p><b>${esc(r[0])}</b>${esc(r[1])}</p>`).join('')}</div>`:x.t==='tbl'?`<table class="pvt">${x.r.slice(0,6).map((r,i)=>`<tr>${r.map(c=>i?`<td>${pvMD(c)}</td>`:`<th>${pvMD(c)}</th>`).join('')}</tr>`).join('')}</table>`:'').join(''),'fade'));
+   P.push(pvPage(U.tasks.map(tk=>`<p class="pvex"><i>${tk.n}</i>${esc(tk.t)}</p><ol class="pvi">${tk.items.slice(0,4).map(it=>`<li>${esc((it.s||(it.w||[]).join(' / ')).replace(/___/g,'______'))}${it.o?` <span>${it.o.map(esc).join(' / ')}</span>`:''}</li>`).join('')}</ol>`).join(''),'fade tint'))}
+ }else if(o==='vocab'){P.push(pvTitle(b,'515 söz və ifadə'));
+  for(const l of PV_DATA.vocab)for(let i=0;i<l[2].length;i+=12)P.push(pvPage(pvHead(l[0],l[1])+`<div class="pvwd">${l[2].slice(i,i+12).map(w=>`<p><b>${esc(w[0])}</b>${w[1]?`<em>${esc(w[1])}</em>`:''}<span>${esc(w[2])}</span></p>`).join('')}</div>`))
+ }else if(o==='hanzi'){P.push(pvTitle(b,'557 heroqlif'));
+  for(const l of PV_DATA.hanzi)for(let i=0;i<l[3].length;i+=12)P.push(pvPage(pvHead(l[0],l[1])+`<div class="pvhz">${l[3].slice(i,i+12).map(c=>`<p><b>${c[0]}</b><em>${esc(c[1])}</em><span>${esc(c[2])}</span></p>`).join('')}</div>`))}
+ if(P.length%2===0)P.push(pvPage(`<div class="pvtl"><em>${esc(s.notes)}</em></div>`,'blank'));
+ P.push(pvCover(o,true));return P}
+function pvWb(e){const it=(e.items||[]).slice(0,4);
+ if(e.kind==='gaps')return `<ol class="pvi">${it.map(x=>`<li>${esc(String(x[0]).replace(/\{[^}]*\}/g,'______'))}</li>`).join('')}</ol>`;
+ if(e.kind==='choice')return `<ol class="pvi">${it.map(x=>`<li>${esc(x[0])} <span>${x[1].map(esc).join(' / ')}</span></li>`).join('')}</ol>`;
+ if(e.kind==='match')return `<ol class="pvi m">${it.map(x=>`<li>${esc(x[0])}<span>______</span></li>`).join('')}</ol>`;
+ if(e.kind==='order')return `<ol class="pvi">${it.map(x=>`<li>${(Array.isArray(x[0])?x[0]:[]).map(esc).join(' / ')}</li>`).join('')}</ol>`;
+ return ''}
+async function openPreview(b){const s=SH_T[ui]||SH_T.az;closePreview();
+ const m=document.createElement('div');m.id='pvm';m.className='pvm L-'+CK();
+ m.innerHTML=`<div class="pvm-bg"></div><div class="pvm-top"><b>${esc(b[0])}</b><button type="button" class="pvm-x" aria-label="${esc(s.close)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvm-stage"><div class="pvm-book" id="pvB"></div><div class="pvm-load"></div></div><div class="pvm-bar"><button type="button" class="pvm-pr" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span class="pvm-pg"></span><button type="button" class="pvm-nx" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="pvm-op">${esc(VTX().open||'Aç')}</button></div>`;
+ document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));
+ const close=()=>closePreview();m.querySelector('.pvm-bg').onclick=close;m.querySelector('.pvm-x').onclick=close;m.querySelector('.pvm-op').onclick=()=>openBook(b[3]);
+ document.addEventListener('keydown',pvKey);
+ try{const [St,pages]=await Promise.all([pfLib(),pvPages(b)]);if(!document.getElementById('pvm'))return;
+  const host=m.querySelector('#pvB');host.innerHTML=pages.join('');
+  const narrow=innerWidth<760,ph=Math.min(innerHeight-(narrow?240:190),narrow?560:620),pw=Math.round(Math.min(ph*.707,narrow?innerWidth-36:9e9));
+  PF=new St.PageFlip(host,{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:narrow,maxShadowOpacity:.45,flippingTime:850,mobileScrollSupport:false,drawShadow:true});
+  PF.loadFromHTML(host.querySelectorAll('.pvp'));
+  host.querySelectorAll('.pvcv-in').forEach(c=>{const d=c.firstElementChild;if(d)d.style.transform=`scale(${pw/168})`});
+  const lab=m.querySelector('.pvm-pg'),upd=()=>{const i=PF.getCurrentPageIndex()+1,n=PF.getPageCount();lab.textContent=s.pages(i,n)};
+  PF.on('flip',upd);upd();m.classList.add('ready');
+  m.querySelector('.pvm-pr').onclick=()=>PF.flipPrev();m.querySelector('.pvm-nx').onclick=()=>PF.flipNext();
+  setTimeout(()=>{if(PF&&PF.getCurrentPageIndex()===0)PF.flipNext()},650);
+ }catch(e){console.warn(e);m.querySelector('.pvm-load').textContent='...'}}
+function pvKey(e){if(!PF)return;if(e.key==='Escape')closePreview();if(e.key==='ArrowRight')PF.flipNext();if(e.key==='ArrowLeft')PF.flipPrev()}
+function closePreview(){const m=document.getElementById('pvm');document.removeEventListener('keydown',pvKey);try{if(PF)PF.destroy()}catch(e){}PF=null;if(m){m.classList.remove('on');setTimeout(()=>m.remove(),300)}}
 /* book covers for the books shelf: Student's Book, Workbook, Grammar, Word / Character Notebook */
 function bkCover(o){const zh=CK()==='chinese',k={book:'sb',workbook:'wb',grammar:'gr',vocab:'vc',hanzi:'hz'}[o]||'sb';
  const kind={sb:'Student&#39;s Book',wb:'Workbook',gr:'Grammar',vc:'Word Notebook',hz:'Character Notebook'}[k];
@@ -3221,6 +3309,107 @@ body{background:transparent!important}
 .bk.c2 .bcover{background:linear-gradient(140deg,#4FB9E8,#8BD3F0)}
 .bk.c1 .bcover{background:linear-gradient(140deg,var(--sec),var(--sec))}
 .bk.c4 .bcover{background:linear-gradient(140deg,#6D4BD8,#A48BF0)}
+
+/* ---------- books shelf ---------- */
+.shf{background:linear-gradient(180deg,#FBF8F3 0%,#F4EEE5 100%);border-radius:32px;padding:30px clamp(18px,3vw,44px) 34px;overflow:hidden}
+.shf-hero{display:grid;grid-template-columns:1.05fr auto 1fr;gap:clamp(20px,3.4vw,56px);align-items:end;position:relative;z-index:1}
+.shf-l{padding-bottom:26px}
+.shf-l h2{font-size:clamp(30px,3.3vw,46px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+.shf-l p{margin:0;color:#6B6375;max-width:34ch;font-size:15px}
+.shf-n{display:inline-block;margin-top:18px;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;background:#fff;color:var(--sec);box-shadow:0 8px 20px -14px rgba(60,40,20,.4)}
+.shf-hint{display:block;margin-top:10px;font-size:13px;color:#A0968B}
+.shf-c{display:flex;justify-content:center;padding-top:6px}
+.b3{border:0;background:none;padding:0;cursor:pointer;display:block;perspective:1100px;-webkit-tap-highlight-color:transparent}
+.b3 .dxbk{width:100%;transform:rotateY(-16deg);transform-origin:left center;transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s;
+ box-shadow:2px 0 0 #FBF7F0,4px 1px 0 #E9E1D4,6px 2px 0 #FBF7F0,8px 3px 0 #DDD3C3,10px 4px 0 #F6F1E8,22px 26px 34px -18px rgba(60,40,20,.55)}
+.b3:hover .dxbk,.b3:focus-visible .dxbk{transform:rotateY(-5deg) translateY(-8px);box-shadow:2px 0 0 #FBF7F0,4px 1px 0 #E9E1D4,6px 2px 0 #FBF7F0,8px 3px 0 #DDD3C3,10px 4px 0 #F6F1E8,26px 34px 40px -18px rgba(60,40,20,.5)}
+.b3 .dxbk:hover{transform:rotateY(-5deg) translateY(-8px)}
+.shf .b3.b3x{width:auto;flex:none;zoom:1.18}
+
+.shf-r{background:#fff;border-radius:26px;padding:22px 22px 20px;margin-bottom:26px;box-shadow:0 20px 40px -30px rgba(60,40,20,.45)}
+.shf-r small{display:block;color:#A0968B;font-size:13px;font-weight:700}
+.shf-r h3{margin:6px 0 8px;font-size:clamp(20px,1.8vw,26px);line-height:1.15}
+.shf-r p{margin:0;color:#6B6375;font-size:14px;line-height:1.5}
+.shf-btn{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.shf .shf-pv,.shf .sbk-pv{border:2px solid color-mix(in srgb,var(--sec) 35%,#fff);background:#fff;color:var(--sec);border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px}
+.shf .shf-op,.shf .sbk-op{border:0;background:#1B1530;color:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px}
+.plank{position:relative;z-index:0;height:18px;margin:-6px -18px 0;border-radius:9px;background:linear-gradient(180deg,#FFFFFF 0%,#F1E9DD 35%,#E4D8C6 100%);box-shadow:0 1px 0 #fff inset,0 22px 26px -18px rgba(80,55,25,.45)}
+.shf-row{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,34px);padding:40px 4px 0;position:relative;z-index:1}
+.shf-lab{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;color:#A0968B;font-size:13px;align-self:center;white-space:nowrap}
+.sbk{flex:1;min-width:0;display:flex;gap:14px;align-items:flex-end}
+.shf .sbk .b3{width:auto;flex:none;zoom:.66}
+.shf .b3 .dxbk{width:168px;max-width:none;aspect-ratio:210/297;height:auto}
+.sbk-t{display:flex;flex-direction:column;gap:3px;padding-bottom:6px;min-width:0}
+.sbk-t b{font-size:15px;line-height:1.2}
+.sbk-t span{font-size:12px;color:#7D7480;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sbk-t div{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.shf .sbk-t .sbk-pv{padding:5px 12px;font-size:12px}.shf .sbk-t .sbk-op{padding:7px 14px;font-size:12px}
+.sbk.on .sbk-t b{color:var(--sec)}
+.plank.low{margin-top:-6px}
+@media(max-width:1100px){.shf-hero{grid-template-columns:1fr auto}.shf-r{grid-column:1/-1;margin-bottom:22px}.shf-l{padding-bottom:16px}}
+@media(max-width:860px){
+ .shf{border-radius:26px;padding:22px 16px 26px}
+ .shf-hero{grid-template-columns:1fr;text-align:center;gap:14px}
+ .shf-l{padding-bottom:0}.shf-l p{margin:0 auto}
+ .shf-c{order:3}.shf-r{order:4;margin:0 0 14px;text-align:left}
+ .shf .b3.b3x{zoom:1.1}
+ .plank{margin:-6px -8px 0}
+ .shf-row{overflow-x:auto;padding:34px 6px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .shf-lab{display:none}
+ .sbk{flex:none;width:250px;scroll-snap-align:start}
+}
+/* ---------- page-turning preview ---------- */
+.pvm{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;padding:14px}
+.pvm.on{opacity:1}
+.pvm-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(48,36,28,.62),rgba(18,14,12,.86));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pvm-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff;width:min(100%,920px);margin-bottom:14px}
+.pvm-top b{font-size:clamp(17px,2vw,22px)}
+.pvm-x,.pvm-bar button{border:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center}
+.pvm-x svg,.pvm-bar svg{width:20px;height:20px}
+.pvm-stage{position:relative;z-index:2;min-height:200px;display:flex;align-items:center;justify-content:center}
+.pvm-stage::after{content:'';position:absolute;left:8%;right:8%;bottom:-18px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(16px);z-index:-1}
+.pvm-load{position:absolute;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:pvspin .8s linear infinite}
+.pvm.ready .pvm-load{display:none}
+@keyframes pvspin{to{transform:rotate(360deg)}}
+.pvm-bar{position:relative;z-index:2;display:flex;gap:10px;align-items:center;margin-top:22px;background:rgba(255,255,255,.1);padding:6px;border-radius:999px}
+.pvm-pg{color:#fff;font-weight:700;min-width:70px;text-align:center;font-size:14px}
+.pvm-bar .pvm-op{width:auto;padding:0 22px;border-radius:999px;background:var(--sec,#0245EC);font-weight:700}
+.pvm.L-english{--sec:#0245EC}.pvm.L-chinese{--sec:#E62727}
+.pvp{background:#FFFDF8;color:#1B1530;overflow:hidden;font-family:'Shantell Sans','Noto Sans SC',sans-serif}
+.pvp.--left{background:linear-gradient(270deg,#ECE5D8 0%,#FFFDF8 7%)}
+.pvp.--right{background:linear-gradient(90deg,#ECE5D8 0%,#FFFDF8 7%)}
+.pvp.tint{background-color:#F4F7FF}
+.pvp-in{position:relative;height:100%;box-sizing:border-box;padding:26px 26px 22px;font-size:12.5px;line-height:1.5}
+.pvp.fade .pvp-in::after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,253,248,0),#FFFDF8 80%)}
+.pvk{font-size:11px;font-weight:800;color:var(--sec);text-transform:none}
+.pvp ruby rt{font-size:.62em;color:var(--sec)}.pvp h4{margin:2px 0 10px;font-size:19px;line-height:1.15}
+.pvp h5{margin:12px 0 4px;font-size:14px;color:var(--sec)}
+.pvp p{margin:0 0 8px}
+.pvn{color:#6B6375;font-size:11.5px}
+.pvbox{border-radius:12px;padding:8px 10px;margin:8px 0;background:#F1ECF3;font-size:12px}.pvbox>b{display:block}
+.pvbox.w{background:#FDE7E7}.pvbox.az{background:#FFF6DC}
+.pvex{font-weight:700;display:flex;gap:6px;align-items:baseline;margin-top:10px!important}.pvex i{font-style:normal;color:var(--sec)}
+.pvt{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:11.5px}.pvt th{text-align:left;background:var(--sec);color:#fff;padding:4px 6px}.pvt td{padding:4px 6px;border-bottom:1px solid #EEE7DC}
+.pvd p{margin:0 0 4px}.pvd b{color:var(--sec);margin-right:6px}
+.pvq{margin:4px 0;padding-left:18px}.pvq span{display:block;color:#6B6375}.pvq em{display:inline-block;width:10px}
+.pvquo{font-style:italic;color:#3D3550}
+.pvi{margin:2px 0 6px;padding-left:18px}.pvi li{margin:2px 0}.pvi span{color:#6B6375}
+.pvtoc{list-style:none;padding:0;margin:6px 0 0}.pvtoc li{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid #F0E9DE}
+.pvtoc b{color:var(--sec);min-width:20px;font-size:14px}.pvtoc span{display:flex;flex-direction:column;line-height:1.3}.pvtoc small{color:#6B6375}.pvtoc em{font-style:normal;color:#8A8294;font-size:11px}
+.pvtoc.g li{padding:3px 0}.pvtoc.g span{flex-direction:row;gap:6px;flex-wrap:wrap}.pvtoc.g small{font-size:10.5px}
+.pvtl{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.pvtl .pvlogo{font-weight:800;font-size:20px;color:var(--sec)}.pvtl b{font-size:26px;line-height:1.1}.pvtl span{font-weight:700;color:#6B6375}.pvtl em{font-style:normal;color:#A0968B;margin-top:10px}
+.pvun{display:flex;gap:10px;align-items:center;margin-bottom:6px}.pvun i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--sec);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}.pvun h4{margin:0}.pvun small{color:#6B6375}
+.pvwd{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.pvwd p{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px solid #F0E9DE;margin:0}.pvwd b{font-size:14px}.pvwd em{font-style:normal;color:var(--sec);font-size:11px}.pvwd span{color:#3D3550;font-size:11.5px}
+.pvhz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pvhz p{margin:0;text-align:center;background:#fff;border:1.5px solid #F3C9C9;border-radius:10px;padding:4px 2px}
+.pvhz b{display:block;font:400 30px/1.2 'Noto Sans SC',sans-serif}.pvhz em{display:block;font-style:normal;color:var(--sec);font-weight:700;font-size:11px}.pvhz span{display:block;font-size:10px;color:#6B6375;font-family:'Noto Sans SC',sans-serif}
+.pvcv{background:#ddd}.pvcv-in{position:absolute;inset:0;overflow:hidden}.pvcv-in .dxbk{position:absolute;left:0;top:0;width:168px;height:238px;aspect-ratio:auto;border-radius:0;transform-origin:0 0;box-shadow:none;cursor:default}
+.pvcv-in .dxbk:hover{transform:none}
+.pvback{background:linear-gradient(170deg,#7CC8F4,#2C85D8)}.pvm.L-chinese .pvback{background:linear-gradient(170deg,#F2453B,#A51B1B)}
+.pvback.vocab{background:linear-gradient(170deg,#FFF2CC,#FFE29A)}.pvback.hanzi{background:linear-gradient(170deg,#FFEDE3,#FFD7C7)}.pvback.grammar{background:linear-gradient(170deg,#1A5FB6,#0B2A62)}.pvm.L-chinese .pvback.grammar{background:linear-gradient(170deg,#A51B1B,#5C0D0D)}
+.pvback-in{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:40px;color:#fff;gap:4px}.pvback-in b{font-size:22px}
+.pvback.vocab .pvback-in,.pvback.hanzi .pvback-in{color:#1B1530}
+.pvp.blank .pvtl em{color:#CFC6D6}
 /* books shelf: each card shows its own small book cover */
 .dcard.bk .bcover{height:auto;background:none!important;padding:14px 0 8px;margin-bottom:8px;display:flex;justify-content:center;align-items:center;overflow:visible}
 .bkc{width:min(168px,64%);cursor:default}

@@ -143,10 +143,20 @@ footer a{text-decoration:none}
  .final a{width:100%;text-align:center}
  .bub{max-width:92%}
 }
+
+/* launch discount */
+.launch{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--plum);font-weight:800;font-size:clamp(15px,1.3vw,18px);border-radius:999px;padding:9px 18px;margin:0 0 18px}
+.launch b{background:#E62727;color:#fff;border-radius:999px;padding:3px 10px;font-size:.9em}
+.old{position:relative;display:inline-block;align-self:center;font-weight:800;font-size:clamp(28px,2.4vw,38px);line-height:1;color:#5d5568;text-decoration:none;margin-right:6px;padding:0 4px}
+.old::before,.old::after{content:'';position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;background:#E62727;border-radius:2px;opacity:.85}
+.old::before{transform:rotate(38deg)}.old::after{transform:rotate(-38deg)}
+.card.pre .old{color:#7a5f1c}
+.off{display:inline-block;margin-top:8px;margin-right:6px;font-size:14px;font-weight:800;background:#E62727;color:#fff;border-radius:999px;padding:4px 12px}
 </style></head><body>
 
 <section class="hero wrap">
  <div class="nav"><a class="brand" href="/">Dilly</a><a class="back" href="/">Ana səhifə</a></div>
+ <div class="launch">Açılışa özəl <b>50% endirim</b> ilk 500 istifadəçiyə</div>
  <h1>Birinci unit pulsuzdur, qalanı aydın qiymətlə.</h1>
  <p class="lead">Dilly-də həftədə 3 dərs keçirsən, hər səviyyəni 3 aya bitirirsən. Əvvəl pulsuz unitdə bizimlə tanış ol, bəyənsən davam et.</p>
  <div class="langs" role="tablist">
@@ -181,9 +191,9 @@ footer a{text-decoration:none}
    <span class="tag">Tam kurs</span>
    <h2>Standart</h2>
    <p class="for">Öz qrafiki ilə ardıcıl öyrənmək istəyənlər üçün.</p>
-   <div class="price"><b data-k="std" data-f="p">49</b><span data-f="u">AZN / ay</span></div>
+   <div class="price"><s class="old" data-k="std" data-f="o" aria-label="əvvəlki qiymət">98</s><b data-k="std" data-f="p">49</b><span data-f="u">AZN / ay</span></div>
    <div class="sub" data-k="std" data-f="s"></div>
-   <span class="save" data-k="std" data-f="v" hidden></span>
+   <div><span class="off">50% endirim</span><span class="save" data-k="std" data-f="v" hidden></span></div>
    <a class="cta" href="/">Standartı seç</a>
    <ul>
     <li><b>A1-in bütün 36 dərsi</b><small>Həftədə 3 dərs, günləri və saatı özün seçirsən</small></li>
@@ -198,9 +208,9 @@ footer a{text-decoration:none}
    <span class="tag">Danışmaq istəyənlər üçün</span>
    <h2>Premium</h2>
    <p class="for">Ən çox danışıq pratikası və şəxsi düzəlişlər.</p>
-   <div class="price"><b data-k="pre" data-f="p">89</b><span data-f="u">AZN / ay</span></div>
+   <div class="price"><s class="old" data-k="pre" data-f="o" aria-label="əvvəlki qiymət">178</s><b data-k="pre" data-f="p">89</b><span data-f="u">AZN / ay</span></div>
    <div class="sub" data-k="pre" data-f="s"></div>
-   <span class="save" data-k="pre" data-f="v" hidden></span>
+   <div><span class="off">50% endirim</span><span class="save" data-k="pre" data-f="v" hidden></span></div>
    <a class="cta" href="/">Premiumu seç</a>
    <ul>
     <li><b>Standartda olan hər şey</b><small>Bütün dərslər, kitablar və Dilly Dünyası</small></li>
@@ -307,6 +317,7 @@ function render(){
  ['std','pre'].forEach(k=>{
   const pr=PR[L][k],v=pr[P],full=pr.m*MON[P],per=Math.round(v/MON[P]);
   document.querySelector(`[data-k=${k}][data-f=p]`).textContent=v;
+  document.querySelector(`[data-k=${k}][data-f=o]`).textContent=v*2;
   document.querySelector(`[data-k=${k}][data-f=p]`).nextElementSibling.textContent=U[P];
   document.querySelector(`[data-k=${k}][data-f=s]`).textContent=P==='m'?'Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən':`Bir dəfəlik ödəniş, ayda təxminən ${per} AZN qarşılığı`;
   const sv=document.querySelector(`[data-k=${k}][data-f=v]`);sv.hidden=P==='m';sv.textContent=`${full-v} AZN qənaət`;

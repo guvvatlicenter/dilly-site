@@ -2317,7 +2317,7 @@ function showDash(p){
  d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const h=document.getElementById('hall');if(!h||h.classList.contains('out'))wswGo();return}location.href=lessonUrl(g)});
  d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.href='lesson/?l='+(CK()==='chinese'?'zh':'u')+b.dataset.l+'#book'});
- d.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{location.href='lesson/kitab.html?d='+(CK()==='chinese'?'zh':'en')});
+ d.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{location.href='lesson/kitab?d='+(CK()==='chinese'?'zh':'en')});
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);

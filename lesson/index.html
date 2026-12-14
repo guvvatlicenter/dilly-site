@@ -641,7 +641,7 @@ function renderBook(){if(D.pages){$('book').innerHTML=renderPages();rubyfy($('bo
   <div class="ex" id="ex_mem">${exh('',3,'Who do you remember?','Kim haradandır, yadında qaldı?')}<div class="its two">${b.memory.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="write">${exh('',4,'Write a hello message to the new team.',b.write_task)}<textarea id="wtext" placeholder="${esc(b.write_model)}" aria-label="Salam mesajı">${esc(load().wtext||'')}</textarea><div class="acts" style="margin-top:10px"><button class="btn" type="button" id="wcheck">Yoxla</button></div><ul class="fb" id="wfb"></ul></div>
   <div class="real" id="real_life"><div class="dark"><b>${esc(b.real_life[0])}</b><p>${esc(b.real_life[1])}</p><p class="az">${esc(b.real_life[2])}</p></div>${IMG(U('real_life'))}</div></section>`;
- {const zh=ZH(),nx=zh?'zh1-2':'u1-2';h+=`<nav class="lnav"><span></span><a class="toc" href="kitab.html?d=${zh?'zh':'en'}">Mündəricat</a><a href="?l=${nx}#book">${zh?'1.2 你叫什么名字？':'1.2 How Do You Spell That?'} →</a></nav>`}
+ {const zh=ZH(),nx=zh?'zh1-2':'u1-2';h+=`<nav class="lnav"><span></span><a class="toc" href="kitab?d=${zh?'zh':'en'}">Mündəricat</a><a href="?l=${nx}#book">${zh?'1.2 你叫什么名字？':'1.2 How Do You Spell That?'} →</a></nav>`}
  $('book').innerHTML=h;rubyfy($('book'));bindBook()}
 
 function bindBook(){const bk=$('book');

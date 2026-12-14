@@ -24,7 +24,11 @@ a{color:inherit}
 .hero h1{font-size:clamp(38px,5.4vw,84px);line-height:1;margin:clamp(40px,6vw,80px) 0 18px;max-width:15ch;letter-spacing:-.02em}
 @media(min-width:1400px){.hero h1{max-width:24ch}.hero p.lead{max-width:60ch}}
 .hero p.lead{margin:0;font-size:clamp(18px,1.6vw,22px);opacity:.88;max-width:46ch}
-.switch{display:inline-flex;margin-top:36px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px;gap:4px}
+.langs{display:flex;gap:10px;margin-top:36px;flex-wrap:wrap}
+.langs button{font:inherit;font-weight:800;font-size:17px;border:0;cursor:pointer;padding:12px 22px;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;transition:background .25s,color .25s}
+.langs button.on[data-lang=en]{background:#0245EC}
+.langs button.on[data-lang=zh]{background:#E62727}
+.switch{display:inline-flex;margin-top:14px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px;gap:4px}
 .switch button{font:inherit;font-weight:700;font-size:16px;border:0;cursor:pointer;color:#fff;background:none;padding:12px 22px;border-radius:999px;transition:background .25s,color .25s}
 .switch button.on{background:#fff;color:var(--plum)}
 .switch em{font-style:normal;font-size:13px;font-weight:700;background:var(--sun);color:var(--plum);border-radius:999px;padding:3px 9px;margin-left:8px}
@@ -106,12 +110,9 @@ a{color:inherit}
 
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,1fr);gap:14px clamp(14px,1.6vw,28px)}
-details{background:var(--paper);border-radius:24px;padding:20px 24px}
-summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';font-size:26px;line-height:1;color:var(--plum);transition:transform .2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{margin:12px 0 0;color:#3d3550}
+.qa{background:var(--paper);border-radius:24px;padding:22px 26px}
+.qa h4{margin:0;font-size:19px;line-height:1.3}
+.qa p{margin:10px 0 0;color:#3d3550}
 
 .final{margin-top:clamp(70px,8vw,130px);background:var(--plum);color:#fff;border-radius:40px;padding:clamp(34px,5vw,80px);display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .final h3{margin:0;font-size:clamp(30px,3.8vw,58px);line-height:1.02;max-width:16ch}
@@ -131,8 +132,9 @@ footer a{text-decoration:none}
 @media(max-width:720px){
  body{font-size:16px}
  .hero{padding-bottom:120px}
- .switch{display:flex;width:100%}.switch button{flex:1;padding:12px 10px;font-size:15px}
- .switch em{display:none}
+ .switch{display:flex;width:100%}.switch button{flex:1;padding:12px 6px;font-size:15px}
+ .switch em,.switch .d{display:none}
+ .langs button{flex:1}
  .plans{grid-template-columns:1fr;margin-top:-90px}
  .card .for,.sub{min-height:0}
  .card{border-radius:28px}
@@ -151,9 +153,14 @@ footer a{text-decoration:none}
  <div class="nav"><a class="brand" href="/">Dilly</a><a class="back" href="/">Ana səhifə</a></div>
  <h1>Birinci unit pulsuzdur, qalanı aydın qiymətlə.</h1>
  <p class="lead">Dilly-də həftədə 3 dərs keçirsən, hər səviyyəni 3 aya bitirirsən. Əvvəl pulsuz unitdə bizimlə tanış ol, bəyənsən davam et.</p>
+ <div class="langs" role="tablist">
+  <button class="on" data-lang="en">İngilis dili</button>
+  <button data-lang="zh">Çin dili</button>
+ </div>
  <div class="switch" role="tablist">
   <button class="on" data-p="m" role="tab" aria-selected="true">Aylıq</button>
-  <button data-p="l" role="tab" aria-selected="false">A1 tam səviyyə<em>daha sərfəli</em></button>
+  <button data-p="l" role="tab" aria-selected="false">Səviyyə<span class="d"> (3 ay)</span></button>
+  <button data-p="y" role="tab" aria-selected="false">İllik<em>ən sərfəli</em></button>
  </div>
 </section>
 
@@ -178,9 +185,9 @@ footer a{text-decoration:none}
    <span class="tag">Tam kurs</span>
    <h2>Standart</h2>
    <p class="for">Öz qrafiki ilə ardıcıl öyrənmək istəyənlər üçün.</p>
-   <div class="price"><b data-m="49" data-l="129">49</b><span data-m="AZN / ay" data-l="AZN / 3 ay">AZN / ay</span></div>
-   <div class="sub" data-m="Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən" data-l="Bir dəfəlik ödəniş, ayda 43 AZN qarşılığı">Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən</div>
-   <span class="save" data-l-show hidden>18 AZN qənaət</span>
+   <div class="price"><b data-k="std" data-f="p">49</b><span data-f="u">AZN / ay</span></div>
+   <div class="sub" data-k="std" data-f="s"></div>
+   <span class="save" data-k="std" data-f="v" hidden></span>
    <a class="cta" href="/">Standartı seç</a>
    <ul>
     <li><b>A1-in bütün 36 dərsi</b><small>Həftədə 3 dərs, günləri və saatı özün seçirsən</small></li>
@@ -195,9 +202,9 @@ footer a{text-decoration:none}
    <span class="tag">Danışmaq istəyənlər üçün</span>
    <h2>Premium</h2>
    <p class="for">Ən çox danışıq pratikası və şəxsi düzəlişlər.</p>
-   <div class="price"><b data-m="89" data-l="229">89</b><span data-m="AZN / ay" data-l="AZN / 3 ay">AZN / ay</span></div>
-   <div class="sub" data-m="Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən" data-l="Bir dəfəlik ödəniş, ayda təxminən 76 AZN qarşılığı">Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən</div>
-   <span class="save" data-l-show hidden>38 AZN qənaət</span>
+   <div class="price"><b data-k="pre" data-f="p">89</b><span data-f="u">AZN / ay</span></div>
+   <div class="sub" data-k="pre" data-f="s"></div>
+   <span class="save" data-k="pre" data-f="v" hidden></span>
    <a class="cta" href="/">Premiumu seç</a>
    <ul>
     <li><b>Standartda olan hər şey</b><small>Bütün dərslər, kitablar və Dilly Dünyası</small></li>
@@ -256,24 +263,25 @@ footer a{text-decoration:none}
    <p>Dərsi bitirəndə, yaxşı nəticə göstərəndə, Dilly Dünyasında danışanda coin toplayırsan. Coinlər növbəti ödənişinin 20%-nə qədərini ödəyir. 100 coin 1 AZN endirimdir.</p>
   </div>
   <div class="calc">
-   <div class="l"><span>Standart abunə</span><b>49 AZN</b></div>
-   <div class="l"><span>Bir ay çalışqan oxusan</span><b>1000 coin</b></div>
-   <div class="l"><span>Coinlə ödənən hissə (ən çox 20%)</span><b>9,80 AZN</b></div>
-   <div class="t"><span>Növbəti ayın ödənişi</span><span>39,20 AZN</span></div>
+   <div class="l"><span>Standart abunə</span><b id="c1">49 AZN</b></div>
+   <div class="l"><span>Bir ay çalışqan oxusan</span><b id="c0">1000 coin</b></div>
+   <div class="l"><span>Coinlə ödənən hissə (ən çox 20%)</span><b id="c2">9,80 AZN</b></div>
+   <div class="t"><span>Növbəti ayın ödənişi</span><span id="c3">39,20 AZN</span></div>
   </div>
  </section>
 
  <section class="sec">
   <h3>Tez-tez verilən suallar</h3>
   <div class="faq">
-   <details><summary>Birinci unit həqiqətən pulsuzdur?</summary><p>Bəli. Qeydiyyatdan keçirsən və 3 dərsi, kitabları, birinci unit imtahanını pulsuz keçirsən. Kart məlumatı soruşulmur.</p></details>
-   <details><summary>Abunəliyi necə ləğv edirəm?</summary><p>Profilində bir düymə ilə. Ödədiyin ay bitənə qədər dərslərin açıq qalır, növbəti ay pul çıxmır.</p></details>
-   <details><summary>Pulumu geri ala bilərəm?</summary><p>İlk ödənişdən sonra 7 gün ərzində səbəb göstərmədən pulunu tam geri istəyə bilərsən. info@dilly.az ünvanına yazmağın kifayətdir.</p></details>
-   <details><summary>A1 bitəndən sonra nə olacaq?</summary><p>A2 səviyyəsi hazırlanır. Hazır olanda sənə ilk xəbər verəcəyik. Hazır olmayan səviyyə üçün pul almırıq.</p></details>
-   <details><summary>Aylıq, yoxsa tam səviyyə?</summary><p>Tam səviyyə 3 ayı birdəfəyə ödəməkdir və daha ucuz başa gəlir: Standartda 18 AZN, Premiumda 38 AZN qənaət edirsən. Aylıq isə istənilən vaxt dayandırmaq imkanı verir.</p></details>
-   <details><summary>İngilis və Çin dili üçün qiymət eynidir?</summary><p>Bəli, hər iki dil üçün qiymətlər eynidir.</p></details>
-   <details><summary>Uşağım üçün necə ödəyim?</summary><p>18 yaşdan kiçik tələbələrin abunəliyini valideyn ödəyir. 14 yaşdan kiçik uşaq valideyn razılığı ilə qeydiyyatdan keçir və valideyn hər həftə hesabat alır.</p></details>
-   <details><summary>Tətbiqdə qiymət fərqlidir?</summary><p>Xeyr. Saytda da, iPhone və Android tətbiqində də qiymətlər eynidir.</p></details>
+   <div class="qa"><h4>Birinci unit həqiqətən pulsuzdur?</h4><p>Bəli. Qeydiyyatdan keçirsən və 3 dərsi, kitabları, birinci unit imtahanını pulsuz keçirsən. Kart məlumatı soruşulmur.</p></div>
+   <div class="qa"><h4>Abunəliyi necə ləğv edirəm?</h4><p>Profilində bir düymə ilə. Ödədiyin ay bitənə qədər dərslərin açıq qalır, növbəti ay pul çıxmır.</p></div>
+   <div class="qa"><h4>Pulumu geri ala bilərəm?</h4><p>İlk ödənişdən sonra 7 gün ərzində səbəb göstərmədən pulunu tam geri istəyə bilərsən. info@dilly.az ünvanına yazmağın kifayətdir.</p></div>
+   <div class="qa"><h4>A1 bitəndən sonra nə olacaq?</h4><p>A2 səviyyəsi hazırlanır. Hazır olanda sənə ilk xəbər verəcəyik. Hazır olmayan səviyyə üçün pul almırıq.</p></div>
+   <div class="qa"><h4>Aylıq, səviyyə, yoxsa illik?</h4><p>Aylıq ödəniş istənilən vaxt dayandırmaq imkanı verir. Səviyyə paketi 3 ayı birdəfəyə ödəməkdir və aylıqdan ucuz başa gəlir. İllik paket ən sərfəlisidir: ingilis dilində Standartda 189 AZN, Premiumda 369 AZN qənaət edirsən.</p></div>
+   <div class="qa"><h4>İllik paketə nə daxildir?</h4><p>A1 səviyyəsi və 12 ay ərzində açılan bütün yeni səviyyələr. A1-i bitirəndə növbəti səviyyə hələ hazır olmasa, gözlədiyin günlər abunəliyinə əlavə olunur, heç nə itirmirsən.</p></div>
+   <div class="qa"><h4>Çin dili niyə ingilis dilindən bahadır?</h4><p>Azərbaycan dilində Çin dili üzrə material demək olar ki, yoxdur. Dilly-də bütün izahlar, heroqlif dəftəri, pinyin və tonların öyrədilməsi sıfırdan Azərbaycan dilində hazırlanıb. Bakıda canlı Çin dili kursları da ingilis dilindən xeyli bahadır.</p></div>
+   <div class="qa"><h4>Uşağım üçün necə ödəyim?</h4><p>18 yaşdan kiçik tələbələrin abunəliyini valideyn ödəyir. 14 yaşdan kiçik uşaq valideyn razılığı ilə qeydiyyatdan keçir və valideyn hər həftə hesabat alır.</p></div>
+   <div class="qa"><h4>Tətbiqdə qiymət fərqlidir?</h4><p>Xeyr. Saytda da, iPhone və Android tətbiqində də qiymətlər eynidir.</p></div>
   </div>
  </section>
 
@@ -289,12 +297,32 @@ footer a{text-decoration:none}
 </footer>
 
 <script>
-const sw=document.querySelectorAll('.switch button');
-function setP(p){
- sw.forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
- document.querySelectorAll('[data-m]').forEach(e=>{e.textContent=e.dataset[p]});
- document.querySelectorAll('[data-l-show]').forEach(e=>{e.hidden=p!=='l'});
+const PR={
+ en:{std:{m:49,l:129,y:399},pre:{m:89,l:229,y:699}},
+ zh:{std:{m:59,l:159,y:489},pre:{m:109,l:279,y:859}}
+};
+const U={m:'AZN / ay',l:'AZN / 3 ay',y:'AZN / il'};
+const MON={m:1,l:3,y:12};
+let L='en',P='m';
+const az=n=>(Math.round(n*100)/100).toFixed(2).replace('.',',').replace(/,00$/,'');
+function render(){
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
+ document.querySelectorAll('.switch button').forEach(b=>{const on=b.dataset.p===P;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ ['std','pre'].forEach(k=>{
+  const pr=PR[L][k],v=pr[P],full=pr.m*MON[P],per=Math.round(v/MON[P]);
+  document.querySelector(`[data-k=${k}][data-f=p]`).textContent=v;
+  document.querySelector(`[data-k=${k}][data-f=p]`).nextElementSibling.textContent=U[P];
+  document.querySelector(`[data-k=${k}][data-f=s]`).textContent=P==='m'?'Hər ay avtomatik yenilənir, istənilən vaxt ləğv edə bilərsən':`Bir dəfəlik ödəniş, ayda təxminən ${per} AZN qarşılığı`;
+  const sv=document.querySelector(`[data-k=${k}][data-f=v]`);sv.hidden=P==='m';sv.textContent=`${full-v} AZN qənaət`;
+ });
+ const m=PR[L].std.m,d=Math.min(10,m*.2);
+ document.getElementById('c1').textContent=m+' AZN';
+ document.getElementById('c2').textContent=az(d)+' AZN';
+ document.getElementById('c3').textContent=az(m-d)+' AZN';
 }
-sw.forEach(b=>b.onclick=()=>setP(b.dataset.p));
+document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{P=b.dataset.p;render()});
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;render()});
+try{const k=JSON.parse(localStorage.getItem('dilly-last')||'{}').k;if(k==='chinese')L='zh'}catch(e){}
+render();
 </script>
 </body></html>

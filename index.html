@@ -2160,7 +2160,7 @@ const DX_T={
   l11k:'Dərs 1.1',l11:'Nice to Meet You',l11s:'Emily Londonda yeni işə başlayır',start:'Dərsə başla',cont:'Davam et',again:'Yenidən keç',
   l12k:'Dərs 1.2',l12:'How Do You Spell That?',l12s:'Əlifba və adını hərf-hərf demək',l13:'My Profile',l13s:'Özün haqqında qısa profil',soon:'Tezliklə',
   progT:'İrəliləyiş',week:'Həftə',month:'Ay',lessonsN:n=>n+' dərs',minN:n=>n+' dəqiqə',days:['B.e','Ç.a','Ç','C.a','C','Ş','B'],
-  rankT:'Holda ən çox danışanlar',rankS:'Bu həftənin ilk üçlüyü',unitList:'Unit 1 dərsləri',min60:'60 dəq',
+  rankT:'Holda ən çox danışanlar',rankS:'Bu həftənin ilk üçlüyü',unitList:'Unit 1 dərsləri',allL:'Bütün A1 dərsləri',allLs:'12 unit, 36 dərs: kitab və workbook',min60:'60 dəq',
   todayT:'Bu günün dərsi hazırdır',todayS:'Gündə 20 dəqiqə kifayətdir',pathT:'Səviyyə yolu',pathS:'A1-dən C2-yə qədər sənin yolun',here:'Sən buradasan',
   hallT:'Dilly Dünyasında danış',hallS:'Holda real insanlarla ingiliscə danış, səhvlərindən qorxma.',hallB:'Hola keç',booksT:'Sənin kitabların',locked:'Əvvəlki dərsdən sonra açılır'},
  ru:{hi:n=>'Привет, '+n,prog:p=>'Прогресс '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Знакомство, приветствия и рассказ о себе',
@@ -2168,7 +2168,7 @@ const DX_T={
   l11k:'Урок 1.1',l11:'Nice to Meet You',l11s:'Эмили начинает новую работу в Лондоне',start:'Начать урок',cont:'Продолжить',again:'Пройти снова',
   l12k:'Урок 1.2',l12:'How Do You Spell That?',l12s:'Алфавит и имя по буквам',l13:'My Profile',l13s:'Короткий профиль о себе',soon:'Скоро',
   progT:'Прогресс',week:'Неделя',month:'Месяц',lessonsN:n=>n+' ур.',minN:n=>n+' мин',days:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],
-  rankT:'Больше всех говорят в Холле',rankS:'Тройка лидеров недели',unitList:'Уроки Unit 1',min60:'60 мин',
+  rankT:'Больше всех говорят в Холле',rankS:'Тройка лидеров недели',unitList:'Уроки Unit 1',allL:'Все уроки A1',allLs:'12 юнитов, 36 уроков: учебник и workbook',min60:'60 мин',
   todayT:'Урок на сегодня готов',todayS:'Достаточно 20 минут в день',pathT:'Путь по уровням',pathS:'Твой путь от A1 до C2',here:'Ты здесь',
   hallT:'Говори в мире Dilly',hallS:'Говори по-английски с живыми людьми в Холле и не бойся ошибок.',hallB:'В Холл',booksT:'Твои книги',locked:'Откроется после предыдущего урока'},
  en:{hi:n=>'Hello, '+n,prog:p=>'Progress '+p+'%',unit:'Unit 1',unitT:"Hello, It's Me!",unitS:'Introductions, greetings and talking about yourself',
@@ -2176,7 +2176,7 @@ const DX_T={
   l11k:'Lesson 1.1',l11:'Nice to Meet You',l11s:'Emily starts a new job in London',start:'Start lesson',cont:'Continue',again:'Do it again',
   l12k:'Lesson 1.2',l12:'How Do You Spell That?',l12s:'The alphabet and spelling your name',l13:'My Profile',l13s:'A short profile about you',soon:'Soon',
   progT:'Progress',week:'Week',month:'Month',lessonsN:n=>n+' lessons',minN:n=>n+' min',days:['Mo','Tu','We','Th','Fr','Sa','Su'],
-  rankT:'Top speakers in the Hall',rankS:'This week’s top three',unitList:'Unit 1 lessons',min60:'60 min',
+  rankT:'Top speakers in the Hall',rankS:'This week’s top three',unitList:'Unit 1 lessons',allL:'All A1 lessons',allLs:'12 units, 36 lessons: book and workbook',min60:'60 min',
   todayT:'Today’s lesson is ready',todayS:'20 minutes a day is enough',pathT:'Level path',pathS:'Your way from A1 to C2',here:'You are here',
   hallT:'Speak in Dilly World',hallS:'Speak English with real people in the Hall, no fear of mistakes.',hallB:'Go to the Hall',booksT:'Your books',locked:'Opens after the previous lesson'}
 };
@@ -2274,7 +2274,7 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
   <button type="button" class="dxles dark" data-go="lesson"><span class="dxles-k">${esc(a.l11k)}</span><h3>${esc(a.l11)}</h3><p>${esc(a.l11s)}</p>
    <span class="dxppl">${CRS().ppl.map(x=>x.length>2?`<img src="${x}" alt="">`:`<b class="dxzi">${x}</b>`).join('')}<em>${esc(CRS().names)}</em></span>
    <span class="dxles-go">${btn}<i>${DI.arrow}</i></span><span class="dxbar"><i style="width:${L.pct}%"></i></span></button>
-  <button type="button" class="dxles soft" data-lock="1"><span class="dxles-k">${esc(a.l12k)}</span><h3>${esc(a.l12)}</h3><p>${esc(a.l12s)}</p><span class="dxles-lock">${DI.lock}${esc(a.soon)}</span></button>
+  <button type="button" class="dxles soft" data-l="1-2"><span class="dxles-k">${esc(a.l12k)}</span><h3>${esc(a.l12)}</h3><p>${esc(a.l12s)}</p><span class="dxles-lock">${esc(a.allL)}${DI.arrow}</span></button>
  </div>
  <div class="dx-col dx-c2">
   <div class="dxhead"><h2>${esc(a.progT)}</h2><div class="dxseg"><button type="button" class="on">${esc(a.week)}</button><button type="button" data-soon="1">${esc(a.month)}</button></div></div>
@@ -2284,8 +2284,9 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
   <h3 class="dxlab">${esc(a.unitList)}</h3>
   <div class="dxlist">
    <button type="button" class="dxrow" data-go="lesson"><span class="dxic c1">1.1</span><div><b>${esc(a.l11)}</b><span>${esc(a.l11s)}</span></div><em>${L.done?'✓':esc(a.min60)}</em></button>
-   <button type="button" class="dxrow" data-lock="1"><span class="dxic c2">1.2</span><div><b>${esc(a.l12)}</b><span>${esc(a.l12s)}</span></div><em class="lk">${DI.lock}</em></button>
-   <button type="button" class="dxrow" data-lock="1"><span class="dxic c3">1.3</span><div><b>${esc(a.l13)}</b><span>${esc(a.l13s)}</span></div><em class="lk">${DI.lock}</em></button>
+   <button type="button" class="dxrow" data-l="1-2"><span class="dxic c2">1.2</span><div><b>${esc(a.l12)}</b><span>${esc(a.l12s)}</span></div><em>${DI.arrow}</em></button>
+   <button type="button" class="dxrow" data-l="1-3"><span class="dxic c3">1.3</span><div><b>${esc(a.l13)}</b><span>${esc(a.l13s)}</span></div><em>${DI.arrow}</em></button>
+   <button type="button" class="dxrow" data-toc="1"><span class="dxic c1">A1</span><div><b>${esc(a.allL)}</b><span>${esc(a.allLs)}</span></div><em>${DI.arrow}</em></button>
   </div>
  </div>
  <div class="dx-col dx-c3">
@@ -2315,6 +2316,8 @@ function showDash(p){
  d.querySelectorAll('.dnb[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='bell'){dToast(t.soon);return}dGo(b.dataset.n)});wswMount();DV.view='home';
  d.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='hall'){const h=document.getElementById('hall');if(!h||h.classList.contains('out'))wswGo();return}location.href=lessonUrl(g)});
  d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
+ d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.href='lesson/?l='+(CK()==='chinese'?'zh':'u')+b.dataset.l+'#book'});
+ d.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{location.href='lesson/kitab.html?d='+(CK()==='chinese'?'zh':'en')});
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);

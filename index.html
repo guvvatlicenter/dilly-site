@@ -1531,10 +1531,10 @@ const TPH={'Emma':'tch_f2','James':'tch_m1','李老师 Li':'tch_f1','王老师 W
 function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead">${TPH[x[0]]?`<span class="tav ph"><img src="img/teachers/${TPH[x[0]]}_av.webp" alt=""></span>`:`<span class="tav">${esc(x[0][0])}</span>`}<div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
- if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover"><span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
+ if(v==='books')return `<div class="dph"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div><div class="dgrid">${t.books.map(b=>`<div class="dcard bk ${b[2]}"><div class="bcover">${b[3]==='hanzi'?'<i class="bhz">字</i>':''}<span>${esc(b[0])}</span></div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p><button class="dbtn" ${b[3]?`data-open="${b[3]}"`:'data-soon="1"'} type="button">${esc(t.open)}</button></div>`).join('')}</div>`;
  if(v==='media')return mxPage();
  if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
-  <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">0</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
+  <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">${CK()==='chinese'?hzCount():0}</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
   <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
   <div class="dcard plain"><h3>${esc(t.mist)}</h3><p>${esc(t.mistE)}</p></div>`;
  return ''}
@@ -1596,7 +1596,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-listen],[data-soon]').forEach(b=>b.onclick=()=>dToast(dt.soon));
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
- pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.href=lessonUrl(b.dataset.open)});
+ pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.href=b.dataset.open==='hanzi'?'lesson/hanzi':lessonUrl(b.dataset.open)});
  if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
@@ -2232,7 +2232,7 @@ const VT_ZH={
   teachS:'Hamısı AI müəllimdir. Hər birinin öz üslubu və yönümü var.',
   teachers:[['李老师 Li','Ümumi Çin dili','Pekin','Səbirli, hər tonu ayrıca məşq etdirir','Hamı üçün, kitab üzrə',0,'c1'],['王老师 Wang','Danışıq məşqçisi','Şanxay','Enerjili, çox danışdırır','Danışmaqdan çəkinənlər',15,'c3'],['陈老师 Chen','HSK hazırlığı','Pekin','Dəqiq, imtahan formatında işləyir','HSK 1 və 2 imtahanına gedənlər',20,'c4'],['张老师 Zhang','Uşaqlar üçün','Çenqdu','Oyunlarla, mahnılarla','6–11 yaş',0,'c2']],
   booksS:'Dilly Çin dili kitabları. Dərslər bu kitablarla eyni ardıcıllıqla gedir.',
-  books:[['Student Book A1','Dərs mətnləri, pinyin, ton qaydaları və dialoqlar','c3','book'],['e-Workbook A1','Hər dərsdən sonra interaktiv məşqlər, avtomatik yoxlanılır','c2','workbook'],['Heroqlif dəftəri','Hər dərsin heroqlifləri cizgi ardıcıllığı ilə','c1']],
+  books:[['Student Book A1','Dərs mətnləri, pinyin, ton qaydaları və dialoqlar','c3','book'],['e-Workbook A1','Hər dərsdən sonra interaktiv məşqlər, avtomatik yoxlanılır','c2','workbook'],['Heroqlif dəftəri','Hər dərsin heroqlifləri cizgi ardıcıllığı ilə','c1','hanzi']],
   mediaS:'Çin dili üçün musiqi, cizgi film və seriallar hazırlanır.',mediaSoon:'Çin dilinin multimedia bölməsi tezliklə açılacaq.',
   progS:'Unit 1-i bitirəndə tonlar, heroqliflər və danışıq üzrə nəticələrin burada görünəcək.',words:'Öyrənilən heroqlif',skills:['Dinləmə','Danışıq','Tonlar','Heroqlif','Lüğət']},
  ru:{clubsS:'Встречи недели по китайскому. Все подходят для уровня A1.',
@@ -2240,7 +2240,7 @@ const VT_ZH={
   teachS:'Все учителя AI. У каждого свой стиль и направление.',
   teachers:[['李老师 Li','Общий китайский','Пекин','Терпеливая, отрабатывает каждый тон','Для всех, по учебнику',0,'c1'],['王老师 Wang','Тренер по разговору','Шанхай','Энергичный, много разговаривает','Тем, кто стесняется говорить',15,'c3'],['陈老师 Chen','Подготовка к HSK','Пекин','Точный, работает в формате экзамена','Тем, кто сдаёт HSK 1 и 2',20,'c4'],['张老师 Zhang','Для детей','Чэнду','Игры и песни','6–11 лет',0,'c2']],
   booksS:'Книги Dilly по китайскому. Уроки идут в том же порядке.',
-  books:[['Student Book A1','Тексты уроков, пиньинь, тоны и диалоги','c3','book'],['e-Workbook A1','Интерактивные задания после каждого урока, проверяются автоматически','c2','workbook'],['Тетрадь иероглифов','Иероглифы каждого урока с порядком черт','c1']],
+  books:[['Student Book A1','Тексты уроков, пиньинь, тоны и диалоги','c3','book'],['e-Workbook A1','Интерактивные задания после каждого урока, проверяются автоматически','c2','workbook'],['Тетрадь иероглифов','Иероглифы каждого урока с порядком черт','c1','hanzi']],
   mediaS:'Музыка, мультфильмы и сериалы для китайского готовятся.',mediaSoon:'Мультимедиа для китайского скоро откроется.',
   progS:'Когда закончишь Unit 1, здесь появятся результаты по тонам, иероглифам и разговору.',words:'Выучено иероглифов',skills:['Аудирование','Разговор','Тоны','Иероглифы','Лексика']},
  en:{clubsS:'This week’s Chinese meetups. All fit level A1.',
@@ -2248,11 +2248,12 @@ const VT_ZH={
   teachS:'All teachers are AI. Each has their own style and focus.',
   teachers:[['李老师 Li','General Chinese','Beijing','Patient, drills every tone','Everyone, follows the book',0,'c1'],['王老师 Wang','Speaking coach','Shanghai','Energetic, gets you talking','Shy speakers',15,'c3'],['陈老师 Chen','HSK prep','Beijing','Precise, works in exam format','HSK 1 and 2 candidates',20,'c4'],['张老师 Zhang','For kids','Chengdu','Games and songs','Ages 6–11',0,'c2']],
   booksS:'Dilly Chinese books. Lessons follow the same order.',
-  books:[['Student Book A1','Lesson texts, pinyin, tone rules and dialogues','c3','book'],['e-Workbook A1','Interactive practice after every lesson, checked automatically','c2','workbook'],['Character notebook','Each lesson’s characters with stroke order','c1']],
+  books:[['Student Book A1','Lesson texts, pinyin, tone rules and dialogues','c3','book'],['e-Workbook A1','Interactive practice after every lesson, checked automatically','c2','workbook'],['Character notebook','Each lesson’s characters with stroke order','c1','hanzi']],
   mediaS:'Music, cartoons and series for Chinese are on the way.',mediaSoon:'The Chinese media section opens soon.',
   progS:'When you finish Unit 1, your tones, characters and speaking results show up here.',words:'Characters learned',skills:['Listening','Speaking','Tones','Characters','Vocabulary']}};
 const VTX=()=>Object.assign({},VT[ui]||VT.az,CK()==='chinese'?(VT_ZH[ui]||VT_ZH.az):{});
 const DXX=()=>Object.assign({},DX_T[ui]||DX_T.az,CK()==='chinese'?(DX_ZH[ui]||DX_ZH.az):{});
+const hzCount=()=>{try{return Object.keys(JSON.parse(localStorage.getItem('dilly-hz')||'{}')||{}).length}catch(e){return 0}};
 const lessonUrl=g=>{const c=CRS();return g==='lesson'?c.lesson:c.lesson+'#'+g};
 function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem(CRS().key)||'{}')||{}}catch(e){}
  const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/CRS().steps*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
@@ -3213,6 +3214,7 @@ body{background:transparent!important}
 .bk.c2 .bcover{background:linear-gradient(140deg,#4FB9E8,#8BD3F0)}
 .bk.c1 .bcover{background:linear-gradient(140deg,var(--sec),var(--sec))}
 .bcover span{color:#fff;font-weight:600;font-size:18px;line-height:1.2}
+.bcover{position:relative;overflow:hidden}.bhz{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:104px;height:104px;border-radius:16px;border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font:normal 70px/1 'Noto Sans SC',sans-serif;color:#fff;background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) center/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)) center/1px 100% no-repeat}
 .dmbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .dseg{display:inline-flex;background:#F2EDE9;border-radius:999px;padding:4px}
 .dseg button{border:0;background:none;border-radius:999px;padding:9px 18px;font-size:13px;cursor:pointer}

@@ -184,7 +184,7 @@ h1,h2,h3{font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-ser
 .tr b{font-weight:600}.tr span{font-size:13px;color:var(--soft);grid-column:1/-1}
 .watch{background:var(--sun2);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:15px}
 .watch b{display:block;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#8a5a00;margin-bottom:4px}
-.watch s{color:var(--no)}
+.watch s{color:var(--no)}.watch.gw p{margin:0}.watch.gw p b{display:inline;margin:0;color:inherit}
 .sfs{display:flex;flex-wrap:wrap;gap:8px}
 .sf{display:inline-flex;align-items:center;gap:8px;background:var(--rose);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500}
 .ipics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -401,7 +401,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 .gt th{background:#F3EEF5;text-align:left;padding:10px 12px;font-family:'Shantell Sans',sans-serif;font-size:14px;color:var(--g3)}
 .gt td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
 .gl{margin:8px 0 12px;padding-left:22px;line-height:1.6;font-size:16px}.gl li{margin:4px 0}
-.gd{background:#F7F9FB;border-radius:18px;padding:10px 16px;margin:12px 0}.gd .dl{padding:7px 0}
+.gd{background:#F7F9FB;border-radius:18px;padding:10px 16px;margin:12px 0}.gd .daz{display:block;color:#6B7280;font-size:.88em;margin-top:2px}.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 40px;flex-wrap:wrap}.lnav a{font:700 15px/1.2 'Shantell Sans',sans-serif;color:#3B163A;background:#F3ECF3;border-radius:999px;padding:12px 18px;text-decoration:none}.lnav a.toc{background:none;text-decoration:underline}.gd .dl{padding:7px 0}
 .gm{background:#FFFDF6;border:1px solid #EFE6CC;border-radius:16px;padding:16px 18px;margin:12px 0;font-size:15px;line-height:1.55}.gm div{color:#555}.gm p{margin:10px 0 0}
 .voc{display:none}
 @media(min-width:1200px){
@@ -487,7 +487,7 @@ let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
 /* one page for every course: ?l=zh1-1 opens the Chinese lesson, no parameter the English one */
-const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^[a-z]{2}\d-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();
+const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^[a-z]{1,2}\d{1,2}-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();
 const ZH=()=>!!(D&&D.meta&&D.meta.lang==='zh');
 /* interface words: the JSON can replace any English heading or instruction by its own (ui: {"Vocabulary":"Lüğət"}) */
 const U=t=>(D&&D.ui&&D.ui[t]!=null)?D.ui[t]:t;
@@ -499,7 +499,7 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
  for(const n of list){const t=n.nodeValue;re.lastIndex=0;if(!re.test(t))continue;re.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
   while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const r=document.createElement('ruby');r.textContent=m[0];const rt=document.createElement('rt');rt.textContent=D.py[m[0]];r.appendChild(rt);f.appendChild(r);i=m.index+m[0].length}
   if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
-const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ \?/,'?');
+const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
 const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 
@@ -558,7 +558,7 @@ function vocList(){const v=$('voc');if(!v||!D.grammar||!D.grammar.length){if(v)v
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}
 function exh(id,n,en,az){en=U(en);az=az?U(az):az;return `<div class="exh"><span class="num">${n}</span><p>${esc(en)}${az?`<span>${esc(az)}</span>`:''}</p></div>`}
-function choice(id,q,ops,a,n,extra){return `<div class="it" id="i_${id}" data-a="${a}" data-k="c">${q!==null?`<div class="q">${n?`<span class="n">${n}</span>`:''}${extra||''}<span>${esc(q)}</span></div>`:''}<div class="ops">${ops.map((o,i)=>`<button class="op" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}
+function choice(id,q,ops,a,n,extra,md){return `<div class="it" id="i_${id}" data-a="${a}" data-k="c">${q!==null?`<div class="q">${n?`<span class="n">${n}</span>`:''}${extra||''}<span>${md?MD(q):esc(q)}</span></div>`:''}<div class="ops">${ops.map((o,i)=>`<button class="op" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}
 function order(id,words,ans,n){const sh=shuffle(words.map((w,i)=>i),id.length*7+3);return `<div class="it" id="i_${id}" data-k="o" data-ans="${esc(ans)}"><div class="q"><span class="n">${n}</span><span>${esc(words.join(' / '))}</span></div><div class="ans"></div><div class="ops">${sh.map(i=>`<button class="chipw" type="button" data-w="${esc(words[i])}">${esc(words[i])}</button>`).join('')}</div></div>`}
 function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&a.length>1)a.push(a.shift());return a}
 function track(id,label){return `<button class="play" type="button" data-tr="${id}" id="p_${id}"><i>${PLAY}</i><span>${esc(label)}</span><span class="b2"><b></b></span></button>`}
@@ -573,20 +573,21 @@ function pageBlock(B,pid,i){const t=B.t;
  if(t==='quote')return `<blockquote class="gq">${B.text.split('\n\n').map(x=>`<p>${MD(x)}</p>`).join('')}${B.src?`<cite>${MD(B.src)}</cite>`:''}</blockquote>`;
  if(t==='table')return `<div class="gt"><table><thead><tr>${B.head.map(x=>`<th>${MD(x)}</th>`).join('')}</tr></thead><tbody>${B.rows.map(r=>`<tr>${r.map(x=>`<td>${MD(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  if(t==='list')return `<${B.ordered?'ol':'ul'} class="gl">${B.items.map(x=>`<li>${MD(x)}</li>`).join('')}</${B.ordered?'ol':'ul'}>`;
- if(t==='watch')return `<div class="watch"><b>${MD(B.title||'Watch out')}</b>${MD(B.text)}</div>`;
+ if(t==='watch')return `<div class="watch gw"><b>${MD(B.title||'Watch out')}</b><p>${MD(B.text)}</p></div>`;
  if(t==='note')return `<div class="note">${MD(B.text)}</div>`;
  if(t==='dark')return `<div class="dark"><b>${MD(B.title)}</b><p>${MD(B.text)}</p>${B.az?`<p class="az">${MD(B.az)}</p>`:''}</div>`;
- if(t==='dlg')return `<div class="gd">${B.lines.map(([w,x])=>`<div class="dl"><b>${esc(w)}</b><p>${MD(x)}</p></div>`).join('')}</div>`;
- if(t==='mcq')return B.items.map(([q,o,a],j)=>choice(pid+'_'+i+'_'+j,q,o,a,j+1)).join('');
+ if(t==='dlg')return `<div class="gd">${B.lines.map(([w,x,az])=>`<div class="dl"><b>${esc(w)}</b><p>${MD(x)}${az?`<span class="daz">${MD(az)}</span>`:''}</p></div>`).join('')}</div>`;
+ if(t==='mcq')return B.items.map(([q,o,a],j)=>choice(pid+'_'+i+'_'+j,q,o,a,j+1,'',1)).join('');
  if(t==='memo')return `<div class="gm">${B.head.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('')}<p>${MD(B.text)}</p></div>`;
  return ''}
 function renderPages(){const b=D.book;let h=COVER('sb');
  h+=`<section class="page opener noimg" id="opener"><div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
  for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>pageBlock(B,P.id,i)).join('')}</section>`}
+ const M=D.meta||{};if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
  return h}
 
 const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-${(D.meta&&D.meta.level||'A1').toLowerCase()}${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">${D.meta&&D.meta.level||'A1'}</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?(D.meta&&D.meta.slogan||U('İlk dərsdən ingiliscə danış.')):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${D.meta&&D.meta.levelName||U('Beginner')}</p></div></section>`;
-function renderBook(){if(D.pages){$('book').innerHTML=renderPages();try{bindBook()}catch(e){console.warn(e)}return}const b=D.book;let h=COVER('sb');
+function renderBook(){if(D.pages){$('book').innerHTML=renderPages();rubyfy($('book'));try{bindBook()}catch(e){console.warn(e)}return}const b=D.book;let h=COVER('sb');
  // opener and overview
  h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">${esc(U('English A1'))}</span><span class="otag">${esc(U('Unit'))} ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;
  h+=`<section class="page" id="overview"><p class="az" style="font-weight:600;">${esc(U('In this unit'))}</p><h1>${esc(U('Three lessons, one goal: speak from day one'))}</h1><div class="ov">${b.overview.map(([n,t,img,rows])=>`<div class="ovc">${img?IMG(img):'<div class="pic"></div>'}<div><h3><span class="chip">${n}</span>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></div></div>`).join('')}</div>
@@ -650,7 +651,7 @@ function bindBook(){const bk=$('book');
  bk.querySelectorAll('.it[data-k="o"]').forEach(bindOrder);
  const w=$('wtext');if(w){w.oninput=e=>save({wtext:e.target.value});$('wcheck').onclick=()=>checkWrite()}}
 function bindOrder(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');
- const chk=()=>{if(ops.querySelector('.chipw'))return;const built=joinW([...ans.children].map(c=>c.dataset.w));const cmp=x=>x.toLowerCase().replace(/[.。]$/,'').replace(ZH()?/\s+/g:/$^/,'');const good=cmp(built)===cmp(it.dataset.ans);tryAnswer(it,good,null)};
+ const chk=()=>{if(ops.querySelector('.chipw'))return;const built=joinW([...ans.children].map(c=>c.dataset.w));const cmp=x=>ZH()?x.replace(/[。？！.?!，,\s]/g,''):x.toLowerCase().replace(/\s+/g,' ').replace(/[.!?]$/,'');const good=cmp(built)===cmp(it.dataset.ans);tryAnswer(it,good,null)};
  it.addEventListener('click',e=>{const c=e.target.closest('.chipw');if(!c||it.classList.contains('done'))return;(c.parentNode===ops?ans:ops).appendChild(c);ans.classList.remove('no');chk()})}
 function orderReset(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');[...ans.children].forEach(c=>ops.appendChild(c));ans.classList.remove('no','ok')}
 function orderSolve(it){const ans=it.querySelector('.ans'),ops=it.querySelector('.ops');orderReset(it);
@@ -675,6 +676,12 @@ function tryAnswer(it,good,o){
  o.classList.add(good?'ok':'no');if(good)closeIt(it);else o.disabled=true}
 
 /* ---------- writing check (rules now, AI later) ---------- */
+function rulesGen(e,t){const zh=ZH(),fb=[];const ss=(zh?t.split(/(?<=[。！？!?.])/):t.split(/(?<=[.!?])\s+/)).map(x=>x.trim()).filter(Boolean);const mn=e.min||3;
+ if(ss.length<mn)fb.push(['no','Ən azı '+mn+' cümlə yaz. İndi '+ss.length+' cümlə var.']);else fb.push(['ok','Cümlə sayı yaxşıdır.']);
+ for(const [re,ok,no] of e.checks){const inv=re[0]==='!';let g=false;try{g=new RegExp(inv?re.slice(1):re,'i').test(t)}catch(x){}if(inv)g=!g;fb.push(g?['ok',ok]:['no',no])}
+ if(!zh){if(ss.length&&ss.every(s=>/^[A-Z0-9"']/.test(s)))fb.push(['ok','Cümlələr böyük hərflə başlayır.']);else fb.push(['no','Hər cümləni böyük hərflə başla.']);if(/\bi\b/.test(t))fb.push(['no','"I" (mən) həmişə böyük hərflə yazılır.'])}
+ if(t&&(zh?/[。！？!?.]$/:/([.!?]|,\s*[A-Za-z]+)$/).test(t))fb.push(['ok','Sonda durğu işarəsi var.']);else fb.push(['no',zh?'Sonda 。 və ya ！ qoy.':'Sonda nöqtə və ya nida işarəsi qoy.']);
+ return fb}
 function rulesFor(t){if(ZH())return rulesZh(t);const fb=[];const ss=t.split(/(?<=[.!?])\s+/).filter(Boolean);const low=t.toLowerCase();
  if(ss.length<3)fb.push(['no','Ən azı üç cümlə yaz. İndi '+ss.length+' cümlə var.']);else fb.push(['ok','Cümlə sayı yaxşıdır.']);
  if(/\b(hello|hi|hey|good (morning|afternoon|evening))\b/.test(low))fb.push(['ok','Salam var.']);else fb.push(['no','Salam ver: Hello! və ya Hi!']);
@@ -841,9 +848,9 @@ function wbCheck(id){let e;for(const pg of D.wb)for(const x of pg.ex)if(x.id===i
  if(e.kind==='gaps'||e.kind==='conv'){e.items.forEach((itm,i)=>{const acc=e.kind==='conv'?itm[2]:itm[1];sec.querySelectorAll(`[data-g^="${id}_${i}_"]`).forEach((g,k)=>{n++;const want=e.kind==='conv'?acc[k]:acc;const good=want.some(w=>cl(g.value)===cl(w)||cl(g.value)===cl(w).trim());g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good})})}
  if(['choice','pics','fi','listen','odd'].includes(e.kind))sec.querySelectorAll('.it').forEach(it=>{n++;const v=it.dataset.v,a=it.dataset.a;it.querySelectorAll('.op').forEach(x=>x.classList.remove('ok','no'));if(v==null)return;const o=it.querySelector(`.op[data-i="${v}"]`);o.classList.remove('sel');o.classList.add(v===a?'ok':'no');ok+=v===a});
  if(e.kind==='neg')e.items.forEach(([q,acc],i)=>{n++;const g=sec.querySelector(`[data-t="${id}_${i}"]`);const good=acc.some(w=>cl(g.value)===cl(w));g.classList.toggle('ok',good);g.classList.toggle('no',!good);ok+=good});
- if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=joinW([...it.querySelector('.ans').children].map(c=>c.dataset.w));const good=ZH()?built.replace(/[。.\s]/g,'')===it.dataset.ans.replace(/[。.\s]/g,''):cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
+ if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=joinW([...it.querySelector('.ans').children].map(c=>c.dataset.w));const good=ZH()?built.replace(/[。？！.?!，,\s]/g,'')===it.dataset.ans.replace(/[。？！.?!，,\s]/g,''):cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
  if(e.kind==='match')sec.querySelectorAll('.mrow').forEach(r=>{n++;const s=r.querySelector('select');const good=s.value===e.items[+r.dataset.n][1];s.classList.toggle('ok',good);s.classList.toggle('no',!good);ok+=good});
- if(e.kind==='write'){const fb=rulesFor($('wbtext').value.trim());showFb($('wbfb'),fb);n=1;ok=fb.every(x=>x[0]==='ok')?1:0}
+ if(e.kind==='write'){const fb=e.checks?rulesGen(e,$('wbtext').value.trim()):rulesFor($('wbtext').value.trim());showFb($('wbfb'),fb);n=1;ok=fb.every(x=>x[0]==='ok')?1:0}
  const p=Math.round(ok/Math.max(1,n)*100);$('ws_'+id).textContent=p+'%';const st=load().wb||{};st[id]=p;save({wb:st});total2()}
 function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),done=ids.filter(i=>st[i]!=null);const avg=done.length?Math.round(done.reduce((a,i)=>a+st[i],0)/done.length):0;
  const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}

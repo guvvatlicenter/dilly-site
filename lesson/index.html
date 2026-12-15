@@ -263,7 +263,7 @@ select{height:44px;border:2px solid var(--line);border-radius:12px;padding:0 8px
 
 /* teacher */
 .tch{position:fixed;z-index:20;right:0;top:var(--top);bottom:0;width:var(--tp);background:linear-gradient(180deg,#DDF0FC,#A1D7F7);display:flex;flex-direction:column;overflow:hidden}
-.book-only .tch{display:none}
+.book-only .tch,.book-only #tch{display:none!important}
 .fig{position:relative;flex:1;min-height:0}
 .rig{position:absolute;left:50%;bottom:-4%;height:106%;aspect-ratio:1360/2048;transform:translateX(-46%);transform-origin:50% 100%;animation:br 4.6s ease-in-out infinite}
 .rig img{position:absolute;display:block;max-width:none;user-select:none;pointer-events:none}
@@ -529,6 +529,7 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
   while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const r=document.createElement('ruby');r.textContent=m[0];const rt=document.createElement('rt');rt.textContent=D.py[m[0]];r.appendChild(rt);f.appendChild(r);i=m.index+m[0].length}
   if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
 const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
+const REF=(()=>{try{const v=new URLSearchParams(location.search).get('ref');return /^(ru|en)$/.test(v||'')?v:''}catch(e){return ''}})();
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
 const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 
@@ -614,7 +615,7 @@ function pageBlock(B,pid,i){const t=B.t;
 function renderPages(){const b=D.book;let h=COVER('sb');
  h+=`<section class="page opener${b.opener.img?'':' noimg'}" id="opener">${b.opener.img?IMG(b.opener.img)+'<div class="shade"></div>':''}<div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
  for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>`<div class="pb" id="${P.id}_b${i}">${pageBlock(B,P.id,i)}</div>`).join('')}</section>`}
- const M=D.meta||{};{const lid=new URLSearchParams(location.search).get('l');if(lid==='u1-3'||lid==='zh1-3')h+=`<div class="u1end"><b>Birinci unit bitdi, təbriklər!</b><p>Pulsuz sınaq dərsləri burada başa çatır. Davam etmək üçün özünə uyğun paketi seç.</p><a href="/qiymətlər">Paketlərə bax</a></div>`}if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
+ const M=D.meta||{};{const lid=new URLSearchParams(location.search).get('l');if(lid==='u1-3'||lid==='zh1-3')h+=`<div class="u1end"><b>Birinci unit bitdi, təbriklər!</b><p>Pulsuz sınaq dərsləri burada başa çatır. Davam etmək üçün özünə uyğun paketi seç.</p><a href="/qiymətlər">Paketlərə bax</a></div>`}if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}${REF?'&ref='+REF:''}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}${REF?'&ref='+REF:''}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
  return h}
 
 const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-${(D.meta&&D.meta.level||'A1').toLowerCase()}${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">${D.meta&&D.meta.level||'A1'}</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?(D.meta&&D.meta.slogan||U('İlk dərsdən ingiliscə danış.')):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${D.meta&&D.meta.levelName||U('Beginner')}</p></div></section>`;
@@ -672,7 +673,7 @@ function renderBook(){if(D.pages){$('book').innerHTML=renderPages();rubyfy($('bo
   <div class="ex" id="ex_mem">${exh('',3,'Who do you remember?','Kim haradandır, yadında qaldı?')}<div class="its two">${b.memory.map(([id,q,o,a],k)=>choice(id,q,o,a,k+1)).join('')}</div></div>
   <div class="ex" id="write">${exh('',4,'Write a hello message to the new team.',b.write_task)}<textarea id="wtext" placeholder="${esc(b.write_model)}" aria-label="Salam mesajı">${esc(load().wtext||'')}</textarea><div class="acts" style="margin-top:10px"><button class="btn" type="button" id="wcheck">Yoxla</button></div><ul class="fb" id="wfb"></ul></div>
   <div class="real" id="real_life"><div class="dark"><b>${esc(b.real_life[0])}</b><p>${esc(b.real_life[1])}</p><p class="az">${esc(b.real_life[2])}</p></div>${IMG(U('real_life'))}</div></section>`;
- {const zh=ZH(),nx=zh?'zh1-2':'u1-2';h+=`<nav class="lnav"><span></span><a class="toc" href="kitab?d=${zh?'zh':'en'}">Mündəricat</a><a href="?l=${nx}#book">${zh?'1.2 你叫什么名字？':'1.2 How Do You Spell That?'} →</a></nav>`}
+ {const zh=ZH(),nx=zh?'zh1-2':'u1-2';h+=`<nav class="lnav"><span></span><a class="toc" href="kitab?d=${zh?'zh':'en'}">Mündəricat</a><a href="?l=${nx}${REF?'&ref='+REF:''}#book">${zh?'1.2 你叫什么名字？':'1.2 How Do You Spell That?'} →</a></nav>`}
  $('book').innerHTML=h;rubyfy($('book'));bindBook()}
 
 function bindBook(){const bk=$('book');
@@ -903,8 +904,16 @@ $('cAgain').onclick=()=>{if(mode!=='L')return;run++;micStop();dockState(false);r
 $('cBack').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;let k=step-1;while(k>0&&D.lesson[k].t==='sec')k--;step=Math.max(0,k);setTimeout(runStep,50)};
 $('cSkip').onclick=()=>{if(mode!=='L')return;micStop();dockState(false);recBusy=false;const s=D.lesson[step];if(s&&s.t==='ask'){const it=$('i_'+s.item);it&&it.classList.remove('live')}run++;au.pause();asker=null;waiter=null;writer=null;step++;setTimeout(runStep,50)};
 
-fetch(LESSON+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
- const noVoice=D.lesson.length<3;if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
+/* reference-language preview (?ref=ru|en): swap the player's Azerbaijani interface words */
+let UIX=null;
+function uiT(v){if(!UIX)return null;const t=v.trim();if(!t)return null;if(UIX.exact[t]!=null)return v.replace(t,UIX.exact[t]);for(const [re,rep] of UIX.reC){if(re.test(t))return v.replace(t,t.replace(re,rep))}return null}
+function uiSet(n){const r=uiT(n.nodeValue);if(r!=null&&r!==n.nodeValue)n.nodeValue=r}
+function uiWalk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode&&n.parentNode.nodeName)?2:1});const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(uiSet);
+ if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=uiT(v);if(r!=null&&r!==v)e.setAttribute(a,r)}}))}
+if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{UIX={exact:j.exact,reC:j.re.map(([a,b])=>[new RegExp(a),b])};uiWalk(document.body);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const v=m.target.getAttribute(m.attributeName);const r=v&&uiT(v);if(r!=null&&r!==v)m.target.setAttribute(m.attributeName,r)}else if(m.type==='characterData')uiSet(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)uiSet(n);else if(n.nodeType===1)uiWalk(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}).catch(()=>{})}
+fetch(LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
+ const noVoice=D.lesson.length<3||!!REF;if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 

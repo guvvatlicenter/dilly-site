@@ -692,6 +692,8 @@ const UI={
 
 /* Registration (sign-up, email code, login, one-time server test) is built but switched off for now. Set REG_ENABLED=true to bring it back. */
 const REG_ENABLED=false;
+/* AUTH_OFF=true: "Öyrənməyə başla" opens the course straight away, no sign-up or login card. Set to false to bring the sign-up card back. */
+const AUTH_OFF=true;
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 NPC.english.reg={s:'Before you explore London, let’s make your resident card.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
 NPC.chinese.reg={s:'进城之前，我们先办一张居民卡。',py:'Jìn chéng zhīqián, wǒmen xiān bàn yì zhāng jūmín kǎ.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
@@ -1322,6 +1324,7 @@ function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=k===
 function aBusy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=aT().busy}else if(b.dataset.t)b.textContent=b.dataset.t}
 const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
+ if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:'',last_name:'',gender:'m',age_group:'adult',guest:true};personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
   if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}
@@ -2404,7 +2407,7 @@ function showDash(p){
  d.innerHTML=`<div class="dx">
  <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
   <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
-  <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(a.hi(fn||''))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
+  <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(fn?a.hi(fn):a.hi('').replace(/,\s*$/,'!'))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
    <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dnb dx-bell" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dx-more" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
  </header>
  <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;

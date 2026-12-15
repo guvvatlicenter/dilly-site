@@ -1,7 +1,7 @@
 <!doctype html><html lang="az"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dilly | Qiymətlər</title>
-<meta name="description" content="Dilly-də birinci unit pulsuzdur. İngilis və Çin dili üçün aylıq, səviyyə və illik paketlər: Standart və Premium.">
+<meta name="description" content="Dilly-də birinci mövzu pulsuzdur. İngilis və Çin dili üçün aylıq, səviyyə və illik paketlər: Standart və Premium.">
 <link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -144,21 +144,32 @@ footer a{text-decoration:none}
  .bub{max-width:92%}
 }
 
-/* launch discount */
-.launch{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:var(--plum);font-weight:800;font-size:clamp(15px,1.3vw,18px);border-radius:999px;padding:9px 18px;margin:0 0 18px}
-.launch b{background:#E62727;color:#fff;border-radius:999px;padding:3px 10px;font-size:.9em}
 .old{position:relative;display:inline-block;align-self:center;font-weight:800;font-size:clamp(28px,2.4vw,38px);line-height:1;color:#5d5568;text-decoration:none;margin-right:6px;padding:0 4px}
 .old::before,.old::after{content:'';position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;background:#E62727;border-radius:2px;opacity:.85}
 .old::before{transform:rotate(38deg)}.old::after{transform:rotate(-38deg)}
 .card.pre .old{color:#7a5f1c}
 .off{display:inline-block;margin-top:8px;margin-right:6px;font-size:14px;font-weight:800;background:#E62727;color:#fff;border-radius:999px;padding:4px 12px}
+
+/* launch popup */
+.lp{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(27,12,26,.62);padding:16px;opacity:0;transition:opacity .3s}
+.lp.show{opacity:1}
+.lp[hidden]{display:none}
+.lp-card{position:relative;width:min(92vw,86vh,620px);aspect-ratio:1/1;background:#FEC40B;color:var(--plum);border-radius:36px;overflow:hidden;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:scale(.9);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.lp.show .lp-card{transform:scale(1)}
+.lp-pct{position:absolute;font-weight:800;line-height:1;color:var(--plum);pointer-events:none;user-select:none}
+.lp-pct.w{color:#fff}
+.lp-top{font-weight:700;font-size:4.6cqw;margin:0;position:relative}
+.lp-big{font-weight:800;font-size:35cqw;line-height:.9;letter-spacing:-.03em;margin:4px 0 0;position:relative}
+.lp-end{font-weight:800;font-size:10.5cqw;line-height:1;margin:0;position:relative}
+.lp-sub{font-weight:600;font-size:4.2cqw;margin:3.2cqw 0 0;position:relative}
+.lp-go{position:relative;margin-top:4.6cqw;font:inherit;font-weight:800;font-size:max(16px,3.4cqw);border:0;cursor:pointer;background:var(--plum);color:#fff;padding:2.4cqw 5.2cqw;border-radius:999px}
+.lp-x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--plum);color:#fff;font:700 26px/46px 'Shantell Sans',sans-serif;padding:0;z-index:2}
 </style></head><body>
 
 <section class="hero wrap">
  <div class="nav"><a class="brand" href="/">Dilly</a><a class="back" href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.host)>-1){history.back();return false}">Geri qayıt</a></div>
- <div class="launch">Açılışa özəl <b>50% endirim</b> ilk 500 istifadəçiyə</div>
- <h1>Birinci unit pulsuzdur, qalanı aydın qiymətlə.</h1>
- <p class="lead">Dilly-də həftədə 3 dərs keçirsən, hər səviyyəni 3 aya bitirirsən. Əvvəl pulsuz unitdə bizimlə tanış ol, bəyənsən davam et.</p>
+ <h1>Özünə uyğun planı seç, dərslərə başla.</h1>
+ <p class="lead">Dilly-də həftədə 3 dərs keçirsən, hər səviyyəni 3 aya bitirirsən. Əvvəl pulsuz mövzuda bizimlə tanış ol, bəyənsən davam et.</p>
  <div class="langs" role="tablist">
   <button class="on" data-lang="en">İngilis dili</button>
   <button data-lang="zh">Çin dili</button>
@@ -180,10 +191,10 @@ footer a{text-decoration:none}
    <div class="sub">Kart məlumatı tələb olunmur</div>
    <a class="cta" href="/">Pulsuz başla</a>
    <ul>
-    <li><b>A1-in birinci uniti</b><small>3 dərs, AI müəllim hər şeyi Azərbaycan dilində izah edir</small></li>
+    <li><b>A1-in birinci mövzusu</b><small>3 dərs, AI müəllim hər şeyi Azərbaycan dilində izah edir</small></li>
     <li><b>Dörd kitabın birinci hissəsi</b><small>Dərslik, iş dəftəri, qrammatika kitabı, lüğət</small></li>
     <li><b>Dilly Dünyası</b><small>Danışıq otaqlarına dinləyici kimi qoşulursan</small></li>
-    <li><b>Birinci unit imtahanı</b><small>Topladığın coinlər ilk ödənişdə endirim olur</small></li>
+    <li><b>Birinci mövzu imtahanı</b><small>Topladığın coinlər ilk ödənişdə endirim olur</small></li>
    </ul>
   </article>
 
@@ -200,7 +211,7 @@ footer a{text-decoration:none}
     <li><b>Dörd kitab tam</b><small>Dərslik, iş dəftəri, qrammatika kitabı, lüğət (Çin dilində heroqlif dəftəri)</small></li>
     <li><b>Dilly Dünyası</b><small>Danışıq otaqlarında həm danışır, həm dinləyirsən</small></li>
     <li><b>AI danışıq müəllimi</b><small>Ayda 15 dəqiqə, sınamaq üçün</small></li>
-    <li><b>Unit imtahanları və A1 sertifikatı</b><small>Dərs vaxtını ayda 2 dəfə dəyişə bilərsən</small></li>
+    <li><b>Mövzu imtahanları və A1 sertifikatı</b><small>Dərs vaxtını ayda 2 dəfə dəyişə bilərsən</small></li>
    </ul>
   </article>
 
@@ -229,7 +240,7 @@ footer a{text-decoration:none}
   </div>
   <div class="box a">
    <h4>AI danışıq müəllimi</h4>
-   <p>Hər unitin mövzusunda real səhnə qurulur. AI ofisiant, taksi sürücüsü və ya müsahibəçi olur, sən isə əsl həyatdakı kimi danışırsan.</p>
+   <p>Hər mövzuda real səhnə qurulur. AI ofisiant, taksi sürücüsü və ya müsahibəçi olur, sən isə əsl həyatdakı kimi danışırsan.</p>
    <div class="chat">
     <div class="bub"><i>Ofisiant</i>Hi! What can I get you today?</div>
     <div class="bub me"><i>Sən</i>Can I have a latte, please?</div>
@@ -253,11 +264,11 @@ footer a{text-decoration:none}
   <div class="tbl" role="table">
    <div class="tr th" role="row"><div></div><div>Pulsuz</div><div>Standart</div><div>Premium</div></div>
    <div class="tr" role="row"><div>A1 dərsləri</div><div>3 dərs</div><div>36 dərs</div><div class="pre-c">36 dərs</div></div>
-   <div class="tr" role="row"><div>Dərslik, iş dəftəri, qrammatika, lüğət</div><div>Birinci unit</div><div>Tam</div><div class="pre-c">Tam</div></div>
+   <div class="tr" role="row"><div>Dərslik, iş dəftəri, qrammatika, lüğət</div><div>Birinci mövzu</div><div>Tam</div><div class="pre-c">Tam</div></div>
    <div class="tr" role="row"><div>Dilly Dünyası</div><div>Dinləyici</div><div>Danışan</div><div class="pre-c">Danışan</div></div>
    <div class="tr" role="row"><div>AI danışıq müəllimi</div><div class="no">Yox</div><div>15 dəq / ay</div><div class="pre-c">60 dəq / ay</div></div>
    <div class="tr" role="row"><div>Şəxsi səhv hesabatı</div><div class="no">Yox</div><div class="no">Yox</div><div class="pre-c">Var</div></div>
-   <div class="tr" role="row"><div>Unit imtahanları və sertifikat</div><div>Birinci unit</div><div>Var</div><div class="pre-c">Var</div></div>
+   <div class="tr" role="row"><div>Mövzu imtahanları və sertifikat</div><div>Birinci mövzu</div><div>Var</div><div class="pre-c">Var</div></div>
    <div class="tr" role="row"><div>Dərs vaxtını dəyişmək</div><div class="no">Yox</div><div>Ayda 2 dəfə</div><div class="pre-c">Ayda 4 dəfə</div></div>
    <div class="tr" role="row"><div>Coin qazancı</div><div>Adi</div><div>Adi</div><div class="pre-c">1,5 dəfə çox</div></div>
   </div>
@@ -279,7 +290,7 @@ footer a{text-decoration:none}
  <section class="sec">
   <h3>Tez-tez verilən suallar</h3>
   <div class="faq">
-   <div class="qa"><h4>Birinci unit həqiqətən pulsuzdur?</h4><p>Bəli. Qeydiyyatdan keçirsən və 3 dərsi, kitabları, birinci unit imtahanını pulsuz keçirsən. Kart məlumatı soruşulmur.</p></div>
+   <div class="qa"><h4>Birinci mövzu həqiqətən pulsuzdur?</h4><p>Bəli. Qeydiyyatdan keçirsən və 3 dərsi, kitabları, birinci mövzunun imtahanını pulsuz keçirsən. Kart məlumatı soruşulmur.</p></div>
    <div class="qa"><h4>Abunəliyi necə ləğv edirəm?</h4><p>Profilində bir düymə ilə. Ödədiyin ay bitənə qədər dərslərin açıq qalır, növbəti ay pul çıxmır.</p></div>
    <div class="qa"><h4>Pulumu geri ala bilərəm?</h4><p>İlk ödənişdən sonra 7 gün ərzində səbəb göstərmədən pulunu tam geri istəyə bilərsən. info@dilly.az ünvanına yazmağın kifayətdir.</p></div>
    <div class="qa"><h4>A1 bitəndən sonra nə olacaq?</h4><p>A2 səviyyəsi hazırlanır. Hazır olanda sənə ilk xəbər verəcəyik. Hazır olmayan səviyyə üçün pul almırıq.</p></div>
@@ -331,5 +342,29 @@ document.querySelectorAll('.switch button').forEach(b=>b.onclick=()=>{P=b.datase
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{L=b.dataset.lang;render()});
 try{const k=JSON.parse(localStorage.getItem('dilly-last')||'{}').k;if(k==='chinese')L='zh'}catch(e){}
 render();
+</script>
+<div class="lp" id="lp" role="dialog" aria-modal="true" aria-labelledby="lpT" hidden>
+ <div class="lp-card">
+  <button class="lp-x" id="lpX" type="button" aria-label="Bağla">&#215;</button>
+  <span class="lp-pct" style="font-size:11cqw;top:4cqw;left:5cqw;transform:rotate(-18deg)" aria-hidden="true">%</span>
+  <span class="lp-pct w" style="font-size:9cqw;bottom:6cqw;left:7cqw;transform:rotate(12deg)" aria-hidden="true">%</span>
+  <span class="lp-pct" style="font-size:13cqw;bottom:3cqw;right:6cqw;transform:rotate(-12deg)" aria-hidden="true">%</span>
+  <p class="lp-top">Açılışa özəl</p>
+  <p class="lp-big" id="lpT">50%</p>
+  <p class="lp-end">endirim</p>
+  <p class="lp-sub">İlk 500 istifadəçiyə</p>
+  <button class="lp-go" id="lpGo" type="button">Planı seç</button>
+ </div>
+</div>
+<script>
+(function(){var k='dilly-launch-seen',lp=document.getElementById('lp');if(!lp)return;
+var seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}
+if(seen)return;
+function close(){lp.classList.remove('show');try{localStorage.setItem(k,'1')}catch(e){}document.removeEventListener('keydown',esc);setTimeout(function(){lp.hidden=true},300)}
+function esc(e){if(e.key==='Escape')close()}
+setTimeout(function(){lp.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){lp.classList.add('show')})});document.getElementById('lpX').focus()},500);
+document.getElementById('lpX').onclick=close;document.getElementById('lpGo').onclick=close;
+lp.addEventListener('click',function(e){if(e.target===lp)close()});document.addEventListener('keydown',esc);
+})();
 </script>
 </body></html>

@@ -605,7 +605,7 @@ function pageBlock(B,pid,i){const t=B.t;
  if(t==='watch')return `<div class="watch gw"><b>${MD(B.title||'Watch out')}</b><p>${MD(B.text)}</p></div>`;
  if(t==='note')return `<div class="note">${MD(B.text)}</div>`;
  if(t==='dark')return `<div class="dark"><b>${MD(B.title)}</b><p>${MD(B.text)}</p>${B.az?`<p class="az">${MD(B.az)}</p>`:''}</div>`;
- if(t==='dlg')return `<div class="gd">${B.lines.map(([w,x,az])=>`<div class="dl"><b>${esc(w)}</b><p>${MD(x)}${az?`<span class="daz">${MD(az)}</span>`:''}</p></div>`).join('')}</div>`;
+ if(t==='dlg'){const tid=pid+'_'+i,has=D.tracks&&D.tracks[tid];return `${has?track(tid,'Dialoqu dinlə'):''}<div class="gd">${B.lines.map(([w,x,az],k)=>`<div class="dl"${has?` data-tl="${tid}:${k}"`:''}><b>${esc(w)}</b><p>${MD(x)}${az?`<span class="daz">${MD(az)}</span>`:''}</p></div>`).join('')}</div>`}
  if(t==='mcq')return B.items.map(([q,o,a],j)=>choice(pid+'_'+i+'_'+j,q,o,a,j+1,'',1)).join('');
  if(t==='memo')return `<div class="gm">${B.head.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('')}<p>${MD(B.text)}</p></div>`;
  if(t==='img')return `<figure class="gimg">${IMG(B.img)}${B.cap?`<figcaption>${MD(B.cap)}${B.az?`<span>${MD(B.az)}</span>`:''}</figcaption>`:''}</figure>`;
@@ -613,7 +613,7 @@ function pageBlock(B,pid,i){const t=B.t;
  return ''}
 function renderPages(){const b=D.book;let h=COVER('sb');
  h+=`<section class="page opener${b.opener.img?'':' noimg'}" id="opener">${b.opener.img?IMG(b.opener.img)+'<div class="shade"></div>':''}<div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
- for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>pageBlock(B,P.id,i)).join('')}</section>`}
+ for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>`<div class="pb" id="${P.id}_b${i}">${pageBlock(B,P.id,i)}</div>`).join('')}</section>`}
  const M=D.meta||{};{const lid=new URLSearchParams(location.search).get('l');if(lid==='u1-3'||lid==='zh1-3')h+=`<div class="u1end"><b>Birinci unit bitdi, təbriklər!</b><p>Pulsuz sınaq dərsləri burada başa çatır. Davam etmək üçün özünə uyğun paketi seç.</p><a href="/qiymətlər">Paketlərə bax</a></div>`}if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
  return h}
 
@@ -737,8 +737,11 @@ function checkWrite(){const fb=rulesFor($('wtext').value.trim());showFb($('wfb')
 let writer=null;
 
 /* ---------- student voice: record in the browser, recognise on the server ---------- */
-function norm(s){if(ZH())return String(s).replace(/[^\u4e00-\u9fff]/g,'');return s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
-function sim(a,b){if(ZH()){const A=[...norm(a)],B=norm(b);if(!A.length)return 0;return A.filter(c=>B.includes(c)).length/A.length}const A=norm(a).split(' '),Bw=norm(b).split(' ');let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}
+const NUMW='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+function norm(s){if(ZH())return String(s).replace(/[^\u4e00-\u9fff]/g,'');return s.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>' '+(m.length<=2&&m[0]!=='0'&&+m<=20?NUMW[+m]:m.split('').map(d=>NUMW[+d]).join(' '))+' ').replace(/[^a-z' ]/g,' ').replace(/\bzero\b/g,'oh').replace(/\s+/g,' ').trim()}
+function lcs(a,b){let p=new Array(b.length+1).fill(0);for(const x of a){const q=[0];for(let j=1;j<=b.length;j++)q[j]=x===b[j-1]?p[j-1]+1:Math.max(p[j],q[j-1]);p=q}return p[b.length]}
+function letters(s){return norm(s).replace(/\bdouble ([a-z])\b/g,'$1 $1').replace(/[^a-z]/g,'')}
+function sim(a,b){if(ZH()){const A=[...norm(a)],B=norm(b);if(!A.length)return 0;return A.filter(c=>B.includes(c)).length/A.length}const A=norm(a).split(' '),Bw=norm(b).split(' ');if(A.length>1&&A.every(w=>w.length===1||w==='double')){const ta=letters(a);return ta?lcs(ta,letters(b))/ta.length:0}let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'dilly-auth'}})}catch(e){}
 async function token(){try{const {data}=await sb.auth.getSession();return data.session&&data.session.access_token}catch(e){return null}}

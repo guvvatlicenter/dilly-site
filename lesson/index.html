@@ -914,7 +914,8 @@ function uiWalk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEX
 if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{UIX={exact:j.exact,reC:j.re.map(([a,b])=>[new RegExp(a),b])};uiWalk(document.body);
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const v=m.target.getAttribute(m.attributeName);const r=v&&uiT(v);if(r!=null&&r!==v)m.target.setAttribute(m.attributeName,r)}else if(m.type==='characterData')uiSet(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)uiSet(n);else if(n.nodeType===1)uiWalk(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}).catch(()=>{})}
 fetch(LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
- const noVoice=D.lesson.length<3||!!REF;if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
+ {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
+ const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
  const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 

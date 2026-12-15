@@ -2565,6 +2565,8 @@ const T={
 };
 let ui='az';
 function setUI(l){ui=l;document.documentElement.lang=l;const t=T[l];
+  /* the site language is also the language the lessons explain in (Unit 1 has ru and en versions) */
+  try{if(l==='ru'||l==='en')localStorage.setItem('dilly-ref',l);else localStorage.removeItem('dilly-ref')}catch(e){}
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
   document.getElementById('home').setAttribute('aria-label',t.home);
   document.querySelector('.world.en').setAttribute('aria-label',t.goEn);document.querySelector('.world.zh').setAttribute('aria-label',t.goZh);

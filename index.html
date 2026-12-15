@@ -4945,7 +4945,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
   if(name.split(' ').length<2||name.length<4||!/\p{L}/u.test(name)){N.classList.add('bad');N.focus();return err('eN')}
   if(d.startsWith('994')?d.length!==12:(d.length<8||d.length>15)){P.classList.add('bad');P.focus();return err('eP')}
   B.disabled=true;
-  try{const r=await fetch('https://spsnnnoanxiidwisuqor.supabase.co/rest/v1/rpc/join_waitlist',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh'},body:JSON.stringify({p_name:name,p_phone:'+'+d,p_lang:L})});
+  try{const r=await fetch('https://spsnnnoanxiidwisuqor.supabase.co/rest/v1/rpc/join_waitlist2',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh'},body:JSON.stringify({p_name:name,p_phone:'+'+d,p_lang:L,p_device:(/iPad|Tablet/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))?'planşet':(/Mobi|Android|iPhone|iPod/i.test(navigator.userAgent)?'mobil':'kompüter')})});
    const j=await r.json();if(!r.ok)throw new Error('http');
    if(j==='ok'||j==='exists'){done=j;try{localStorage.setItem('dilly-wl','1')}catch(e){}showOk(j)}else if(j==='bad_name'){N.classList.add('bad');err('eN')}else if(j==='bad_phone'){P.classList.add('bad');err('eP')}else throw new Error(j)}
   catch(x){err('eX')}finally{B.disabled=false}});

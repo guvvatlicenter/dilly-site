@@ -529,7 +529,8 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
   while((m=re.exec(t))){if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));const r=document.createElement('ruby');r.textContent=m[0];const rt=document.createElement('rt');rt.textContent=D.py[m[0]];r.appendChild(rt);f.appendChild(r);i=m.index+m[0].length}
   if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
 const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
-const REF=(()=>{try{const v=new URLSearchParams(location.search).get('ref');return /^(ru|en)$/.test(v||'')?v:''}catch(e){return ''}})();
+const REF=(()=>{try{const q=new URLSearchParams(location.search).get('ref');if(q==='az')return '';const v=q||localStorage.getItem('dilly-ref')||'';
+ const ok={ru:/^(u1-[123]|zh1-[123])$/,en:/^zh1-[123]$/};return ok[v]&&ok[v].test(LESSON)?v:''}catch(e){return ''}})();
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
 const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 

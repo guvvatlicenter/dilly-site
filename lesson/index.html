@@ -85,6 +85,10 @@ h1,h2,h3{font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-ser
 .cv-pic{position:absolute;z-index:1;left:50%;bottom:14%;height:41%;transform:translateX(-50%)}
 .cv-pic img{height:100%;width:auto;display:block;filter:drop-shadow(0 18px 26px rgba(10,30,80,.28))}
 .cv-foot{position:absolute;z-index:2;left:0;right:0;bottom:clamp(18px,4.2vw,36px);text-align:center;color:#fff;font:700 clamp(24px,4.4vw,38px)/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;letter-spacing:.01em}
+.gimg{margin:18px 0;border-radius:22px;overflow:hidden;background:#fff}
+.gimg .pic{aspect-ratio:4/3;border-radius:22px;overflow:hidden}.gimg .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.gimg figcaption{padding:10px 4px 0;font-weight:600}.gimg figcaption span{display:block;font-weight:400;opacity:.75;font-size:.92em}
+.gpics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.gpics .gimg{margin:0}
 /* opener */
 .opener{padding:0;overflow:hidden;position:relative;min-height:520px;display:flex;align-items:flex-end;background:#2b1a3a}
 .opener .pic{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}.opener .pic img{object-position:72% center}
@@ -583,9 +587,11 @@ function pageBlock(B,pid,i){const t=B.t;
  if(t==='dlg')return `<div class="gd">${B.lines.map(([w,x,az])=>`<div class="dl"><b>${esc(w)}</b><p>${MD(x)}${az?`<span class="daz">${MD(az)}</span>`:''}</p></div>`).join('')}</div>`;
  if(t==='mcq')return B.items.map(([q,o,a],j)=>choice(pid+'_'+i+'_'+j,q,o,a,j+1,'',1)).join('');
  if(t==='memo')return `<div class="gm">${B.head.map(([k,v])=>`<div><b>${esc(k)}</b> ${esc(v)}</div>`).join('')}<p>${MD(B.text)}</p></div>`;
+ if(t==='img')return `<figure class="gimg">${IMG(B.img)}${B.cap?`<figcaption>${MD(B.cap)}${B.az?`<span>${MD(B.az)}</span>`:''}</figcaption>`:''}</figure>`;
+ if(t==='pics')return `<div class="gpics">${B.items.map(([k,c,az])=>`<figure class="gimg">${IMG(k)}${c?`<figcaption>${MD(c)}${az?`<span>${MD(az)}</span>`:''}</figcaption>`:''}</figure>`).join('')}</div>`;
  return ''}
 function renderPages(){const b=D.book;let h=COVER('sb');
- h+=`<section class="page opener noimg" id="opener"><div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
+ h+=`<section class="page opener${b.opener.img?'':' noimg'}" id="opener">${b.opener.img?IMG(b.opener.img)+'<div class="shade"></div>':''}<div class="txt"><div class="otags"><span class="otag lv">${esc(D.meta.tag||'English C2')}</span><span class="otag">Unit ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${MD(b.opener.line_en)}</p><p class="az">${MD(b.opener.line_az)}</p></div></section>`;
  for(const P of D.pages){h+=`<section class="page" id="${P.id}">${head(P.kicker)}<h1>${MD(P.title)}</h1>${(P.blocks||[]).map((B,i)=>pageBlock(B,P.id,i)).join('')}</section>`}
  const M=D.meta||{};{const lid=new URLSearchParams(location.search).get('l');if(lid==='u1-3'||lid==='zh1-3')h+=`<div class="u1end"><b>Birinci unit bitdi, təbriklər!</b><p>Pulsuz sınaq dərsləri burada başa çatır. Davam etmək üçün özünə uyğun paketi seç.</p><a href="/qiymətlər">Paketlərə bax</a></div>`}if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
  return h}

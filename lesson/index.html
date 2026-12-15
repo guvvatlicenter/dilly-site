@@ -738,7 +738,7 @@ let writer=null;
 
 /* ---------- student voice: record in the browser, recognise on the server ---------- */
 const NUMW='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
-function norm(s){if(ZH())return String(s).replace(/[^\u4e00-\u9fff]/g,'');return s.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>' '+(m.length<=2&&m[0]!=='0'&&+m<=20?NUMW[+m]:m.split('').map(d=>NUMW[+d]).join(' '))+' ').replace(/[^a-z' ]/g,' ').replace(/\bzero\b/g,'oh').replace(/\s+/g,' ').trim()}
+function norm(s){if(ZH())return String(s).replace(/\d/g,d=>'零一二三四五六七八九'[+d]).replace(/幺/g,'一').replace(/[^\u4e00-\u9fff]/g,'');return s.toLowerCase().replace(/[’']/g,"'").replace(/\d+/g,m=>' '+(m.length<=2&&m[0]!=='0'&&+m<=20?NUMW[+m]:m.split('').map(d=>NUMW[+d]).join(' '))+' ').replace(/[^a-z' ]/g,' ').replace(/\bzero\b/g,'oh').replace(/\s+/g,' ').trim()}
 function lcs(a,b){let p=new Array(b.length+1).fill(0);for(const x of a){const q=[0];for(let j=1;j<=b.length;j++)q[j]=x===b[j-1]?p[j-1]+1:Math.max(p[j],q[j-1]);p=q}return p[b.length]}
 function letters(s){return norm(s).replace(/\bdouble ([a-z])\b/g,'$1 $1').replace(/[^a-z]/g,'')}
 function sim(a,b){if(ZH()){const A=[...norm(a)],B=norm(b);if(!A.length)return 0;return A.filter(c=>B.includes(c)).length/A.length}const A=norm(a).split(' '),Bw=norm(b).split(' ');if(A.length>1&&A.every(w=>w.length===1||w==='double')){const ta=letters(a);return ta?lcs(ta,letters(b))/ta.length:0}let hit=0;for(const w of A)if(Bw.includes(w))hit++;return A.length?hit/A.length:0}

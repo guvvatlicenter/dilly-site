@@ -509,7 +509,7 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
   if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
 const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
-const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
+const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 
 /* ---------- audio ---------- */
 const au=new Audio(),tr=new Audio();au.preload=tr.preload='auto';

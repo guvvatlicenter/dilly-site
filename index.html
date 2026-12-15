@@ -2,6 +2,7 @@
 <html lang="az">
 <head>
 <meta charset="utf-8">
+<style>html{background:#3B163A}</style>
 <script>/* public visitors see the waitlist; only the builder (dev key) sees the app */
 (function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
 </script>
@@ -26,12 +27,31 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 <meta name="supported-color-schemes" content="light only">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon-v4.png">
+<!-- iPhone home-screen app: plum splash with the logo instead of a white screen while the page loads -->
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-640x1136.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dilly">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Shantell+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/shantell-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/shantell-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* Shantell Sans served from dilly.az itself: no wait for Google before the first paint */
+@font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+</style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;500;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: cinematic and confident, like the opening of an open-world game.
    IDEA: the mark is a child; the first touch makes its hand move, the camera dives into the mark and its white light opens two worlds.
@@ -175,7 +195,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="ltop" role="group" aria-label="Dil"><button type="button" data-l="az" lang="az" class="on">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button></div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
-  <nav class="inav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="contact">Əlaqə</button></nav>
+  <nav class="inav" aria-label="Dilly"><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
 </section>
 <section class="ipage" id="ipage" role="dialog" aria-modal="true" hidden>
   <header class="ip-top"><button class="ip-x" id="ipX" type="button">Bağla</button><div class="ip-lang" id="ipLang"><button type="button" data-l="az">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
@@ -2550,7 +2570,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  wall.innerHTML=`<div class="wallin wv split" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
-   <div class="wv-tr"><nav class="wv-inav">${(({az:['Haqqında','Qiymətlər','Əlaqə'],en:['About','Pricing','Contact'],ru:['О нас','Цены','Контакты']})[ui]||['About','Pricing','Contact']).map((n,i)=>`<button type="button" data-p="${['about','price','contact'][i]}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
+   <div class="wv-tr"><nav class="wv-inav">${(({az:['Qiymətlər','Haqqında','Əlaqə'],en:['Pricing','About','Contact'],ru:['Цены','О нас','Контакты']})[ui]||['Pricing','About','Contact']).map((n,i)=>`<button type="button" data-p="${['price','about','contact'][i]}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
   ${wsplitHtml()}
   <div class="wv-copy pre" id="wvCopy"></div>
   ${langs.map(([k],n)=>{const im=wvSrc(k);return `<button class="frame wv-card gone" data-k="${k}" data-n="${n}" data-big="${im.md}" style="--pos:${im.pos}" type="button" aria-label="${esc(t.names[k])}"><span class="wv-ci"><img src="${im.sm}" srcset="${im.set}" sizes="(max-width:760px) 132px, 250px" alt="" draggable="false"></span><span class="wv-cm"><b>${esc(t.names[k])}</b></span></button>`}).join('')}
@@ -4836,7 +4856,7 @@ html{transition:--sec .55s ease}
 
 /* ===== public waitlist (until launch on 15 January) ===== */
 html.wlmode .lpick{display:none!important}
-html.wlmode .stage{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,32px);padding:calc(env(safe-area-inset-top,0px) + 88px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;box-sizing:border-box}
+html.wlmode .stage{display:flex!important;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(18px,3vh,32px);padding:calc(env(safe-area-inset-top,0px) + 88px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);overflow-y:auto;box-sizing:border-box}
 html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) * -.039);flex:none}
 .wl{position:relative;z-index:3;width:100%;max-width:420px;color:#fff;text-align:center;font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;animation:lpin .9s cubic-bezier(.2,.7,.2,1) .5s backwards}
 .wl-h{margin:0 0 10px;font:700 clamp(30px,8.4vw,44px)/1.08 'Shantell Sans',-apple-system,sans-serif;letter-spacing:-.01em}
@@ -4859,6 +4879,12 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 .wl-ok p{margin:0;font:500 15.5px/1.5 'Shantell Sans',-apple-system,sans-serif;color:#4a4350}
 @media (max-height:700px){html.wlmode .big{width:min(26vmin,130px)!important}.wl-x{margin-bottom:14px}}
 @media (min-width:861px){html.wlmode .stage{padding-top:110px}}
+
+/* landing: Qiymətlər, Haqqında, Əlaqə centred at the top; AZ EN RU centred at the bottom */
+html .stage .inav{left:0!important;right:0!important;justify-content:center!important;gap:clamp(18px,2.4vw,40px)!important}
+html .stage .ltop{top:auto!important;left:0!important;right:0!important;justify-content:center;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+html:not(.wlmode) .stage .lpick{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)!important}
+html.wlmode .stage .ltop{position:relative!important;bottom:auto;margin-top:4px;flex:none;z-index:3}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{
@@ -4901,7 +4927,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
 })();
 
 (function(){const top=document.querySelector('.ltop'),go=document.getElementById('ibegin');if(!top||!go)return;
- const T={az:'Başla',en:'Start',ru:'Начать'},H={az:'Dilly-yə xoş gəlmisən',en:'Welcome to Dilly',ru:'Добро пожаловать в Dilly'},NAV={az:['Haqqında','Qiymətlər','Əlaqə'],en:['About','Pricing','Contact'],ru:['О нас','Цены','Контакты']};
+ const T={az:'Başla',en:'Start',ru:'Начать'},H={az:'Dilly-yə xoş gəlmisən',en:'Welcome to Dilly',ru:'Добро пожаловать в Dilly'},NAV={az:['Qiymətlər','Haqqında','Əlaqə'],en:['Pricing','About','Contact'],ru:['Цены','О нас','Контакты']};
  const pick=l=>{go.dataset.l=l;go.lang=l;go.textContent=T[l]||T.az;const hh=document.getElementById('ihello');if(hh){hh.textContent=H[l]||H.az;hh.lang=l}top.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
   const nb=document.querySelectorAll('.stage .inav button');if(nb.length>2&&NAV[l]){nb.forEach((b,i)=>b.textContent=NAV[l][i])}};
  pick('az');
@@ -4931,6 +4957,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
   <p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB"></button><small id="wlNote"></small></form>
   <div class="wl-ok" id="wlOk" hidden><b></b><p></p></div>`;
  stage.appendChild(box);
+ {const lt=document.querySelector('.stage .ltop');if(lt)stage.appendChild(lt)}
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));
  const $=id=>document.getElementById(id),N=$('wlN'),P=$('wlP'),E=$('wlE'),B=$('wlB');
  const paint=()=>{const t=W[L];box.querySelector('.wl-h').textContent=t.h;box.querySelector('.wl-s').innerHTML=t.s;box.querySelector('.wl-x').textContent=t.x;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;B.textContent=t.b;$('wlNote').textContent=t.note;N.placeholder=t.ph;if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};

@@ -694,6 +694,7 @@ const UI={
 const REG_ENABLED=false;
 /* AUTH_OFF=true: "Öyrənməyə başla" opens the course straight away, no sign-up or login card. Set to false to bring the sign-up card back. */
 const AUTH_OFF=true;
+if(!AUTH_OFF){try{localStorage.removeItem('dilly-guest')}catch(e){}}
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 NPC.english.reg={s:'Before you explore London, let’s make your resident card.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
 NPC.chinese.reg={s:'进城之前，我们先办一张居民卡。',py:'Jìn chéng zhīqián, wǒmen xiān bàn yì zhāng jūmín kǎ.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
@@ -1324,7 +1325,7 @@ function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=k===
 function aBusy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=aT().busy}else if(b.dataset.t)b.textContent=b.dataset.t}
 const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
- if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:'',last_name:'',gender:'m',age_group:'adult',guest:true};personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
+ if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:'',last_name:'',gender:'m',age_group:'adult',guest:true};try{localStorage.setItem('dilly-guest','1')}catch(e){}personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
   if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}
@@ -2262,7 +2263,7 @@ const lessonUrl=g=>{const c=CRS();return g==='lesson'?c.lesson:c.lesson+'#'+g};
 function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem(CRS().key)||'{}')||{}}catch(e){}
  const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/CRS().steps*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
 function dxWeek(){/* minutes per weekday; days after today stay empty */
- const sample=[18,0,32,12,25,40,22],now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
+ const sample=[0,0,0,0,0,0,0],/* real minutes are not tracked yet: never show invented numbers */now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
  return sample.map((m,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<wd?m:i===wd?Math.min(m,14):0,date:d.getDate(),past:i<wd,today:i===wd}})}
 /* ---------- books shelf (minimal bookshelf) and page-turning preview ---------- */
 const SH_T={az:{feat:'Seçilmiş kitab',shelf:'Rəfdəki kitablar',pv:'Önizlə',count:n=>n+' kitab, A1 səviyyəsi',hint:'Kitaba bas, vərəqlərini çevir',pages:(a,b)=>a+' / '+b,close:'Bağla',lessons:'dərs',units:'Mündəricat',notes:'Qeydlər'},
@@ -4774,6 +4775,60 @@ html{transition:--sec .55s ease}
 @media (min-width:761px){.ipage.contact .ip-wrap{justify-content:center}.ipage.contact .ip-body{width:min(1100px,88vw);padding-left:0;text-align:center}.ipage.contact .ip-lead{margin-left:auto;margin-right:auto}.ipage.contact .ip-rows{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ipage.contact .ip-row{min-width:0;padding:26px 30px}}
 .ipage.contact .ip-body{text-align:center}.ipage.contact .ip-lead{margin-left:auto;margin-right:auto}
 
+
+/* ===== mobile polish (Dec 2026 audit): one 16px side margin, 44px tap targets, no empty placeholders ===== */
+@media (max-width:860px){
+ .dash.v2 .dx-top{padding-left:16px!important;padding-right:16px!important}
+ .dash.v2 .dx-me{padding-left:0!important;padding-right:0!important;margin:0!important;width:100%}
+ .dash.v2 .dx-lang{margin-left:0!important}
+ .dash.v2 .dx-home{padding-left:0!important;padding-right:0!important}
+ .dash.v2 .dx-home .dx-col{padding-left:16px!important;padding-right:16px!important;margin-left:0!important;margin-right:0!important}
+ .dash.v2 .dx-home .dx-col>*{margin-left:0!important;margin-right:0!important}
+ .dash.v2 .dmain[data-v]:not([data-v=home]){padding-left:16px!important;padding-right:16px!important}
+ .dash.v2 .dx-nav,.dx-nav{left:16px!important;right:16px!important}
+ .wsw{left:16px!important;right:16px!important}
+ /* quick actions: three equal tiles in one row, icon above label (iOS quick-action pattern) */
+ .dxchips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .dxchips button{flex-direction:column;justify-content:center;gap:6px;height:auto!important;min-height:76px;padding:10px 6px!important;border-radius:18px;font-size:13px;line-height:1.15;text-align:center;white-space:nowrap}
+ .dxchips i{flex:none}
+ /* list rows: the trailing arrow was a 0x0 svg, so 1.2, 1.3 and A1 showed an empty pill */
+ .dxrow em{flex:none;min-width:40px;justify-content:center}
+ .dxrow em svg{width:18px;height:18px;flex:none;display:block}
+ /* level path: the "you are here" bubble starts at the card edge instead of hanging outside it */
+ .dxlvi.on span{left:0;transform:none}
+ .dxlvi.on span::after{left:20px}
+ /* multimedia: same page background as every other section, hero cards grow with their text */
+ .dash.v2 .dmain[data-v=media]{background:none!important}
+ .mxh{height:auto!important;min-height:190px}
+ .mxh-tx{height:auto!important;min-height:190px;box-sizing:border-box;padding:22px 22px!important;justify-content:center}
+ /* hall: no blank circles while the guest has not picked an avatar */
+ .hall .hme:empty,.hall .hpprev:empty{background:#F1ECF3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23B9AEBE'%3E%3Ccircle cx='12' cy='8.5' r='4.2'/%3E%3Cpath d='M3.8 21c.6-4.6 4-7.3 8.2-7.3s7.6 2.7 8.2 7.3z'/%3E%3C/svg%3E") center 62%/58% no-repeat!important}
+ .hall .hpname:empty{display:none}
+ .hall .hpanel{margin-left:16px!important;margin-right:16px!important;padding-left:16px!important;padding-right:16px!important}
+}
+/* the language split header: mark only, links and the back button on one line, 44px tap height */
+@media (max-width:480px){
+ .wv-top .wv-wm{display:none!important}
+ .wsplit{padding-left:16px!important;padding-right:16px!important;gap:16px!important}
+ .wv-top{padding-left:16px!important;padding-right:16px!important}
+ .wv-top .wv-tr{gap:6px}
+ .wv-top .wv-inav{gap:2px}
+ .wv-top .wv-inav button{font-size:13px!important;min-height:44px;padding:0 6px!important}
+ .wv-top .wv-tr{align-items:center!important}
+ .wall:has(.wsplit) .wv-top .wv-inav button{color:#3B163A!important}
+ .wsplit~.wv-top .wback,.wall:has(.wsplit) .wv-top .wback{opacity:1!important;color:#3B163A!important;position:relative!important;top:auto!important;left:auto!important}
+ .wv-top .wv-inav button,.wv-top .wback{display:inline-flex!important;align-items:center;justify-content:center;height:44px!important;min-height:44px;padding:0 6px!important;margin:0!important;border:0!important;background:none!important;line-height:1!important;font-size:13px!important;white-space:nowrap;vertical-align:middle}
+ .stage .inav button,.stage .ltop button{position:relative}
+ .stage .inav button::after,.stage .ltop button::after{content:"";position:absolute;inset:-14px -4px}
+}
+
+/* about and contact: a real close button and 44px language targets */
+@media (max-width:860px){
+ .ip-x{opacity:1!important;display:inline-flex!important;align-items:center;height:40px;padding:0 16px!important;border-radius:999px;background:rgba(255,255,255,.72);font-weight:700!important}
+ .ip-lang{gap:4px!important}
+ .ip-lang button{display:inline-flex!important;align-items:center;justify-content:center;min-width:40px;min-height:44px;opacity:.72}
+ .ip-lang button.on{opacity:1;font-weight:700!important}
+}
 </style><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 <script>
 (()=>{

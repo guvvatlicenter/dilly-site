@@ -460,6 +460,18 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 
 /* lesson controls centred */
 .ctl{justify-content:center!important}
+
+/* ===== mobile polish (Dec 2026 audit) ===== */
+@media (max-width:600px){
+ .dl{grid-template-columns:68px 1fr!important;gap:2px 10px}
+ .dl b ruby rt{white-space:nowrap}
+ .dl p span{line-height:1.5;margin-top:2px}
+ .lnav{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+ .lnav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 12px!important;font-size:14px}
+ .lnav a.toc{grid-column:1/-1;grid-row:2;min-height:44px}
+ .lnav>span:empty{display:none}
+ .lnav a:last-child:not(.toc){grid-column:2}
+}
 </style>
 </head>
 <body class="lesson">
@@ -565,7 +577,7 @@ function vocList(){const v=$('voc');if(!v||!D.grammar||!D.grammar.length){if(v)v
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}
-function exh(id,n,en,az){en=U(en);az=az?U(az):az;return `<div class="exh"><span class="num">${n}</span><p>${esc(en)}${az?`<span>${esc(az)}</span>`:''}</p></div>`}
+function exh(id,n,en,az){en=U(en);az=az?U(az):az;return `<div class="exh"><span class="num">${n}</span><p>${esc(en)}${az&&String(az).trim()!==String(en).trim()?`<span>${esc(az)}</span>`:''}</p></div>`}
 function choice(id,q,ops,a,n,extra,md){return `<div class="it" id="i_${id}" data-a="${a}" data-k="c">${q!==null?`<div class="q">${n?`<span class="n">${n}</span>`:''}${extra||''}<span>${md?MD(q):esc(q)}</span></div>`:''}<div class="ops">${ops.map((o,i)=>`<button class="op" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`}
 function order(id,words,ans,n){const sh=shuffle(words.map((w,i)=>i),id.length*7+3);return `<div class="it" id="i_${id}" data-k="o" data-ans="${esc(ans)}"><div class="q"><span class="n">${n}</span><span>${esc(words.join(' / '))}</span></div><div class="ans"></div><div class="ops">${sh.map(i=>`<button class="chipw" type="button" data-w="${esc(words[i])}">${esc(words[i])}</button>`).join('')}</div></div>`}
 function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&a.length>1)a.push(a.shift());return a}

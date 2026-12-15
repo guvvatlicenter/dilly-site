@@ -164,6 +164,16 @@ footer a{text-decoration:none}
 .lp-sub{font-weight:600;font-size:4.2cqw;margin:3.2cqw 0 0;position:relative}
 .lp-go{position:relative;margin-top:4.6cqw;font:inherit;font-weight:800;font-size:max(16px,3.4cqw);border:0;cursor:pointer;background:var(--plum);color:#fff;padding:2.4cqw 5.2cqw;border-radius:999px}
 .lp-x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--plum);color:#fff;font:700 26px/46px 'Shantell Sans',sans-serif;padding:0;z-index:2}
+
+/* mobile polish (Dec 2026 audit): totals stay on one line, labels never squeezed into a narrow column */
+@media (max-width:600px){
+ .calc{padding:20px 18px}
+ .calc .l{gap:12px;align-items:baseline}
+ .calc .l span{flex:1 1 auto;min-width:0}
+ .calc .t{align-items:baseline;font-size:17px;gap:12px}
+ .calc .t span:first-child{flex:1 1 auto;min-width:0}
+ .calc .t span:last-child{padding-left:0}
+}
 </style></head><body>
 
 <section class="hero wrap">
@@ -310,7 +320,7 @@ footer a{text-decoration:none}
 
 <footer class="wrap">
  <span>© 2026 Dilly MMC. Bütün hüquqlar qorunur.</span>
- <nav><a href="/">İstifadə şərtləri</a><a href="/privacy">Məxfilik siyasəti</a><a href="mailto:info@dilly.az">info@dilly.az</a></nav>
+ <nav><a href="/">İstifadə şərtləri</a><a href="/privacy#az">Məxfilik siyasəti</a><a href="mailto:info@dilly.az">info@dilly.az</a></nav>
 </footer>
 
 <script>

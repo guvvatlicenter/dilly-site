@@ -125,7 +125,7 @@ html,body,button,input,textarea,select{font-family:'Shantell Sans','Noto Sans SC
 const S=[...document.querySelectorAll('section')],B=[...document.querySelectorAll('nav button')];
 function show(l){if(!S.some(s=>s.dataset.l===l))l='az';S.forEach(s=>s.hidden=s.dataset.l!==l);B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));document.documentElement.lang=l}
 B.forEach(b=>b.onclick=()=>{show(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)});
-show((location.hash.slice(1))||(navigator.language||'az').slice(0,2));
+show(location.hash.slice(1)||'az');
 </script>
 </body>
 </html>

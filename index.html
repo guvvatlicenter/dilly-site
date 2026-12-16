@@ -2473,6 +2473,33 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 @media (max-height:700px){html.wlmode .big{width:min(26vmin,130px)!important}.wl-x{margin-bottom:14px}}
 @media (min-width:861px){html.wlmode .stage{padding-top:110px}}
 
+/* ===== book covers v2 (Dec 2026) ===== */
+.dxbk.bk2{padding:10px 12px 12px}
+.bk2-top{display:block;text-align:center;white-space:nowrap;line-height:1;--h:20px;position:relative;z-index:2}
+.dxbk .bk2-top img,.dxbk.wb .bk2-top img{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;height:var(--h)!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;filter:none!important;opacity:1!important;display:inline-block!important;vertical-align:calc(var(--h) * -.0583)!important;object-fit:contain!important}
+.bk2-top b{font:800 calc(var(--h) * .73)/1 'Shantell Sans',sans-serif;margin-left:calc(var(--h) * .06);color:#fff}
+.dxbk.bk2.lt .bk2-top b{color:#3B163A}
+.dxbk.bk2 .dxbk-en{margin-top:16px;font-size:30px!important;line-height:1;position:relative;z-index:2}
+.dxbk.bk2 .dxbk-en svg{height:1.05em!important}
+.dxbk.bk2 .dxbk-en.lat{font-size:21px!important;max-width:100px}
+.dxbk.bk2 .bk2-lv{background:#fff!important;color:#E62727!important;transform:rotate(-4deg)!important}
+.dash.L-english .dxbk.bk2 .bk2-lv,.pvm.L-english .dxbk.bk2 .bk2-lv{color:#0245EC!important}
+.dxbk.bk2.lt .bk2-lv{background:#14121A!important;color:#fff!important}
+.dxbk.bk2 .bk2-lv{top:40px!important;right:10px!important;width:46px!important;height:48px!important;border-radius:12px!important;flex-direction:column;gap:3px;justify-content:center;padding-bottom:2px}
+.dxbk.bk2 .bk2-lv b{font:800 18px/1 'Shantell Sans',sans-serif;margin-top:-2px}
+.dxbk.bk2 .bk2-lv small{font:700 8px/1 'Shantell Sans',sans-serif;opacity:.9;white-space:nowrap}
+.dxbk.bk2 .dxbk-k{margin-top:16px!important;font-size:12px!important;position:relative;z-index:2}
+.dxbk.bk2>img{height:36%!important;bottom:12%!important}
+.dxbk.bk2 .dxbk-b{font-family:'Shantell Sans',sans-serif!important;font-size:11px!important;font-weight:800!important}
+/* textbooks by level */
+.shf-lvs{display:grid;grid-template-columns:minmax(220px,.7fr) 3fr;gap:24px;align-items:center;padding:26px 0 10px}
+.shf-lvs .shf-l h2{margin:0;font:800 24px/1.2 'Shantell Sans',sans-serif}
+.shf-lvs .shf-l p{margin:8px 0 0;font-size:14px;line-height:1.45;opacity:.75}
+.shf-lvr{display:grid;grid-template-columns:repeat(6,168px);gap:18px;justify-content:start;overflow-x:auto;padding:10px 4px 16px}
+.shf-lvb{position:relative;width:168px;height:238px;padding:0;border:0;background:none;cursor:pointer}
+.shf-lvb .dxbk{position:absolute;inset:0;width:100%;height:100%}
+.shf-lvb.off .dxbk{filter:grayscale(.85) brightness(.95);opacity:.55}
+@media (max-width:860px){.shf-lvs{grid-template-columns:1fr}.shf-lvr{grid-template-columns:repeat(6,140px)}.shf-lvb{width:140px;height:198px}.shf-lvb .dxbk{transform:scale(.833);transform-origin:0 0;width:168px;height:238px}}
 /* ===== logo + "Dilly" word (Dec 2026): the lower end of the stick and the bottom of the letters share one line, the word sits close to the stick ===== */
 .mxa-logo{display:block!important;white-space:nowrap;line-height:1!important}
 .mxa-logo svg,.mxa.own.bigc .mxa-logo svg{width:1.92em!important;height:1.92em!important;vertical-align:-.313em;margin-right:-.22em;display:inline-block}
@@ -2575,8 +2602,9 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 
 /* ===== My World home, premium layout (Dec 2026): flat course colour frame, white sheet, one 12 column grid ===== */
 .dash.v2{background:var(--sec)!important}
+.dash.v2 .dmain[data-v]:not([data-v=home])>.dx-home.dz{display:none!important}
 .dash.v2 .dmain>.dx-home.dz{--g:22px;--r:28px;--soft:#F6EEE2;--mut:#6F6873;--ink:#14121A;--cc:#E62727;
- display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.42fr) minmax(0,1fr);gap:var(--g)!important;padding:var(--g)!important;height:100%;color:var(--ink)}
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.42fr) minmax(0,1fr);gap:var(--g)!important;padding:var(--g)!important;height:100%;color:var(--ink)}
 .dz .plbn{grid-column:1/-1}
 .dz .dz-hz{font-family:'Noto Sans SC','Noto Sans CJK SC','Shantell Sans',sans-serif}
 .dz .dz5{grid-column:span 5}.dz .dz4{grid-column:span 4}.dz .dz3{grid-column:span 3}
@@ -2668,6 +2696,25 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 .dz .dz-cv img{position:absolute;left:50%;top:46%;width:92%;transform:translateX(-50%)}
 .dx-home.dz:has(.dz-hero.en) .dz-cv img{width:62%;top:50%}
 .dz .dz-cv.c2 img{filter:brightness(0);opacity:.85}
+/* home covers follow the book cover rules: logo + Dilly on top, level box, book name, level at the bottom */
+.dz .dz-cv{padding:10px 12px 12px}
+.dz .dz-cv .bk2-top{--h:clamp(15px,1.1vw,20px)}
+.dz .dz-cv .bk2-top b{font:800 calc(var(--h) * .73)/1 'Shantell Sans',sans-serif!important;margin:0 0 0 calc(var(--h) * .06)!important;color:#fff}
+.dz .dz-cv em.bk2-lv b{margin:0!important}
+.dz .dz-cv.c2 .bk2-top b{color:#3B163A}
+.dz .dz-cv .bk2-top img{height:var(--h)!important;width:auto!important;position:static!important;transform:none!important;filter:none!important;opacity:1!important;display:inline-block!important;vertical-align:calc(var(--h) * -.0583)!important}
+.dz .dz-cv b.dz-w{display:block;margin-top:12px;font:900 clamp(22px,1.9vw,32px)/1 'Noto Sans SC','Noto Sans CJK SC','Shantell Sans',sans-serif}
+.dz .dz-cv b.dz-w svg{display:block;height:clamp(22px,1.9vw,32px);width:auto}
+.dz .dz-cv b.dz-w.lat{font:800 clamp(16px,1.2vw,22px)/1 'Shantell Sans',sans-serif}
+.dz .dz-cv em.bk2-lv{top:36px!important;right:10px!important;width:auto!important;min-width:38px;height:auto!important;padding:6px 6px 5px!important;border-radius:10px!important;flex-direction:column;gap:2px}
+.dz .dz-cv em.bk2-lv b{font:800 15px/1 'Shantell Sans',sans-serif}
+.dz .dz-cv em.bk2-lv small{font:700 7px/1 'Shantell Sans',sans-serif;white-space:nowrap}
+.dz .dz-cv .dz-k{display:block;margin-top:12px;font:800 12px/1 'Shantell Sans',sans-serif;position:relative;z-index:2}
+.dz .dz-cv img.dz-art2{position:absolute;left:50%;top:auto;bottom:13%;width:54%;transform:translateX(-50%)}
+.dz .dz-cv.c2 img.dz-art2{filter:brightness(0);opacity:.85}
+.dx-home.dz:has(.dz-hero.en) .dz-cv img.dz-art2{width:28%;bottom:15%}
+.dz .dz-cv .dz-lvn{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:800 10px/1 'Shantell Sans',sans-serif;z-index:2}
+.dz .dz-cv .dz-lvn{text-shadow:0 1px 0 rgba(0,0,0,.08)}
 /* Dilly World, locked */
 .dz .dz-lock{background:#3B163A;color:#fff;align-items:center;justify-content:center;text-align:center!important}
 .dz .dz-lock img{width:80px;height:auto;margin-bottom:14px}
@@ -4611,8 +4658,9 @@ function shelfHTML(t){const s=SH_T[ui]||SH_T.az,B=t.books,f=B[SH_SEL]||B[0];
   ${B.map((b,i)=>`<div class="sbk${i===SH_SEL?' on':''}"><button type="button" class="b3" data-pv="${i}" aria-label="${esc(s.pv+': '+b[0])}">${bkCover(b[3])}</button><div class="sbk-t"><b>${esc(b[0])}</b><span>${esc(b[1])}</span><div><button type="button" class="sbk-pv" data-pv="${i}">${esc(s.pv)}</button><button type="button" class="sbk-op" data-open="${b[3]}">${esc(t.open)}</button></div></div></div>`).join('')}
  </div>
  <div class="plank low"></div>
+ ${(()=>{const T=BK_T[ui]||BK_T.az,zh=CK()==='chinese',open=zh?['a1','a2','b1','b2']:['a1'];return `<div class="shf-lvs"><div class="shf-l"><h2>${esc(T.lvT)}</h2><p>${esc(T.lvS)}</p></div><div class="shf-lvr">${BK_LV.map((l,i)=>`<button type="button" class="b3 shf-lvb${open.includes(l)?'':' off'}" data-lvbook="${l}" aria-label="${esc(T.sb+' '+l.toUpperCase())}">${bkCover('book',l)}</button>`).join('')}</div></div>`})()}
 </div>`}
-function shelfBind(pg,t){pg.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv;if(i!==SH_SEL&&b.closest('.sbk')){SH_SEL=i;dGo('books')}openPreview(t.books[i])})}
+function shelfBind(pg,t){pg.querySelectorAll('[data-lvbook]').forEach(b=>b.onclick=()=>{if(b.classList.contains('off')){dToast((BK_T[ui]||BK_T.az).soon);return}const l=b.dataset.lvbook,zh=CK()==='chinese';location.href='lesson/kitab?d='+(zh?'zh':'en')+(l!=='a1'?'&lv='+l:'')});pg.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv;if(i!==SH_SEL&&b.closest('.sbk')){SH_SEL=i;dGo('books')}openPreview(t.books[i])})}
 /* preview: a real book whose pages turn (StPageFlip, MIT) */
 let PV_DATA=null,PF_LIB=null,PF=null;
 const pvJSON=u=>fetch(u).then(r=>r.json());
@@ -4681,12 +4729,17 @@ async function openPreview(b){const s=SH_T[ui]||SH_T.az;closePreview();
 function pvKey(e){if(!PF)return;if(e.key==='Escape')closePreview();if(e.key==='ArrowRight')PF.flipNext();if(e.key==='ArrowLeft')PF.flipPrev()}
 function closePreview(){const m=document.getElementById('pvm');document.removeEventListener('keydown',pvKey);try{if(PF)PF.destroy()}catch(e){}PF=null;if(m){m.classList.remove('on');setTimeout(()=>m.remove(),300)}}
 /* book covers for the books shelf: Student's Book, Workbook, Grammar, Word / Character Notebook */
-function bkCover(o){const zh=CK()==='chinese',k={book:'sb',workbook:'wb',grammar:'gr',vocab:'vc',hanzi:'hz'}[o]||'sb';
- const kind={sb:'Student&#39;s Book',wb:'Workbook',gr:'Grammar',vc:'Word Notebook',hz:'Character Notebook'}[k];
+/* book covers: 3D logo + Dilly on top, Azerbaijani (or UI language) book name, level box with HSK for Chinese, level name at the bottom */
+const BK_T={az:{sb:'Dərslik',wb:'İş dəftəri',gr:'Qrammatika',vc:'Lüğət dəftəri',hz:'Heroqlif dəftəri',lv:['Başlanğıc səviyyə','Elementar səviyyə','Orta səviyyə','Ortadan yuxarı səviyyə','Yüksək səviyyə','Peşəkar səviyyə'],lvT:'Səviyyələr üzrə dərsliklər',lvS:'Hər səviyyənin öz dərsliyi var. Açılmamış səviyyələr hazır olanda açılacaq.',soon:'Bu səviyyənin dərsliyi hazırlanır'},
+ ru:{sb:'Учебник',wb:'Рабочая тетрадь',gr:'Грамматика',vc:'Словарь',hz:'Тетрадь иероглифов',lv:['Начальный уровень','Базовый уровень','Средний уровень','Выше среднего','Продвинутый уровень','Свободный уровень'],lvT:'Учебники по уровням',lvS:'У каждого уровня свой учебник. Закрытые уровни откроются, когда будут готовы.',soon:'Учебник этого уровня готовится'},
+ en:{sb:'Textbook',wb:'Workbook',gr:'Grammar',vc:'Word notebook',hz:'Character notebook',lv:['Beginner','Elementary','Intermediate','Upper intermediate','Advanced','Proficient'],lvT:'Textbooks by level',lvS:'Every level has its own textbook. Locked levels open when they are ready.',soon:'This level’s textbook is on the way'}};
+const BK_LV=['a1','a2','b1','b2','c1','c2'],BK_HSK=['HSK 1, 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7+'];
+function bkCover(o,lv){const zh=CK()==='chinese',k={book:'sb',workbook:'wb',grammar:'gr',vocab:'vc',hanzi:'hz'}[o]||'sb',T=BK_T[ui]||BK_T.az,i=Math.max(0,BK_LV.indexOf(lv||'a1'));
+ const light=k==='wb'||k==='vc'||k==='hz';
  const art=k==='gr'?`<span class="bkc-tags">${(zh?['的','了','吗','很','过','在']:['am','is','are','the','-ing','did']).map(x=>`<i>${x}</i>`).join('')}</span>`
   :k==='vc'?`<span class="bkc-words">${['hello','coffee','friend','London','swim','happy'].map(x=>`<i>${x}</i>`).join('')}</span>`
   :k==='hz'?`<span class="bkc-zi">字</span>`:`<img src="${CRS().img}" alt="">`;
- return `<div class="dxbk bkc ${k}" aria-hidden="true"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${zh?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${kind}</span>${art}<span class="dxbk-b">${CRS().lv}</span></div>`}
+ return `<div class="dxbk bkc bk2 ${k}${light?' lt':''}" aria-hidden="true"><span class="bk2-top"><img src="/img/${light?'logo3d-tp':'logo3d-t'}.webp" alt=""><b>Dilly</b></span><span class="dxbk-en${zh?'':' lat'}">${zh?ZH_WORD:CRS().word}</span><span class="dxbk-lv bk2-lv"><b>${BK_LV[i].toUpperCase()}</b>${zh?`<small>${BK_HSK[i]}</small>`:''}</span><span class="dxbk-k">${esc(T[k])}</span>${art}<span class="dxbk-b">${esc(T.lv[i])}</span></div>`}
 function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${CK()==='chinese'?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="${CRS().img}" alt=""><span class="dxbk-b">${CRS().lv}</span></button>`}
 function dxHomeOld(a,fn){return ''}
 /* My World home, premium layout (Dec 2026): one 12 column grid, two rows that share the screen height */
@@ -4706,7 +4759,7 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
  const learned=(()=>{try{return hzCount(z?'dilly-hz':'dilly-vocab')}catch(e){return 0}})();
  const lv=z?['HSK 1, 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7+']:T.lvEn;
  const ar=`<span class="dz-circ">${DI.arrow}</span>`;
- const cover=(k,word,lab,cls,attr)=>`<button type="button" class="dz-bk" ${attr}><span class="dz-cv ${cls}"><small>Dilly</small><b class="${z?'':'lat'}">${word}</b><em>A1</em><img src="${z?'city/zh-line.png':'city/en-line.png'}" alt=""></span><b>${esc(lab)}</b></button>`;
+ const BT=BK_T[ui]||BK_T.az,cover=(k,word,lab,cls,attr)=>`<button type="button" class="dz-bk" ${attr}><span class="dz-cv ${cls}"><span class="bk2-top"><img src="/img/${cls==='c2'?'logo3d-tp':'logo3d-t'}.webp" alt=""><b>Dilly</b></span><b class="dz-w ${z?'':'lat'}">${word}</b><em class="bk2-lv"><b>A1</b>${z?'<small>HSK 1, 2</small>':''}</em><span class="dz-k">${esc(BT[k])}</span><img class="dz-art2" src="${z?'city/zh-line.png':'city/en-line.png'}" alt=""><span class="dz-lvn">${esc(BT.lv[0])}</span></span><b>${esc(lab)}</b></button>`;
  return `<div class="dx-home dz" style="--cc:${cc}">
  <div class="plbn" id="plBn" hidden></div>
  <section class="dz-card dz-hero dz5 ${z?'zh':'en'}"><img class="dz-art" src="${z?'city/zh-line.png':'city/en-line.png'}" alt="">
@@ -4737,7 +4790,7 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
    <div class="dz-lv">${['A1','A2','B1','B2','C1','C2'].map((k,i)=>`<div class="${i===0?'on':''}"><b>${k}</b><span>${esc(lv[i])}</span></div>`).join('')}</div></section>
  </div>
  <section class="dz-card dz4"><h3 class="dz-h">${esc(a.booksT)}</h3>
-  <div class="dz-bks">${cover('sb',z?ZH_WORD:'English',T.bk,'c1','data-go="book"')}${cover('wb',z?ZH_WORD:'English',T.wbk,'c2','data-go="workbook"')}${cover('gr',z?'语法':'Grammar',T.gr,'c3','data-ob="grammar"')}</div></section>
+  <div class="dz-bks">${cover('sb',z?ZH_WORD:'English',BT.sb,'c1','data-go="book"')}${cover('wb',z?ZH_WORD:'English',BT.wb,'c2','data-go="workbook"')}${cover('gr',z?ZH_WORD:'English',BT.gr,'c3','data-ob="grammar"')}</div></section>
  <button type="button" class="dz-card dz-lock dz3" data-go="hall"><img src="/img/lock3d.webp" alt=""><b>${esc(T.worldT)}</b><span>${esc(T.worldS(z))}</span><em>${esc(T.soon)}</em></button>
 </div>`}
 function showDash(p){

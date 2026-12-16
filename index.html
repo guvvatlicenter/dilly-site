@@ -2473,13 +2473,19 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 @media (max-height:700px){html.wlmode .big{width:min(26vmin,130px)!important}.wl-x{margin-bottom:14px}}
 @media (min-width:861px){html.wlmode .stage{padding-top:110px}}
 
+/* ===== logo + "Dilly" word (Dec 2026): the lower end of the stick and the bottom of the letters share one line, the word sits close to the stick ===== */
+.mxa-logo{display:block!important;white-space:nowrap;line-height:1!important}
+.mxa-logo svg,.mxa.own.bigc .mxa-logo svg{width:1.92em!important;height:1.92em!important;vertical-align:-.313em;margin-right:-.22em;display:inline-block}
+.brand{display:block!important;white-space:nowrap;line-height:1!important}
+.brand svg{width:1.317em!important;height:1.43em!important;vertical-align:-.076em;display:inline-block}
+.brand span{top:0!important;margin-left:.12em}
 /* ===== waitlist v3 (Dec 2026): the real app on a monitor, its lower half under frosted glass with the words on it ===== */
 .wlv,.wlbl,.wlbrand{display:none}
 html.wlmode .mesh,html.wlmode .edgefade,html.wlmode .stage .big{display:none!important}
 html.wlmode .stage{display:block!important;position:relative;height:100vh;height:100svh;min-height:640px;padding:0!important;overflow:hidden}
-html.wlmode .wlbrand{display:flex;align-items:center;gap:12px;position:absolute;z-index:4;top:22px;left:40px}
-.wlbrand img{width:62px;height:62px;display:block}
-.wlbrand b{font:800 40px/1 'Shantell Sans',sans-serif;color:#fff;letter-spacing:.01em}
+html.wlmode .wlbrand{display:block;white-space:nowrap;position:absolute;z-index:4;top:14px;left:34px;--h:76px;line-height:1}
+.wlbrand img{height:var(--h);width:auto;display:inline-block;vertical-align:calc(var(--h) * -.1375)}
+.wlbrand b{font:800 calc(var(--h) * .66)/1 'Shantell Sans',sans-serif;color:#fff;letter-spacing:.01em;margin-left:calc(var(--h) * .035)}
 html.wlmode .stage .inav{left:auto!important;right:40px!important;top:38px!important;justify-content:flex-end!important;z-index:4}
 /* monitor and phone */
 html.wlmode .wlv{display:block;position:absolute;z-index:1;left:50%;top:104px;transform:translateX(-50%);width:min(64vw,1240px)}
@@ -2528,8 +2534,8 @@ html.wlmode body .stage .ltop{position:absolute!important;z-index:4;left:0!impor
 /* phones and small tablets: the phone screen on top, the words below its frosted lower half */
 @media (max-width:860px){
  html.wlmode .stage{height:auto;min-height:100svh;overflow:visible;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 70px)!important}
- html.wlmode .wlbrand{position:relative;top:auto;left:auto;justify-content:center}
- .wlbrand img{width:52px;height:52px}.wlbrand b{font-size:34px}
+ html.wlmode .wlbrand{position:relative;top:auto;left:auto}
+ html.wlmode .wlbrand{--h:66px;text-align:center}
  html.wlmode .stage .inav{position:relative!important;right:auto!important;top:auto!important;justify-content:center!important}
  html.wlmode .wlv{position:relative;left:auto;top:auto;transform:none;width:min(62vw,250px);margin:22px auto 0}
  .wlm{display:none}
@@ -2747,7 +2753,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 <header class="top">
   <button class="brand" id="home" aria-label="Dilly, dünyalara qayıt">
     <svg viewBox="18 8 70 76" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="20" y1="12" x2="86" y2="82"><stop offset="0" stop-color="#3B163A"/><stop offset="1" stop-color="#3B163A"/></linearGradient></defs><circle cx="40" cy="60" r="20" fill="url(#g)"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="url(#g)" transform="rotate(10 67.5 80)"/></svg>
-    <span>dilly</span>
+    <span>Dilly</span>
   </button>
   <button class="back" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-t="back">Dünyalara qayıt</span></button>
   <button class="back logout" id="logout"><span data-t="logout">Hesabdan çıx</span></button>

@@ -38,7 +38,7 @@ h1,h2,h3{font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-ser
 .logo{display:flex;align-items:center;gap:6px;font:700 22px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;text-decoration:none;color:var(--ink)}
 .logo svg{width:20px;height:24px}
 .crumb{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs{margin-left:auto;display:flex;gap:4px;background:#F1F4F7;border-radius:14px;padding:4px}
+.azx{height:36px;padding:0 12px;margin-left:6px;border-radius:10px;background:#F1F4F7;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap} .azx .s{display:none} @media(max-width:600px){.azx .l{display:none}.azx .s{display:inline}.azx{padding:0 9px}} .azx small{font-weight:500;color:var(--soft);margin-left:4px} .azm{position:fixed;inset:0;z-index:90;background:rgba(20,18,26,.45);display:flex;align-items:center;justify-content:center;padding:20px} .azm div{background:#fff;border-radius:20px;max-width:380px;padding:26px 24px 20px;box-shadow:0 12px 40px rgba(20,18,26,.25)} .azm h3{margin:0 0 8px;font-size:20px} .azm p{margin:0 0 18px;color:var(--soft);font-size:15px;line-height:1.5} .azm button{width:100%;height:46px;border-radius:12px;font-size:15px;font-weight:600;margin-top:8px} .azm .y{background:var(--ink);color:#fff} .azm .n{background:#F1F4F7;color:var(--ink)} .tabs{margin-left:auto;display:flex;gap:4px;background:#F1F4F7;border-radius:14px;padding:4px}
 .tabs button{height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--soft)}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,18,26,.12)}
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:3px}
@@ -493,6 +493,7 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
   <button role="tab" id="tB" aria-selected="false">Kitab</button>
   <button role="tab" id="tW" aria-selected="false">Workbook</button>
  </nav>
+ <button class="azx" id="azx" hidden></button>
  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
 <div class="wrap"><main class="book" id="book"><p style="color:#5d5864">Kitab yüklənir...</p></main></div>
@@ -531,6 +532,14 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
 const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
 const REF=(()=>{try{const q=new URLSearchParams(location.search).get('ref');if(q==='az')return '';const v=q||localStorage.getItem('dilly-ref')||'';
  const ok={ru:/^(u1-[123]|zh1-[123])$/,en:/^zh1-[123]$/};return ok[v]&&ok[v].test(LESSON)?v:''}catch(e){return ''}})();
+const AZX_OK=/^zh(b2|c1|c2)-/.test(LESSON),AZX=(()=>{try{return AZX_OK&&localStorage.getItem('dilly-azx-'+LESSON)==='1'&&localStorage.getItem('dilly-azx-on-'+LESSON)==='1'}catch(e){return false}})();
+function azxInit(){const b=$('azx');if(!b||!AZX_OK||!(D.meta&&D.meta.azx))return;let paid=false;try{paid=localStorage.getItem('dilly-azx-'+LESSON)==='1'}catch(e){}
+ b.hidden=false;b.innerHTML=AZX?'中文':'<span class="l">Azərbaycanca</span><span class="s">AZ</span>'+(paid?'':'<small>20 coin</small>');b.title=AZX?'Çincəyə qayıt':'İzahları Azərbaycanca göstər';
+ const go=on=>{try{localStorage.setItem('dilly-azx-on-'+LESSON,on?'1':'0')}catch(e){}const h=mode==='W'?'#workbook':mode==='B'?'#book':'';history.replaceState(null,'',location.pathname+location.search+h);location.reload()};
+ b.onclick=()=>{if(AZX)return go(false);if(paid)return go(true);
+  const m=document.createElement('div');m.className='azm';m.innerHTML='<div role="dialog" aria-modal="true"><h3>Azərbaycanca izah</h3><p>Bu dərsin bütün tapşırıq və izahlarını Azərbaycanca açmaq 20 coin-dir. Bir dəfə açandan sonra bu dərsdə Çincə ilə Azərbaycanca arasında istədiyin vaxt keçə bilərsən.</p><button class="y">20 coin ilə aç</button><button class="n">Çincə davam et</button></div>';
+  document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};m.querySelector('.n').onclick=()=>m.remove();
+  m.querySelector('.y').onclick=()=>{try{localStorage.setItem('dilly-azx-'+LESSON,'1');const L=JSON.parse(localStorage.getItem('dilly-coin-spend')||'[]');L.push({k:'azx',l:LESSON,c:20,t:Date.now()});localStorage.setItem('dilly-coin-spend',JSON.stringify(L))}catch(e){}go(true)}}}
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
 const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
 
@@ -913,10 +922,10 @@ function uiWalk(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEX
  if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const r=uiT(v);if(r!=null&&r!==v)e.setAttribute(a,r)}}))}
 if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{UIX={exact:j.exact,reC:j.re.map(([a,b])=>[new RegExp(a),b])};uiWalk(document.body);
  new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const v=m.target.getAttribute(m.attributeName);const r=v&&uiT(v);if(r!=null&&r!==v)m.target.setAttribute(m.attributeName,r)}else if(m.type==='characterData')uiSet(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===3)uiSet(n);else if(n.nodeType===1)uiWalk(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}).catch(()=>{})}
-fetch(LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
+fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

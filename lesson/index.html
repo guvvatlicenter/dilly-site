@@ -516,7 +516,7 @@ let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
 /* one page for every course: ?l=zh1-1 opens the Chinese lesson, no parameter the English one */
-const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^[a-z]{1,2}\d{1,2}-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();
+const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^([a-z]{1,2}\d{1,2}|zh(a2|b1|b2|c1|c2)-\d{1,2})-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();
 const ZH=()=>!!(D&&D.meta&&D.meta.lang==='zh');
 /* interface words: the JSON can replace any English heading or instruction by its own (ui: {"Vocabulary":"Lüğət"}) */
 const U=t=>(D&&D.ui&&D.ui[t]!=null)?D.ui[t]:t;

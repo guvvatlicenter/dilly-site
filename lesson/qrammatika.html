@@ -12,6 +12,7 @@
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+.lvs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}.lvs a{color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 18px;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}.lvs a.on{background:#fff;color:var(--c)}
 </style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
 *{box-sizing:border-box}html,body{margin:0}
@@ -139,7 +140,7 @@ function go(u,push=true){if(push)history.pushState(null,'',url(u));render()}
 addEventListener('popstate',render);
 function render(){const u=+new URLSearchParams(location.search).get('u');scrollTo(0,0);if(u&&IDX[d].some(x=>x[0]===u))unit(u);else toc()}
 function toc(){document.title='Dilly | '+BOOK;
- let html=`<header><div class="top"><a href="/">Dilly</a><a href="kitab?d=${d.split('-')[0]}${d.includes('-')?'&lv='+d.split('-')[1]:''}">Kitabın mündəricatı</a></div><h1>${BOOK}</h1><p>Hər unitdə solda qayda, sağda dərhal tapşırıqlar. Qaydalar Azərbaycan dili ilə müqayisə edilərək izah olunur. Cavablar avtomatik yoxlanır.</p></header><div class="toc">`;
+ let html=`<header><div class="top"><a href="/">Dilly</a><a href="kitab?d=${d.split('-')[0]}${d.includes('-')?'&lv='+d.split('-')[1]:''}">Kitabın mündəricatı</a></div><h1>${BOOK}</h1><p>Hər unitdə solda qayda, sağda dərhal tapşırıqlar. Qaydalar Azərbaycan dili ilə müqayisə edilərək izah olunur. Cavablar avtomatik yoxlanır.</p>${ZH?`<div class="lvs">${['zh','zh-a2','zh-b1','zh-b2','zh-c1','zh-c2'].filter(k=>IDX[k]).map(k=>`<a href="?d=${k}"${k===d?' class="on"':''}>${(k.split('-')[1]||'a1').toUpperCase()}</a>`).join('')}</div>`:''}</header><div class="toc">`;
  let open=false;
  IDX[d].forEach(([n,t,az,part,les,cnt])=>{if(part){if(open)html+='</ol></div>';html+=`<div class="part"><h2>${esc(part)}</h2><ol>`;open=true}
   const s=SC[n];html+=`<li><a href="${url(n)}" data-u="${n}"><b class="n">${n}</b><span class="tt">${esc(t)}<small>${esc(az)}</small></span>${s!=null?`<i class="sc${s>=80?' ok':''}">${s}%</i>`:''}</a></li>`});

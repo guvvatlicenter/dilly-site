@@ -2084,6 +2084,14 @@ html.mxo-on,html.mxo-on body{overflow:hidden;background:#1a1020!important}
  html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly .wsb-r{background:linear-gradient(135deg,#3B163A,#3B163A);color:#fff}
  html:has(#dash.v2):not(:has(#hall:not(.out))) .wsb.to-dilly::after{background:linear-gradient(100deg,transparent,rgba(59,22,58,.12),transparent)}
 }
+/* Dilly World button: plum pill for every course, bare 3D logo, white arrow circle */
+.wsb.to-dilly{background:#3B163A!important;color:#fff!important;box-shadow:0 14px 30px -16px rgba(59,22,58,.75)!important}
+.wsb.to-dilly .wsb-l.mk3{position:relative;width:34px;height:40px;margin-left:6px;border-radius:0;overflow:visible;background:none!important;box-shadow:none}
+.wsb-l.mk3 img{position:absolute;display:block;pointer-events:none}
+.wsb-l.mk3 img:first-child{left:0;bottom:4px;width:25px;height:25px}
+.wsb-l.mk3 img:last-child{right:1px;top:3px;height:33px;width:auto}
+.wsb.to-dilly .wsb-r{background:#fff!important;color:#3B163A!important}
+.wsb.to-dilly::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent)!important}
 @media (max-width:860px){
  .wsx{top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 14px;background:linear-gradient(180deg,#fff 72%,rgba(255,255,255,0))}
  .wsb{width:100%;height:54px;font-size:15px}
@@ -4046,8 +4054,8 @@ function wswSet(w){const x=document.getElementById('wsw');if(!x)return;const was
  const L={az:['Öz dünyana keçid et','Dilly Dünyasına keçid et'],ru:['Перейти в свой мир','Перейти в мир Dilly'],en:['Go to your world','Go to Dilly World']}[ui]||['Öz dünyana keçid et','Dilly Dünyasına keçid et'];
  const toMy=w==='dilly',av=hAv();
  b.className='wsb '+(toMy?'to-my':'to-dilly');b.setAttribute('aria-label',toMy?L[0]:L[1]);
- const lead=toMy?(av?`<i class="wsb-l av">${dAvatar(av)}</i>`:`<i class="wsb-l av me">${((document.getElementById('dAv')||{}).textContent||'').trim().slice(0,2)}</i>`):`<i class="wsb-l mk">${DI.mark}</i>`;
- b.innerHTML=`<span class="wsb-in${was&&was!==w?' flip':''}">${lead}<b>${toMy?L[0]:L[1]}</b><i class="wsb-r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>`}
+ const lead=toMy?(av?`<i class="wsb-l av">${dAvatar(av)}</i>`:`<i class="wsb-l av me">${((document.getElementById('dAv')||{}).textContent||'').trim().slice(0,2)}</i>`):`<i class="wsb-l mk3"><img src="/img/logo3d-ball.webp" alt=""><img src="/img/logo3d-arm.webp" alt=""></i>`;
+ b.innerHTML=`<span class="wsb-in${was&&was!==w?' flip':''}">${lead}<b>${toMy?L[0]:L[1]}</b><i class="wsb-r">${DI.arrow}</i></span>`}
 function wswGo(){const x=document.getElementById('wsw');if(!x||x.classList.contains('busy'))return;const h=document.getElementById('hall'),inHall=h&&!h.classList.contains('out');x.classList.add('busy');setTimeout(()=>x.classList.remove('busy'),900);
  if(inHall){const k=navTop();if(k==='room'){NAVEXIT=true;history.go(-2)}else if(k==='hall')history.back();else hideHall(true)}else{if(DV.view&&DV.view!=='home'&&navTop()==='v'){NAVPOP=true;dGo('home');NAVPOP=false;history.replaceState({dl:'hall'},'',location.pathname+location.search)}else navPush('hall');wswSet('dilly');showHall()}}
 function wswMount(){let x=document.getElementById('wsw');if(x)x.remove();x=document.createElement('nav');x.id='wsw';x.className='wsx';

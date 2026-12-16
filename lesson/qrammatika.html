@@ -13,6 +13,7 @@
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 .lvs{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}.lvs a{color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 18px;min-height:40px;display:inline-flex;align-items:center;background:rgba(255,255,255,.18)}.lvs a.on{background:#fff;color:var(--c)}
+.ru .box.az:before{content:'В русском языке'}.ru .box.note:before{content:'Внимание'}.ru .built:empty:before{content:'Нажимай на слова'}
 </style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet"></noscript>
 <style>
 *{box-sizing:border-box}html,body{margin:0}
@@ -127,6 +128,9 @@ const d=(()=>{let s=false,dev=false,k='';try{const K=Object.keys(localStorage);s
  const own=k?{english:'en',chinese:'zh'}[k]:q;if(!own||!IDX[own])return null;return q.split('-')[0]===own?q:own})();
 if(!d){location.replace('/');document.documentElement.style.visibility='hidden'}else{
 const ZH=d.startsWith('zh'),C=ZH?'#E62727':'#0245EC';
+const RU=(()=>{try{const v=new URLSearchParams(location.search).get('ref')||localStorage.getItem('dilly-ref')||'';return v==='ru'&&IDX[d+'_ru']?1:0}catch(e){return 0}})(),IK=RU?d+'_ru':d;
+const TX=RU?{toc:'Содержание книги',lead:'В каждом юните слева правило, справа сразу задания. Правила объясняются в сравнении с русским языком. Ответы проверяются автоматически.',cont:'Содержание',tasks:'Задания',fail:'Не загрузилось. Обнови страницу.',listen:'Слушать',crs:'Эта тема в курсе: ',show:'Показать ответы',chk:'Проверить',clr:'Очистить',great:'Отлично! ',right:'верно'}:{toc:'Kitabın mündəricatı',lead:'Hər unitdə solda qayda, sağda dərhal tapşırıqlar. Qaydalar Azərbaycan dili ilə müqayisə edilərək izah olunur. Cavablar avtomatik yoxlanır.',cont:'Mündəricat',tasks:'Tapşırıqlar',fail:'Yüklənmədi. Səhifəni yenilə.',listen:'Dinlə',crs:'Bu mövzu kursda: ',show:'Cavabları göstər',chk:'Yoxla',clr:'Sıranı sil',great:'Əla! ',right:'düzdür'};
+if(RU){document.documentElement.classList.add('ru');document.documentElement.lang='ru'}
 document.documentElement.style.setProperty('--c',C);document.documentElement.style.setProperty('--t',ZH?'#FDF1F1':'#EEF3FE');
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -138,30 +142,30 @@ const LVN=(d.split('-')[1]||'a1').toUpperCase();const BOOK=ZH?'Çin dili qrammat
 function url(u){return '?d='+d+(u?'&u='+u:'')}
 function go(u,push=true){if(push)history.pushState(null,'',url(u));render()}
 addEventListener('popstate',render);
-function render(){const u=+new URLSearchParams(location.search).get('u');scrollTo(0,0);if(u&&IDX[d].some(x=>x[0]===u))unit(u);else toc()}
+function render(){const u=+new URLSearchParams(location.search).get('u');scrollTo(0,0);if(u&&IDX[IK].some(x=>x[0]===u))unit(u);else toc()}
 function toc(){document.title='Dilly | '+BOOK;
- let html=`<header><div class="top"><a href="/">Dilly</a><a href="kitab?d=${d.split('-')[0]}${d.includes('-')?'&lv='+d.split('-')[1]:''}">Kitabın mündəricatı</a></div><h1>${BOOK}</h1><p>Hər unitdə solda qayda, sağda dərhal tapşırıqlar. Qaydalar Azərbaycan dili ilə müqayisə edilərək izah olunur. Cavablar avtomatik yoxlanır.</p>${ZH?`<div class="lvs">${['zh','zh-a2','zh-b1','zh-b2','zh-c1','zh-c2'].filter(k=>IDX[k]).map(k=>`<a href="?d=${k}"${k===d?' class="on"':''}>${(k.split('-')[1]||'a1').toUpperCase()}</a>`).join('')}</div>`:''}</header><div class="toc">`;
+ let html=`<header><div class="top"><a href="/">Dilly</a><a href="kitab?d=${d.split('-')[0]}${d.includes('-')?'&lv='+d.split('-')[1]:''}">${TX.toc}</a></div><h1>${BOOK}</h1><p>${TX.lead}</p>${ZH?`<div class="lvs">${['zh','zh-a2','zh-b1','zh-b2','zh-c1','zh-c2'].filter(k=>IDX[k]).map(k=>`<a href="?d=${k}"${k===d?' class="on"':''}>${(k.split('-')[1]||'a1').toUpperCase()}</a>`).join('')}</div>`:''}</header><div class="toc">`;
  let open=false;
- IDX[d].forEach(([n,t,az,part,les,cnt])=>{if(part){if(open)html+='</ol></div>';html+=`<div class="part"><h2>${esc(part)}</h2><ol>`;open=true}
+ IDX[IK].forEach(([n,t,az,part,les,cnt])=>{if(part){if(open)html+='</ol></div>';html+=`<div class="part"><h2>${esc(part)}</h2><ol>`;open=true}
   const s=SC[n];html+=`<li><a href="${url(n)}" data-u="${n}"><b class="n">${n}</b><span class="tt">${esc(t)}<small>${esc(az)}</small></span>${s!=null?`<i class="sc${s>=80?' ok':''}">${s}%</i>`:''}</a></li>`});
  if(open)html+='</ol></div>';app.innerHTML=html+'</div>';
  app.querySelectorAll('a[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.u)})}
-async function unit(n){const meta=IDX[d].find(x=>x[0]===n);document.title=`Dilly | ${n}. ${meta[1]}`;
- app.innerHTML=`<div class="ubar"><a href="${url()}" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Mündəricat</a><div class="ut"><b>${n}</b><span>${esc(meta[1])}</span></div><button class="go" id="goT" type="button">Tapşırıqlar</button></div><div class="spread"><div class="pg l" id="L"></div><div class="pg r" id="R"></div></div>`;
+async function unit(n){const meta=IDX[IK].find(x=>x[0]===n);document.title=`Dilly | ${n}. ${meta[1]}`;
+ app.innerHTML=`<div class="ubar"><a href="${url()}" id="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>${TX.cont}</a><div class="ut"><b>${n}</b><span>${esc(meta[1])}</span></div><button class="go" id="goT" type="button">${TX.tasks}</button></div><div class="spread"><div class="pg l" id="L"></div><div class="pg r" id="R"></div></div>`;
  $('#back').onclick=e=>{e.preventDefault();go(0)};
- let U;try{U=await (await fetch(`gr/${d}-${n}.json`)).json()}catch(e){$('#L').textContent='Yüklənmədi. Səhifəni yenilə.';return}
+ let U;try{U=await (await fetch(`gr/${d}-${n}${RU?'.ru':''}.json`)).json()}catch(e){$('#L').textContent=TX.fail;return}
  let L=`<div class="uh"><div class="num">${n}</div><div><h1>${esc(U.title)}</h1><small>${esc(U.az)}</small></div></div>`;
  for(const b of U.left){
   if(b.t==='h')L+=`<h2>${esc(b.x)}</h2>`;
   else if(b.t==='p')L+=`<p>${md(b.x)}</p>`;
   else if(b.t==='az'||b.t==='note')L+=`<div class="box ${b.t}">${md(b.x)}</div>`;
-  else if(b.t==='ex')L+=`<div class="exs">${b.r.map(([s,az,py])=>{const a=AUD[d+':'+s];return `<div class="${a?'has':''}">${a?`<button class="play" type="button" data-a="${a}" aria-label="Dinlə"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>`:''}<div class="s">${esc(s)}</div>${py?`<div class="py">${esc(py)}</div>`:''}${az?`<div class="az">${esc(az)}</div>`:''}</div>`}).join('')}</div>`;
+  else if(b.t==='ex')L+=`<div class="exs">${b.r.map(([s,az,py])=>{const a=AUD[d+':'+s];return `<div class="${a?'has':''}">${a?`<button class="play" type="button" data-a="${a}" aria-label="${TX.listen}"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button>`:''}<div class="s">${esc(s)}</div>${py?`<div class="py">${esc(py)}</div>`:''}${az?`<div class="az">${esc(az)}</div>`:''}</div>`}).join('')}</div>`;
   else if(b.t==='tbl')L+=`<table><tr>${b.r[0].map(c=>`<th>${md(c)}</th>`).join('')}</tr>${b.r.slice(1).map(r=>`<tr>${r.map(c=>`<td>${md(c)}</td>`).join('')}</tr>`).join('')}</table>`}
  const les=(U.lesson||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>CRS[d+':'+x]).filter(Boolean);
- if(les.length)L+=`<div class="crs">Bu mövzu kursda: ${les.map(([id,nm])=>`<a href="./?l=${id}#book">${esc(id.replace(/^(u|zh)(a2|b1|b2|c1|c2)?-?/,'').replace('-','.'))} ${esc(nm)}</a>`).join(', ')}</div>`;
+ if(les.length)L+=`<div class="crs">${TX.crs}${les.map(([id,nm])=>`<a href="./?l=${id}#book">${esc(id.replace(/^(u|zh)(a2|b1|b2|c1|c2)?-?/,'').replace('-','.'))} ${esc(nm)}</a>`).join(', ')}</div>`;
  $('#L').innerHTML=L;wirePlay($('#L'));
- const R=$('#R');R.innerHTML=U.tasks.map((t,ti)=>`<section class="task" data-t="${ti}"><h3><b>${t.n}</b>${esc(t.t)}</h3>${t.h?`<p class="hint">${esc(t.h)}</p>`:''}<ol>${t.items.map((it,ii)=>itemHTML(it,ti,ii)).join('')}</ol><div class="tact"><button class="chk" type="button">Yoxla</button><button class="show" type="button" hidden>Cavabları göstər</button><span class="res"></span></div></section>`).join('')+
-  `<div class="unav">${n>1?`<a href="${url(n-1)}" data-u="${n-1}">← ${n-1}. ${esc(IDX[d][n-2][1])}</a>`:'<span></span>'}${n<IDX[d].length?`<a href="${url(n+1)}" data-u="${n+1}">${n+1}. ${esc(IDX[d][n][1])} →</a>`:''}</div>`;
+ const R=$('#R');R.innerHTML=U.tasks.map((t,ti)=>`<section class="task" data-t="${ti}"><h3><b>${t.n}</b>${esc(t.t)}</h3>${t.h?`<p class="hint">${esc(t.h)}</p>`:''}<ol>${t.items.map((it,ii)=>itemHTML(it,ti,ii)).join('')}</ol><div class="tact"><button class="chk" type="button">${TX.chk}</button><button class="show" type="button" hidden>${TX.show}</button><span class="res"></span></div></section>`).join('')+
+  `<div class="unav">${n>1?`<a href="${url(n-1)}" data-u="${n-1}">← ${n-1}. ${esc(IDX[IK][n-2][1])}</a>`:'<span></span>'}${n<IDX[IK].length?`<a href="${url(n+1)}" data-u="${n+1}">${n+1}. ${esc(IDX[IK][n][1])} →</a>`:''}</div>`;
  R.querySelectorAll('a[data-u]').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.u)});
  $('#goT').onclick=()=>R.scrollIntoView({behavior:'smooth'});
  wire(U,R,n)}
@@ -175,7 +179,7 @@ function itemHTML(it,ti,ii){const eg=!!it.eg,cls=eg?' class="eg"':'';
  if(it.k==='g'){let gi=0;return `<li${cls}>${S.replace(/___/g,()=>{const a=it.a[gi++];return eg?`<span class="egv">${esc(a[0])}</span>`:`<input class="gap" style="width:${gapW(a)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" data-g="${gi-1}">`})}</li>`}
  if(it.k==='c'){const O=it.oh||it.o.map(esc);return `<li${cls}>${S.replace('___',eg?`<span class="egv">${O[it.a]}</span>`:`<span class="opts">${O.map((o,oi)=>`<button type="button" data-o="${oi}">${o}</button>`).join('')}</span>`)}</li>`}
  if(it.k==='o'){if(eg)return `<li class="eg"><span class="wq">${it.w.map(esc).join(' / ')}</span><span class="egv">${esc(it.a[0])}</span></li>`;
-  return `<li><div class="tiles">${it.w.map((w,wi)=>`<button type="button" data-w="${wi}" data-t="${esc(w)}">${it.wp&&it.wp[wi]?`<ruby>${esc(w)}<rt>${esc(it.wp[wi])}</rt></ruby>`:esc(w)}</button>`).join('')}</div><div class="built" role="button" tabindex="0" aria-label="Sıranı sil"></div></li>`}
+  return `<li><div class="tiles">${it.w.map((w,wi)=>`<button type="button" data-w="${wi}" data-t="${esc(w)}">${it.wp&&it.wp[wi]?`<ruby>${esc(w)}<rt>${esc(it.wp[wi])}</rt></ruby>`:esc(w)}</button>`).join('')}</div><div class="built" role="button" tabindex="0" aria-label="${TX.clr}"></div></li>`}
  if(it.k==='w'){return `<li${cls}><span class="wq">${S}</span>${eg?`<span class="egv">${esc(it.a[0])}</span>`:`<input class="wr" autocomplete="off" autocapitalize="sentences" spellcheck="false">`}</li>`}
  return ''}
 /* comparing answers */
@@ -198,7 +202,7 @@ function wire(U,R,n){
     else if(it.k==='o'){const s=[...li.querySelectorAll('.built>span')].map(x=>x.dataset.t).join(ZH?'':' ');good=same(s,it.a,true)}
     else if(it.k==='w'){good=same(li.querySelector('.wr').value,it.a,true)}
     li.classList.toggle('ok',good);li.classList.toggle('no',!good);if(good)ok++});
-   const pct=Math.round(ok/tot*100);sec.querySelector('.res').textContent=ok===tot?`Əla! ${ok} / ${tot}`:`${ok} / ${tot} düzdür`;sec.querySelector('.res').style.color=ok===tot?'#1FA463':'';
+   const pct=Math.round(ok/tot*100);sec.querySelector('.res').textContent=ok===tot?`${TX.great}${ok} / ${tot}`:`${ok} / ${tot} ${TX.right}`;sec.querySelector('.res').style.color=ok===tot?'#1FA463':'';
    sec.querySelector('.show').hidden=ok===tot;sec.dataset.p=pct;
    const all=[...R.querySelectorAll('.task')];if(all.every(s=>s.dataset.p!=null)){const avg=Math.round(all.reduce((a,s)=>a+ +s.dataset.p,0)/all.length);SC[n]=Math.max(SC[n]||0,avg);saveSC()}};
   sec.querySelector('.show').onclick=()=>{T.items.forEach((it,ii)=>{if(it.eg)return;const li=lis[ii];if(li.classList.contains('ok')||li.querySelector('.key'))return;

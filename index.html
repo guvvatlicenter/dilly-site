@@ -2090,6 +2090,12 @@ html.mxo-on,html.mxo-on body{overflow:hidden;background:#1a1020!important}
 .wsb-l.mk3 img{display:block;width:42px;height:42px;object-fit:contain;pointer-events:none}
 .wsb.to-dilly .wsb-r{background:#fff!important;color:#3B163A!important}
 .wsb.to-dilly::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent)!important}
+/* My World button: course colour pill (English blue, Chinese red), white arrow circle, arrow in course colour */
+.wsb.to-my{background:#0245EC!important;color:#fff!important;box-shadow:0 14px 30px -16px rgba(2,69,236,.7)!important}
+.wsb.to-my.c-zh{background:#E62727!important;box-shadow:0 14px 30px -16px rgba(230,39,39,.7)!important}
+.wsb.to-my .wsb-r{background:#fff!important;color:#0245EC!important}
+.wsb.to-my.c-zh .wsb-r{color:#E62727!important}
+.wsb.to-my .wsb-l{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 @media (max-width:860px){
  .wsx{top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 14px;background:linear-gradient(180deg,#fff 72%,rgba(255,255,255,0))}
  .wsb{width:100%;height:54px;font-size:15px}
@@ -4051,7 +4057,8 @@ function dWorld(open){const r=document.querySelector('#dash .drail');if(!r)retur
 function wswSet(w){const x=document.getElementById('wsw');if(!x)return;const was=x.dataset.on;x.dataset.on=w;const b=x.querySelector('button');if(!b)return;
  const L={az:['Öz dünyana keçid et','Dilly Dünyasına keçid et'],ru:['Перейти в свой мир','Перейти в мир Dilly'],en:['Go to your world','Go to Dilly World']}[ui]||['Öz dünyana keçid et','Dilly Dünyasına keçid et'];
  const toMy=w==='dilly',av=hAv();
- b.className='wsb '+(toMy?'to-my':'to-dilly');b.setAttribute('aria-label',toMy?L[0]:L[1]);
+ let ck='en';try{ck=CK()==='chinese'?'zh':'en'}catch(e){}
+ b.className='wsb '+(toMy?'to-my':'to-dilly')+' c-'+ck;b.setAttribute('aria-label',toMy?L[0]:L[1]);
  const lead=toMy?(av?`<i class="wsb-l av">${dAvatar(av)}</i>`:`<i class="wsb-l av me">${((document.getElementById('dAv')||{}).textContent||'').trim().slice(0,2)}</i>`):`<i class="wsb-l mk3"><img src="/img/logo3d-plum.webp" alt=""></i>`;
  b.innerHTML=`<span class="wsb-in${was&&was!==w?' flip':''}">${lead}<b>${toMy?L[0]:L[1]}</b><i class="wsb-r">${DI.arrow}</i></span>`}
 function wswGo(){const x=document.getElementById('wsw');if(!x||x.classList.contains('busy'))return;const h=document.getElementById('hall'),inHall=h&&!h.classList.contains('out');x.classList.add('busy');setTimeout(()=>x.classList.remove('busy'),900);

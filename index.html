@@ -2493,6 +2493,153 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 /* about and contact open in the language already chosen on the site: no second language switch, no staged fade-in */
 .ipage .ip-lang{display:none!important}
 .ipage .ip-body>*{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ===== My World home, premium layout (Dec 2026): flat course colour frame, white sheet, one 12 column grid ===== */
+.dash.v2{background:var(--sec)!important}
+.dash.v2 .dmain>.dx-home.dz{--g:22px;--r:28px;--soft:#F6EEE2;--mut:#6F6873;--ink:#14121A;--cc:#E62727;
+ display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-rows:minmax(0,1.42fr) minmax(0,1fr);gap:var(--g)!important;padding:var(--g)!important;height:100%;color:var(--ink)}
+.dz .plbn{grid-column:1/-1}
+.dz .dz-hz{font-family:'Noto Sans SC','Noto Sans CJK SC','Shantell Sans',sans-serif}
+.dz .dz5{grid-column:span 5}.dz .dz4{grid-column:span 4}.dz .dz3{grid-column:span 3}
+.dz .dz-card{background:var(--soft);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;position:relative}
+.dz button.dz-card{text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}
+.dz .dz-h{font-size:24px;font-weight:800;line-height:1.2;margin:0}
+.dz .dz-sub{font-size:15px;color:var(--mut);margin:6px 0 0}
+.dz .dz-circ{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.dz .dz-circ svg{width:20px;height:20px}
+/* hero */
+.dz .dz-hero{background:var(--cc);color:#fff;justify-content:space-between}
+.dz .dz-art{position:absolute;right:-36px;bottom:-64px;width:min(46%,380px);opacity:.9;pointer-events:none}
+.dz .dz-tags{display:flex;gap:8px;flex-wrap:wrap}
+.dz .dz-tags span{height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.18);display:flex;align-items:center;font-size:14px;font-weight:600}
+.dz .dz-hero h2{font:800 clamp(40px,3.4vw,64px)/1.05 'Shantell Sans',sans-serif;margin:22px 0 0;color:#fff;max-width:64%}
+.dz .dz-hero.en .dz-art{width:min(30%,260px);right:24px;bottom:-30px}
+.dz .dz-hero h2.dz-hz{font:700 clamp(44px,3.3vw,66px)/1.1 'Noto Sans SC','Noto Sans CJK SC',sans-serif;letter-spacing:.02em;max-width:none;white-space:nowrap}
+.dz .dz-hero.zh .dz-art{width:min(40%,340px)}
+.dz .dz-cv b svg{display:block;height:clamp(22px,1.9vw,32px);width:auto}
+.dz .dz-hero>div>p{font-size:18px;color:rgba(255,255,255,.88);margin:12px 0 0}
+.dz .dz-ppl{display:flex;align-items:center;gap:12px;margin-top:22px}
+.dz .dz-stk{display:flex}
+.dz .dz-stk i{width:40px;height:40px;border-radius:50%;overflow:hidden;border:3px solid var(--cc);margin-left:-10px;background:#fff}
+.dz .dz-stk i:first-child{margin-left:0}
+.dz .dz-stk img{width:100%;height:100%;object-fit:cover;display:block}
+.dz .dz-ppl>span:last-child{font-size:15px;opacity:.9}
+.dz .dz-acts{display:flex;gap:12px;position:relative;flex-wrap:wrap}
+.dz .dz-btn{height:56px;border-radius:999px;display:inline-flex;align-items:center;gap:14px;font:700 17px 'Shantell Sans',sans-serif;cursor:pointer}
+.dz .dz-btn.pri{background:#fff;color:var(--ink);padding:0 7px 0 24px;border:0}
+.dz .dz-btn.pri .dz-circ{background:var(--cc);color:#fff}
+.dz .dz-btn.sec{background:none;border:2px solid rgba(255,255,255,.7);color:#fff;padding:0 24px}
+/* lessons */
+.dz .dz-ls{display:flex;flex-direction:column;gap:12px;flex:1;margin-top:20px;min-height:0}
+.dz .dz-l{flex:1;display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;gap:18px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer;min-height:0}
+.dz .dz-no{width:60px;height:60px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:var(--cc)}
+.dz .dz-l.now .dz-no{background:var(--cc);color:#fff}
+.dz .dz-lt{min-width:0}
+.dz .dz-lt b{display:block;font-size:19px;line-height:1.25;font-weight:700}
+.dz .dz-lt span{display:block;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dz .dz-l em{font-style:normal;height:38px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-size:14px;font-weight:700;background:var(--soft);color:var(--mut);white-space:nowrap}
+.dz .dz-l.now em{background:var(--ink);color:#fff}
+/* today */
+.dz .dz-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0}
+.dz .dz-week div{height:60px;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.dz .dz-week small{font-size:11px;color:var(--mut);font-weight:600}
+.dz .dz-week b{font-size:17px}
+.dz .dz-week .on{background:var(--ink);color:#fff}.dz .dz-week .on small{color:rgba(255,255,255,.7)}
+.dz .dz-blk{background:#fff;border-radius:20px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;color:inherit;border:0;width:100%}
+.dz .dz-blk+.dz-blk{margin-top:12px}
+.dz .dz-blk.first{margin-top:auto}
+.dz .dz-blk b{font-size:15px}
+.dz .dz-blk>span{font-size:15px;color:var(--mut)}
+.dz div.dz-blk:not(.first){display:block}
+.dz .dz-row{display:flex;justify-content:space-between;align-items:baseline}
+.dz .dz-row span{font-size:15px;color:var(--mut)}
+.dz .dz-bar{height:10px;border-radius:999px;background:var(--soft);margin-top:12px;overflow:hidden}
+.dz .dz-bar i{display:block;height:100%;background:var(--cc);border-radius:999px}
+.dz .dz-blk.go{cursor:pointer;padding:8px 8px 8px 20px}
+.dz .dz-blk.go .dz-circ{background:var(--cc);color:#fff;width:38px;height:38px}
+/* stats and level path */
+.dz .dz-stack{display:flex;flex-direction:column;gap:var(--g);min-height:0}
+.dz .dz-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);flex:1;min-height:0}
+.dz .dz-st{justify-content:space-between;padding:16px 22px}
+.dz .dz-st small{font-size:13px;font-weight:600;color:var(--mut)}
+.dz .dz-st b{font-size:clamp(34px,2.6vw,48px);font-weight:800;line-height:1}
+.dz .dz-st b em{font-style:normal;font-size:22px;color:var(--mut);font-weight:700;margin-left:4px}
+.dz .dz-st span{font-size:14px;color:var(--mut)}
+.dz .dz-lvc{flex:1;padding:24px}
+.dz .dz-lvh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dz .dz-lvh .dz-h{font-size:20px}
+.dz .dz-lvh em{font-style:normal;height:30px;padding:0 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.dz .dz-lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:16px}
+.dz .dz-lv div{height:64px;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 4px;text-align:center}
+.dz .dz-lv b{font-size:16px;font-weight:800;color:#A79FA5}
+.dz .dz-lv span{font-size:11px;color:var(--mut);line-height:1.15}
+.dz .dz-lv .on{background:var(--cc)}.dz .dz-lv .on b,.dz .dz-lv .on span{color:#fff}
+/* books */
+.dz .dz-bks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1;min-height:0;margin-top:20px}
+.dz .dz-bk{display:flex;flex-direction:column;gap:10px;min-height:0;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.dz .dz-bk>b{font-size:15px}
+.dz .dz-cv{position:relative;flex:1;min-height:120px;border-radius:8px 18px 18px 8px;overflow:hidden;padding:16px;display:flex;flex-direction:column;box-shadow:0 18px 26px -18px rgba(59,22,58,.5);transition:transform .2s ease}
+.dz .dz-bk:hover .dz-cv{transform:translateY(-3px)}
+.dz .dz-cv b.lat{font:800 clamp(18px,1.3vw,24px)/1.05 'Shantell Sans',sans-serif;margin-top:8px;max-width:70%}
+.dz .dz-cv.c1{background:var(--cc);color:#fff}.dz .dz-cv.c2{background:#F0C986;color:var(--ink)}.dz .dz-cv.c3{background:#3B163A;color:#fff}
+.dz .dz-cv small{font-size:12px;font-weight:700;opacity:.85}
+.dz .dz-cv b{font:900 clamp(22px,1.9vw,34px)/1 'Noto Sans SC','Noto Sans CJK SC','Shantell Sans',sans-serif;margin-top:6px}
+.dz .dz-cv em{position:absolute;top:16px;right:16px;height:24px;padding:0 8px;border-radius:7px;background:#fff;color:var(--cc);font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center}
+.dz .dz-cv.c2 em{background:var(--ink);color:#fff}
+.dz .dz-cv img{position:absolute;left:50%;top:46%;width:92%;transform:translateX(-50%)}
+.dx-home.dz:has(.dz-hero.en) .dz-cv img{width:62%;top:50%}
+.dz .dz-cv.c2 img{filter:brightness(0);opacity:.85}
+/* Dilly World, locked */
+.dz .dz-lock{background:#3B163A;color:#fff;align-items:center;justify-content:center;text-align:center!important}
+.dz .dz-lock img{width:80px;height:auto;margin-bottom:14px}
+.dz .dz-lock b{font-size:26px;font-weight:800;color:#fff!important}
+.dz .dz-lock span{font-size:15px;color:rgba(255,255,255,.8)!important;margin-top:8px;max-width:260px;line-height:1.45}
+.dz .dz-lock em{color:#fff!important;font-style:normal;margin-top:16px;height:40px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;font-size:14px;font-weight:700;flex:none}
+/* laptop screens with little height: same layout, tighter rhythm */
+@media (min-width:1241px) and (max-height:900px){
+ .dash.v2 .dmain>.dx-home.dz{--g:16px}
+ .dz .dz-card{padding:20px 22px}
+ .dz .dz-h{font-size:21px}.dz .dz-sub{font-size:14px}
+ .dz .dz-hero h2{font-size:clamp(34px,2.9vw,52px);margin-top:16px}.dz .dz-hero h2.dz-hz{font-size:clamp(44px,3.4vw,64px)}
+ .dz .dz-hero>div>p{font-size:16px;margin-top:8px}.dz .dz-ppl{margin-top:14px}
+ .dz .dz-btn{height:50px;font-size:16px}
+ .dz .dz-ls{gap:8px;margin-top:14px}.dz .dz-l{padding:8px 12px 8px 8px;gap:14px;grid-template-columns:48px minmax(0,1fr) auto}.dz .dz-no{width:48px;height:48px;font-size:17px;border-radius:14px}
+ .dz .dz-lt b{font-size:17px}.dz .dz-lt span{font-size:13px}.dz .dz-l em{height:34px;font-size:13px}
+ .dz .dz-week{margin:12px 0}.dz .dz-week div{height:50px}
+ .dz .dz-blk{padding:10px 16px}.dz .dz-blk+.dz-blk{margin-top:8px}.dz .dz-blk.go{padding:6px 6px 6px 16px}.dz .dz-bar{margin-top:8px}
+ .dz .dz-st{padding:12px 18px}.dz .dz-st b{font-size:clamp(28px,2.2vw,40px)}
+ .dz .dz-lvc{padding:16px 20px}.dz .dz-lvh .dz-h{font-size:18px}.dz .dz-lv div{height:52px}.dz .dz-lv{padding-top:10px}
+ .dz .dz-bks{margin-top:12px;gap:12px}.dz .dz-cv{min-height:0;padding:12px}
+ .dz .dz-lock img{width:64px;margin-bottom:10px}.dz .dz-lock b{font-size:22px}.dz .dz-lock span{font-size:14px}.dz .dz-lock em{margin-top:12px;height:36px}
+}
+/* tablet: two columns, rows grow with content */
+@media (max-width:1240px){
+ .dash.v2 .dmain>.dx-home.dz{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none;height:auto}
+ .dz .dz5{grid-column:1/-1}.dz .dz4,.dz .dz3{grid-column:span 1}
+ .dz .dz-hero{min-height:380px}
+ .dz .dz-stats{min-height:140px}.dz .dz-lvc{min-height:170px}
+ .dz .dz-bks{min-height:260px}
+ .dz .dz-lock{min-height:300px}
+}
+/* phone: one column, same order, stats stay three in a row */
+@media (max-width:760px){
+ .dash.v2 .dmain>.dx-home.dz{background:#fff;border-radius:28px 28px 0 0}
+ .dz .dz-cv b.lat{font-size:15px}
+ .dash.v2 .dmain>.dx-home.dz{--g:14px;grid-template-columns:minmax(0,1fr)!important;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px))!important}
+ .dz .dz5,.dz .dz4,.dz .dz3{grid-column:1/-1}
+ .dz .dz-card{padding:22px;border-radius:24px}
+ .dz .dz-hero{min-height:0}
+ .dz .dz-art{display:none}
+ .dz .dz-hero h2{max-width:none;font-size:38px}.dz .dz-hero h2.dz-hz{font-size:46px}
+ .dz .dz-acts{flex-direction:column;align-items:stretch;margin-top:24px}
+ .dz .dz-btn{justify-content:space-between}.dz .dz-btn.sec{justify-content:center}
+ .dz .dz-l{grid-template-columns:52px minmax(0,1fr)}.dz .dz-l em{display:none}.dz .dz-no{width:52px;height:52px}
+ .dz .dz-ls{flex:none}
+ .dz .dz-st{padding:16px}.dz .dz-st b{font-size:34px}.dz .dz-st b em{font-size:15px}
+ .dz .dz-lv{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dz .dz-bks{gap:10px;min-height:0}.dz .dz-cv{min-height:150px;padding:12px}.dz .dz-cv em{top:12px;right:12px;font-size:11px;height:22px}
+ .dz .dz-lock{min-height:0;padding:36px 22px}
+}
 </style>
 </head>
 <body>
@@ -4460,43 +4607,57 @@ function bkCover(o){const zh=CK()==='chinese',k={book:'sb',workbook:'wb',grammar
   :k==='hz'?`<span class="bkc-zi">字</span>`:`<img src="${CRS().img}" alt="">`;
  return `<div class="dxbk bkc ${k}" aria-hidden="true"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${zh?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${kind}</span>${art}<span class="dxbk-b">${CRS().lv}</span></div>`}
 function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${CK()==='chinese'?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="${CRS().img}" alt=""><span class="dxbk-b">${CRS().lv}</span></button>`}
-function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0),mx=Math.max(40,...W.map(x=>x.m)),lessonsDone=L.done?1:0;
- const ring=(p)=>{const c=2*Math.PI*27;return `<svg class="dxring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bg"/><circle cx="32" cy="32" r="27" class="fg" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/></svg>`};
- const btn=L.done?a.again:L.started?a.cont:a.start;
- return `<div class="dx-home">
- <div class="dx-col dx-c1">
-  <div class="plbn" id="plBn" hidden></div>
-  <button type="button" class="dxhero" data-go="lesson"><span class="dxhero-k">${esc(a.unit)}</span><h2>${esc(a.unitT)}</h2><p>${esc(a.unitS)}</p>
-   <span class="dxhero-go">${ring(L.pct)}<i>${DI.arrow}</i></span><img src="${CRS().img}" alt=""></button>
-  <div class="dxstats"><div class="dxst s1"><small>${esc(a.lessons)}</small><b>${lessonsDone}<em>/36</em></b><span>${esc(a.lessonsOf)}</span></div>
-   <div class="dxst s2"><small>${esc(a.minutes)}</small><b>${tot}</b><span>${esc(a.minutesOf)}</span></div></div>
-  <div class="dxchips"><button type="button" data-go="book"><i class="bk"></i>${esc(a.sb)}</button><button type="button" data-go="workbook"><i class="bk w"></i>${esc(a.wb)}</button><button type="button" data-go="hall"><i class="sp"></i>${esc(a.speak)}</button></div>
-  <button type="button" class="dxles dark" data-go="lesson"><span class="dxles-k">${esc(a.l11k)}</span><h3>${esc(a.l11)}</h3><p>${esc(a.l11s)}</p>
-   <span class="dxppl">${CRS().ppl.map(x=>x.length>2?`<img src="${x}" alt="">`:`<b class="dxzi">${x}</b>`).join('')}<em>${esc(CRS().names)}</em></span>
-   <span class="dxles-go">${btn}<i>${DI.arrow}</i></span><span class="dxbar"><i style="width:${L.pct}%"></i></span></button>
-  <button type="button" class="dxles soft" data-l="1-2"><span class="dxles-k">${esc(a.l12k)}</span><h3>${esc(a.l12)}</h3><p>${esc(a.l12s)}</p><span class="dxles-lock">${esc(a.allL)}${DI.arrow}</span></button>
- </div>
- <div class="dx-col dx-c2">
-  <div class="dxhead"><h2>${esc(a.progT)}</h2><div class="dxseg"><button type="button" class="on">${esc(a.week)}</button><button type="button" data-soon="1">${esc(a.month)}</button></div></div>
-  <div class="dxprog"><div class="dxprog-top"><div><b>${lessonsDone}</b><span>${esc(a.lessonsN(''))}</span></div><div><b>${tot}</b><span>${esc(a.minN(''))}</span></div></div>
-   <div class="dxbars">${W.map((x,i)=>`<div class="dxb${x.today?' today':''}${!x.past&&!x.today?' fut':''}"><div class="dxb-col"><i style="height:${Math.max(x.m?14:0,x.m/mx*100)}%">${x.m?`<em>${x.m}</em>`:''}</i></div><small>${esc(a.days[i])}</small></div>`).join('')}</div></div>
-  <div class="dxrank"><div><b>${esc(a.rankT)}</b><span>${esc(a.rankS)}</span></div><span class="dxavs">${['f4','m9','f12'].map(id=>`<i>${dAvatar(id)}</i>`).join('')}</span></div>
-  <h3 class="dxlab">${esc(a.unitList)}</h3>
-  <div class="dxlist">
-   <button type="button" class="dxrow" data-go="lesson"><span class="dxic c1">1.1</span><div><b>${esc(a.l11)}</b><span>${esc(a.l11s)}</span></div><em>${L.done?'✓':esc(a.min60)}</em></button>
-   <button type="button" class="dxrow" data-l="1-2"><span class="dxic c2">1.2</span><div><b>${esc(a.l12)}</b><span>${esc(a.l12s)}</span></div><em>${DI.arrow}</em></button>
-   <button type="button" class="dxrow" data-l="1-3"><span class="dxic c3">1.3</span><div><b>${esc(a.l13)}</b><span>${esc(a.l13s)}</span></div><em>${DI.arrow}</em></button>
-   <button type="button" class="dxrow" data-toc="1"><span class="dxic c1">A1</span><div><b>${esc(a.allL)}</b><span>${esc(a.allLs)}</span></div><em>${DI.arrow}</em></button>
+function dxHomeOld(a,fn){return ''}
+/* My World home, premium layout (Dec 2026): one 12 column grid, two rows that share the screen height */
+const DZ_T={
+ az:{today:'Bu gün',next:'Növbəti dərs',goal:'Gündəlik hədəf',min:'dəq',all:'Bütün A1 dərsləri',hz:'Heroqlif',vc:'Söz',learned:'öyrənilib',bk:'Kitab',wbk:'İş dəftəri',gr:'Qrammatika',
+  worldT:'Dilly Dünyası',worldS:z=>z?'Real insanlarla çincə danışacağın otaqlar hazırlanır.':'Real insanlarla ingiliscə danışacağın otaqlar hazırlanır.',soon:'Tezliklə açılacaq',
+  lvEn:['Başlanğıc','Elementar','Orta','Orta+','Yüksək','Peşəkar'],mon:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],wd:['bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə','bazar'],day:(d,m,w)=>d+' '+m+', '+w},
+ ru:{today:'Сегодня',next:'Следующий урок',goal:'Цель на день',min:'мин',all:'Все уроки A1',hz:'Иероглифы',vc:'Слова',learned:'выучено',bk:'Учебник',wbk:'Рабочая тетрадь',gr:'Грамматика',
+  worldT:'Мир Dilly',worldS:z=>z?'Готовятся комнаты, где ты будешь говорить по-китайски с живыми людьми.':'Готовятся комнаты, где ты будешь говорить по-английски с живыми людьми.',soon:'Скоро откроется',
+  lvEn:['Начальный','Базовый','Средний','Средний+','Продвинутый','Свободный'],mon:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],wd:['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],day:(d,m,w)=>d+' '+m+', '+w},
+ en:{today:'Today',next:'Next lesson',goal:'Daily goal',min:'min',all:'All A1 lessons',hz:'Characters',vc:'Words',learned:'learned',bk:'Book',wbk:'Workbook',gr:'Grammar',
+  worldT:'Dilly World',worldS:z=>z?'Rooms where you will speak Chinese with real people are on the way.':'Rooms where you will speak English with real people are on the way.',soon:'Opening soon',
+  lvEn:['Beginner','Elementary','Intermediate','Upper int.','Advanced','Proficient'],mon:['January','February','March','April','May','June','July','August','September','October','November','December'],wd:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],day:(d,m,w)=>w+', '+d+' '+m}};
+function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0),done=L.done?1:0,z=CK()==='chinese',T=DZ_T[ui]||DZ_T.az;
+ const btn=L.done?a.again:L.started?a.cont:a.start,cc=CRS().home,today=W.find(x=>x.today)||{m:0};
+ const nw=new Date(),dt=T.day(nw.getDate(),T.mon[nw.getMonth()],T.wd[(nw.getDay()+6)%7]);
+ const learned=(()=>{try{return hzCount(z?'dilly-hz':'dilly-vocab')}catch(e){return 0}})();
+ const lv=z?['HSK 1, 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7+']:T.lvEn;
+ const ar=`<span class="dz-circ">${DI.arrow}</span>`;
+ const cover=(k,word,lab,cls,attr)=>`<button type="button" class="dz-bk" ${attr}><span class="dz-cv ${cls}"><small>Dilly</small><b class="${z?'':'lat'}">${word}</b><em>A1</em><img src="${z?'city/zh-line.png':'city/en-line.png'}" alt=""></span><b>${esc(lab)}</b></button>`;
+ return `<div class="dx-home dz" style="--cc:${cc}">
+ <div class="plbn" id="plBn" hidden></div>
+ <section class="dz-card dz-hero dz5 ${z?'zh':'en'}"><img class="dz-art" src="${z?'city/zh-line.png':'city/en-line.png'}" alt="">
+  <div><div class="dz-tags"><span>${esc(a.unit)}</span><span>${esc(a.l11k)}</span><span>${esc(a.min60)}</span></div>
+   <h2 class="${z?'dz-hz':''}">${esc(a.l11)}</h2><p>${esc(a.l11s)}</p>
+   <div class="dz-ppl"><span class="dz-stk">${CRS().ppl.map(x=>`<i><img src="${x}" alt=""></i>`).join('')}</span><span>${esc(CRS().names)}</span></div></div>
+  <div class="dz-acts"><button type="button" class="dz-btn pri" data-go="lesson">${esc(btn)}${ar}</button><button type="button" class="dz-btn sec" data-go="workbook">${esc(T.wbk)}</button></div>
+ </section>
+ <section class="dz-card dz4"><h3 class="dz-h">${esc(a.unitList)}</h3><p class="dz-sub">${z?`<span class="dz-hz">${esc(a.unitT)}</span> `:''}${esc(a.unitS)}</p>
+  <div class="dz-ls">
+   <button type="button" class="dz-l now" data-go="lesson"><span class="dz-no">1.1</span><span class="dz-lt"><b class="${z?'dz-hz':''}">${esc(a.l11)}</b><span>${esc(a.l11s)}</span></span><em>${L.done?'✓':esc(btn)}</em></button>
+   <button type="button" class="dz-l" data-l="1-2"><span class="dz-no">1.2</span><span class="dz-lt"><b class="${z?'dz-hz':''}">${esc(a.l12)}</b><span>${esc(a.l12s)}</span></span><em>${esc(a.min60)}</em></button>
+   <button type="button" class="dz-l" data-l="1-3"><span class="dz-no">1.3</span><span class="dz-lt"><b class="${z?'dz-hz':''}">${esc(a.l13)}</b><span>${esc(a.l13s)}</span></span><em>${esc(a.min60)}</em></button>
+  </div></section>
+ <section class="dz-card dz3"><h3 class="dz-h">${esc(T.today)}</h3><p class="dz-sub">${esc(dt)}</p>
+  <div class="dz-week">${W.map((x,i)=>`<div class="${x.today?'on':''}"><small>${esc(a.days[i])}</small><b>${x.date}</b></div>`).join('')}</div>
+  <div class="dz-blk first"><b>${esc(T.next)}</b><span>${esc(L.done?a.l12k:a.l11k)}</span></div>
+  <div class="dz-blk"><div class="dz-row"><b>${esc(T.goal)}</b><span>${today.m} / 20 ${esc(T.min)}</span></div><div class="dz-bar"><i style="width:${Math.max(4,Math.min(100,today.m/20*100))}%"></i></div></div>
+  <button type="button" class="dz-blk go" data-toc="1"><b>${esc(T.all)}</b>${ar}</button>
+ </section>
+ <div class="dz-stack dz5">
+  <div class="dz-stats">
+   <section class="dz-card dz-st"><small>${esc(a.lessons)}</small><b>${done}<em>/ 36</em></b><span>${esc(a.lessonsOf)}</span></section>
+   <section class="dz-card dz-st"><small>${esc(a.minutes)}</small><b>${tot}</b><span>${esc(a.minutesOf)}</span></section>
+   <section class="dz-card dz-st"><small>${esc(z?T.hz:T.vc)}</small><b>${learned}</b><span>${esc(T.learned)}</span></section>
   </div>
+  <section class="dz-card dz-lvc"><div class="dz-lvh"><h3 class="dz-h">${esc(a.pathT)}</h3><em>${esc(a.here)}: A1</em></div>
+   <div class="dz-lv">${['A1','A2','B1','B2','C1','C2'].map((k,i)=>`<div class="${i===0?'on':''}"><b>${k}</b><span>${esc(lv[i])}</span></div>`).join('')}</div></section>
  </div>
- <div class="dx-col dx-c3">
-  <div class="dxtoday"><h2>${esc(a.todayT)}</h2><p>${esc(a.todayS)}</p>
-   <div class="dxdays">${W.map((x,i)=>`<div class="dxd${x.today?' today':''}${x.past&&x.m?' ok':''}${x.past&&!x.m?' miss':''}"><small>${esc(a.days[i])}</small><b>${x.date}</b><i></i></div>`).join('')}</div></div>
-  <div class="dxpath"><div class="dxhead s"><div><b>${esc(a.pathT)}</b><span>${esc(a.pathS)}</span></div></div>
-   <div class="dxlv">${['a1','a2','b1','b2','c1','c2'].map((k,i)=>`<div class="dxlvi ${k}${i===0?' on':''}"><b>${k.toUpperCase()}</b>${i===0?`<span>${esc(a.here)}</span>`:''}</div>`).join('')}</div></div>
-  <button type="button" class="dxhall" data-go="hall"><span class="dxhall-t"><b>${esc(a.hallT)}</b><span>${esc(a.hallS)}</span><em>${esc(a.hallB)}${DI.arrow}</em></span><span class="dxavs dxbig">${['m3','f7','m14','f20'].map(id=>`<i>${dAvatar(id)}</i>`).join('')}</span></button>
-  <div class="dxbooks"><h3 class="dxlab">${esc(a.booksT)}</h3><div class="dxbk-row">${dxCover('sb',a)}${dxCover('wb',a)}</div></div>
- </div>
+ <section class="dz-card dz4"><h3 class="dz-h">${esc(a.booksT)}</h3>
+  <div class="dz-bks">${cover('sb',z?ZH_WORD:'English',T.bk,'c1','data-go="book"')}${cover('wb',z?ZH_WORD:'English',T.wbk,'c2','data-go="workbook"')}${cover('gr',z?'语法':'Grammar',T.gr,'c3','data-ob="grammar"')}</div></section>
+ <button type="button" class="dz-card dz-lock dz3" data-go="hall"><img src="/img/lock3d.webp" alt=""><b>${esc(T.worldT)}</b><span>${esc(T.worldS(z))}</span><em>${esc(T.soon)}</em></button>
 </div>`}
 function showDash(p){
  const t=DASH_T[ui]||DASH_T.az,a=DXX(),vt=VTX();PROFILE=p||PROFILE||{};secSet('home');
@@ -4518,6 +4679,7 @@ function showDash(p){
  d.querySelectorAll('[data-lock]').forEach(b=>b.onclick=()=>dToast(a.locked));
  d.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{location.href='lesson/?l='+(CK()==='chinese'?'zh':'u')+b.dataset.l+'#book'});
  d.querySelectorAll('[data-toc]').forEach(b=>b.onclick=()=>{location.href='lesson/kitab?d='+(CK()==='chinese'?'zh':'en')});
+ d.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>openBook(b.dataset.ob));
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
   m.innerHTML=`<button type="button" id="dPrice">${esc(t.subs||'Abunəlik və qiymətlər')}</button><button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);

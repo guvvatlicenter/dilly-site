@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "az.dilly.app",
+    "sha256_cert_fingerprints": ["99:39:BC:42:62:CD:6E:2D:F4:75:D9:EC:EF:6C:A0:9D:64:45:6F:8E:D1:57:AA:B6:76:BB:65:2A:48:73:65:5A"]
+  }
+}]

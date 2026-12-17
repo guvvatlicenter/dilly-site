@@ -548,6 +548,9 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  .tabsx{display:contents}
  .tabs1{margin-left:auto!important}
  .tabs4{order:20;flex:1 1 100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ .tabsS:not([hidden]){order:21;flex:1 1 100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ .tabsS button{padding:0 4px!important;font-size:13px;justify-content:center}
+ body:has(.tabsS:not([hidden])){--top:calc(156px + env(safe-area-inset-top,0px))}
  .tabs4 button,.tabs4 .tlink{padding:0 4px!important;font-size:13px;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis}
 }
 
@@ -586,7 +589,51 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 /* additional books */
 .tabsX .tabs,.tabsX{background:var(--sun2)!important}
 .tabsX button[aria-selected=true]{background:#fff}
-.tabsX button[hidden]{display:none!important}
+.tabsX button[hidden],.tabsS button[hidden]{display:none!important}
+.tabsS .tabs,.tabsS{background:var(--tint)!important}
+.tabsS button[aria-selected=true]{background:#fff}
+/* skill pages */
+@media(min-width:761px){.rd-live .rb-in img.rb-f{left:var(--fx,44.83cqw)}}
+.lp{display:flex;align-items:center;gap:18px;background:var(--pane);border-radius:24px;padding:16px 20px;margin-top:26px}
+.lp-b{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--g1);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.lp-b svg{width:26px;height:26px;display:block}
+.lp-m{flex:1;min-width:0}
+.lp-bar{height:10px;border-radius:99px;background:#fff;cursor:pointer;overflow:hidden}
+.lp-bar i{display:block;height:100%;width:0;background:var(--g1);border-radius:99px}
+.lp-t{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.lp-s{display:flex;gap:6px;flex:none}
+.lp-s button{font:700 14px/1 'Shantell Sans',sans-serif;height:38px;min-width:58px;border-radius:12px;border:0;background:#fff;color:var(--soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.lp-s button.on{background:var(--g1);color:#fff}
+.lp-sc p{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:6px 8px;border-radius:12px;margin:0 0 4px!important}
+.lp-sc p b{color:var(--g1)}.lp-sc p.on{background:#fff}
+.sp-m{display:flex;align-items:center;gap:18px;background:var(--pane);border-radius:24px;padding:18px 22px}
+.sp-en{margin:0;font-size:20px;font-weight:600;line-height:1.5}.sp-pr{margin:4px 0 0;color:var(--g1);font-size:16px;font-weight:600}
+.sp-fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sp-f{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--pane);border-radius:18px;padding:14px 16px}
+.sp-f b{font-size:18px}
+.sp-rec{background:var(--pane);border-radius:24px;padding:22px;text-align:center}
+.sp-task{margin:0 auto 16px;max-width:60ch;font-size:17px}
+.sp-mic{font:700 17px/1 'Shantell Sans',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 28px;border-radius:999px;border:0;background:var(--g1);color:#fff;cursor:pointer}
+.sp-mic svg{width:22px;height:22px}.sp-mic.on{background:#E62727}
+.sp-st{min-height:22px;margin:12px 0 0;color:var(--soft);font-size:15px}
+.sp-au{display:block;margin:10px auto 0;width:min(420px,100%)}
+.sp-ck{margin:18px auto 0;max-width:520px;background:#fff;border-radius:18px;padding:14px 18px}
+.sp-ck b{display:block;margin-bottom:6px}.sp-ck p{margin:4px 0;font-size:15px;color:var(--soft)}
+.sp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sp-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:var(--pane);border-radius:20px;padding:18px}
+.sp-card b{font-size:22px}.sp-card span{color:var(--soft)}
+.sp-ab{margin-top:10px;font:700 14px/1 'Shantell Sans',sans-serif;height:40px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--g1);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.sp-ans{margin:10px 0 0;font-weight:600;line-height:1.5}
+.wr-task{background:var(--g1);color:#fff;border-radius:22px;padding:18px 22px;font-size:17px;line-height:1.55;text-align:center}
+.wr-ta{display:block;width:100%;box-sizing:border-box;font:500 18px/1.6 'Shantell Sans',sans-serif;border:2px solid var(--tint);border-radius:20px;padding:16px 18px;resize:vertical;background:#fff;color:var(--ink)}
+.wr-ta:focus{outline:none;border-color:var(--g1)}
+.wr-bar{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.wr-bar .rd-pb{margin:0}
+.wr-n{color:var(--soft);font-size:15px}
+.wr-res{margin-top:16px;background:var(--pane);border-radius:20px;padding:16px 20px}
+.wr-res p{margin:4px 0;font-size:16px}.wr-res .ok{color:#15803d}.wr-res .no{color:#c81e1e}
+.wr-sc{font-size:28px!important;font-weight:800;color:var(--g1)!important;text-align:center;margin-bottom:8px!important}
+@media(max-width:760px){.lp{flex-wrap:wrap;padding:14px}.lp-m{flex:1 1 calc(100% - 82px)}.lp-s{flex:1 1 100%;justify-content:center}.sp-m{flex-direction:column;text-align:center}.sp-en{font-size:18px}}
 /* reading track */
 .rd-top{display:block}
 .rp{--pp:clamp(16px,4vw,44px);overflow:hidden}
@@ -662,8 +709,13 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
   <button role="tab" id="tG" aria-selected="false">Qrammatika</button>
   <button role="tab" id="tV" aria-selected="false">Lüğət</button>
  </nav>
- <nav class="tabs tabsX" role="tablist" aria-label="Əlavə" hidden>
+ <nav class="tabs tabsS" role="tablist" aria-label="Bacarıqlar" hidden>
+  <button role="tab" id="tH" aria-selected="false" hidden>Dinləmə</button>
+  <button role="tab" id="tS" aria-selected="false" hidden>Danışma</button>
   <button role="tab" id="tR" aria-selected="false" hidden>Oxu</button>
+  <button role="tab" id="tY" aria-selected="false" hidden>Yazı</button>
+ </nav>
+ <nav class="tabs tabsX" role="tablist" aria-label="Əlavə" hidden>
   <button role="tab" id="tX" aria-selected="false" hidden>Əlavə</button>
  </nav>
  </div>
@@ -794,24 +846,99 @@ function renderGram(){const G=D.grammar||[],z=ZH(),code=D.book.unit.lesson;
 
 /* ---------- additional books: Küçə dili (street language) and Mədəniyyət (culture), one page each per lesson ---------- */
 let EXTRA=null;const WANT_X=location.hash==='#extra';
-/* reading track (Oxu): one graded text per lesson with its own cover, Dec 2026 */
-let READ=null;const WANT_R=location.hash==='#oxu';
-function loadRead(){fetch('reading/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;READ=j;document.querySelector('.tabsX').hidden=false;$('tR').hidden=false;if(WANT_R&&mode!=='R')setMode('R')}).catch(()=>{})}
-function renderRead(){const book=$('book');if(!READ){book.innerHTML='';return}const R=READ,z=ZH();
+/* skill tracks (Dec 2026): Dinləmə, Danışma, Oxu, Yazı. One page each per lesson, own illustrated banner. */
+var SK_DIR={H:'listening',S:'speaking',R:'reading',Y:'writing'};var SK_HASH={H:'dinleme',S:'danisma',R:'oxu',Y:'yazi'};
+var SK={H:null,S:null,R:null,Y:null};var WANT_SK=Object.keys(SK_HASH).find(k=>location.hash==='#'+SK_HASH[k]);
+function loadSkills(){Object.keys(SK_DIR).forEach(k=>fetch(SK_DIR[k]+'/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SK[k]=j;document.querySelector('.tabsS').hidden=false;$('t'+k).hidden=false;if(WANT_SK===k&&mode!==k)setMode(k)}).catch(()=>{}))}
+function skBan(R){return R.ban&&R.fig?`<div class="rd-ban rd-live" style="background:${esc(R.ban.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(R.ban.c1)}">${esc(R.ban.t1)}</span><span class="rb-w rb-2" style="color:${esc(R.ban.c2)}">${esc(R.ban.t2)}</span><img class="rb-f" src="${esc(R.fig)}" alt=""></div></div>`:R.cover?`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`:''}
+function skHead(R,k){return `<div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U(k))}</b><small>${esc(R.meta||'')}</small></div>`}
+/* the illustration stands in the middle of the gap between the two words (desktop layout) */
+function skInk(f){if(f._ink)return f._ink;try{const W=128,H=Math.round(W*f.naturalHeight/f.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(f,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let l=W,r=0;for(let y=0;y<H;y++)for(let k=0;k<W;k++)if(d[(y*W+k)*4+3]>40){if(k<l)l=k;if(k>r)r=k}if(r>l)f._ink=[l/W,(r+1)/W]}catch(e){}return f._ink||[.06,.94]}
+function skFit(){const b=$('book').querySelector('.rb-in');if(!b)return;const w1=b.querySelector('.rb-1'),w2=b.querySelector('.rb-2'),f=b.querySelector('.rb-f');
+ const go=()=>{if(matchMedia('(max-width:760px)').matches||!f.naturalWidth)return;w1.style.left=w2.style.left='';w2.style.right='';const r=b.getBoundingClientRect();if(!r.width)return;
+  const P=x=>x/r.width*100,aw=P(w1.getBoundingClientRect().width),cw=P(w2.getBoundingClientRect().width),fw=38.46*f.naturalWidth/f.naturalHeight,[il,ir]=skInk(f),iw=fw*(ir-il),g=1.2,tot=aw+g+iw+g+cw;
+  if(tot<=93.1){const st=(100-tot)/2,inkL=st+aw+g;w1.style.left=st+'cqw';w2.style.left=(inkL+iw+g)+'cqw';w2.style.right='auto';b.style.setProperty('--fx',(inkL-fw*il+fw/2)+'cqw')}
+  else{const a=w1.getBoundingClientRect(),c=w2.getBoundingClientRect();b.style.setProperty('--fx',(P((a.right+c.left)/2-r.left)+fw*(.5-(il+ir)/2))+'cqw')}};
+ go();document.fonts&&document.fonts.ready.then(go);f.complete||f.addEventListener('load',go,{once:true})}
+function skCards(G,z){return `<div class="lv-grid">${G.map(([w,az,pr])=>`<div class="lv-c rd-c"><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b>${pr?`<span class="rd-pr">${esc(pr)}</span>`:''}<span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>`}
+function skToggle(btn,box,on,off){btn.onclick=()=>{const o=box.hidden;box.hidden=!o;btn.setAttribute('aria-expanded',o);btn.textContent=U(o?off:on)}}
+const fmtT=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+function renderRead(){const book=$('book');if(!SK.R){book.innerHTML='';return}const R=SK.R,z=ZH();
  const marks=R.glossary.map(g=>g[0]).sort((a,b)=>b.length-a.length);
  const mk=t=>{let h=esc(t);marks.forEach(w=>{const g=R.glossary.find(x=>x[0]===w);h=h.replace(new RegExp('(^|[^\\w>])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])','gi'),(m,a,b)=>`${a}<mark class="rd-w" data-az="${esc(g[1])}" data-lv="${esc(b)}" role="button" tabindex="0">${b}</mark>`)});return h};
- let h=`<section class="page rp">${R.ban&&R.fig?`<div class="rd-ban rd-live" style="background:${esc(R.ban.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(R.ban.c1)}">${esc(R.ban.t1)}</span><span class="rb-w rb-2" style="color:${esc(R.ban.c2)}">${esc(R.ban.t2)}</span><img class="rb-f" src="${esc(R.fig)}" alt=""></div></div>`:`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`}<div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
+ let h=`<section class="page rp">${skBan(R)}${skHead(R,'Oxu')}
  <div class="rd-top"><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
  <div class="rd-txt">${R.paras.map(p=>`<p class="${z?'zhw':''}">${mk(p)}</p>`).join('')}</div>
  <p class="rd-hint">${esc(U('Rəngli sözə toxun, tərcüməsini görəcəksən.'))}</p>
  ${R.pron?`<div class="rd-pw"><button class="rd-pb" type="button" aria-expanded="false">${esc(U('Azərbaycanca oxunuşu göstər'))}</button><div class="rd-pt" hidden>${R.pron.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`:''}</div></div>
  <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${R.glossary.map(([w,az,pr])=>`<div class="lv-c rd-c"><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b>${pr?`<span class="rd-pr">${esc(pr)}</span>`:''}<span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
  <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${R.quiz.map(([q,o,a],k)=>choice('rq'+k,q,o.map(x=>U(x)),a,k+1)).join('')}</div></section>`;
- book.innerHTML=h;bindBook();
+ book.innerHTML=h;bindBook();skFit();
  const pb=book.querySelector('.rd-pb');if(pb)pb.onclick=()=>{const t=book.querySelector('.rd-pt'),o=t.hidden;t.hidden=!o;pb.setAttribute('aria-expanded',o);pb.textContent=U(o?'Azərbaycanca oxunuşu gizlət':'Azərbaycanca oxunuşu göstər')};
- book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});
-
-}
+ book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});}
+/* Dinləmə: one recorded conversation, words before listening, questions, the script hidden until asked */
+function renderListen(){const book=$('book'),R=SK.H;if(!R){book.innerHTML='';return}const z=ZH();
+ let h=`<section class="page rp sk-h">${skBan(R)}${skHead(R,'Dinləmə')}<h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
+ <h2 class="x-h">${esc(U('Dinləmədən əvvəl'))}</h2>${skCards(R.glossary,z)}
+ <div class="lp"><button class="lp-b" type="button" aria-label="${esc(U('Dinlə'))}">${PLAY}</button><div class="lp-m"><div class="lp-bar"><i></i></div><div class="lp-t"><span class="lp-c">0:00</span><span class="lp-d">0:00</span></div></div><div class="lp-s"><button type="button" data-r="1" class="on">1x</button><button type="button" data-r="0.75">0.75x</button></div></div>
+ <p class="rd-hint">${esc(U('İstədiyin qədər dinləyə bilərsən. Çətin gəlsə, sürəti azalt.'))}</p>
+ <h2 class="x-h">${esc(U('Dinlə və cavab ver'))}</h2><div class="its">${R.quiz.map(([q,o,a],k)=>choice('hq'+k,q,o.map(x=>U(x)),a,k+1)).join('')}</div>
+ <div class="rd-pw"><button class="rd-pb" type="button" aria-expanded="false">${esc(U('Dialoqun mətnini göstər'))}</button><div class="rd-pt lp-sc" hidden>${R.lines.map(([w,l],i)=>`<p data-i="${i}"><b>${esc(w)}</b><span class="${z?'zhw':''}">${esc(l)}</span></p>`).join('')}</div></div></section>`;
+ book.innerHTML=h;bindBook();skFit();
+ skToggle(book.querySelector('.rd-pb'),book.querySelector('.lp-sc'),'Dialoqun mətnini göstər','Dialoqun mətnini gizlət');
+ const A=new Audio(R.audio);A.preload='metadata';const btn=book.querySelector('.lp-b'),bar=book.querySelector('.lp-bar'),fill=bar.querySelector('i'),cur=book.querySelector('.lp-c'),dur=book.querySelector('.lp-d'),ps=[...book.querySelectorAll('.lp-sc p')];
+ const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';
+ let tsec=0;const tick=()=>{const d=A.duration||0;fill.style.width=(d?A.currentTime/d*100:0)+'%';cur.textContent=fmtT(A.currentTime);let k=-1;R.lines.forEach((l,i)=>{if(A.currentTime>=l[2]-.05)k=i});ps.forEach((p,i)=>p.classList.toggle('on',i===k&&!A.paused))};
+ A.onloadedmetadata=()=>{dur.textContent=fmtT(A.duration)};A.ontimeupdate=()=>{tick();if(!A.paused){const s=Math.floor(A.currentTime);if(s!==tsec){tsec=s;if(s%5===0)dAct('m-'+COURSE,5)}}};
+ A.onplay=()=>{btn.innerHTML=PAUSE;btn.classList.add('on')};A.onpause=A.onended=()=>{btn.innerHTML=PLAY;btn.classList.remove('on');tick()};
+ btn.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}au.pause();A.paused?A.play().catch(()=>{}):A.pause()};
+ bar.onclick=e=>{const r=bar.getBoundingClientRect();if(A.duration){A.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*A.duration;tick()}};
+ book.querySelectorAll('.lp-s button').forEach(b=>b.onclick=()=>{A.playbackRate=+b.dataset.r;book.querySelectorAll('.lp-s button').forEach(x=>x.classList.toggle('on',x===b))});
+ skStop=()=>{try{A.pause()}catch(e){}}}
+var skStop=()=>{};
+/* Danışma: listen to a model, build your own answer from frames, record yourself and listen back */
+function renderSpeak(){const book=$('book'),R=SK.S;if(!R){book.innerHTML='';return}const z=ZH();
+ let h=`<section class="page rp sk-s">${skBan(R)}${skHead(R,'Danışma')}<h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
+ <h2 class="x-h">${esc(U('Nümunəni dinlə'))}</h2><div class="sp-m"><button class="lp-b sp-mb" type="button" aria-label="${esc(U('Dinlə'))}">${PLAY}</button><div><p class="sp-en ${z?'zhw':''}">${esc(R.model.text)}</p><p class="sp-pr">${esc(R.model.pron)}</p></div></div>
+ <h2 class="x-h">${esc(U('Cümlə qəlibləri'))}</h2><div class="sp-fr">${R.frames.map(([en,pr,az])=>`<div class="sp-f"><b class="${z?'zhw':''}">${esc(en)}</b><span class="rd-pr">${esc(pr)}</span><span class="lv-a">${esc(az)}</span></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Peşələr'))}</h2>${skCards(R.words,z)}
+ <h2 class="x-h">${esc(U('Səsini yaz'))}</h2><div class="sp-rec"><p class="sp-task">${esc(R.task)}</p><button class="sp-mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(U('Yazmağa başla'))}</span></button><p class="sp-st"></p><audio class="sp-au" controls hidden></audio>
+ <div class="sp-ck"><b>${esc(U('Danışanda yoxla'))}</b>${R.checks.map(c=>`<p>${esc(c)}</p>`).join('')}</div></div>
+ <h2 class="x-h">${esc(U('Kartlarla məşq'))}</h2><p class="lv-sub">${esc(U('Kartdakı insan sənsən. Onun adından özünü təqdim et, sonra cavaba bax.'))}</p><div class="sp-cards">${R.cards.map(([n,c,j,a])=>`<div class="sp-card"><b>${esc(n)}</b><span>${esc(c)}</span><span>${esc(j)}</span><button class="sp-ab" type="button">${esc(U('Cavaba bax'))}</button><p class="sp-ans" hidden>${esc(a)}</p></div>`).join('')}</div></section>`;
+ book.innerHTML=h;skFit();
+ const M=new Audio(R.model.audio),mb=book.querySelector('.sp-mb'),PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';
+ M.onplay=()=>{mb.innerHTML=PAUSE};M.onpause=M.onended=()=>{mb.innerHTML=PLAY};mb.onclick=()=>{au.pause();M.paused?M.play().catch(()=>{}):M.pause()};
+ book.querySelectorAll('.sp-card').forEach(c=>{const b=c.querySelector('.sp-ab'),p=c.querySelector('.sp-ans');skToggle(b,p,'Cavaba bax','Cavabı gizlət')});
+ const mic=book.querySelector('.sp-mic'),st=book.querySelector('.sp-st'),pa=book.querySelector('.sp-au');let rec=null,chunks=[],stream=null,t0=0,iv=null;
+ const stopAll=()=>{try{rec&&rec.state!=='inactive'&&rec.stop()}catch(e){}try{stream&&stream.getTracks().forEach(t=>t.stop())}catch(e){}clearInterval(iv)};
+ mic.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){st.textContent=U('Bu cihazda səs yazmaq mümkün deyil.');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){st.textContent=U('Mikrofona icazə ver və yenidən bas.');return}
+  chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{stopAll();mic.classList.remove('on');mic.querySelector('span').textContent=U('Yenidən yaz');const sec=Math.round((Date.now()-t0)/1000);const bl=new Blob(chunks,{type:rec.mimeType||'audio/webm'});pa.src=URL.createObjectURL(bl);pa.hidden=false;st.textContent=U('Öz səsinə qulaq as və aşağıdakıları yoxla.');try{dSkill(COURSE,'spk',sec>=6?1:.5);dAct('t-'+COURSE,sec)}catch(e){}};
+  rec.start();t0=Date.now();mic.classList.add('on');mic.querySelector('span').textContent=U('Dayandır');pa.hidden=true;st.textContent='0:00';iv=setInterval(()=>{st.textContent=fmtT((Date.now()-t0)/1000);if(Date.now()-t0>90000)rec.stop()},500)};
+ skStop=()=>{try{M.pause()}catch(e){}stopAll()}}
+/* Yazı: a short message with a model, useful phrases, a word counter and an automatic check */
+function renderWrite(){const book=$('book'),R=SK.Y;if(!R){book.innerHTML='';return}const z=ZH(),KEY='dilly-wr-'+LESSON;
+ let h=`<section class="page rp sk-y">${skBan(R)}${skHead(R,'Yazı')}<h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
+ <div class="wr-task">${esc(R.task)}</div>
+ <h2 class="x-h">${esc(U('Faydalı ifadələr'))}</h2><div class="sp-fr">${R.phrases.map(([en,az])=>`<div class="sp-f"><b class="${z?'zhw':''}">${esc(en)}</b><span class="lv-a">${esc(az)}</span></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Mesajını yaz'))}</h2><textarea class="wr-ta" rows="6" spellcheck="false" placeholder="Hi, team! ..."></textarea><div class="wr-bar"><span class="wr-n">0 ${esc(U('söz'))}</span><button class="rd-pb wr-go" type="button">${esc(U('Yoxla'))}</button></div><div class="wr-res" hidden></div>
+ <div class="rd-pw"><button class="rd-pb wr-mb" type="button" aria-expanded="false">${esc(U('Nümunəyə bax'))}</button><div class="rd-pt" hidden><p>${esc(R.model)}</p></div></div></section>`;
+ book.innerHTML=h;skFit();
+ const ta=book.querySelector('.wr-ta'),n=book.querySelector('.wr-n'),res=book.querySelector('.wr-res');try{ta.value=localStorage.getItem(KEY)||''}catch(e){}
+ const words=t=>(t.match(/[A-Za-z']+/g)||[]).length;const upd=()=>{n.textContent=words(ta.value)+' '+U('söz');try{localStorage.setItem(KEY,ta.value)}catch(e){}};ta.oninput=upd;upd();
+ skToggle(book.querySelector('.wr-mb'),book.querySelector('.wr-mb').nextElementSibling,'Nümunəyə bax','Nümunəni gizlət');
+ book.querySelector('.wr-go').onclick=()=>{const t=ta.value.trim(),ss=t.split(/(?<=[.!?])\s+/).filter(x=>x.trim()),w=words(t),out=[];
+  R.checks.forEach(([re,ok,bad])=>{const pass=new RegExp(re,'i').test(t);out.push([pass,pass?ok:bad])});
+  out.push([ss.length>=3,ss.length>=3?U('Cümlə sayı yaxşıdır.'):U('Ən azı üç cümlə yaz.')]);
+  const cap=ss.length&&ss.every(x=>/^[^a-z]/.test(x.trim()));out.push([cap,cap?U('Cümlələr böyük hərflə başlayır.'):U('Hər cümləni böyük hərflə başla.')]);
+  const lowI=/(^|[^A-Za-z'])i('m|\s)/.test(t);out.push([!lowI,!lowI?U('"I" böyük hərflə yazılıb.'):U('"I" həmişə böyük hərflə yazılır: I\'m, I am.')]);
+  const end=/[.!?]$/.test(t);out.push([end,end?U('Sonda durğu işarəsi var.'):U('Sonda nöqtə və ya nida işarəsi qoy.')]);
+  const okw=w>=R.minWords;out.push([okw,okw?U('Söz sayı yaxşıdır')+': '+w+'.':U('Bir az da yaz. Ən azı')+' '+R.minWords+' '+U('söz')+'.']);
+  const sc=out.filter(x=>x[0]).length/out.length;res.hidden=false;res.innerHTML=`<p class="wr-sc">${Math.round(sc*100)}%</p>`+out.map(([p,m])=>`<p class="${p?'ok':'no'}">${esc(m)}</p>`).join('');
+  try{dSkill(COURSE,'wr',sc);dAct('wr-'+COURSE)}catch(e){}};
+ skStop=()=>{}}
 function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;$('tX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
 function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}
 /* recorded voices (ElevenLabs) for the additional books; device voice only as a last resort */
@@ -1159,14 +1286,14 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
- ['L','B','W','G','V','X','R'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
+ skStop();skStop=()=>{};['L','B','W','G','V','X','H','S','R','Y'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
  /* this lesson's grammar and vocabulary open in the same page, like the book and the workbook */
- if(m==='G'||m==='V'||m==='X'||m==='R'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':m==='V'?'#vocab':m==='R'?'#oxu':'#extra'));(m==='G'?renderGram:m==='V'?renderVocab:m==='R'?renderRead:renderExtra)();scrollTo(0,0);return}
- if(/^#(grammar|vocab|extra|oxu)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
+ if('GVXHSRY'.includes(m)){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+'#'+(m==='G'?'grammar':m==='V'?'vocab':m==='X'?'extra':SK_HASH[m]));({G:renderGram,V:renderVocab,X:renderExtra,H:renderListen,S:renderSpeak,R:renderRead,Y:renderWrite})[m]();scrollTo(0,0);return}
+ if(/^#(grammar|vocab|extra|oxu|dinleme|danisma|yazi)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
  document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
-$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');$('tX').onclick=()=>setMode('X');$('tR').onclick=()=>setMode('R');
+$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');$('tX').onclick=()=>setMode('X');['H','S','R','Y'].forEach(k=>$('t'+k).onclick=()=>setMode(k));
 $('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';$('cPause').classList.toggle('go',paused);if(paused){au.pause();micStop()}};
@@ -1185,7 +1312,7 @@ if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cac
 fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- loadExtra();loadRead();const want=location.hash.slice(1);setMode(want==='extra'&&EXTRA?'X':want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ loadExtra();loadSkills();const want=location.hash.slice(1);setMode(want==='extra'&&EXTRA?'X':want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

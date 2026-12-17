@@ -3103,7 +3103,7 @@ const GRET0=/^#(gcred=|gerr)/.test(location.hash)?location.hash.slice(1):null;
 /* page address inside the workspace, so a refresh keeps the person where they were */
 /* page addresses: one clean, Azerbaijani-lettered path per page, e.g. dilly.az/dilly-dünyası (old #/ links still open) */
 const R_HALL='dilly-dünyası',R_MY='mənim-dünyam';
-const RSLUG={clubs:'klublar',teachers:'müəllimlər',books:'kitablar',media:'multimedia',progress:'irəliləyiş'};
+const RSLUG={clubs:'klublar',books:'kitablar',media:'multimedia',progress:'irəliləyiş'};
 const R_ALL=[R_HALL,R_MY,...Object.values(RSLUG)];
 const R_OLD={'dilly-dunyasi':R_HALL,'menim-dunyam':R_MY,'menim-dunyam/klublar':'klublar','menim-dunyam/muellimler':'müəllimlər','menim-dunyam/kitablar':'kitablar','menim-dunyam/multimedia':'multimedia','menim-dunyam/irelileyis':'irəliləyiş'};
 function routePath(){try{return decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').normalize('NFC')}catch(e){return ''}}
@@ -4443,7 +4443,7 @@ function navStep(){NAVPOP=true;try{
 addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
 const SEC={home:PAL.blue,clubs:PAL.coral,teachers:PAL.navy,books:PAL.emerald,media:PAL.maroon,progress:PAL.plum};
 function secSet(v){document.documentElement.style.setProperty('--sec',(v==='home'||v==='clubs'||v==='progress')&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
-function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VTX(),dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
+function dGo(v){if(v==='teachers')v='home';const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VTX(),dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
  if(v==='home'){if(pg)pg.remove();return}
@@ -5292,7 +5292,7 @@ function showDash(p){
  const L=dxLesson(),pct=Math.round(((L.done?1:0)+(L.done?0:L.pct/100))/36*100);
  d.innerHTML=`<div class="dx">
  <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
-  <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['teachers',DI.people],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
+  <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
   <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(fn?a.hi(fn):a.hi('').replace(/,\s*$/,'!'))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
    <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dnb dx-bell" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dx-more" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
  </header>

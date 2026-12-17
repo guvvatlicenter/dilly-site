@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{background:#3B163A}</style>
 <script>/* public visitors see the waitlist; only the builder (dev key) sees the app */
-(function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
+(function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
 </script>
 <script>/* signed-in reload: paint the workspace frame at once instead of flashing the intro */
 try{var K=Object.keys(localStorage),S=localStorage.getItem('dilly-auth')||K.some(function(x){return /^sb-.+-auth-token$/.test(x)})||sessionStorage.getItem('dilly-pv-session');if(S&&!document.documentElement.classList.contains('wlmode')&&!/^#(gcred=|gerr)/.test(location.hash)){var H=document.documentElement;H.classList.add('boot');var P='';try{P=decodeURIComponent(location.pathname)}catch(e){}if(/dilly-d(ü|u)nyas(ı|i)/.test(P+location.hash))H.classList.add('boot-hall');setTimeout(function(){H.classList.remove('boot','boot-hall')},3500)}}catch(e){}</script>
@@ -2799,6 +2799,7 @@ html.wlmode .wlm,html.wlmode .wlp{box-shadow:none}
 html.wlmode .wlv{display:none!important}
 html.wlmode .wl-f{box-shadow:none!important}
 #wlNote,html.wlmode .wl-x{display:none!important}
+.wl-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 @media (min-width:861px){html.wlmode .wl-f{padding:18px!important}}
 .stage .inav button[data-p="price"]{display:none!important}
 @media (min-width:861px){html.wlmode .stage .wl{top:50%;bottom:auto;transform:translate(-50%,-46%)}}
@@ -3094,7 +3095,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
   <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><span class="wl-k"><span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span></span><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div><p class="wl-s">Gözləmə siyahısına qoşul, açılış günü <b>özəl hədiyyə və böyük endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p>
   <form class="wl-f" id="wlF" novalidate><div class="wl-row"><label><span id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder=""></label>
   <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22"></label></div>
-  <p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote" hidden></small></form>
+  <input class="wl-hp" id="wlHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote" hidden></small></form>
   <div class="wl-ok" id="wlOk" hidden><b></b><p></p></div></div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
   <nav class="inav" aria-label="Dilly"><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
@@ -3138,7 +3139,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 <section class="track" id="track" aria-live="polite"></section>
 </div>
 
-<script id="sbjs" defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script id="sbjs" defer src="/js/sb/supabase.js"></script>
 <script>
 {
 /* read before anything below tidies the address bar */
@@ -5402,7 +5403,7 @@ const wall=document.createElement('section');wall.className='wall';wall.id='wall
 function hideWall(){setCanvas('#3B163A');clearInterval(WV.auto);document.querySelectorAll('.wv-fly').forEach(x=>x.remove());wall.hidden=true;wall.classList.remove('on','picked','inroom');wall.style.backgroundColor='';wall.innerHTML='';if(typeof G!=='undefined'&&G&&G.wall){try{endScene()}catch(e){}G=null}}
 /* the English course is open to everyone: start label, intro film, sign up and the workspace */
 const DILLY_OPEN=true;
-const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');if(q){history.replaceState(null,'',location.pathname)}return localStorage.getItem('dilly-dev')==='1'}catch(e){return false}})();
+const DILLY_DEV=(()=>{try{const q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');if(q){history.replaceState(null,'',location.pathname)}return localStorage.getItem('dilly-dev')==='1'}catch(e){return false}})();
 const WAITLIST=!DILLY_DEV;
 const WV_CITY={english:['en','50% 100%',5504,'#0245EC'],chinese:['zh','50% 100%',5504,'#3B163A'],german:['de','50% 100%',5504,'#FBC84B'],french:['fr','50% 100%',5504,'#FBA9CD'],russian:['ru','50% 100%',5504,'#FFFFFF'],spanish:['es','50% 100%',5504,'#F96966']};
 const WV_NATIVE={english:'English',chinese:'中文',german:'Deutsch',french:'Français',russian:'Русский',spanish:'Español'};
@@ -5840,9 +5841,9 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
 (function(){if(!document.documentElement.classList.contains('wlmode'))return;
  const stage=document.getElementById('stage');if(!stage)return;
  const W={
-  az:{k:'<span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span>',h:'Azərbaycanın ilk professional dil öyrənmə platforması',cd:['gün','saat','dəqiqə','saniyə'],ce:'İngilis dili',cz:'Çin dili',s:'Gözləmə siyahısına qoşul, açılış günü <b>özəl hədiyyə və böyük endirim</b> qazan.',x:'Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.',n:'Ad və soyad',p:'Telefon nömrəsi',b:'Siyahıya qoşul',note:'Açılış günü ilk sənə xəbər verəcəyik.',eN:'Adını və soyadını yaz.',eP:'Telefon nömrəsini tam yaz.',eX:'Alınmadı. İnterneti yoxla və bir daha bas.',ok:n=>'Siyahıdasan, '+n+'!',ex:'Sən artıq siyahıdasan!',okP:'15 yanvarda ilk sənə xəbər verəcəyik. 50% endirim sənin üçün saxlanılıb.',ph:''},
-  en:{k:'<span class="wcal"><span class="wcal-m">January 2027</span><span class="wcal-d">15</span><span class="wcal-g">we start</span></span>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>a special gift and a big discount</b> on launch day.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
-  ru:{k:'<span class="wcal"><span class="wcal-m">Январь 2027</span><span class="wcal-d">15</span><span class="wcal-g">стартуем</span></span>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>особый подарок и большую скидку</b> в день запуска.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
+  az:{k:'<span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span>',h:'Azərbaycanın ilk professional dil öyrənmə platforması',cd:['gün','saat','dəqiqə','saniyə'],ce:'İngilis dili',cz:'Çin dili',s:'Gözləmə siyahısına qoşul, açılış günü <b>özəl hədiyyə və böyük endirim</b> qazan.',x:'Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.',n:'Ad və soyad',p:'Telefon nömrəsi',b:'Siyahıya qoşul',note:'Açılış günü ilk sənə xəbər verəcəyik.',eN:'Adını və soyadını yaz.',eP:'Telefon nömrəsini tam yaz.',eX:'Alınmadı. İnterneti yoxla və bir daha bas.',eS:'Çox tez-tez cəhd olundu. Bir neçə dəqiqədən sonra yenidən yoxla.',ok:n=>'Siyahıdasan, '+n+'!',ex:'Sən artıq siyahıdasan!',okP:'15 yanvarda ilk sənə xəbər verəcəyik. 50% endirim sənin üçün saxlanılıb.',ph:''},
+  en:{k:'<span class="wcal"><span class="wcal-m">January 2027</span><span class="wcal-d">15</span><span class="wcal-g">we start</span></span>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>a special gift and a big discount</b> on launch day.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',eS:'Too many tries. Please wait a few minutes and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
+  ru:{k:'<span class="wcal"><span class="wcal-m">Январь 2027</span><span class="wcal-d">15</span><span class="wcal-g">стартуем</span></span>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>особый подарок и большую скидку</b> в день запуска.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',eS:'Слишком много попыток. Подожди несколько минут и попробуй снова.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
  let L='az',done=null;
  const box=document.getElementById('wl');if(!box)return;
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));
@@ -5860,10 +5861,12 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
   const name=N.value.trim().replace(/\s+/g,' '),d=norm(P.value);
   if(name.split(' ').length<2||name.length<4||!/\p{L}/u.test(name)){N.classList.add('bad');N.focus();return err('eN')}
   if(d.startsWith('994')?d.length!==12:(d.length<8||d.length>15)){P.classList.add('bad');P.focus();return err('eP')}
+  /* a hidden field only bots fill in: they get a friendly answer and nothing is sent */
+  if($('wlHp')&&$('wlHp').value){showOk('ok');return}
   B.disabled=true;
   try{const r=await fetch('https://spsnnnoanxiidwisuqor.supabase.co/rest/v1/rpc/join_waitlist2',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh'},body:JSON.stringify({p_name:name,p_phone:'+'+d,p_lang:L,p_device:(/iPad|Tablet/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))?'planşet':(/Mobi|Android|iPhone|iPod/i.test(navigator.userAgent)?'mobil':'kompüter')})});
    const j=await r.json();if(!r.ok)throw new Error('http');
-   if(j==='ok'||j==='exists'){done=j;try{localStorage.setItem('dilly-wl','1')}catch(e){}showOk(j)}else if(j==='bad_name'){N.classList.add('bad');err('eN')}else if(j==='bad_phone'){P.classList.add('bad');err('eP')}else throw new Error(j)}
+   if(j==='ok'||j==='exists'){done=j;try{localStorage.setItem('dilly-wl','1')}catch(e){}showOk(j)}else if(j==='bad_name'){N.classList.add('bad');err('eN')}else if(j==='bad_phone'){P.classList.add('bad');err('eP')}else if(j==='slow'){err('eS')}else throw new Error(j)}
   catch(x){err('eX')}finally{B.disabled=false}});
  const top=document.querySelector('.ltop');
  if(top)top.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&W[b.dataset.l]){L=b.dataset.l;document.documentElement.lang=L;paint()}});

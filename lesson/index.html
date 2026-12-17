@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* until launch only the builder opens the app pages; everyone else goes to the waitlist */
-(function(){try{var q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(localStorage.getItem('dilly-dev')!=='1'){document.documentElement.style.visibility='hidden';location.replace('/')}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(localStorage.getItem('dilly-dev')!=='1'){document.documentElement.style.visibility='hidden';location.replace('/')}}catch(e){}})();
 </script>
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -733,13 +733,13 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 </aside>
 <div class="start" id="start" hidden><div><h2>İlk dərsə xoş gəldin</h2><p>Müəllim səninlə 1.1 dərsini keçəcək. Səsi aç, mümkünsə qulaqcıq tax. Müəllim səndən danışmağı istəyəndə mikrofon özü açılacaq, sadəcə danış və bitirəndə bir an sus. Telefon mikrofon icazəsi soruşsa, "İcazə ver" seç. İstədiyin vaxt pauza edə bilərsən.</p><button class="btn" type="button" id="go">Dərsə başla</button></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="/js/sb/supabase.js"></script>
 <script>(function(){var r=document.documentElement;function f(){r.style.setProperty('--z',innerWidth>=1200?Math.min(2.2,Math.max(1,innerWidth/1440)).toFixed(3):1)}f();addEventListener('resize',f)})();</script>
 <script>
 {
 'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q)history.replaceState(null,'',location.pathname+location.hash);dev=localStorage.getItem('dilly-dev')==='1'}catch(e){}
+let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q)history.replaceState(null,'',location.pathname+location.hash);dev=localStorage.getItem('dilly-dev')==='1'}catch(e){}
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M7.6 6.3v11.4l10-5.7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
 /* one page for every course: ?l=zh1-1 opens the Chinese lesson, no parameter the English one */

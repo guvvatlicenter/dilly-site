@@ -550,6 +550,11 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  .tabs4{order:20;flex:1 1 100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
  .tabs4 button,.tabs4 .tlink{padding:0 4px!important;font-size:13px;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis}
 }
+
+#emb{position:fixed;top:var(--top);left:0;right:0;bottom:0;z-index:25;background:#fff}
+#emb iframe{display:block;width:100%;height:100%;border:0}
+body.embm .voc,body.embm .tch{display:none!important}
+body.embm{overflow:hidden}
 </style>
 </head>
 <body class="lesson">
@@ -564,13 +569,14 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  <nav class="tabs tabs4" role="tablist" aria-label="Kitablar">
   <button role="tab" id="tB" aria-selected="false">Dərslik</button>
   <button role="tab" id="tW" aria-selected="false">İş dəftəri</button>
-  <a class="tlink" id="tG" href="/lesson/qrammatika">Qrammatika</a>
-  <a class="tlink" id="tV" href="/lesson/sozler">Lüğət</a>
+  <button role="tab" id="tG" aria-selected="false">Qrammatika</button>
+  <button role="tab" id="tV" aria-selected="false">Lüğət</button>
  </nav>
  </div>
  <button class="azx" id="azx" hidden></button>
  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
+<div id="emb" hidden><iframe id="embf" title="Dilly"></iframe></div>
 <div class="wrap"><main class="book" id="book"><p style="color:#5d5864">Kitab yüklənir...</p></main></div>
 <aside class="voc" id="voc" aria-label="Qrammatika"></aside>
 <aside class="tch" id="tch" aria-label="Müəllim">
@@ -997,11 +1003,16 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
  if(ids.length&&done.length===ids.length&&!load().wbDone){save({wbDone:true});dAct('W-'+COURSE)}const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
+function embSrc(m){const z=ZH();return m==='G'?'/lesson/qrammatika.html?d='+(z?'zh':'en'):(z?'/lesson/hanzi.html?l=':'/lesson/sozler.html?l=')+LESSON}
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
- ['L','B','W'].forEach(x=>$('t'+x).setAttribute('aria-selected',x===m));document.body.className=m==='L'?'lesson':'book-only';
+ ['L','B','W','G','V'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
+ /* grammar book and vocabulary open inside the lesson page, under the same header */
+ const em=$('emb');if(m==='G'||m==='V'){document.body.className='book-only embm';const src=embSrc(m);if(em.dataset.src!==src){$('embf').src=src;em.dataset.src=src}em.hidden=false;$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':'#vocab'));return}
+ em.hidden=true;if(/^#(grammar|vocab)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
+ document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
-$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');
+$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');
 $('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';$('cPause').classList.toggle('go',paused);if(paused){au.pause();micStop()}};
@@ -1020,7 +1031,7 @@ if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cac
 fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- {const z=ZH();$('tG').href='/lesson/qrammatika?d='+(z?'zh':'en');$('tV').href=(z?'/lesson/hanzi?l=':'/lesson/sozler?l=')+LESSON}const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ const want=location.hash.slice(1);setMode(want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

@@ -515,7 +515,9 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 
 html.zh{--acc2:#B3261E;--tchA:#FDE9E7;--tchB:#F6B9B2;--sky:#F6C4BE;--sky2:#FDEDEB;--g1:#E62727;--g2:#E62727;--g3:#B31B1B;--tint:#FDE9E7;--tint2:#FFF5F4;--tint3:#F2A9A2;--mut2:#8A6662;--pane:#FFF8F7;--pane2:#FBEDEB;--bg:#FBF0EE}
 .opener rt{color:rgba(255,255,255,.88)!important}
-.pl{display:inline-grid!important;place-items:center;padding:0}.pl svg{width:15px!important;height:15px!important;display:block;margin:0}@media(max-width:700px){.pl svg{width:12px!important;height:12px!important}}
+.pl{position:relative;padding:0!important;background:var(--g1)!important;color:#fff!important;box-shadow:none!important}
+.pl svg{position:absolute!important;left:50%!important;top:50%!important;width:15px!important;height:15px!important;margin:0!important;transform:translate(-50%,-50%);display:block}
+@media(max-width:700px){.pl svg{width:12px!important;height:12px!important}}
 </style>
 </head>
 <body class="lesson">
@@ -549,7 +551,7 @@ html.zh{--acc2:#B3261E;--tchA:#FDE9E7;--tchB:#F6B9B2;--sky:#F6C4BE;--sky2:#FDEDE
 'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let dev=false;try{const q=new URLSearchParams(location.search).get('dev');if(q==='ma4jro8qxd')localStorage.setItem('dilly-dev','1');if(q)history.replaceState(null,'',location.pathname+location.hash);dev=localStorage.getItem('dilly-dev')==='1'}catch(e){}
-const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8.6 6.4v11.2l9.6-5.6z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M7.6 6.3v11.4l10-5.7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 let D=null;
 /* one page for every course: ?l=zh1-1 opens the Chinese lesson, no parameter the English one */
 const LESSON=(()=>{try{const v=new URLSearchParams(location.search).get('l');return /^([a-z]{1,2}\d{1,2}|zh(a2|b1|b2|c1|c2)-\d{1,2})-\d$/.test(v||'')?v:'u1-1'}catch(e){return 'u1-1'}})();

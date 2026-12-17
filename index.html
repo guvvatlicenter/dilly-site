@@ -2791,6 +2791,13 @@ html.wlmode .wlv{display:block;position:absolute;z-index:1;left:50%;top:104px;tr
 /* frosted glass behind the words: four layers of rising blur, so the screen melts into it instead of ending at a hard line */
 html.wlmode .wlbl{display:block;position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-230px;bottom:-200px;pointer-events:none}
 .wlbl i,.wlbl b{position:absolute;inset:0;display:block}
+.wlbl i{display:none!important}
+html.wlmode .wlm{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.18) 66%,transparent 80%);mask-image:linear-gradient(to bottom,#000 0,#000 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.18) 66%,transparent 80%)}
+html.wlmode .wlp{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 22%,rgba(0,0,0,.55) 47%,rgba(0,0,0,.18) 66%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0,#000 22%,rgba(0,0,0,.55) 47%,rgba(0,0,0,.18) 66%,transparent 85%)}
+/* progressive blur stays inside each screen (clipped by the screen's own rounded edge) */
+.wlm-s::before,.wlm-s::after,.wlp-s::before,.wlp-s::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
+.wlm-s::before,.wlp-s::before{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,transparent 34%,#000 52%);mask-image:linear-gradient(to bottom,transparent 34%,#000 52%)}
+.wlm-s::after,.wlp-s::after{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(to bottom,transparent 46%,#000 66%);mask-image:linear-gradient(to bottom,transparent 46%,#000 66%)}
 .wlbl i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 60px);mask-image:linear-gradient(to bottom,transparent 0,#000 60px)}
 .wlbl i:nth-child(2){-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to bottom,transparent 40px,#000 110px);mask-image:linear-gradient(to bottom,transparent 40px,#000 110px)}
 .wlbl i:nth-child(3){-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,transparent 80px,#000 160px);mask-image:linear-gradient(to bottom,transparent 80px,#000 160px)}
@@ -2831,6 +2838,7 @@ html.wlmode body .stage .ltop{position:absolute!important;z-index:4;left:0!impor
  html.wlmode .wlbrand{--h:66px;text-align:center}
  html.wlmode .stage .inav{position:relative!important;right:auto!important;top:auto!important;justify-content:center!important}
  html.wlmode .wlv{position:relative;left:auto;top:auto;transform:none;width:min(62vw,250px);margin:22px auto 0}
+ html.wlmode .wlm,html.wlmode .wlp{-webkit-mask-image:none;mask-image:none}
  .wlm{display:none}
  .wlp{position:relative;right:auto;top:auto;width:100%}
  html.wlmode .wlbl{top:-200px;bottom:-40px}
@@ -3050,7 +3058,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
   <div class="wlv" aria-hidden="true"><div class="wlm"><div class="wlm-s"><img class="on" src="/img/wl_mon_en.webp" alt=""><img src="/img/wl_mon_zh.webp" alt=""></div></div><div class="wlp"><div class="wlp-s"><img src="/img/wl_ph_en.webp" alt=""><img class="on" src="/img/wl_ph_zh.webp" alt=""></div></div></div>
   <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><span class="wl-k">15 yanvarda açılırıq</span><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><p class="wl-s">Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div>
   <form class="wl-f" id="wlF" novalidate><div class="wl-row"><label><span id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder=""></label>
-  <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" value="+994 "></label></div>
+  <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="050 123 45 67"></label></div>
   <p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote">Açılış günü ilk sənə xəbər verəcəyik.</small></form>
   <div class="wl-ok" id="wlOk" hidden><b></b><p></p></div></div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
@@ -5806,13 +5814,15 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  const $=id=>document.getElementById(id),N=$('wlN'),P=$('wlP'),E=$('wlE'),B=$('wlB');
  const paint=()=>{const t=W[L];box.querySelector('.wl-k').textContent=t.k;box.querySelectorAll('#wlCd span').forEach((x,i)=>x.textContent=t.cd[i]);box.querySelector('.wl-h').textContent=t.h;box.querySelector('.wl-s').innerHTML=t.s;box.querySelector('.wl-x').textContent=t.x;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;B.textContent=t.b;$('wlNote').textContent=t.note;N.placeholder=t.ph;if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};
  const digits=v=>v.replace(/\D/g,'');
- const fmt=v=>{let d=digits(v);if(!d)return '+';if(d.startsWith('994')){const r=d.slice(3,12);const parts=[r.slice(0,2),r.slice(2,5),r.slice(5,7),r.slice(7,9)].filter(Boolean);return '+994'+(parts.length?' '+parts.join(' '):' ')}return '+'+d.slice(0,15)};
+ const fmt=v=>{let d=digits(v);if(!d)return '';if(/^0\d/.test(d)){d=d.slice(0,10);const p=[d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8,10)].filter(Boolean);return p.join(' ')}if(d.startsWith('994')){const r=d.slice(3,12);const parts=[r.slice(0,2),r.slice(2,5),r.slice(5,7),r.slice(7,9)].filter(Boolean);return '+994'+(parts.length?' '+parts.join(' '):' ')}return (v.trim().startsWith('+')?'+':'')+d.slice(0,15)};
+ /* local numbers (050 ..., or 9 digits) become +994 when sent */
+ const norm=v=>{let d=digits(v);if(/^0\d{9}$/.test(d))d='994'+d.slice(1);else if(/^\d{9}$/.test(d))d='994'+d;return d};
  P.addEventListener('input',()=>{const end=P.selectionStart===P.value.length;P.value=fmt(P.value);if(end)P.setSelectionRange(P.value.length,P.value.length);P.classList.remove('bad')});
  N.addEventListener('input',()=>N.classList.remove('bad'));
  const err=k=>{E.dataset.k=k;E.textContent=W[L][k];E.hidden=false};
  function showOk(r){const t=W[L],first=(N.value.trim().split(/\s+/)[0]||'');$('wlF').hidden=true;const o=$('wlOk');o.hidden=false;o.querySelector('b').textContent=r==='exists'?t.ex:t.ok(first);o.querySelector('p').textContent=t.okP}
  $('wlF').addEventListener('submit',async e=>{e.preventDefault();E.hidden=true;
-  const name=N.value.trim().replace(/\s+/g,' '),d=digits(P.value);
+  const name=N.value.trim().replace(/\s+/g,' '),d=norm(P.value);
   if(name.split(' ').length<2||name.length<4||!/\p{L}/u.test(name)){N.classList.add('bad');N.focus();return err('eN')}
   if(d.startsWith('994')?d.length!==12:(d.length<8||d.length>15)){P.classList.add('bad');P.focus();return err('eP')}
   B.disabled=true;

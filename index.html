@@ -2473,6 +2473,104 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 @media (max-height:700px){html.wlmode .big{width:min(26vmin,130px)!important}.wl-x{margin-bottom:14px}}
 @media (min-width:861px){html.wlmode .stage{padding-top:110px}}
 
+/* ===== calendar (Dec 2026) ===== */
+.cal{--cc:#E62727;--soft:#F6EEE2;--mut:#6F6873;--ink:#14121A;--ok:#1FA855;color:var(--ink);font-family:'Shantell Sans',sans-serif}
+.cal-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.cal-ti h2{margin:0;font:800 clamp(30px,2.6vw,44px)/1.1 'Shantell Sans',sans-serif}
+.cal-ti p{margin:8px 0 0;font-size:16px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-ed{height:32px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:none;font:700 13px 'Shantell Sans',sans-serif;color:var(--ink);cursor:pointer}
+.cal-ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cal-seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--soft)}
+.cal-seg button{height:42px;padding:0 20px;border-radius:999px;border:0;background:none;font:700 15px 'Shantell Sans',sans-serif;color:var(--mut);cursor:pointer}
+.cal-seg button.on{background:var(--ink);color:#fff}
+.cal-nav{display:flex;align-items:center;gap:8px}
+.cal-nav b{min-width:200px;text-align:center;font-size:16px;font-weight:800}
+.cal-ar{width:42px;height:42px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cal-ar svg{width:20px;height:20px}
+.cal-td{height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--cc)!important;color:#fff;font:700 15px 'Shantell Sans',sans-serif;cursor:pointer}
+/* schedule setup */
+.cal-set{background:var(--soft);border-radius:28px;padding:26px 28px;margin-bottom:22px;display:grid;grid-template-columns:minmax(220px,1fr) 2.2fr auto;gap:24px;align-items:center}
+.cal-set h3{margin:0;font:800 22px/1.2 'Shantell Sans',sans-serif}
+.cal-set p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
+.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-day{height:74px;border-radius:18px;border:2px solid transparent;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-family:'Shantell Sans',sans-serif;color:var(--ink)}
+.cal-day b{font-size:17px;font-weight:800}.cal-day span{font-size:11px;color:var(--mut);text-align:center;line-height:1.15;padding:0 4px}
+.cal-day.on{background:var(--cc);color:#fff}.cal-day.on span{color:rgba(255,255,255,.85)}
+.cal-set-r{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cal-set-r label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.cal-set-r select{height:46px;border-radius:14px;border:0;background:#fff;padding:0 14px;font:700 17px 'Shantell Sans',sans-serif;color:var(--ink)}
+.cal-set-b{display:flex;gap:8px}
+.cal-btn{height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 16px 'Shantell Sans',sans-serif;cursor:pointer;flex:1}
+.cal-btn{color:#fff!important}.cal-btn.sec{background:#fff;color:var(--ink)!important}
+.cal-td{color:#fff!important}.cal-go{color:#fff!important}.cal-seg button.on{color:#fff!important}.cal-day.on{color:#fff!important}.cal-ev.lesson,.cal-ev.club{color:#fff!important}
+/* day */
+.cal-body.calm-day{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:22px;align-items:start}
+.cal-dcard{background:var(--soft);border-radius:28px;padding:28px}
+.cal-dh{display:flex;align-items:center;gap:18px}
+.cal-big{width:76px;height:76px;border-radius:22px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.cal-big b{font-size:30px;font-weight:800;line-height:1}.cal-big span{font-size:12px;color:var(--mut);font-weight:700}
+.cal-big.now{background:var(--cc);color:#fff}.cal-big.now span{color:rgba(255,255,255,.85)}
+.cal-dh h3{margin:0;font:800 24px/1.2 'Shantell Sans',sans-serif}.cal-dh p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.cal-bar{height:10px;border-radius:999px;background:#fff;margin:22px 0 18px;overflow:hidden}.cal-bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
+.cal-tasks{display:flex;flex-direction:column;gap:10px}
+.cal-task{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:14px 16px}
+.cal-box{width:30px;height:30px;flex:none;border-radius:9px;border:2.5px solid #D7CCBF;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cal-box svg{width:20px;height:20px}
+.cal-box:disabled{cursor:default}
+.cal-task.done .cal-box{background:var(--ok);border-color:var(--ok)}
+.cal-tt{flex:1;min-width:0}.cal-tt b{display:block;font-size:17px;font-weight:700}.cal-tt span{font-size:13px;color:var(--mut)}
+.cal-task.done .cal-tt b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.cal-go{height:38px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 14px 'Shantell Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.cal-empty{margin:22px 0 0;font-size:15px;color:var(--mut)}
+.cal-side{background:var(--soft);border-radius:28px;padding:22px}
+.cal-mini h4{margin:0 0 12px;font:800 18px 'Shantell Sans',sans-serif}
+.cal-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-mg .w{font-size:11px;color:var(--mut);text-align:center;font-weight:700;padding-bottom:4px}
+.cal-mg .m{aspect-ratio:1;border:0;border-radius:10px;background:#fff;font:700 13px 'Shantell Sans',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.cal-mg .m.out{opacity:.35}.cal-mg .m.les{background:var(--cc);color:#fff}.cal-mg .m.ok{background:var(--ok);color:#fff}
+.cal-mg .m.now{box-shadow:inset 0 0 0 2.5px var(--ink)}.cal-mg .m.sel{outline:2.5px solid var(--cc);outline-offset:1px}
+/* week */
+.cal-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.cal-col{min-height:380px;border:0;border-radius:24px;background:var(--soft);padding:14px;display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;font-family:'Shantell Sans',sans-serif;color:var(--ink)}
+.cal-col.now{box-shadow:inset 0 0 0 3px var(--cc)}
+.cal-ch{display:flex;align-items:baseline;justify-content:space-between}.cal-ch span{font-size:14px;font-weight:700;color:var(--mut)}.cal-ch b{font-size:26px;font-weight:800}
+.cal-col.now .cal-ch b{color:var(--cc)}
+.cal-evs{display:flex;flex-direction:column;gap:8px;flex:1}
+.cal-ev{position:relative;border-radius:14px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.cal-ev b{font-size:14px;font-weight:700;line-height:1.25}.cal-ev span{font-size:12px;color:var(--mut)}
+.cal-ev.lesson{background:var(--cc);color:#fff}.cal-ev.lesson span{color:rgba(255,255,255,.85)}
+.cal-ev.club{background:#3B163A;color:#fff}.cal-ev.club span{color:rgba(255,255,255,.8)}
+.cal-ev.done{background:#fff;color:var(--mut)}.cal-ev.done b{text-decoration:line-through}.cal-ev.done span{color:var(--mut)}
+.cal-ev .ok{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:6px;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center}.cal-ev .ok svg{width:14px;height:14px}
+.cal-cnt{font-size:12px;color:var(--mut);font-weight:700}
+/* month */
+.cal-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal-wh{font-size:13px;font-weight:700;color:var(--mut);text-align:center;padding-bottom:4px}
+.cal-cell{min-height:104px;border:0;border-radius:18px;background:var(--soft);padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;cursor:pointer;font-family:'Shantell Sans',sans-serif;color:var(--ink)}
+.cal-cell>b{font-size:17px;font-weight:800}
+.cal-cell.out{opacity:.4}.cal-cell.now{box-shadow:inset 0 0 0 3px var(--cc)}.cal-cell.now>b{color:var(--cc)}
+.cal-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;background:var(--cc);color:#fff;font-size:12px;font-weight:700}
+.cal-chip.done{background:var(--ok)}.cal-chip svg{width:13px;height:13px}
+.cal-club{font-size:11px;font-weight:700;color:#3B163A;background:#fff;border-radius:999px;padding:4px 8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-leg{display:flex;gap:18px;margin-top:14px;font-size:13px;color:var(--mut);font-weight:700}
+.cal-leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.cal-leg .l{background:var(--cc)}.cal-leg .d{background:var(--ok)}.cal-leg .c{background:#3B163A}
+/* year */
+.cal-year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cal-ym{border:0;border-radius:22px;background:var(--soft);padding:16px;text-align:left;cursor:pointer;font-family:'Shantell Sans',sans-serif;color:var(--ink)}
+.cal-ym h4{margin:0 0 10px;font-size:17px;font-weight:800}
+.cal-yg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-yg i{font-style:normal;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--mut)}
+.cal-yg i.les{background:var(--cc);color:#fff}.cal-yg i.ok{background:var(--ok);color:#fff}.cal-yg i.now{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+@media (max-width:1100px){.cal-set{grid-template-columns:1fr}.cal-body.calm-day{grid-template-columns:1fr}.cal-year{grid-template-columns:repeat(4,minmax(0,1fr))}.cal-week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:860px){.cal{background:#fff;border-radius:28px;padding:22px 16px 26px;margin-bottom:110px}.cal-td{background:var(--cc)!important}}
+@media (max-width:700px){
+ .cal-ctl{width:100%}.cal-seg{width:100%}.cal-seg button{flex:1;padding:0 6px}.cal-nav{width:100%;justify-content:space-between}.cal-nav b{min-width:0;flex:1;font-size:14px}
+ .cal-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cal-week{grid-template-columns:1fr}.cal-col{min-height:0}
+ .cal-month{gap:4px}.cal-cell{min-height:64px;padding:6px;border-radius:12px}.cal-cell>b{font-size:14px}.cal-chip{height:auto;padding:3px 6px;font-size:10px}.cal-club{display:none}
+ .cal-year{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cal-dcard{padding:20px}.cal-task{padding:12px}.cal-go{padding:0 12px;font-size:13px}
+}
 /* ===== book covers v2 (Dec 2026) ===== */
 .dxbk.bk2{padding:10px 12px 12px}
 .bk2-top{display:block;text-align:center;white-space:nowrap;line-height:1;--h:20px;position:relative;z-index:2}
@@ -3901,8 +3999,104 @@ const MEDIA={
 const DV={view:'home',mAud:'kids',mTab:0,picked:'Emma',booked:{}};
 /* real teacher faces (AI teachers), the rest still show an initial */
 const TPH={'Emma':'tch_f2','James':'tch_m1','李老师 Li':'tch_f1','王老师 Wang':'tch_m2'};
+/* ---------- calendar (Dec 2026): lesson days the student picked, day / week / month / year, daily task checklist ---------- */
+const CAL_T={
+ az:{t:'Təqvim',sub:(d,tm)=>'Dərs günlərin: '+d+', saat '+tm,none:'Dərs günlərini hələ seçməmisən',modes:['Gün','Həftə','Ay','İl'],today:'Bu gün',edit:'Dəyiş',
+  setT:'Dərs qrafikini seç',setS:'Həftədə hansı günlər və saat neçədə dərsə qoşulursan? Hər seçdiyin gün bir dərs olacaq. Həftədə 3 gün tövsiyə edirik.',time:'Saat',save:'Yadda saxla',cancel:'Ləğv et',min3:'Ən azı 1 gün seç',
+  ds:['B.e','Ç.a','Ç','C.a','C','Ş','B'],df:['Bazar ertəsi','Çərşənbə axşamı','Çərşənbə','Cümə axşamı','Cümə','Şənbə','Bazar'],
+  mo:['Yanvar','Fevral','Mart','Aprel','May','İyun','İyul','Avqust','Sentyabr','Oktyabr','Noyabr','Dekabr'],mg:['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],
+  dateL:(d,m,w)=>d+' '+m+', '+w,lesson:'Dərs',wb:'İş dəftəri',revEn:'Söz təkrarı: 10 söz',revZh:'Heroqlif məşqi: 5 heroqlif',listen:'Mahnı və ya video izlə',club:'Danışıq klubu',min:'dəq',
+  tasks:'Günün tapşırıqları',done:(a,b)=>a+' / '+b+' tamamlandı',empty:'Bu gün üçün tapşırıq yoxdur. Dərslərin seçdiyin gündən başlayır.',freeDay:'Dərs günü deyil',lessonDay:'Dərs günü',open:'Dərsə keç',legend:['Dərs','Tamamlandı','Klub'],week:'Həftə'},
+ ru:{t:'Календарь',sub:(d,tm)=>'Дни занятий: '+d+', в '+tm,none:'Ты ещё не выбрал дни занятий',modes:['День','Неделя','Месяц','Год'],today:'Сегодня',edit:'Изменить',
+  setT:'Выбери расписание',setS:'В какие дни и во сколько ты занимаешься? Каждый выбранный день будет уроком. Советуем 3 дня в неделю.',time:'Время',save:'Сохранить',cancel:'Отмена',min3:'Выбери хотя бы 1 день',
+  ds:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],df:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],
+  mo:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],mg:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+  dateL:(d,m,w)=>d+' '+m+', '+w.toLowerCase(),lesson:'Урок',wb:'Рабочая тетрадь',revEn:'Повторение слов: 10 слов',revZh:'Иероглифы: 5 знаков',listen:'Послушай песню или посмотри видео',club:'Разговорный клуб',min:'мин',
+  tasks:'Задания на день',done:(a,b)=>'Выполнено '+a+' из '+b,empty:'На этот день заданий нет. Уроки начинаются с выбранного дня.',freeDay:'Нет урока',lessonDay:'День урока',open:'К уроку',legend:['Урок','Выполнено','Клуб'],week:'Неделя'},
+ en:{t:'Calendar',sub:(d,tm)=>'Your lesson days: '+d+', at '+tm,none:'You have not picked your lesson days yet',modes:['Day','Week','Month','Year'],today:'Today',edit:'Change',
+  setT:'Pick your schedule',setS:'Which days and at what time do you study? Every day you pick will be one lesson. We suggest 3 days a week.',time:'Time',save:'Save',cancel:'Cancel',min3:'Pick at least 1 day',
+  ds:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],df:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],
+  mo:['January','February','March','April','May','June','July','August','September','October','November','December'],mg:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  dateL:(d,m,w)=>w+', '+d+' '+m,lesson:'Lesson',wb:'Workbook',revEn:'Word review: 10 words',revZh:'Characters: 5 characters',listen:'Listen to a song or watch a video',club:'Speaking club',min:'min',
+  tasks:'Tasks for the day',done:(a,b)=>a+' of '+b+' done',empty:'No tasks for this day. Your lessons start on the day you picked.',freeDay:'No lesson',lessonDay:'Lesson day',open:'Go to lesson',legend:['Lesson','Done','Club'],week:'Week'}};
+const CAL={mode:'week',d:null,edit:false};
+const calYmd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const calParse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const calWd=d=>(d.getDay()+6)%7;
+function calSched(){try{return JSON.parse(localStorage.getItem('dilly-sched-'+CK())||'null')}catch(e){return null}}
+function calTasksDone(){try{return JSON.parse(localStorage.getItem('dilly-tasks-'+CK())||'{}')||{}}catch(e){return{}}}
+function calLid(i){const u=Math.floor(i/3)+1,s=i%3+1;return {i,u,s,code:u+'.'+s,id:(CK()==='chinese'?'zh':'u')+u+'-'+s}}
+function calLessonDone(L){const k=L.id==='u1-1'?'dilly-u11v2':'dilly-'+L.id+'-v1';try{return !!(JSON.parse(localStorage.getItem(k)||'{}')||{}).lessonDone}catch(e){return false}}
+/* the k-th lesson day from the start date gets lesson k, 36 lessons in A1 */
+function calPlan(S){const map={};if(!S||!S.days||!S.days.length)return map;const d=calParse(S.start);let k=0,guard=0;while(k<36&&guard<800){if(S.days.includes(calWd(d))){map[calYmd(d)]=calLid(k);k++}d.setDate(d.getDate()+1);guard++}return map}
+function calClubs(){const t=VTX(),T=CAL_T[ui]||CAL_T.az;return (t.clubs||[]).map(c=>{const p=String(c[2]).split(','),wd=T.df.findIndex(x=>x.toLowerCase()===p[0].trim().toLowerCase());return {wd,time:(p[1]||'').trim(),title:c[1],kind:c[0]}}).filter(c=>c.wd>=0)}
+function calTasks(ymd,plan,S){const T=CAL_T[ui]||CAL_T.az,zh=CK()==='chinese',L=plan[ymd],out=[],D=calParse(ymd),wd=calWd(D);
+ if(!S||ymd<S.start)return out;
+ if(L){out.push({id:'l',kind:'lesson',title:T.lesson+' '+L.code,time:S.time,meta:'60 '+T.min,L,auto:calLessonDone(L)});out.push({id:'w',kind:'wb',title:T.wb+' '+L.code,meta:'15 '+T.min,L})}
+ out.push({id:'r',kind:'rev',title:zh?T.revZh:T.revEn,meta:'10 '+T.min});
+ if(!L)out.push({id:'m',kind:'listen',title:T.listen,meta:'10 '+T.min});
+ calClubs().filter(c=>c.wd===wd).forEach((c,i)=>out.push({id:'c'+i,kind:'club',title:T.club+': '+c.title,time:c.time,meta:'60 '+T.min}));
+ const man=calTasksDone()[ymd]||{};out.forEach(x=>x.done=!!(x.auto||man[x.id]));return out}
+const CAL_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function calHTML(){const T=CAL_T[ui]||CAL_T.az,S=calSched(),plan=calPlan(S),now=new Date(),today=calYmd(now);if(!CAL.d)CAL.d=today;const cur=calParse(CAL.d);
+ const sub=S?T.sub(S.days.slice().sort().map(i=>T.ds[i]).join(', '),S.time):T.none;
+ let label='';if(CAL.mode==='day')label=T.dateL(cur.getDate(),T.mg[cur.getMonth()],T.df[calWd(cur)]);
+ else if(CAL.mode==='week'){const m=new Date(cur);m.setDate(cur.getDate()-calWd(cur));const e=new Date(m);e.setDate(m.getDate()+6);label=m.getDate()+' '+T.mg[m.getMonth()]+'  '+e.getDate()+' '+T.mg[e.getMonth()]+' '+e.getFullYear();label=label.replace('  ',' / ')}
+ else if(CAL.mode==='month')label=T.mo[cur.getMonth()]+' '+cur.getFullYear();else label=String(cur.getFullYear());
+ const setup=(!S||CAL.edit)?calSetup(S,T):'';
+ let body='';
+ if(CAL.mode==='day')body=calDay(CAL.d,plan,S,T,today);
+ else if(CAL.mode==='week')body=calWeek(cur,plan,S,T,today);
+ else if(CAL.mode==='month')body=calMonth(cur,plan,S,T,today);
+ else body=calYear(cur,plan,S,T,today);
+ return `<div class="cal" style="--cc:${CRS().home}">
+ <div class="cal-hd"><div class="cal-ti"><h2>${esc(T.t)}</h2><p>${esc(sub)}${S&&!CAL.edit?` <button type="button" class="cal-ed" data-cal-edit>${esc(T.edit)}</button>`:''}</p></div>
+  <div class="cal-ctl"><div class="cal-seg">${['day','week','month','year'].map((m,i)=>`<button type="button" data-cal-mode="${m}" class="${CAL.mode===m?'on':''}">${esc(T.modes[i])}</button>`).join('')}</div>
+  <div class="cal-nav"><button type="button" class="cal-ar" data-cal-step="-1" aria-label="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><b>${esc(label)}</b><button type="button" class="cal-ar" data-cal-step="1" aria-label="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="cal-td" data-cal-today>${esc(T.today)}</button></div></div></div>
+ ${setup}<div class="cal-body calm-${CAL.mode}">${body}</div></div>`}
+function calSetup(S,T){const days=S?S.days:[0,2,4],tm=S?S.time:'19:00',times=[];for(let h=7;h<=22;h++)for(const m of ['00','30'])times.push(String(h).padStart(2,'0')+':'+m);
+ return `<div class="cal-set"><div class="cal-set-t"><h3>${esc(T.setT)}</h3><p>${esc(T.setS)}</p></div>
+ <div class="cal-days">${T.df.map((n,i)=>`<button type="button" class="cal-day${days.includes(i)?' on':''}" data-cal-day="${i}" aria-pressed="${days.includes(i)}"><b>${esc(T.ds[i])}</b><span>${esc(n)}</span></button>`).join('')}</div>
+ <div class="cal-set-r"><label>${esc(T.time)}<select data-cal-time>${times.map(x=>`<option${x===tm?' selected':''}>${x}</option>`).join('')}</select></label><div class="cal-set-b">${S?`<button type="button" class="cal-btn sec" data-cal-cancel>${esc(T.cancel)}</button>`:''}<button type="button" class="cal-btn" data-cal-save>${esc(T.save)}</button></div></div></div>`}
+function calTaskRow(x,ymd){return `<div class="cal-task${x.done?' done':''}"><button type="button" class="cal-box" data-cal-task="${ymd}|${x.id}" aria-pressed="${x.done}" ${x.auto?'disabled':''}>${x.done?CAL_CHK:''}</button><div class="cal-tt"><b>${esc(x.title)}</b><span>${esc([x.time,x.meta].filter(Boolean).join(', '))}</span></div>${x.kind==='lesson'&&!x.done?`<button type="button" class="cal-go" data-cal-open="${x.L.id}">${esc((CAL_T[ui]||CAL_T.az).open)}</button>`:''}</div>`}
+function calDay(ymd,plan,S,T,today){const D=calParse(ymd),list=calTasks(ymd,plan,S),n=list.filter(x=>x.done).length,L=plan[ymd];
+ return `<section class="cal-dcard"><div class="cal-dh"><div class="cal-big${ymd===today?' now':''}"><b>${D.getDate()}</b><span>${esc(T.ds[calWd(D)])}</span></div><div><h3>${esc(T.tasks)}</h3><p>${esc(L?T.lessonDay+', '+T.lesson+' '+L.code:T.freeDay)}${list.length?', '+esc(T.done(n,list.length)):''}</p></div></div>
+ ${list.length?`<div class="cal-bar"><i style="width:${list.length?Math.round(n/list.length*100):0}%"></i></div><div class="cal-tasks">${list.map(x=>calTaskRow(x,ymd)).join('')}</div>`:`<p class="cal-empty">${esc(T.empty)}</p>`}</section>
+ <aside class="cal-side">${calMini(D,plan,today,T,ymd)}</aside>`}
+function calEv(x){return `<div class="cal-ev ${x.kind}${x.done?' done':''}">${x.done?`<i class="ok">${CAL_CHK}</i>`:''}<b>${esc(x.title)}</b>${x.time?`<span>${esc(x.time)}</span>`:''}</div>`}
+function calWeek(cur,plan,S,T,today){const m=new Date(cur);m.setDate(cur.getDate()-calWd(cur));let h='';
+ for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);const y=calYmd(d),list=calTasks(y,plan,S).filter(x=>x.kind==='lesson'||x.kind==='club'||x.kind==='wb'),all=calTasks(y,plan,S),n=all.filter(x=>x.done).length;
+  h+=`<button type="button" class="cal-col${y===today?' now':''}${plan[y]?' les':''}" data-cal-go="${y}"><div class="cal-ch"><span>${esc(T.ds[i])}</span><b>${d.getDate()}</b></div><div class="cal-evs">${list.map(calEv).join('')}</div>${all.length?`<div class="cal-cnt">${esc(T.done(n,all.length))}</div>`:''}</button>`}
+ return `<div class="cal-week">${h}</div>`}
+function calCell(d,plan,S,today,inMonth){const y=calYmd(d),L=plan[y],cl=S&&y>=S.start?calClubs().filter(c=>c.wd===calWd(d)):[],done=L&&calLessonDone(L);
+ return `<button type="button" class="cal-cell${inMonth?'':' out'}${y===today?' now':''}${L?' les':''}" data-cal-go="${y}"><b>${d.getDate()}</b>${L?`<span class="cal-chip${done?' done':''}">${done?CAL_CHK:''}${esc((CAL_T[ui]||CAL_T.az).lesson)} ${L.code}</span>`:''}${cl.length?`<span class="cal-club">${esc(cl[0].title)}</span>`:''}</button>`}
+function calMonth(cur,plan,S,T,today){const f=new Date(cur.getFullYear(),cur.getMonth(),1),s=new Date(f);s.setDate(1-calWd(f));let h=T.ds.map(x=>`<span class="cal-wh">${esc(x)}</span>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(s);d.setDate(s.getDate()+i);h+=calCell(d,plan,S,today,d.getMonth()===cur.getMonth())}
+ return `<div class="cal-month">${h}</div><div class="cal-leg"><span><i class="l"></i>${esc(T.legend[0])}</span><span><i class="d"></i>${esc(T.legend[1])}</span><span><i class="c"></i>${esc(T.legend[2])}</span></div>`}
+function calMini(D,plan,today,T,sel){const f=new Date(D.getFullYear(),D.getMonth(),1),s=new Date(f);s.setDate(1-calWd(f));let h=T.ds.map(x=>`<span class="w">${esc(x.slice(0,2))}</span>`).join('');
+ for(let i=0;i<42;i++){const d=new Date(s);d.setDate(s.getDate()+i);const y=calYmd(d),L=plan[y];h+=`<button type="button" class="m${d.getMonth()===D.getMonth()?'':' out'}${y===today?' now':''}${y===sel?' sel':''}${L?(calLessonDone(L)?' ok':' les'):''}" data-cal-go="${y}">${d.getDate()}</button>`}
+ return `<div class="cal-mini"><h4>${esc(T.mo[D.getMonth()]+' '+D.getFullYear())}</h4><div class="cal-mg">${h}</div></div>`}
+function calYear(cur,plan,S,T,today){let h='';for(let mo=0;mo<12;mo++){const D=new Date(cur.getFullYear(),mo,1),f=new Date(D),s=new Date(f);s.setDate(1-calWd(f));let g='';
+  for(let i=0;i<42;i++){const d=new Date(s);d.setDate(s.getDate()+i);const y=calYmd(d),L=plan[y],inm=d.getMonth()===mo;g+=`<i class="${inm?'':'out'}${y===today?' now':''}${inm&&L?(calLessonDone(L)?' ok':' les'):''}">${inm?d.getDate():''}</i>`}
+  h+=`<button type="button" class="cal-ym" data-cal-month="${mo}"><h4>${esc(T.mo[mo])}</h4><div class="cal-yg">${g}</div></button>`}
+ return `<div class="cal-year">${h}</div>`}
+function calRender(pg){const c=pg.querySelector('.cal');if(!c)return;c.outerHTML=calHTML();calBind(pg)}
+function calBind(pg){const T=CAL_T[ui]||CAL_T.az;
+ pg.querySelectorAll('[data-cal-mode]').forEach(b=>b.onclick=()=>{CAL.mode=b.dataset.calMode;calRender(pg)});
+ pg.querySelectorAll('[data-cal-step]').forEach(b=>b.onclick=()=>{const d=calParse(CAL.d),k=+b.dataset.calStep;if(CAL.mode==='day')d.setDate(d.getDate()+k);else if(CAL.mode==='week')d.setDate(d.getDate()+7*k);else if(CAL.mode==='month'){d.setDate(1);d.setMonth(d.getMonth()+k)}else d.setFullYear(d.getFullYear()+k);CAL.d=calYmd(d);calRender(pg)});
+ pg.querySelectorAll('[data-cal-today]').forEach(b=>b.onclick=()=>{CAL.d=calYmd(new Date());calRender(pg)});
+ pg.querySelectorAll('[data-cal-go]').forEach(b=>b.onclick=()=>{CAL.d=b.dataset.calGo;CAL.mode='day';calRender(pg)});
+ pg.querySelectorAll('[data-cal-month]').forEach(b=>b.onclick=()=>{const d=calParse(CAL.d);CAL.d=calYmd(new Date(d.getFullYear(),+b.dataset.calMonth,1));CAL.mode='month';calRender(pg)});
+ pg.querySelectorAll('[data-cal-day]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});
+ pg.querySelectorAll('[data-cal-edit]').forEach(b=>b.onclick=()=>{CAL.edit=true;calRender(pg)});
+ pg.querySelectorAll('[data-cal-cancel]').forEach(b=>b.onclick=()=>{CAL.edit=false;calRender(pg)});
+ pg.querySelectorAll('[data-cal-save]').forEach(b=>b.onclick=()=>{const days=[...pg.querySelectorAll('.cal-day.on')].map(x=>+x.dataset.calDay).sort();if(!days.length){dToast(T.min3);return}
+  const old=calSched(),tm=pg.querySelector('[data-cal-time]').value;try{localStorage.setItem('dilly-sched-'+CK(),JSON.stringify({days,time:tm,start:old&&old.start||calYmd(new Date())}))}catch(e){}CAL.edit=false;calRender(pg)});
+ pg.querySelectorAll('[data-cal-task]').forEach(b=>b.onclick=()=>{const [y,id]=b.dataset.calTask.split('|'),o=calTasksDone();o[y]=o[y]||{};o[y][id]=!o[y][id];try{localStorage.setItem('dilly-tasks-'+CK(),JSON.stringify(o))}catch(e){}calRender(pg)});
+ pg.querySelectorAll('[data-cal-open]').forEach(b=>b.onclick=()=>{location.href='lesson/?l='+b.dataset.calOpen+'#book'})}
 function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
- if(v==='clubs')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
+ if(v==='clubs')return calHTML();
+ if(v==='clubsOld')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead">${TPH[x[0]]?`<span class="tav ph"><img src="img/teachers/${TPH[x[0]]}_av.webp" alt=""></span>`:`<span class="tav">${esc(x[0][0])}</span>`}<div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return shelfHTML(t);
  if(v==='media')return mxPage();
@@ -3956,7 +4150,7 @@ function navStep(){NAVPOP=true;try{
 }finally{NAVPOP=false}}
 addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
 const SEC={home:PAL.blue,clubs:PAL.coral,teachers:PAL.navy,books:PAL.emerald,media:PAL.maroon,progress:PAL.plum};
-function secSet(v){document.documentElement.style.setProperty('--sec',v==='home'&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
+function secSet(v){document.documentElement.style.setProperty('--sec',(v==='home'||v==='clubs')&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
 function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VTX(),dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
@@ -3970,7 +4164,8 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-aud]').forEach(b=>b.onclick=()=>{DV.mAud=b.dataset.aud;dGo('media')});
  pg.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{DV.mTab=+b.dataset.mt;dGo('media')});
  pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openBook(b.dataset.open));
- if(v==='books')shelfBind(pg,VTX());
+ if(v==='books')shelfBind(pg,VTX())
+ if(v==='clubs')calBind(pg);
  if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }

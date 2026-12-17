@@ -2808,7 +2808,18 @@ html.wlmode .wlm,html.wlmode .wlp{box-shadow:none}
 /* words on the glass */
 html.wlmode .wl{position:absolute;z-index:3;left:50%;bottom:72px;transform:translateX(-50%);width:min(1060px,92vw);max-width:none;text-align:center}
 .wl-k{display:block;color:#FEC40B;font:800 clamp(26px,2.2vw,40px)/1.1 'Shantell Sans',sans-serif;margin-bottom:10px}
-.wl-k b{display:block;font-size:2.2em;line-height:1;letter-spacing:-.01em;margin-bottom:4px}
+.wl-k{margin-bottom:0}
+/* the launch date as a calendar page between the headline and the countdown */
+.wcal{display:inline-flex;flex-direction:column;align-items:center;width:clamp(150px,10.5vw,184px);border-radius:26px;overflow:hidden;background:#FBF4E8;vertical-align:top}
+.wcal-m{position:relative;display:block;width:100%;background:#FEC40B;color:#3B163A;font:800 clamp(14px,1vw,17px)/1 'Shantell Sans',sans-serif;letter-spacing:.02em;padding:clamp(22px,1.6vw,26px) 0 clamp(11px,.8vw,13px)}
+.wcal-m::before,.wcal-m::after{content:"";position:absolute;top:8px;width:8px;height:8px;border-radius:50%;background:#3B163A;opacity:.85}
+.wcal-m::before{left:26%}.wcal-m::after{right:26%}
+.wcal-d{display:block;color:#3B163A;font:800 clamp(66px,5vw,96px)/1 'Shantell Sans',sans-serif;letter-spacing:-.02em;margin-top:clamp(6px,.5vw,10px)}
+.wl .wlcd{margin:16px auto 18px!important}
+@media (min-width:861px) and (max-height:960px){.wcal{width:132px;border-radius:22px}.wcal-m{font-size:13px;padding:19px 0 9px}.wcal-m::before,.wcal-m::after{top:6px;width:7px;height:7px}.wcal-d{font-size:56px;margin-top:4px}.wcal-g{font-size:13px;padding:2px 0 12px}.wl .wlcd{margin:12px auto 12px!important}html.wlmode .wl .wl-h{margin-bottom:14px;font-size:clamp(34px,3vw,48px)}.wlcd div{height:64px}.wlcd b{font-size:26px}}
+html.wlmode .wl .wl-h{margin:0 auto 20px}
+html.wlmode .wl .wl-s{margin-bottom:16px}
+.wcal-g{display:block;color:#3B163A;opacity:.72;font:700 clamp(14px,1vw,17px)/1 'Shantell Sans',sans-serif;padding:4px 0 clamp(14px,1vw,18px)}
 html.wlmode .wl-h{font-size:clamp(36px,3vw,58px);line-height:1.08;margin:0 auto 10px;max-width:1000px;text-wrap:balance}
 html.wlmode .wl-x{display:none}
 html.wlmode .wl-s{font-size:clamp(17px,1.25vw,22px);max-width:none;margin-bottom:4px}
@@ -2833,7 +2844,7 @@ html.wlmode body .stage .ltop{position:absolute!important;z-index:4;left:0!impor
  html.wlmode .wl-h{font-size:clamp(36px,3.2vw,56px)}
  html.wlmode .wl-x{display:none}
  .wlcd div{height:70px}.wlcd b{font-size:28px}
- .wl-k b{font-size:1.7em}
+ .wcal{width:140px}.wcal-d{font-size:62px}
 }
 /* phones and small tablets: the phone screen on top, the words below its frosted lower half */
 @media (max-width:860px){
@@ -2861,12 +2872,15 @@ html.wlmode body .stage .ltop{position:absolute!important;z-index:4;left:0!impor
  html.wlmode .wlv{width:min(52vw,200px);height:min(46vw,190px);overflow:hidden;margin-top:14px;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
  html.wlmode .stage .wl{margin-top:-26px;display:flex;flex-direction:column;align-items:center}
  html.wlmode .wl>*{width:100%}
- html.wlmode .wlcd{order:9;width:auto;margin-top:16px}
+ html.wlmode .wlcd{width:auto}
+ .wcal{width:118px;border-radius:22px}.wcal-m{font-size:13px;padding:19px 0 9px}.wcal-m::before,.wcal-m::after{top:6px;width:7px;height:7px}
+ html.wlmode .wlv{display:none!important}html.wlmode .stage .wl{margin-top:18px}
+ .wl .wlcd{margin:12px auto 14px!important}html.wlmode .wl .wl-h{margin-bottom:16px}.wcal-d{font-size:52px;margin-top:4px}.wcal-g{font-size:13px;padding:2px 0 11px}
  .wl-k{font-size:22px}
  html.wlmode .wl-h{font-size:26px;margin-top:4px}
  html.wlmode .wl-s{margin-top:6px}
 }
-@media (max-width:860px) and (max-height:720px){html.wlmode .wlv{display:none!important}html.wlmode .stage .wl{margin-top:12px}}
+@media (max-width:860px) and (max-height:720px){html.wlmode .wlv{display:none!important}html.wlmode .stage .wl{margin-top:8px}html.wlmode .wl-h{font-size:22px}.wcal{width:96px}.wcal-m{font-size:11px;padding:16px 0 7px}.wcal-d{font-size:40px}.wcal-g{font-size:11px;padding:2px 0 8px}.wlcd div{height:54px}.wlcd b{font-size:22px}.wl .wlcd{margin:8px auto 8px!important}html.wlmode .wlbrand{--h:40px}html.wlmode .wl .wl-s{font-size:15px;margin-bottom:10px}html.wlmode .wl-f{padding:14px!important;gap:8px!important}}
 /* landing: Qiymətlər, Haqqında, Əlaqə centred at the top; AZ EN RU centred at the bottom */
 html .stage .inav{left:0!important;right:0!important;justify-content:center!important;gap:clamp(18px,2.4vw,40px)!important}
 html .stage .ltop{top:auto!important;left:0!important;right:0!important;justify-content:center;bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
@@ -3070,7 +3084,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
   <div class="ltop" role="group" aria-label="Dil"><button type="button" data-l="az" lang="az" class="on">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button></div>
   <div class="wlbrand" aria-label="Dilly"><img src="/img/logo3d-plum.webp" alt=""><b>Dilly</b></div>
   <div class="wlv" aria-hidden="true"><div class="wlm"><div class="wlm-s"><img class="on" src="/img/wl_mon_en.webp?v=2" alt=""><img src="/img/wl_mon_zh.webp?v=2" alt=""></div></div><div class="wlp"><div class="wlp-s"><img src="/img/wl_ph_en.webp?v=2" alt=""><img class="on" src="/img/wl_ph_zh.webp?v=2" alt=""></div></div></div>
-  <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><span class="wl-k"><b>15 yanvarda</b> başlayırıq</span><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><p class="wl-s">Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div>
+  <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><span class="wl-k"><span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span></span><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div><p class="wl-s">Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p>
   <form class="wl-f" id="wlF" novalidate><div class="wl-row"><label><span id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder=""></label>
   <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22"></label></div>
   <p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote">Açılış günü ilk sənə xəbər verəcəyik.</small></form>
@@ -5819,9 +5833,9 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
 (function(){if(!document.documentElement.classList.contains('wlmode'))return;
  const stage=document.getElementById('stage');if(!stage)return;
  const W={
-  az:{k:'<b>15 yanvarda</b> başlayırıq',h:'Azərbaycanın ilk professional dil öyrənmə platforması',cd:['gün','saat','dəqiqə','saniyə'],ce:'İngilis dili',cz:'Çin dili',s:'Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.',x:'Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.',n:'Ad və soyad',p:'Telefon nömrəsi',b:'Siyahıya qoşul',note:'Açılış günü ilk sənə xəbər verəcəyik.',eN:'Adını və soyadını yaz.',eP:'Telefon nömrəsini tam yaz.',eX:'Alınmadı. İnterneti yoxla və bir daha bas.',ok:n=>'Siyahıdasan, '+n+'!',ex:'Sən artıq siyahıdasan!',okP:'15 yanvarda ilk sənə xəbər verəcəyik. 50% endirim sənin üçün saxlanılıb.',ph:''},
-  en:{k:'We start on <b>January 15</b>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>50% off</b> at launch.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
-  ru:{k:'Стартуем <b>15 января</b>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>скидку 50%</b> на старте.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
+  az:{k:'<span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span>',h:'Azərbaycanın ilk professional dil öyrənmə platforması',cd:['gün','saat','dəqiqə','saniyə'],ce:'İngilis dili',cz:'Çin dili',s:'Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.',x:'Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.',n:'Ad və soyad',p:'Telefon nömrəsi',b:'Siyahıya qoşul',note:'Açılış günü ilk sənə xəbər verəcəyik.',eN:'Adını və soyadını yaz.',eP:'Telefon nömrəsini tam yaz.',eX:'Alınmadı. İnterneti yoxla və bir daha bas.',ok:n=>'Siyahıdasan, '+n+'!',ex:'Sən artıq siyahıdasan!',okP:'15 yanvarda ilk sənə xəbər verəcəyik. 50% endirim sənin üçün saxlanılıb.',ph:''},
+  en:{k:'<span class="wcal"><span class="wcal-m">January 2027</span><span class="wcal-d">15</span><span class="wcal-g">we start</span></span>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>50% off</b> at launch.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
+  ru:{k:'<span class="wcal"><span class="wcal-m">Январь 2027</span><span class="wcal-d">15</span><span class="wcal-g">стартуем</span></span>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>скидку 50%</b> на старте.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
  let L='az',done=null;
  const box=document.getElementById('wl');if(!box)return;
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));
@@ -5852,8 +5866,8 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  const tick=()=>{let r=Math.max(0,Math.floor((T0-Date.now())/1000));const v=[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60];v.forEach((n,i)=>{const t=i?String(n).padStart(2,'0'):String(n);if(cd[i].textContent!==t)cd[i].textContent=t})};
  tick();setInterval(tick,1000);
  /* the screens fade out exactly where the words begin, on every screen size */
- const vv=document.querySelector('.wlv'),kk=box.querySelector('.wl-k');
- const fade=()=>{if(!vv||!kk||innerWidth<=860)return;const v=vv.getBoundingClientRect(),k=kk.getBoundingClientRect();if(!v.height)return;const fe=Math.max(v.height*.42,Math.min(k.top-v.top-28,v.height+40)),fl=Math.min(Math.max(fe*.42,160),340);vv.style.setProperty('--fe',fe+'px');vv.style.setProperty('--fl',fl+'px')};
+ const vv=document.querySelector('.wlv'),kk=box.querySelector('.wl-h');
+ const fade=()=>{if(!vv||!kk||innerWidth<=860)return;const v=vv.getBoundingClientRect(),k=kk.getBoundingClientRect();if(!v.height)return;const fe=Math.max(v.height*.3,Math.min(k.top-v.top-28,v.height+40)),fl=Math.min(Math.max(fe*.42,160),340);vv.style.setProperty('--fe',fe+'px');vv.style.setProperty('--fl',fl+'px')};
  fade();addEventListener('resize',fade);document.fonts&&document.fonts.ready.then(fade);setTimeout(fade,600);
  const flip=()=>document.querySelectorAll('.wlm-s,.wlp-s').forEach(w=>w.querySelectorAll('img').forEach(im=>im.classList.toggle('on')));setInterval(flip,5000);
 })();

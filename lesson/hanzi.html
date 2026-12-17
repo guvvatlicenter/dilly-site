@@ -105,6 +105,7 @@ const OK=(()=>{let s=false,dev=false,k='';try{const K=Object.keys(localStorage);
 if(!OK){location.replace('/');document.documentElement.style.visibility='hidden'}else{
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DONE={};try{DONE=JSON.parse(localStorage.getItem('dilly-hz')||'{}')||{}}catch(e){}
+function dAct(k,n){try{const d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),o=JSON.parse(localStorage.getItem('dilly-act')||'{}')||{};o[y]=o[y]||{};o[y][k]=(o[y][k]||0)+(n||1);Object.keys(o).sort().slice(0,-150).forEach(x=>delete o[x]);localStorage.setItem('dilly-act',JSON.stringify(o))}catch(e){}}
 const saveDone=()=>{try{localStorage.setItem('dilly-hz',JSON.stringify(DONE))}catch(e){}};
 const TOTAL=L.reduce((n,l)=>n+l[4].length,0),ALL=new Set(L.flatMap(l=>l[4].map(c=>c[0])));
 const BUND={};let cur=null,idx=0,writer=null;
@@ -144,7 +145,7 @@ function closeSheet(){$('ov').classList.remove('on');document.body.style.overflo
 $('bPlay').onclick=()=>{if(!writer)return;try{writer.cancelQuiz()}catch(e){}writer.showCharacter();stat('Cizgilərə diqqətlə bax: hansı cizgi birinci gəlir, hansı istiqamətdə çəkilir.');writer.animateCharacter({onComplete:()=>stat('İndi “Özün yaz” düyməsini bas və eyni ardıcıllıqla yaz.')})};
 $('bQuiz').onclick=()=>{if(!writer)return;const c=cur[4][idx];writer.hideCharacter();stat(`Birinci cizgidən başla. Cəmi ${c[5]} cizgi.`);
  writer.quiz({onCorrectStroke:s=>stat(`Düzdür. ${s.strokeNum+1} / ${c[5]}`),onMistake:s=>stat(s.mistakesOnStroke>=2?'Qırmızı işarəyə bax: cizgi oradan başlayır.':'Bu cizgi deyil, ya da istiqaməti səhvdir. Bir də yoxla.'),
-  onComplete:s=>{DONE[c[0]]=Date.now();saveDone();meter();stat(s.totalMistakes===0?'Əla! Səhvsiz yazdın.':`Yazdın. ${s.totalMistakes} dəfə səhv etdin, istəsən bir də yaz.`,true);
+  onComplete:s=>{dAct('h');DONE[c[0]]=Date.now();saveDone();meter();stat(s.totalMistakes===0?'Əla! Səhvsiz yazdın.':`Yazdın. ${s.totalMistakes} dəfə səhv etdin, istəsən bir də yaz.`,true);
    const card=$('grid').querySelector(`.card[data-i="${idx}"]`);if(card)card.classList.add('done');chips()}})};
 $('say').onclick=()=>say(cur[4][idx][2]);
 $('bPrev').onclick=()=>idx>0&&openChar(idx-1);

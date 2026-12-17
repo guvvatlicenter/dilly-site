@@ -109,6 +109,7 @@ function meter(){const n=Object.keys(DONE).filter(k=>ALL.has(k)).length;$('mb').
 function chips(){$('chips').innerHTML=L.map(l=>{const f=l[3].length&&l[3].every(w=>DONE[key(w[0])]);return `<button type="button" data-l="${l[0]}" class="${l[0]===lid?'on':''}${f?' full':''}">${l[1]}</button>`}).join('');
  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.l,true));
  const on=$('chips').querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function dAct(k,n){try{const d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),o=JSON.parse(localStorage.getItem('dilly-act')||'{}')||{};o[y]=o[y]||{};o[y][k]=(o[y][k]||0)+(n||1);Object.keys(o).sort().slice(0,-150).forEach(x=>delete o[x]);localStorage.setItem('dilly-act',JSON.stringify(o))}catch(e){}}
 function mark(w,v){const k=key(w);if(v)DONE[k]=Date.now();else delete DONE[k];save();meter()}
 function open(id,push){lid=id;cur=L.find(l=>l[0]===id);try{localStorage.setItem('dilly-vocab-last',id)}catch(e){}if(push)history.replaceState(null,'','?l='+id);
  chips();$('lt').innerHTML=`${cur[1]} ${esc(cur[2])}<small>${cur[3].length} söz və ifadə</small>`;render()}
@@ -124,7 +125,7 @@ function card(){if(di>=deck.length){$('view').innerHTML=`<div class="done-all"><
  $('view').innerHTML=`<div class="fc"><div class="fcount">${di+1} / ${deck.length}</div><div class="card" id="cd"><div class="in"><div class="f"><div class="en">${esc(w)}</div>${s?`<div class="say">${esc(s)}</div>`:''}<small>Çevirmək üçün kartın üstünə bas</small></div><div class="b"><div class="az">${esc(az)}</div>${ex?`<div class="ex"><b>${esc(ex)}</b>${esc(exa||'')}</div>`:''}</div></div></div>
  <div class="fbtn">${canSay()?`<button type="button" id="cs">Dinlə</button>`:''}<button type="button" id="cn">Hələ bilmirəm</button><button type="button" class="yes" id="cy">Bilirəm</button></div></div>`;
  $('cd').onclick=()=>$('cd').classList.toggle('flip');if($('cs'))$('cs').onclick=()=>say(speakable(w));
- $('cn').onclick=()=>{deck.push(deck[di]);di++;card()};$('cy').onclick=()=>{mark(w,true);chips();di++;card()};if(canSay())say(speakable(w))}
+ $('cn').onclick=()=>{dAct('w');deck.push(deck[di]);di++;card()};$('cy').onclick=()=>{dAct('w');mark(w,true);chips();di++;card()};if(canSay())say(speakable(w))}
 /* spelling: see the Azerbaijani, hear the English, type it */
 const sentence=w=>/[.?!]$/.test(w)||/\d|:/.test(w);
 function norm(s){return s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\((uk|us)[^)]*\)/g,'').replace(/\([^)]*\)/g,'').replace(/\b(a|an|the)\b/g,' ').replace(/[^a-z0-9' -]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim()}

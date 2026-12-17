@@ -903,7 +903,7 @@ function wbCheck(id){let e;for(const pg of D.wb)for(const x of pg.ex)if(x.id===i
  if(e.kind==='write'){const fb=e.checks?rulesGen(e,$('wbtext').value.trim()):rulesFor($('wbtext').value.trim());showFb($('wbfb'),fb);n=1;ok=fb.every(x=>x[0]==='ok')?1:0}
  const p=Math.round(ok/Math.max(1,n)*100);$('ws_'+id).textContent=p+'%';const st=load().wb||{};st[id]=p;save({wb:st});total2()}
 function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),done=ids.filter(i=>st[i]!=null);const avg=done.length?Math.round(done.reduce((a,i)=>a+st[i],0)/done.length):0;
- const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
+ if(ids.length&&done.length===ids.length&&!load().wbDone)save({wbDone:true});const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;

@@ -2793,9 +2793,11 @@ html.wlmode .wlbl{display:block;position:absolute;z-index:-1;left:50%;width:100v
 .wlbl i,.wlbl b{position:absolute;inset:0;display:block}
 .wlbl i{display:none!important}
 /* both devices stay solid; one plum veil over them melts the lower part into the page (nothing shows through the phone) */
-html.wlmode .wlv::after{content:"";position:absolute;z-index:3;top:0;bottom:-2px;left:-14%;right:-14%;pointer-events:none;background:linear-gradient(to bottom,rgba(59,21,57,0) 0,rgba(59,21,57,0) 34%,rgba(59,21,57,.45) 52%,rgba(59,21,57,.82) 66%,#3B1539 80%)}
+html.wlmode .wlv::after{content:"";position:absolute;z-index:3;top:0;bottom:-60px;left:-14%;right:-14%;pointer-events:none;background:linear-gradient(to bottom,rgba(59,22,58,0) 0,rgba(59,22,58,0.000) calc(var(--fe,56%) - var(--fl,32%) * 1.00),rgba(59,22,58,0.028) calc(var(--fe,56%) - var(--fl,32%) * 0.90),rgba(59,22,58,0.104) calc(var(--fe,56%) - var(--fl,32%) * 0.80),rgba(59,22,58,0.216) calc(var(--fe,56%) - var(--fl,32%) * 0.70),rgba(59,22,58,0.352) calc(var(--fe,56%) - var(--fl,32%) * 0.60),rgba(59,22,58,0.500) calc(var(--fe,56%) - var(--fl,32%) * 0.50),rgba(59,22,58,0.648) calc(var(--fe,56%) - var(--fl,32%) * 0.40),rgba(59,22,58,0.784) calc(var(--fe,56%) - var(--fl,32%) * 0.30),rgba(59,22,58,0.896) calc(var(--fe,56%) - var(--fl,32%) * 0.20),rgba(59,22,58,0.972) calc(var(--fe,56%) - var(--fl,32%) * 0.10),rgba(59,22,58,1.000) calc(var(--fe,56%) - var(--fl,32%) * 0.00),#3B163A 100%)}
+html.wlmode .wlm,html.wlmode .wlp{box-shadow:none}
+@media (min-width:861px){html.wlmode .wlbl{display:none!important}}
 /* progressive blur stays inside each screen (clipped by the screen's own rounded edge) */
-.wlm-s::before,.wlm-s::after,.wlp-s::before,.wlp-s::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
+.wlm-s::before,.wlm-s::after,.wlp-s::before,.wlp-s::after{content:none}
 .wlm-s::before,.wlp-s::before{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,transparent 34%,#000 52%);mask-image:linear-gradient(to bottom,transparent 34%,#000 52%)}
 .wlm-s::after,.wlp-s::after{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(to bottom,transparent 46%,#000 66%);mask-image:linear-gradient(to bottom,transparent 46%,#000 66%)}
 .wlbl i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 60px);mask-image:linear-gradient(to bottom,transparent 0,#000 60px)}
@@ -3068,7 +3070,7 @@ html:not(.stg) .stage>*{visibility:hidden!important}
   <div class="wlv" aria-hidden="true"><div class="wlm"><div class="wlm-s"><img class="on" src="/img/wl_mon_en.webp?v=2" alt=""><img src="/img/wl_mon_zh.webp?v=2" alt=""></div></div><div class="wlp"><div class="wlp-s"><img src="/img/wl_ph_en.webp?v=2" alt=""><img class="on" src="/img/wl_ph_zh.webp?v=2" alt=""></div></div></div>
   <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><span class="wl-k">15 yanvarda açılırıq</span><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><p class="wl-s">Gözləmə siyahısına qoşul, açılışda <b>50% endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div>
   <form class="wl-f" id="wlF" novalidate><div class="wl-row"><label><span id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder=""></label>
-  <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="050 123 45 67"></label></div>
+  <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22"></label></div>
   <p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote">Açılış günü ilk sənə xəbər verəcəyik.</small></form>
   <div class="wl-ok" id="wlOk" hidden><b></b><p></p></div></div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
@@ -5847,6 +5849,10 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  const T0=Date.parse('2027-01-15T00:00:00+04:00'),cd=[...document.querySelectorAll('#wlCd b')];
  const tick=()=>{let r=Math.max(0,Math.floor((T0-Date.now())/1000));const v=[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60];v.forEach((n,i)=>{const t=i?String(n).padStart(2,'0'):String(n);if(cd[i].textContent!==t)cd[i].textContent=t})};
  tick();setInterval(tick,1000);
+ /* the screens fade out exactly where the words begin, on every screen size */
+ const vv=document.querySelector('.wlv'),kk=box.querySelector('.wl-k');
+ const fade=()=>{if(!vv||!kk||innerWidth<=860)return;const v=vv.getBoundingClientRect(),k=kk.getBoundingClientRect();if(!v.height)return;const fe=Math.max(v.height*.42,Math.min(k.top-v.top-28,v.height+40)),fl=Math.min(Math.max(fe*.42,160),340);vv.style.setProperty('--fe',fe+'px');vv.style.setProperty('--fl',fl+'px')};
+ fade();addEventListener('resize',fade);document.fonts&&document.fonts.ready.then(fade);setTimeout(fade,600);
  const flip=()=>document.querySelectorAll('.wlm-s,.wlp-s').forEach(w=>w.querySelectorAll('img').forEach(im=>im.classList.toggle('on')));setInterval(flip,5000);
 })();
 </script>

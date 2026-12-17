@@ -581,6 +581,7 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 /* the grammar side panel belongs to the lesson only */
 .book-only .voc{display:none!important}.book-only .wrap{padding-left:var(--gap,0)!important}
 .lv-np{display:none}
+.lg-wbh{padding-bottom:10px}
 </style>
 </head>
 <body class="lesson">
@@ -710,17 +711,19 @@ function renderVocab(){const V=D.vocab||[],z=ZH();
  $('book').querySelectorAll('[data-lv]').forEach(c=>{c.onclick=()=>lvSay(c.dataset.lv,c.querySelector('.pl'));c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
 /* the teacher's recorded clip when there is one, otherwise the device voice */
 function lvSay(w,el){if(D.map[w]){sayOne(w,el);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.replace(/[?!.]/g,''));const lang=ZH()?'zh-CN':'en-GB';const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(lang.slice(0,2))&&(ZH()||/GB|US/.test(x.lang)));if(v)u.voice=v;u.lang=v?v.lang:lang;u.rate=.85;el&&el.classList.add('on');u.onend=()=>el&&el.classList.remove('on');speechSynthesis.speak(u)}catch(e){}}
-let GR_IDX=null;
-function grKey(){const lv=(D.meta&&D.meta.level||'A1').toLowerCase();const k=ZH()?(lv==='a1'?'zh':'zh-'+lv):'en';return REF==='ru'&&!ZH()?'en_ru':k}
-async function renderGram(){const G=D.grammar||[],code=D.book.unit.lesson,z=ZH();
- let h=`<section class="page lgp">${lgHead('Qrammatika')}<h1>${esc(D.book.unit.name)}</h1><div class="lg-rules">`;
+/* Qrammatika: only this lesson's grammar. The rules of the lesson, then the lesson's own grammar pages
+   from the book and the workbook, with their exercises (nothing from other lessons or units). */
+const GR_RE=/grammar|qrammatika|语法|граммат/i;
+function grPages(){return [...$('book').querySelectorAll('section.page')].filter(p=>{const k=p.querySelector('.ph small');return k&&GR_RE.test(k.textContent)})}
+function renderGram(){const G=D.grammar||[],z=ZH(),code=D.book.unit.lesson;
+ renderWB();const wb=grPages();wb.forEach(p=>p.remove());
+ renderBook();const bk=grPages();const book=$('book');
+ let h=`<section class="page lgp">${lgHead('Qrammatika')}<h1>${esc(D.book.unit.name)}</h1><p class="lv-sub">${esc(U('Bu dərsdə keçdiyin qrammatika və ona aid tapşırıqlar'))}</p><div class="lg-rules">`;
  G.forEach(r=>{h+=`<div class="lg-r"><h3>${esc(r.t)}</h3><div class="lg-two"><div class="lg-side"><small>${esc(U('Azərbaycan dili'))}</small><p>${esc(r.az[0])}</p><b>${esc(r.az[1])}</b></div><div class="lg-side x"><small>${esc(z?'Çin dili':'İngilis dili')}</small><p>${esc(r.x[0])}</p><b class="${z?'zhw':''}">${esc(r.x[1])}</b>${r.x[2]?`<em>${esc(r.x[2])}</em>`:''}</div></div>${r.n?`<p class="lg-n">${esc(r.n)}</p>`:''}</div>`});
- h+=`</div><div id="lgUnits"></div></section>`;$('book').innerHTML=h;rubyfy($('book'));
- try{if(!GR_IDX)GR_IDX=await (await fetch('gr/idx.json',{cache:'no-cache'})).json()}catch(e){return}
- if(mode!=='G')return;const key=grKey(),us=(GR_IDX[key]||[]).filter(u=>u[3].includes(code));if(!us.length)return;
- const box=$('lgUnits');box.innerHTML=`<h2 class="lg-h">${esc(U('Qrammatika kitabında bu dərsin mövzuları'))}</h2>`+us.map(u=>`<div class="lg-u"><iframe title="${esc(u[1])}" src="/lesson/qrammatika.html?d=${key.replace('_ru','')}&u=${u[0]}${key.endsWith('_ru')?'&ref=ru':''}" loading="lazy"></iframe></div>`).join('');
- box.querySelectorAll('iframe').forEach(f=>{const fit=()=>{try{const d=f.contentDocument;if(d&&d.body){f.style.height=Math.max(200,d.documentElement.scrollHeight)+'px'}}catch(e){}};
-  f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentDocument.body);f.contentDocument.addEventListener('click',()=>setTimeout(fit,60))}catch(e){}})})}
+ h+=`</div></section>`;
+ const tmp=document.createElement('div');tmp.innerHTML=h;const intro=tmp.firstElementChild;rubyfy(intro);
+ book.replaceChildren(intro,...bk);
+ if(wb.length){const t=document.createElement('section');t.className='page lg-wbh';t.innerHTML=`<div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('İş dəftəri'))}</b><small>${esc(U('Qrammatika'))}</small></div><h1>${esc(U('Özünü yoxla'))}</h1>`;book.append(t,...wb)}}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}

@@ -588,15 +588,21 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .tabsX button[aria-selected=true]{background:#fff}
 .tabsX button[hidden]{display:none!important}
 /* reading track */
-.rd-top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
-.rd-cv img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px var(--tint)}
+.rd-top{display:block}
+.rp{--pp:clamp(16px,4vw,44px);overflow:hidden}
+.rd-ban{margin:-30px calc(-1 * var(--pp)) 26px;border-bottom:1px solid var(--tint);background:#fff}
+.rd-ban img{display:block;width:100%;height:auto}
+.rd-pw{margin-top:18px;text-align:center}
+.rd-pb{font:700 16px/1 'Shantell Sans',sans-serif;color:#fff;background:var(--g1);border:0;border-radius:999px;height:48px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rd-pt{margin-top:16px;background:var(--pane);border-radius:20px;padding:18px 22px;text-align:left}
+.rd-pt p{margin:0;font-size:18px;line-height:1.7;color:var(--ink)}
 .rd-body h1{margin-top:0}
 .rd-txt p{font-size:20px;line-height:1.7;margin:0 0 16px;font-weight:500}
 .rd-pr{color:var(--g1);font-size:15px;font-weight:600;line-height:1.3;margin:2px 0}.rd-c{cursor:default;justify-content:center;text-align:center}.rd-c .lv-t{align-items:center}
 .rd-w{position:relative;background:var(--tint);color:var(--g1);font-weight:700;border-radius:8px;padding:0 4px;cursor:pointer}
 .rd-w.on::after{content:attr(data-az);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--g1);color:#fff;font-size:14px;font-weight:600;line-height:1;padding:9px 12px;border-radius:12px;z-index:5;pointer-events:none}
 .rd-hint{color:var(--soft);font-size:14px;margin:12px 0 0;text-align:center}
-@media(max-width:760px){.rd-top{grid-template-columns:1fr;gap:18px}.rd-cv{max-width:320px;margin:0 auto;width:100%}.rd-txt p{font-size:18px}}
+@media(max-width:760px){.rd-txt p{font-size:18px}.rd-pt p{font-size:16px}}
 .x-lead{color:var(--soft);font-size:17px;max-width:70ch;margin:6px 0 20px}
 .x-rows{display:flex;flex-direction:column;gap:12px}
 .x-row{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:12px;background:var(--pane);border-radius:22px;padding:14px}
@@ -784,13 +790,15 @@ function loadRead(){fetch('reading/'+LESSON+'.json',{cache:'no-cache'}).then(r=>
 function renderRead(){const book=$('book');if(!READ){book.innerHTML='';return}const R=READ,z=ZH();
  const marks=R.glossary.map(g=>g[0]).sort((a,b)=>b.length-a.length);
  const mk=t=>{let h=esc(t);marks.forEach(w=>{const g=R.glossary.find(x=>x[0]===w);h=h.replace(new RegExp('(^|[^\\w>])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])','gi'),(m,a,b)=>`${a}<mark class="rd-w" data-az="${esc(g[1])}" data-lv="${esc(b)}" role="button" tabindex="0">${b}</mark>`)});return h};
- let h=`<section class="page rp"><div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
- <div class="rd-top"><div class="rd-cv"><img src="${esc(R.cover)}" alt="${esc(R.title)}"></div><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
+ let h=`<section class="page rp"><div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div><div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
+ <div class="rd-top"><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
  <div class="rd-txt">${R.paras.map(p=>`<p class="${z?'zhw':''}">${mk(p)}</p>`).join('')}</div>
- <p class="rd-hint">${esc(U('Rəngli sözə toxun, tərcüməsini görəcəksən.'))}</p></div></div>
+ <p class="rd-hint">${esc(U('Rəngli sözə toxun, tərcüməsini görəcəksən.'))}</p>
+ ${R.pron?`<div class="rd-pw"><button class="rd-pb" type="button" aria-expanded="false">${esc(U('Azərbaycanca oxunuşu göstər'))}</button><div class="rd-pt" hidden>${R.pron.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>`:''}</div></div>
  <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${R.glossary.map(([w,az,pr])=>`<div class="lv-c rd-c"><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b>${pr?`<span class="rd-pr">${esc(pr)}</span>`:''}<span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
  <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${R.quiz.map(([q,o,a],k)=>choice('rq'+k,q,o.map(x=>U(x)),a,k+1)).join('')}</div></section>`;
  book.innerHTML=h;bindBook();
+ const pb=book.querySelector('.rd-pb');if(pb)pb.onclick=()=>{const t=book.querySelector('.rd-pt'),o=t.hidden;t.hidden=!o;pb.setAttribute('aria-expanded',o);pb.textContent=U(o?'Azərbaycanca oxunuşu gizlət':'Azərbaycanca oxunuşu göstər')};
  book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});
 
 }

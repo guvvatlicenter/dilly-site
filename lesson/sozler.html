@@ -110,6 +110,7 @@ function chips(){$('chips').innerHTML=L.map(l=>{const f=l[3].length&&l[3].every(
  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.l,true));
  const on=$('chips').querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function dAct(k,n){try{const d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),o=JSON.parse(localStorage.getItem('dilly-act')||'{}')||{};o[y]=o[y]||{};o[y][k]=(o[y][k]||0)+(n||1);Object.keys(o).sort().slice(0,-150).forEach(x=>delete o[x]);localStorage.setItem('dilly-act',JSON.stringify(o))}catch(e){}}
+function dSkill(c,k,v){try{const K='dilly-skill-'+c,o=JSON.parse(localStorage.getItem(K)||'{}')||{},x=o[k]||[0,0];x[0]+=v;x[1]+=1;o[k]=x;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 function mark(w,v){const k=key(w);if(v)DONE[k]=Date.now();else delete DONE[k];save();meter()}
 function open(id,push){lid=id;cur=L.find(l=>l[0]===id);try{localStorage.setItem('dilly-vocab-last',id)}catch(e){}if(push)history.replaceState(null,'','?l='+id);
  chips();$('lt').innerHTML=`${cur[1]} ${esc(cur[2])}<small>${cur[3].length} söz və ifadə</small>`;render()}
@@ -140,9 +141,9 @@ function sp(){if(si>=sq.length){$('view').innerHTML=`<div class="done-all"><b>${
  const inp=$('si');inp.focus();if($('sl'))$('sl').onclick=()=>{say(speakable(w));inp.focus()};
  const next=()=>{si++;sp()};
  $('sc').onclick=()=>{if($('sc').dataset.next){next();return}const v=norm(inp.value);if(!v)return;tries++;
-  if(accepts(w).includes(v)){inp.className='ok';$('sr').className='res ok';$('sr').textContent='Düzdür!';if(tries===1){sOk++;mark(w,true);chips()}$('sc').textContent='Növbəti';$('sc').dataset.next=1;if(canSay())say(speakable(w))}
+  if(accepts(w).includes(v)){dAct('w');dSkill('english','voc',tries===1?1:.5);inp.className='ok';$('sr').className='res ok';$('sr').textContent='Düzdür!';if(tries===1){sOk++;mark(w,true);chips()}$('sc').textContent='Növbəti';$('sc').dataset.next=1;if(canSay())say(speakable(w))}
   else if(tries<2){inp.className='no';$('sr').className='res no';$('sr').textContent='Bir də yoxla. İlk hərf: '+w.replace(/^(a|an|the) /i,'')[0];inp.select()}
-  else{inp.className='no';$('sr').className='res no';$('sr').innerHTML='Düzgün yazılış: <b>'+esc(w)+'</b>';$('sc').textContent='Növbəti';$('sc').dataset.next=1;if(canSay())say(speakable(w))}};
+  else{dAct('w');dSkill('english','voc',0);inp.className='no';$('sr').className='res no';$('sr').innerHTML='Düzgün yazılış: <b>'+esc(w)+'</b>';$('sc').textContent='Növbəti';$('sc').dataset.next=1;if(canSay())say(speakable(w))}};
  inp.onkeydown=e=>{if(e.key==='Enter')$('sc').click()}}
 if(canSay())speechSynthesis.onvoiceschanged=()=>{};
 meter();open(lid,false);

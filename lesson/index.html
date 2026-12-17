@@ -835,10 +835,10 @@ async function runStep(){
  if(s.t==='ask'){const it=$('i_'+s.item);if(!it)return next();it._pending=null;it.classList.add('live');await speak(s.q);if(id!==run)return;
   let tries=0;
   await new Promise(go=>{const handler=async(good,o)=>{asker=null;
-    if(good){if(o)o.classList.add('ok');markRight(it);await speak(s.ok||[['az',pick(D.pool.ok)]]);return go()}
+    if(good){dSkill(COURSE,'rd',tries===0?1:.5);if(o)o.classList.add('ok');markRight(it);await speak(s.ok||[['az',pick(D.pool.ok)]]);return go()}
     tries++;if(o){o.classList.add('no');o.disabled=true}else it.querySelector('.ans').classList.add('no');
     const left=it.dataset.k==='c'?it.querySelectorAll('.op:not(:disabled)').length:2;
-    if(tries>=2||left<=1){await wait(300);markRight(it);await speak(s.reveal);return go()}
+    if(tries>=2||left<=1){dSkill(COURSE,'rd',0);await wait(300);markRight(it);await speak(s.reveal);return go()}
     await speak(s.hint);if(id!==run)return go();if(it.dataset.k==='o')orderReset(it);asker={id:it.id,go:handler}};
    asker={id:it.id,go:handler};if(it._pending){const p=it._pending;it._pending=null;handler(...p)}});
   if(id!==run)return;await wait(300);return next()}
@@ -849,8 +849,8 @@ async function runStep(){
    if(r.rec){await playBlob(r.rec);await playClip(D.map[s.target],s.target,true);await speak([['az',pick(D.pool.rep_self)]]);break}
    if(!r.text){await pool('rep_unheard');n++;continue}
    $('line').className='line';$('line').textContent='Sən dedin: "'+r.text+'"';await wait(900);
-   if(sim(s.target,r.text)>=.6){await pool('rep_ok');break}
-   n++;await pool('rep_again');await playClip(D.map[s.target],s.target,true)}
+   if(sim(s.target,r.text)>=.6){dSkill(COURSE,'spk',n?.5:1);if(COURSE==='chinese')dSkill(COURSE,'ton',n?.5:1);await pool('rep_ok');break}
+   n++;if(n>=2){dSkill(COURSE,'spk',0);if(COURSE==='chinese')dSkill(COURSE,'ton',0)}await pool('rep_again');await playClip(D.map[s.target],s.target,true)}
   if(id!==run)return;return next()}
  if(s.t==='speak'){await speak(s.p);if(id!==run)return;let n=0;
   while(n<2){const r=await askVoice(true);if(id!==run)return;if(r.skip)break;
@@ -858,7 +858,7 @@ async function runStep(){
    if(!r.text){await pool('rep_unheard');n++;continue}
    $('line').className='line';$('line').textContent='Sən dedin: "'+r.text+'"';await wait(900);
    const ok=s.need.every(p=>new RegExp((ZH()?'':'\\b')+'('+p+')').test(norm(r.text)));
-   if(ok){await speak(s.ok);break}n++;await speak(s.miss)}
+   if(ok){dSkill(COURSE,'spk',n?.5:1);await speak(s.ok);break}n++;if(n>=2)dSkill(COURSE,'spk',0);await speak(s.miss)}
   if(id!==run)return;return next()}
  if(s.t==='write'){let res=null,wake=null,skip=false;writer=g=>{res=g;wake&&wake()};
   await speak(s.p);if(id!==run)return;if(res===null)$('wtext').focus({preventScroll:true});
@@ -867,8 +867,16 @@ async function runStep(){
    acts([['Davam et','btn sec2',()=>{skip=true;wake&&wake()}]])}
   writer=null;return next()}
  next()}
-function finish(){hl(null);$('prog').style.width='100%';save({step:D.lesson.length,lessonDone:true});setMode('W')}
+function finish(){if(!load().lessonDone)dAct('L-'+COURSE);hl(null);$('prog').style.width='100%';save({step:D.lesson.length,lessonDone:true});setMode('W')}
 
+/* ---------- progress tracking for the student's self dashboard ---------- */
+const COURSE=/^zh/.test(LESSON)?'chinese':'english',LCODE=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');
+function dAct(k,n){try{const d=new Date(),y=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),o=JSON.parse(localStorage.getItem('dilly-act')||'{}')||{};o[y]=o[y]||{};o[y][k]=(o[y][k]||0)+(n||1);Object.keys(o).sort().slice(0,-150).forEach(x=>delete o[x]);localStorage.setItem('dilly-act',JSON.stringify(o))}catch(e){}}
+function dSkill(c,k,v){try{const K='dilly-skill-'+c,o=JSON.parse(localStorage.getItem(K)||'{}')||{},x=o[k]||[0,0];x[0]+=v;x[1]+=1;o[k]=x;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function dMist(q,y,a){try{const K='dilly-mist-'+COURSE,d=new Date(),ymd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');q=String(q||'').replace(/\{[^}]*\}/g,'___').trim();a=String(a||'').trim();y=String(y||'').trim();if(!a)return;
+ let L=JSON.parse(localStorage.getItem(K)||'[]')||[];L=L.filter(m=>!(m.l===LCODE&&m.q===q&&m.a===a));L.unshift({d:ymd,l:LCODE,q,y,a});localStorage.setItem(K,JSON.stringify(L.slice(0,80)))}catch(e){}}
+let dLastIn=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,()=>{dLastIn=Date.now()},{passive:true}));
+setInterval(()=>{if(document.hidden)return;const live=typeof mode!=='undefined'&&mode==='L'&&$('start')&&$('start').hidden&&!paused;if(live||Date.now()-dLastIn<90000)dAct('t-'+COURSE,5)},5000);
 /* ---------- workbook ---------- */
 function gapLine(t,ids){let k=0;return esc(t).replace(/\{([^}]*)\}/g,()=>`<input class="gap" data-g="${ids}_${k++}" autocomplete="off" autocapitalize="off" aria-label="boşluq">`)}
 function renderWB(){const st=load().wb||{};let h=COVER('wb');
@@ -901,9 +909,19 @@ function wbCheck(id){let e;for(const pg of D.wb)for(const x of pg.ex)if(x.id===i
  if(e.kind==='order')sec.querySelectorAll('.it').forEach(it=>{n++;const built=joinW([...it.querySelector('.ans').children].map(c=>c.dataset.w));const good=ZH()?built.replace(/[。？！.?!，,\s]/g,'')===it.dataset.ans.replace(/[。？！.?!，,\s]/g,''):cl(built)===cl(it.dataset.ans);it.querySelector('.ans').classList.toggle('ok',good);it.querySelector('.ans').classList.toggle('no',!good);ok+=good});
  if(e.kind==='match')sec.querySelectorAll('.mrow').forEach(r=>{n++;const s=r.querySelector('select');const good=s.value===e.items[+r.dataset.n][1];s.classList.toggle('ok',good);s.classList.toggle('no',!good);ok+=good});
  if(e.kind==='write'){const fb=e.checks?rulesGen(e,$('wbtext').value.trim()):rulesFor($('wbtext').value.trim());showFb($('wbfb'),fb);n=1;ok=fb.every(x=>x[0]==='ok')?1:0}
- const p=Math.round(ok/Math.max(1,n)*100);$('ws_'+id).textContent=p+'%';const st=load().wb||{};st[id]=p;save({wb:st});total2()}
+ const p=Math.round(ok/Math.max(1,n)*100);$('ws_'+id).textContent=p+'%';
+ {const sk=e.kind==='listen'?'lis':['gaps','conv','neg','order','write'].includes(e.kind)?'wr':'voc';dSkill(COURSE,sk,p/100);dAct('ws-'+COURSE,p);dAct('wn-'+COURSE);
+  try{const I=e.items||[],its=[...sec.querySelectorAll('.it')];
+   if(e.kind==='gaps'||e.kind==='conv')I.forEach((itm,i)=>{const t=e.kind==='conv'?itm[1]:itm[0];sec.querySelectorAll(`[data-g^="${id}_${i}_"]`).forEach((g,k)=>{if(g.classList.contains('no')){const w=e.kind==='conv'?itm[2][k]:itm[1];dMist(t,g.value,Array.isArray(w)?w[0]:w)}})});
+   if(['choice','listen'].includes(e.kind))its.forEach((it,i)=>{const [q,o,a]=I[i]||[];if(it.dataset.v!=null&&it.dataset.v!==it.dataset.a&&o)dMist(q,o[+it.dataset.v],o[+a])});
+   if(e.kind==='fi')its.forEach((it,i)=>{const [q,a]=I[i]||[],o=['Formal','Informal'];if(it.dataset.v!=null&&it.dataset.v!==it.dataset.a)dMist(q,o[+it.dataset.v],o[+a])});
+   if(e.kind==='odd')its.forEach((it,i)=>{const [ws,a]=I[i]||[];if(it.dataset.v!=null&&it.dataset.v!==it.dataset.a&&ws)dMist(ws.join(', '),ws[+it.dataset.v],ws[+a])});
+   if(e.kind==='neg')I.forEach(([q,acc],i)=>{const g=sec.querySelector(`[data-t="${id}_${i}"]`);if(g&&g.classList.contains('no'))dMist(q,g.value,acc[0])});
+   if(e.kind==='order')its.forEach((it,i)=>{const an=it.querySelector('.ans');if(an&&an.classList.contains('no'))dMist((I[i]||[[]])[0].join(' / '),joinW([...an.children].map(c=>c.dataset.w)),it.dataset.ans)});
+   if(e.kind==='match')sec.querySelectorAll('.mrow').forEach(r=>{const s2=r.querySelector('select'),x=I[+r.dataset.n];if(s2.classList.contains('no')&&x)dMist(x[0],s2.value,x[1])});
+  }catch(er){}}const st=load().wb||{};st[id]=p;save({wb:st});total2()}
 function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),done=ids.filter(i=>st[i]!=null);const avg=done.length?Math.round(done.reduce((a,i)=>a+st[i],0)/done.length):0;
- if(ids.length&&done.length===ids.length&&!load().wbDone)save({wbDone:true});const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
+ if(ids.length&&done.length===ids.length&&!load().wbDone){save({wbDone:true});dAct('W-'+COURSE)}const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;

@@ -2473,6 +2473,174 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 @media (max-height:700px){html.wlmode .big{width:min(26vmin,130px)!important}.wl-x{margin-bottom:14px}}
 @media (min-width:861px){html.wlmode .stage{padding-top:110px}}
 
+/* ===== self dashboard (Dec 2026) ===== */
+.pv{--soft:#F6EEE2;--plum:#3B163A;--ink:#14121A;--mut:#6F6873;--ok:#1FA855;--trk:#E8DED1;color:var(--ink);font-family:'Shantell Sans',sans-serif}
+.pv h2,.pv h3,.pv p{margin:0}
+.pv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.pv-hi h2{font:800 clamp(32px,2.8vw,48px)/1.1 'Shantell Sans',sans-serif;margin-bottom:18px}
+.pv-sum{display:flex;gap:10px;width:min(760px,100%)}
+.pv-s{flex:1;min-width:0}.pv-s.s2{flex:2}
+.pv-s small{display:block;font-size:14px;color:var(--mut);margin:0 0 8px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-sb{display:block;position:relative;height:46px;border-radius:999px;background:var(--trk);overflow:hidden}
+.pv-sb i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;min-width:46px}
+.pv-sb b{position:relative;display:flex;align-items:center;height:100%;padding:0 18px;font-size:15px;font-weight:800}
+.pv-s.s0 .pv-sb i{background:var(--plum)}.pv-s.s0 .pv-sb b{color:#fff}
+.pv-s.s1 .pv-sb i{background:var(--cc)}.pv-s.s1 .pv-sb b{color:#fff}
+.pv-s.s2 .pv-sb{background:repeating-linear-gradient(-55deg,#E8DED1 0 2px,#fff 2px 9px);box-shadow:inset 0 0 0 2px #E8DED1}.pv-s.s2 .pv-sb i{background:#fff;box-shadow:inset 0 0 0 2px #D8CBBB}
+.pv-s.s3 .pv-sb{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.pv-s.s3 .pv-sb i{display:none}
+.pv-nums{display:flex;gap:clamp(22px,3vw,52px)}
+.pv-nums div{display:flex;flex-direction:column;align-items:flex-start}
+.pv-nums b{font:800 clamp(46px,4.4vw,72px)/1 'Shantell Sans',sans-serif}
+.pv-nums span{font-size:14px;color:var(--mut);margin-top:6px}
+.pv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;gap:18px}
+.pv-c{background:var(--soft);border-radius:28px;padding:24px;min-width:0;position:relative}
+.pv-ch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pv-ch h3{font-size:21px;font-weight:800;line-height:1.2}
+.pv-go{width:42px;height:42px;border-radius:50%;border:0;background:#fff!important;color:var(--ink)!important;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.pv-go svg{width:20px;height:20px}
+.pv-pc{font-size:30px;font-weight:800}
+.pv-sub{font-size:14px;color:var(--mut);margin-top:6px!important;line-height:1.45}
+.pv-e{font-size:15px;color:var(--mut);line-height:1.5;margin-top:14px!important}
+.pv-me{grid-column:1;grid-row:1;background:var(--cc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:330px;padding:28px 22px 22px}
+.pv-av{width:min(190px,70%);aspect-ratio:1;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin-top:6px}
+.pv-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pv-ini{font-size:64px;font-weight:800;color:#fff}
+.pv-meb{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px}
+.pv-meb div{display:flex;flex-direction:column;min-width:0}
+.pv-meb b{font-size:22px;font-weight:800;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-meb span{font-size:14px;opacity:.85;margin-top:2px}
+.pv-meb em{font-style:normal;font-weight:800;font-size:15px;height:40px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.75);display:flex;align-items:center;white-space:nowrap}
+.pv-wk{grid-column:2;grid-row:1;display:flex;flex-direction:column}
+.pv-big{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.pv-big b{font-size:44px;font-weight:800;line-height:1}
+.pv-big span{font-size:14px;color:var(--mut)}
+.pv-bars{flex:1;display:flex;justify-content:space-between;align-items:stretch;gap:6px;margin-top:18px;min-height:160px}
+.pv-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pv-bt{flex:1;width:10px;border-radius:999px;background:var(--trk);position:relative}
+.pv-bt i{position:absolute;left:0;right:0;bottom:0;border-radius:999px;background:var(--plum)}
+.pv-bt i::before{content:'';position:absolute;left:50%;top:0;width:18px;height:18px;border-radius:50%;background:inherit;transform:translate(-50%,-40%)}
+.pv-bar.now .pv-bt i{background:var(--cc)}
+.pv-bar.fut .pv-bt{background:#EFE7DC}
+.pv-bt em{position:absolute;left:50%;top:-44px;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:800;white-space:nowrap;background:var(--cc);color:#fff;border-radius:999px;padding:5px 10px}
+.pv-bar>span{font-size:13px;color:var(--mut);font-weight:700}
+.pv-bar.now>span{color:var(--ink)}
+.pv-td{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center}
+.pv-td .pv-ch{width:100%}
+.pv-rw{position:relative;width:min(230px,86%);aspect-ratio:1;margin:8px auto 0}
+.pv-ring{width:100%;height:100%;display:block}
+.pv-ring .tk line{stroke:#D5C9BA;stroke-width:2;stroke-linecap:round}
+.pv-ring .bg{fill:none;stroke:var(--trk);stroke-width:14}
+.pv-ring .fg{fill:none;stroke:var(--cc);stroke-width:14;stroke-linecap:round}
+.pv-rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pv-rc b{font-size:54px;font-weight:800;line-height:1}
+.pv-rc span{font-size:14px;color:var(--mut);margin-top:4px}
+.pv-gl{font-size:15px;color:var(--mut);text-align:center;margin-top:12px!important}
+.pv-col{grid-column:4;grid-row:1/3;display:flex;flex-direction:column;gap:18px;min-width:0}
+.pv-seg{display:flex;gap:8px;margin-top:16px}
+.pv-sg{flex:1;min-width:0}
+.pv-sg small{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.pv-sg span{display:block;position:relative;height:46px;border-radius:14px;background:var(--trk);overflow:hidden}
+.pv-sg i{position:absolute;left:0;top:0;bottom:0}
+.pv-sg.a i{background:var(--cc)}.pv-sg.b i{background:var(--plum)}.pv-sg.c i{background:#9A8F99}
+.pv-sg b{position:relative;display:flex;align-items:center;height:100%;padding:0 12px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-tk{flex:1;background:var(--plum);color:#fff}
+.pv-tk .pv-e{color:rgba(255,255,255,.75)}
+.pv-tl{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pv-t{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.08);border-radius:18px;padding:12px 14px}
+.pv-t div{display:flex;flex-direction:column;min-width:0}
+.pv-t b{font-size:16px;font-weight:800;line-height:1.25}
+.pv-t span{font-size:13px;opacity:.7;margin-top:3px}
+.pv-t i{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;color:#fff}
+.pv-t i svg{width:18px;height:18px}
+.pv-t.done b{text-decoration:line-through;opacity:.55}
+.pv-t.done i{background:var(--ok);box-shadow:none}
+.pv-btn{margin-top:16px;height:46px;padding:0 22px;border-radius:999px;border:0;background:#fff!important;color:var(--plum)!important;font:800 15px 'Shantell Sans',sans-serif;cursor:pointer}
+.pv-rp{grid-column:1;grid-row:2}
+.pv-rl{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pv-r{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:18px;padding:10px 10px 10px 16px;min-height:58px}
+.pv-r b{font-size:15px;font-weight:800}
+.pv-r span{font-size:13px;color:var(--mut);text-align:right}
+.pv-pdf{height:38px;padding:0 16px;border-radius:999px;border:0;background:var(--cc)!important;color:#fff!important;font:800 14px 'Shantell Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.pv-pdf[data-busy]{opacity:.7;cursor:wait}
+.pv-cal{grid-column:2/4;grid-row:2}
+.pv-mo{white-space:nowrap;font-size:14px;font-weight:800;background:#fff;border-radius:999px;padding:8px 14px}
+.pv-cg{--hx:64px;position:relative;margin-top:14px}
+.pv-cd{position:absolute;left:var(--hx);right:0;top:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pv-cd span{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 3px;border-radius:14px;padding:4px 0}
+.pv-cd small{font-size:12px;color:var(--mut)}
+.pv-cd b{font-size:15px;font-weight:800}
+.pv-cd span.now{background:var(--cc);color:#fff}.pv-cd span.now small{color:rgba(255,255,255,.85)}
+.pv-hr{position:absolute;left:0;width:60px}
+.pv-hr span{font-size:13px;color:var(--mut);font-weight:700}
+.pv-ev{position:absolute;width:calc((100% - var(--hx)) / 7 - 6px);min-height:48px;border-radius:14px;padding:7px 9px;color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pv-ev b{font-size:12px;font-weight:800;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pv-ev span{font-size:11px;opacity:.8;margin-top:2px}
+.pv-ev.lesson{background:var(--plum)}.pv-ev.club{background:var(--cc)}.pv-ev.done{background:var(--ok)}
+.pv-ne{position:absolute;left:var(--hx);right:0;top:70px;text-align:center}
+.pv-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.pv-sl{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.pv-k{display:grid;grid-template-columns:130px minmax(0,1fr) 150px;align-items:center;gap:16px}
+.pv-k span{font-size:16px;font-weight:700}
+.pv-kb{height:12px;border-radius:999px;background:var(--trk);overflow:hidden}
+.pv-kb i{display:block;height:100%;border-radius:999px;background:var(--cc)}
+.pv-k em{font-style:normal;font-size:15px;font-weight:800;text-align:right}
+.pv-ml{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pv-m{background:#fff;border-radius:18px;padding:14px 16px}
+.pv-m small{font-size:12px;color:var(--mut);font-weight:700}
+.pv-m p{font-size:16px;font-weight:700;margin:4px 0 8px!important;line-height:1.35}
+.pv-m p.zh{font-family:'Noto Sans SC','Shantell Sans',sans-serif}
+.pv-m div{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.pv-m .no{color:#C62F2F}.pv-m .ok{color:#178A45}
+@media (max-width:1250px){.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pv-me{grid-column:1;grid-row:1}.pv-wk{grid-column:2;grid-row:1}.pv-td{grid-column:1;grid-row:2}.pv-col{grid-column:2;grid-row:2}.pv-rp{grid-column:1;grid-row:3}.pv-cal{grid-column:2;grid-row:3}}
+@media (max-width:860px){.pv{background:#fff;border-radius:28px;padding:22px 16px 26px;margin-bottom:110px}
+ .pv-top{flex-direction:column;align-items:stretch}.pv-sum{flex-wrap:wrap}.pv-s{flex:1 1 40%!important}
+ .pv-nums{justify-content:space-between}.pv-nums b{font-size:44px}.pv-nums span{font-size:12px}
+ .pv-grid{grid-template-columns:minmax(0,1fr)}.pv-grid>*{grid-column:1!important;grid-row:auto!important}
+ .pv-me{min-height:0}.pv-av{width:150px}.pv-row{grid-template-columns:minmax(0,1fr)}
+ .pv-k{grid-template-columns:96px minmax(0,1fr) 92px;gap:10px}.pv-k span,.pv-k em{font-size:14px}
+ .pv-cg{--hx:42px}.pv-hr span{font-size:11px}.pv-ev{padding:5px 4px;min-height:50px;border-radius:10px}.pv-ev b{font-size:10px;-webkit-line-clamp:3}.pv-ev span{font-size:10px}.pv-cd span{margin:0 1px}.pv-hi h2{font-size:32px}.pv-c{padding:20px}}
+/* weekly PDF page (rendered off screen, A4 at 96 dpi) */
+.pvr-host{position:fixed;left:-12000px;top:0;z-index:-1}
+.pvr{--plum:#3B163A;--soft:#F6EEE2;--mut:#6F6873;--ink:#14121A;width:794px;height:1123px;box-sizing:border-box;padding:52px 56px 40px;background:#fff;color:var(--ink);font-family:'Shantell Sans',sans-serif;display:flex;flex-direction:column}
+.pvr *{box-sizing:border-box}
+.pvr h1,.pvr h2,.pvr p{margin:0}
+.pvr-hd{display:flex;align-items:center;justify-content:space-between}
+.pvr-brand{--h:50px;white-space:nowrap;line-height:1}
+.pvr-brand img{height:var(--h);width:auto;display:inline-block;vertical-align:calc(var(--h) * -.0583)}
+.pvr-brand b{font:800 calc(var(--h) * .73)/1 'Shantell Sans',sans-serif;color:var(--plum);margin-left:calc(var(--h) * .06)}
+.pvr-crs{font-size:16px;font-weight:800;color:var(--cc)}
+.pvr-ti{margin-top:34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.pvr-ti h1{font-size:46px;font-weight:800;line-height:1.05}
+.pvr-ti p{font-size:16px;color:var(--mut);text-align:right;line-height:1.45}
+.pvr-st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.pvr-s{border-radius:22px;padding:16px 18px;background:var(--soft);height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.pvr-s small{font-size:13px;color:var(--mut)}
+.pvr-s b{font-size:32px;font-weight:800;line-height:1}
+.pvr-s.s0{background:var(--cc);color:#fff}.pvr-s.s0 small{color:rgba(255,255,255,.85)}
+.pvr-s.s1{background:var(--plum);color:#fff}.pvr-s.s1 small{color:rgba(255,255,255,.8)}
+.pvr-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pvr-box{background:var(--soft);border-radius:22px;padding:18px 20px}
+.pvr-box h2{font-size:18px;font-weight:800;margin-bottom:14px}
+.pvr-bars{display:flex;justify-content:space-between;height:170px}
+.pvr-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pvr-bar em{font-style:normal;font-size:12px;font-weight:800}
+.pvr-bar div{flex:1;width:12px;border-radius:999px;background:#E8DED1;position:relative;overflow:hidden}
+.pvr-bar i{position:absolute;left:0;right:0;bottom:0;border-radius:999px;background:var(--cc)}
+.pvr-bar span{font-size:12px;color:var(--mut);font-weight:700}
+.pvr-k{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;margin-bottom:14px}
+.pvr-k span{font-size:14px;font-weight:700}
+.pvr-k div{height:10px;border-radius:999px;background:#E8DED1;overflow:hidden}
+.pvr-k i{display:block;height:100%;border-radius:999px;background:var(--cc)}
+.pvr-k em{font-style:normal;font-size:13px;font-weight:800;text-align:right}
+.pvr-mist{margin-top:12px;flex:1;overflow:hidden}
+.pvr-m{background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:8px}
+.pvr-m p{font-size:14px;font-weight:700;margin-bottom:4px}
+.pvr-m p.zh{font-family:'Noto Sans SC','Shantell Sans',sans-serif}
+.pvr-m span{font-size:12px;margin-right:16px}.pvr-m .no{color:#C62F2F}.pvr-m .ok{color:#178A45}
+.pvr-e{font-size:14px;color:var(--mut)}
+.pvr-note{font-size:17px;font-weight:700;line-height:1.45;text-align:center;margin:22px 30px 0!important}
+.pvr-ft{font-size:13px;color:var(--mut);text-align:center;margin-top:18px;white-space:pre}
 /* ===== calendar (Dec 2026) ===== */
 .cal{--cc:#E62727;--soft:#F6EEE2;--mut:#6F6873;--ink:#14121A;--ok:#1FA855;color:var(--ink);font-family:'Shantell Sans',sans-serif}
 .cal-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
@@ -4099,16 +4267,135 @@ function calBind(pg){const T=CAL_T[ui]||CAL_T.az;
  pg.querySelectorAll('[data-cal-save]').forEach(b=>b.onclick=()=>{const days=[...pg.querySelectorAll('.cal-day.on')].map(x=>+x.dataset.calDay).sort();if(!days.length){dToast(T.min3);return}
   const old=calSched(),tm=pg.querySelector('[data-cal-time]').value;try{localStorage.setItem('dilly-sched-'+CK(),JSON.stringify({days,time:tm,start:old&&old.start||calYmd(new Date())}))}catch(e){}CAL.edit=false;calRender(pg)});
  pg.querySelectorAll('[data-cal-open]').forEach(b=>b.onclick=()=>{const u=b.dataset.calOpen;if(u==='#media')dGo('media');else location.href=u})}
+/* ===== self dashboard: İrəliləyiş (Dec 2026) =====
+   Everything here is counted from what the student really did:
+   dilly-act (per day: t-<course> lesson seconds, m-<course> listening seconds, w words, h hanzi, L-/W- finished lessons and workbooks, ws-/wn- workbook scores),
+   dilly-skill-<course> (correct share per skill), dilly-mist-<course> (workbook mistakes), lesson states (lessonDone, wbDone). */
+const PV_T={
+ az:{hi:n=>n?'Xoş gəldin, '+n:'Xoş gəldin',sum:z=>['Dərslər','İş dəftəri',z?'Heroqliflər':'Sözlər','Dinləmə'],streak:'Ardıcıl gün',learned:z=>z?'Öyrənilən heroqlif':'Öyrənilən söz',lessons:'Bitən dərs',level:'A1 səviyyəsi',crs:z=>z?'Çin dili':'İngilis dili',
+  weekT:'Həftəlik fəaliyyət',weekS:'dəqiqə bu həftə',min:'dəq',todayT:'Bu gün',goal:n=>'Gündəlik hədəf '+n+' dəqiqədir',goalOk:'Bugünkü hədəfə çatdın',toLesson:'Dərsə keç',courseT:'A1 kursu',courseS:'36 dərsin neçəsini keçmisən',
+  tasksT:'Bugünkü tapşırıqlar',noSched:'Dərs günlərini seçəndə tapşırıqların burada görünəcək.',pickDays:'Günləri seç',noTasks:'Bu gün üçün tapşırıq yoxdur.',
+  repT:'Həftəlik hesabatlar',repS:'Hər bazar günü sənin üçün yeni hesabat hazırlanır.',pdf:'PDF yüklə',soon:'Bazar günü hazır olacaq',making:'Hazırlanır',repNone:'İlk hesabatın bu bazar günü hazır olacaq.',
+  calT:'Bu həftənin dərsləri',noEv:'Bu həftə dərs və klub yoxdur.',skillsT:'Bacarıqlar',skillsS:'Faiz düzgün cavabların payını göstərir və hər dərsdən sonra yenilənir.',notYet:'hələ ölçülməyib',
+  mistT:'Səhvlərim',mistE:'Hələ səhv yoxdur. İş dəftərində səhv etdiyin cavablar düzgün variantı ilə burada toplanacaq.',you:'Sənin cavabın',right:'Düzgün cavab',empty:'boş',lessonL:'Dərs',club:'Klub',more:n=>'Daha '+n+' səhv hesabatda',
+  sk:{lis:'Dinləmə',spk:'Danışıq',rd:'Oxu',wr:'Yazı',voc:'Lüğət',ton:'Tonlar',hz:'Heroqlif'},
+  r:{title:'Həftəlik hesabat',time:'Dərs vaxtı',les:'Bitən dərs',wb:'Bitən iş dəftəri',words:z=>z?'Yazılan heroqlif':'Təkrarlanan söz',avg:'İş dəftəri nəticəsi',tasks:'Tamamlanan tapşırıq',days:'Gün gün fəaliyyət',mist:'Bu həftənin səhvləri',noMist:'Bu həftə iş dəftərində səhv olmayıb.',skills:'Bacarıqlar',
+   note:m=>m>=90?'Əla həftə idi! Bu tempi qoru, nəticələrin özünü çox tezliklə göstərəcək.':m>=30?'Yaxşı həftə idi. Gələn həftə hər gün bir az da vaxt ayırsan, irəliləyişin sürətlənəcək.':'Bu həftə az məşq etmisən. Gündə 15 dəqiqə də kifayətdir, əsas odur ki, ara verməyəsən.',
+   file:'Dilly hesabat'}},
+ ru:{hi:n=>n?'С возвращением, '+n:'С возвращением',sum:z=>['Уроки','Рабочая тетрадь',z?'Иероглифы':'Слова','Аудирование'],streak:'Дней подряд',learned:z=>z?'Выучено иероглифов':'Выучено слов',lessons:'Пройдено уроков',level:'Уровень A1',crs:z=>z?'Китайский язык':'Английский язык',
+  weekT:'Активность за неделю',weekS:'минут за неделю',min:'мин',todayT:'Сегодня',goal:n=>'Цель на день: '+n+' минут',goalOk:'Цель на сегодня выполнена',toLesson:'К уроку',courseT:'Курс A1',courseS:'Сколько из 36 уроков ты прошёл',
+  tasksT:'Задания на сегодня',noSched:'Когда выберешь дни занятий, здесь появятся твои задания.',pickDays:'Выбрать дни',noTasks:'На сегодня заданий нет.',
+  repT:'Недельные отчёты',repS:'Каждое воскресенье для тебя готовится новый отчёт.',pdf:'Скачать PDF',soon:'Будет готов в воскресенье',making:'Готовим',repNone:'Первый отчёт будет готов в это воскресенье.',
+  calT:'Уроки на этой неделе',noEv:'На этой неделе нет уроков и клубов.',skillsT:'Навыки',skillsS:'Процент показывает долю правильных ответов и обновляется после каждого урока.',notYet:'ещё не измерено',
+  mistT:'Мои ошибки',mistE:'Ошибок пока нет. Ошибки из рабочей тетради будут собираться здесь вместе с правильным ответом.',you:'Твой ответ',right:'Правильный ответ',empty:'пусто',lessonL:'Урок',club:'Клуб',more:n=>'Ещё '+n+' ошибок в отчёте',
+  sk:{lis:'Аудирование',spk:'Говорение',rd:'Чтение',wr:'Письмо',voc:'Словарь',ton:'Тоны',hz:'Иероглифы'},
+  r:{title:'Недельный отчёт',time:'Время занятий',les:'Пройдено уроков',wb:'Рабочих тетрадей',words:z=>z?'Написано иероглифов':'Повторено слов',avg:'Результат тетради',tasks:'Выполнено заданий',days:'Активность по дням',mist:'Ошибки этой недели',noMist:'На этой неделе ошибок в тетради не было.',skills:'Навыки',
+   note:m=>m>=90?'Отличная неделя! Сохрани этот темп, и результат появится очень скоро.':m>=30?'Хорошая неделя. Если на следующей неделе добавить немного времени каждый день, прогресс ускорится.':'На этой неделе было мало практики. Достаточно 15 минут в день, главное не делать перерывов.',
+   file:'Dilly отчёт'}},
+ en:{hi:n=>n?'Welcome back, '+n:'Welcome back',sum:z=>['Lessons','Workbook',z?'Characters':'Words','Listening'],streak:'Day streak',learned:z=>z?'Characters learned':'Words learned',lessons:'Lessons done',level:'Level A1',crs:z=>z?'Chinese':'English',
+  weekT:'This week',weekS:'minutes this week',min:'min',todayT:'Today',goal:n=>'Daily goal: '+n+' minutes',goalOk:'You reached today’s goal',toLesson:'Go to lesson',courseT:'A1 course',courseS:'How many of the 36 lessons you finished',
+  tasksT:'Today’s tasks',noSched:'Pick your lesson days and your tasks will show up here.',pickDays:'Pick days',noTasks:'No tasks for today.',
+  repT:'Weekly reports',repS:'A new report is ready for you every Sunday.',pdf:'Download PDF',soon:'Ready on Sunday',making:'Preparing',repNone:'Your first report will be ready this Sunday.',
+  calT:'This week’s lessons',noEv:'No lessons or clubs this week.',skillsT:'Skills',skillsS:'The percentage is your share of correct answers and updates after every lesson.',notYet:'not measured yet',
+  mistT:'My mistakes',mistE:'No mistakes yet. Your workbook mistakes will be collected here with the right answer.',you:'Your answer',right:'Right answer',empty:'empty',lessonL:'Lesson',club:'Club',more:n=>n+' more in the report',
+  sk:{lis:'Listening',spk:'Speaking',rd:'Reading',wr:'Writing',voc:'Vocabulary',ton:'Tones',hz:'Characters'},
+  r:{title:'Weekly report',time:'Study time',les:'Lessons done',wb:'Workbooks done',words:z=>z?'Characters written':'Words reviewed',avg:'Workbook score',tasks:'Tasks done',days:'Day by day',mist:'This week’s mistakes',noMist:'No workbook mistakes this week.',skills:'Skills',
+   note:m=>m>=90?'A great week! Keep this pace and you will see the results very soon.':m>=30?'A good week. A little more time every day next week will speed up your progress.':'Not much practice this week. 15 minutes a day is enough, as long as you keep going.',
+   file:'Dilly report'}}};
+const PV_GOAL=30,PV_VOC={english:515,chinese:557};
+function pvAll(){try{return JSON.parse(localStorage.getItem('dilly-act')||'{}')||{}}catch(e){return{}}}
+function pvDay(A,y){const o=A[y]||{},c=CK();return {sec:(o['t-'+c]||0)+(o['m-'+c]||0),w:o.w||0,h:o.h||0,L:o['L-'+c]||0,W:o['W-'+c]||0,ws:o['ws-'+c]||0,wn:o['wn-'+c]||0,act:!!((o['t-'+c]||0)+(o['m-'+c]||0)>=60||o.w||o.h||o['L-'+c]||o['W-'+c])}}
+const pvMin=s=>Math.round(s/60);
+function pvStreak(A){const d=new Date();if(!pvDay(A,calYmd(d)).act)d.setDate(d.getDate()-1);let n=0;while(pvDay(A,calYmd(d)).act&&n<999){n++;d.setDate(d.getDate()-1)}return n}
+function pvLessons(){let l=0,w=0;for(let k=0;k<36;k++){const s=calLS(calLid(k));if(s.lessonDone)l++;if(s.wbDone)w++}return {l,w}}
+function pvSkills(){let o={};try{o=JSON.parse(localStorage.getItem('dilly-skill-'+CK())||'{}')||{}}catch(e){}const z=CK()==='chinese',keys=z?['lis','spk','ton','hz','voc']:['lis','spk','rd','wr','voc'];
+ return keys.map(k=>{const x=o[k];return {k,n:x?x[1]:0,p:x&&x[1]?Math.round(x[0]/x[1]*100):null}})}
+function pvMist(){try{return JSON.parse(localStorage.getItem('dilly-mist-'+CK())||'[]')||[]}catch(e){return[]}}
+function pvMon(d){const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-calWd(m));return m}
+function pvWeekData(mon){const A=pvAll(),S=calSched(),plan=calPlan(S),out=[];for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const y=calYmd(d),x=pvDay(A,y),t=calTasks(y,plan,S);out.push(Object.assign(x,{y,d,i,min:pvMin(x.sec),td:t.filter(q=>q.done).length,tn:t.length,ev:t.filter(q=>q.kind==='lesson'||q.kind==='club')}))}return out}
+function pvRange(mon,T,short){const e=new Date(mon);e.setDate(mon.getDate()+6);const y=short&&e.getFullYear()===new Date().getFullYear()?'':' '+e.getFullYear();return mon.getMonth()===e.getMonth()?mon.getDate()+' / '+e.getDate()+' '+T.mg[e.getMonth()]+y:mon.getDate()+' '+T.mg[mon.getMonth()]+' / '+e.getDate()+' '+T.mg[e.getMonth()]+y}
+function pvWeeks(){/* report weeks: from the first week with a schedule or activity, newest first */
+ const A=pvAll(),S=calSched(),ks=Object.keys(A).sort();let first=S&&S.start?S.start:null;if(ks.length&&(!first||ks[0]<first))first=ks[0];
+ const now=new Date(),cur=pvMon(now);if(!first)return [{mon:cur,ready:calWd(now)===6}];const out=[];let m=pvMon(calParse(first));
+ while(m<=cur&&out.length<60){const sun=new Date(m);sun.setDate(m.getDate()+6);out.push({mon:new Date(m),ready:calYmd(now)>=calYmd(sun)});m.setDate(m.getDate()+7)}return out.reverse().slice(0,6)}
+const PV_ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+function pvHTML(){const T=PV_T[ui]||PV_T.az,CT=CAL_T[ui]||CAL_T.az,z=CK()==='chinese',c=CK(),A=pvAll(),now=new Date(),today=calYmd(now),P=PROFILE||{},fn=(P.first_name||'').trim();
+ const W=pvWeekData(pvMon(now)),wk=W.reduce((s,x)=>s+x.min,0),mx=Math.max(PV_GOAL,...W.map(x=>x.min)),td=pvDay(A,today),tm=pvMin(td.sec);
+ const LS=pvLessons(),learned=(()=>{try{return hzCount(z?'dilly-hz':'dilly-vocab')}catch(e){return 0}})(),SK=pvSkills(),M=pvMist(),S=calSched(),plan=calPlan(S),tasks=S?calTasks(today,plan,S):[];
+ const pl=Math.round(LS.l/36*100),pw=Math.round(LS.w/36*100),pv=Math.min(100,Math.round(learned/PV_VOC[c]*100)),lis=SK.find(x=>x.k==='lis').p||0;
+ const sumN=T.sum(z),sumP=[pl,pw,pv,lis];
+ const av=hAv(),avH=av?dAvatar(av):`<span class="pv-ini">${esc(((P.first_name||'?')[0]+((P.last_name||'')[0]||'')).toUpperCase())}</span>`;
+ /* ring with ticks */
+ const R=86,ticks=Array.from({length:60},(_,i)=>{const a=i/60*Math.PI*2-Math.PI/2,r1=R+12,r2=R+(i%5?18:22);return `<line x1="${110+Math.cos(a)*r1}" y1="${110+Math.sin(a)*r1}" x2="${110+Math.cos(a)*r2}" y2="${110+Math.sin(a)*r2}"/>`}).join(''),
+  frac=Math.min(1,tm/PV_GOAL),circ=2*Math.PI*R;
+ const ring=`<svg class="pv-ring" viewBox="0 0 220 220"><g class="tk">${ticks}</g><circle cx="110" cy="110" r="${R}" class="bg"/><circle cx="110" cy="110" r="${R}" class="fg" stroke-dasharray="${circ*frac} ${circ}" transform="rotate(-90 110 110)"/></svg>`;
+ /* week calendar with hour rows */
+ const evs=[];W.forEach(x=>x.ev.forEach(e=>{const h=parseInt(e.time||'19',10)||19;evs.push({i:x.i,h,m:parseInt((e.time||'0:0').split(':')[1],10)||0,e,y:x.y})}));
+ /* one row per hour that really has a lesson or club, so the week fits without empty hours */
+ const rows=[...new Set(evs.map(e=>e.h))].sort((a,b)=>a-b),slot=58,cell={},rowN=rows.map(h=>Math.max(1,...W.map(x=>evs.filter(e=>e.h===h&&e.i===x.i).length))),rowTop=rows.map((h,k)=>44+rowN.slice(0,k).reduce((a,n)=>a+n*slot+6,0));
+ evs.forEach(e=>{const k=e.i+'_'+e.h;e.n=cell[k]=(cell[k]||0)+1});
+ const calEvs=evs.map(e=>`<div class="pv-ev ${e.e.kind}${e.e.done?' done':''}" style="left:calc(var(--hx) + (100% - var(--hx)) / 7 * ${e.i} + 3px);top:${rowTop[rows.indexOf(e.h)]+(e.n-1)*slot+4}px"><b>${esc(e.e.kind==='lesson'?e.e.title:e.e.title.replace(/^[^:]*:\s*/,''))}</b><span>${esc(e.e.time||'')}</span></div>`).join('');
+ const weeks=pvWeeks();
+ return `<div class="pv" style="--cc:${CRS().home}">
+ <header class="pv-top"><div class="pv-hi"><h2>${esc(T.hi(fn))}</h2>
+  <div class="pv-sum">${sumN.map((n,i)=>`<div class="pv-s s${i}"><small>${esc(n)}</small><span class="pv-sb"><i style="width:${sumP[i]}%"></i><b>${sumP[i]}%</b></span></div>`).join('')}</div></div>
+  <div class="pv-nums"><div><b>${pvStreak(A)}</b><span>${esc(T.streak)}</span></div><div><b>${learned}</b><span>${esc(T.learned(z))}</span></div><div><b>${LS.l}</b><span>${esc(T.lessons)}</span></div></div></header>
+ <div class="pv-grid">
+  <section class="pv-c pv-me"><div class="pv-av">${avH}</div><div class="pv-meb"><div><b>${esc([P.first_name,P.last_name].filter(Boolean).join(' ')||T.crs(z))}</b><span>${esc(T.crs(z))}</span></div><em>${esc(z?'A1, HSK 1':'A1')}</em></div></section>
+  <section class="pv-c pv-wk"><div class="pv-ch"><h3>${esc(T.weekT)}</h3><button type="button" class="pv-go" data-pv-go="clubs" aria-label="${esc(CT.t)}">${PV_ARR}</button></div>
+   <div class="pv-big"><b>${wk}</b><span>${esc(T.weekS)}</span></div>
+   <div class="pv-bars">${W.map(x=>{const h=x.min?Math.max(10,Math.round(x.min/mx*100)):0,t=x.y===today;return `<div class="pv-bar${t?' now':''}${x.y>today?' fut':''}"><div class="pv-bt"><i style="height:${h}%">${t&&x.min?`<em>${x.min} ${esc(T.min)}</em>`:''}</i></div><span>${esc(CT.ds[x.i])}</span></div>`}).join('')}</div></section>
+  <section class="pv-c pv-td"><div class="pv-ch"><h3>${esc(T.todayT)}</h3><button type="button" class="pv-go" data-pv-go="lesson" aria-label="${esc(T.toLesson)}">${PV_ARR}</button></div>
+   <div class="pv-rw">${ring}<div class="pv-rc"><b>${tm}</b><span>${esc(T.min)} / ${PV_GOAL}</span></div></div><p class="pv-gl">${esc(tm>=PV_GOAL?T.goalOk:T.goal(PV_GOAL))}</p></section>
+  <div class="pv-col">
+   <section class="pv-c pv-cp"><div class="pv-ch"><h3>${esc(T.courseT)}</h3><b class="pv-pc">${pl}%</b></div>
+    <div class="pv-seg">${[[CT.lesson,LS.l,pl,'a'],[CT.wb,LS.w,pw,'b'],[T.sum(z)[2],learned,pv,'c']].map(([n,v,p,k])=>`<div class="pv-sg ${k}"><small>${p}%</small><span><i style="width:${p}%"></i><b>${esc(n)}</b></span></div>`).join('')}</div></section>
+   <section class="pv-c pv-tk"><div class="pv-ch"><h3>${esc(T.tasksT)}</h3><b class="pv-pc">${tasks.filter(x=>x.done).length}/${tasks.length}</b></div>
+    ${!S?`<p class="pv-e">${esc(T.noSched)}</p><button type="button" class="pv-btn" data-pv-go="clubs">${esc(T.pickDays)}</button>`:tasks.length?`<div class="pv-tl">${tasks.map(x=>`<div class="pv-t${x.done?' done':''}"><div><b>${esc(x.title)}</b><span>${esc([x.time,x.meta].filter(Boolean).join(', '))}</span></div><i>${x.done?CAL_CHK:''}</i></div>`).join('')}</div>`:`<p class="pv-e">${esc(T.noTasks)}</p>`}</section>
+  </div>
+  <section class="pv-c pv-rp"><div class="pv-ch"><h3>${esc(T.repT)}</h3></div><p class="pv-sub">${esc(T.repS)}</p>
+   <div class="pv-rl">${weeks.map((w,i)=>`<div class="pv-r${w.ready?'':' wait'}"><b>${esc(pvRange(w.mon,CT,1))}</b>${w.ready?`<button type="button" class="pv-pdf" data-pv-pdf="${calYmd(w.mon)}">${esc(T.pdf)}</button>`:`<span>${esc(T.soon)}</span>`}</div>`).join('')}</div></section>
+  <section class="pv-c pv-cal"><div class="pv-ch"><h3>${esc(T.calT)}</h3><span class="pv-mo">${esc(CT.mo[now.getMonth()]+' '+now.getFullYear())}</span></div>
+   <div class="pv-cg" style="height:${rows.length?rowTop[rows.length-1]+rowN[rows.length-1]*slot+10:160}px"><div class="pv-cd">${W.map(x=>`<span class="${x.y===today?'now':''}"><small>${esc(CT.ds[x.i])}</small><b>${x.d.getDate()}</b></span>`).join('')}</div>
+    ${rows.map((h,k)=>`<div class="pv-hr" style="top:${rowTop[k]+20}px"><span>${String(h).padStart(2,'0')}:00</span></div>`).join('')}${calEvs}${evs.length?'':`<p class="pv-e pv-ne">${esc(T.noEv)}</p>`}</div></section>
+ </div>
+ <div class="pv-row">
+  <section class="pv-c pv-sk"><div class="pv-ch"><h3>${esc(T.skillsT)}</h3></div><p class="pv-sub">${esc(T.skillsS)}</p>
+   <div class="pv-sl">${SK.map(s=>`<div class="pv-k"><span>${esc(T.sk[s.k])}</span><div class="pv-kb"><i style="width:${s.p||0}%"></i></div><em>${s.p==null?esc(T.notYet):s.p+'%'}</em></div>`).join('')}</div></section>
+  <section class="pv-c pv-ms"><div class="pv-ch"><h3>${esc(T.mistT)}</h3>${M.length?`<b class="pv-pc">${M.length}</b>`:''}</div>
+   ${M.length?`<div class="pv-ml">${M.slice(0,4).map(m=>`<div class="pv-m"><small>${esc(T.lessonL+' '+m.l)}</small><p class="${z?'zh':''}">${esc(m.q)}</p><div><span class="no">${esc(T.you)}: <b>${esc(m.y||T.empty)}</b></span><span class="ok">${esc(T.right)}: <b>${esc(m.a)}</b></span></div></div>`).join('')}</div>`:`<p class="pv-e">${esc(T.mistE)}</p>`}</section>
+ </div></div>`}
+function pvBind(pg){pg.querySelectorAll('[data-pv-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.pvGo;if(g==='lesson'){const L=(()=>{for(let k=0;k<36;k++){const x=calLid(k);if(!calLessonDone(x))return x}return calLid(0)})();location.href='lesson/?l='+L.id+'#book'}else dGo(g)});
+ pg.querySelectorAll('[data-pv-pdf]').forEach(b=>b.onclick=()=>pvPdf(b))}
+/* ---------- weekly PDF report ---------- */
+function pvLoad(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){const t=setInterval(()=>{if((src.includes('jspdf')?window.jspdf:window.html2canvas)){clearInterval(t);ok()}},50);return}const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function pvReportHTML(mon){const T=PV_T[ui]||PV_T.az,R=T.r,CT=CAL_T[ui]||CAL_T.az,z=CK()==='chinese',P=PROFILE||{},W=pvWeekData(mon),min=W.reduce((s,x)=>s+x.min,0),mx=Math.max(PV_GOAL,...W.map(x=>x.min));
+ const les=W.reduce((s,x)=>s+x.L,0),wb=W.reduce((s,x)=>s+x.W,0),wd=W.reduce((s,x)=>s+(z?x.h:x.w),0),wsn=W.reduce((s,x)=>s+x.wn,0),avg=wsn?Math.round(W.reduce((s,x)=>s+x.ws,0)/wsn)+'%':'0%',tdn=W.reduce((s,x)=>s+x.td,0),tnn=W.reduce((s,x)=>s+x.tn,0);
+ const e=new Date(mon);e.setDate(mon.getDate()+6);const a=calYmd(mon),b=calYmd(e),M=pvMist().filter(m=>m.d>=a&&m.d<=b),SK=pvSkills();
+ const st=[[R.time,min+' '+T.min],[R.les,les],[R.wb,wb],[R.words(z),wd],[R.avg,avg],[R.tasks,tdn+' / '+tnn]];
+ return `<div class="pvr" style="--cc:${CRS().home}"><div class="pvr-hd"><span class="pvr-brand"><img src="/img/logo3d-tp.webp" alt=""><b>Dilly</b></span><span class="pvr-crs">${esc(T.crs(z))}, A1</span></div>
+ <div class="pvr-ti"><h1>${esc(R.title)}</h1><p>${esc([P.first_name,P.last_name].filter(Boolean).join(' '))}${P.first_name?'<br>':''}${esc(pvRange(mon,CT))}</p></div>
+ <div class="pvr-st">${st.map(([k,v],i)=>`<div class="pvr-s s${i}"><small>${esc(k)}</small><b>${esc(String(v))}</b></div>`).join('')}</div>
+ <div class="pvr-two"><div class="pvr-box"><h2>${esc(R.days)}</h2><div class="pvr-bars">${W.map(x=>`<div class="pvr-bar"><em>${x.min}</em><div><i style="height:${x.min?Math.max(6,Math.round(x.min/mx*100)):0}%"></i></div><span>${esc(CT.ds[x.i])}</span></div>`).join('')}</div></div>
+ <div class="pvr-box"><h2>${esc(R.skills)}</h2>${SK.map(s=>`<div class="pvr-k"><span>${esc(T.sk[s.k])}</span><div><i style="width:${s.p||0}%"></i></div><em>${s.p==null?'0%':s.p+'%'}</em></div>`).join('')}</div></div>
+ <div class="pvr-box pvr-mist"><h2>${esc(R.mist)}</h2>${M.length?M.slice(0,6).map(m=>`<div class="pvr-m"><p class="${z?'zh':''}">${esc(m.q)}</p><span class="no">${esc(T.you)}: <b>${esc(m.y||T.empty)}</b></span><span class="ok">${esc(T.right)}: <b>${esc(m.a)}</b></span></div>`).join(''):`<p class="pvr-e">${esc(R.noMist)}</p>`}</div>
+ <p class="pvr-note">${esc(R.note(min))}</p><div class="pvr-ft">dilly.az &nbsp;&nbsp; info@dilly.az &nbsp;&nbsp; +994 55 329 49 00</div></div>`}
+async function pvPdf(b){const T=PV_T[ui]||PV_T.az;if(b.dataset.busy)return;b.dataset.busy=1;const old=b.textContent;b.textContent=T.making;
+ try{await pvLoad('/js/html2canvas.min.js');await pvLoad('/js/jspdf.min.js');try{await document.fonts.ready}catch(e){}
+  const mon=calParse(b.dataset.pvPdf),host=document.createElement('div');host.className='pvr-host';host.innerHTML=pvReportHTML(mon);document.body.appendChild(host);
+  await Promise.all([...host.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  const cv=await html2canvas(host.firstElementChild,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});host.remove();
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'pt',format:'a4'});pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,595.28,841.89);
+  const e=new Date(mon);e.setDate(mon.getDate()+6);pdf.save(T.r.file+' '+calYmd(mon)+' '+calYmd(e)+'.pdf')}
+ catch(e){console.error(e);dToast('PDF error')}
+ b.textContent=old;delete b.dataset.busy}
 function dPage(v){const t=VTX(),L=ui in VT?ui:'az';
  if(v==='clubs')return calHTML();
  if(v==='clubsOld')return `<div class="dph"><h2>${esc(t.clubsT)}</h2><p>${esc(t.clubsS)}</p></div><div class="dgrid">${t.clubs.map((c,i)=>`<div class="dcard ${c[4]}"><small>${esc(c[0])}</small><h3>${esc(c[1])}</h3><b class="dwhen">${esc(c[2])}</b><p>${esc(c[3])}</p><button class="dbtn${DV.booked[i]?' ok':''}" data-club="${i}" type="button">${esc(DV.booked[i]?t.booked:t.book)}</button></div>`).join('')}</div>`;
  if(v==='teachers')return `<div class="dph"><h2>${esc(t.teachT)}</h2><p>${esc(t.teachS)}</p></div><div class="dgrid">${t.teachers.filter(x=>!x[7]||dAge()>=18).map(x=>`<div class="dcard tc ${x[6]}"><div class="tchead">${TPH[x[0]]?`<span class="tav ph"><img src="img/teachers/${TPH[x[0]]}_av.webp" alt=""></span>`:`<span class="tav">${esc(x[0][0])}</span>`}<div><h3>${esc(x[0])}${x[7]?` <em class="d18">${esc(t.adult)}</em>`:''}</h3><small>${esc(x[1])}</small></div></div><dl><dt>${esc(t.acc)}</dt><dd>${esc(x[2])}</dd><dt>${esc(t.sty)}</dt><dd>${esc(x[3])}</dd><dt>${esc(t.who)}</dt><dd>${esc(x[4])}</dd></dl><p class="tprice">${x[5]?'+'+x[5]+' '+esc(t.mo):esc(t.inc)}</p><div class="dbtns"><button class="dbtn ghost" data-listen="1" type="button">${esc(t.listen)}</button><button class="dbtn${DV.picked===x[0]?' ok':''}" data-pick="${esc(x[0])}" type="button">${esc(DV.picked===x[0]?t.picked:t.pick)}</button></div></div>`).join('')}</div>`;
  if(v==='books')return shelfHTML(t);
  if(v==='media')return mxPage();
- if(v==='progress')return `<div class="dph"><h2>${esc(t.progT)}</h2><p>${esc(t.progS)}</p></div>
-  <div class="dstats3"><div class="dcard c3"><small>${esc(t.streak)}</small><b class="dbig">1</b></div><div class="dcard c2"><small>${esc(t.words)}</small><b class="dbig">${CK()==='chinese'?hzCount('dilly-hz'):hzCount('dilly-vocab')}</b></div><div class="dcard c1"><small>${esc(t.mins)}</small><b class="dbig">0</b></div></div>
-  <div class="dcard plain"><div class="dskills">${t.skills.map(s=>`<div class="dsk"><span>${esc(s)}</span><div class="dprog"><i style="width:0"></i></div><em>0%</em></div>`).join('')}</div></div>
-  <div class="dcard plain"><h3>${esc(t.mist)}</h3><p>${esc(t.mistE)}</p></div>`;
+ if(v==='progress')return pvHTML();
  return ''}
 const LYR={
  'Twinkle, Twinkle, Little Star':{pd:1,en:['Twinkle, twinkle, little star,','How I wonder what you are!','Up above the world so high,','Like a diamond in the sky.','Twinkle, twinkle, little star,','How I wonder what you are!'],
@@ -4155,7 +4442,7 @@ function navStep(){NAVPOP=true;try{
 }finally{NAVPOP=false}}
 addEventListener('popstate',()=>{if(document.getElementById('dash'))navStep()});
 const SEC={home:PAL.blue,clubs:PAL.coral,teachers:PAL.navy,books:PAL.emerald,media:PAL.maroon,progress:PAL.plum};
-function secSet(v){document.documentElement.style.setProperty('--sec',(v==='home'||v==='clubs')&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
+function secSet(v){document.documentElement.style.setProperty('--sec',(v==='home'||v==='clubs'||v==='progress')&&typeof CRS==='function'?CRS().home:SEC[v]||PAL.blue)}
 function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);if(!NAVPOP&&v==='home'&&DV.view!=='home'&&navTop()==='v'){history.back();return}const t=VTX(),dt=DASH_T[ui]||DASH_T.az;const prevV=DV.view;DV.view=v;if(!NAVPOP&&v!=='home'&&(!prevV||prevV==='home'))navPush('v');routeSet(routeHere());
  d.classList.toggle('dsub',v!=='home');d.querySelectorAll('.dnb[data-n]').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
  const main=d.querySelector('.dmain');main.dataset.v=v;let pg=main.querySelector('.dpage');
@@ -4171,6 +4458,7 @@ function dGo(v){const d=document.getElementById('dash');if(!d)return;secSet(v);i
  pg.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openBook(b.dataset.open));
  if(v==='books')shelfBind(pg,VTX())
  if(v==='clubs')calBind(pg);
+ if(v==='progress')pvBind(pg);
  if(v==='media')mxBind(pg);
  pg.querySelectorAll('[data-lyr]').forEach(b=>b.onclick=()=>{const it=b.closest('.dmi');it.classList.toggle('open');b.classList.toggle('on',it.classList.contains('open'))});
 }
@@ -4840,8 +5128,8 @@ const lessonUrl=g=>{const c=CRS();return g==='lesson'?c.lesson:c.lesson+'#'+g};
 function dxLesson(){let o={};try{o=JSON.parse(localStorage.getItem(CRS().key)||'{}')||{}}catch(e){}
  const done=!!o.lessonDone,pct=done?100:Math.min(99,Math.round((+o.step||0)/CRS().steps*100));const wb=o.wb?Object.keys(o.wb).length:0;return {done,pct,wb,started:(+o.step||0)>0}}
 function dxWeek(){/* minutes per weekday; days after today stay empty */
- const sample=[0,0,0,0,0,0,0],/* real minutes are not tracked yet: never show invented numbers */now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);
- return sample.map((m,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<wd?m:i===wd?Math.min(m,14):0,date:d.getDate(),past:i<wd,today:i===wd}})}
+ const now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);const A=pvAll();
+ return [0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<=wd?pvMin(pvDay(A,calYmd(d)).sec):0,date:d.getDate(),past:i<wd,today:i===wd}})}
 /* ---------- books shelf (minimal bookshelf) and page-turning preview ---------- */
 const SH_T={az:{feat:'Seçilmiş kitab',shelf:'Rəfdəki kitablar',pv:'Önizlə',count:n=>n+' kitab, A1 səviyyəsi',hint:'Kitaba bas, vərəqlərini çevir',pages:(a,b)=>a+' / '+b,close:'Bağla',lessons:'dərs',units:'Mündəricat',notes:'Qeydlər'},
  ru:{feat:'Выбранная книга',shelf:'На полке',pv:'Просмотр',count:n=>n+' книги, уровень A1',hint:'Нажми на книгу и листай страницы',pages:(a,b)=>a+' / '+b,close:'Закрыть',lessons:'уроков',units:'Содержание',notes:'Заметки'},

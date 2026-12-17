@@ -586,6 +586,17 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 /* additional books */
 .tabsX .tabs,.tabsX{background:var(--sun2)!important}
 .tabsX button[aria-selected=true]{background:#fff}
+.tabsX button[hidden]{display:none!important}
+/* reading track */
+.rd-top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.rd-cv img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px var(--tint)}
+.rd-body h1{margin-top:0}
+.rd-txt p{font-size:20px;line-height:1.7;margin:0 0 16px;font-weight:500}
+.rd-txt+.x-dlg .x-dl p{font-size:18px}
+.rd-w{position:relative;background:var(--tint);color:var(--g1);font-weight:700;border-radius:8px;padding:0 4px;cursor:pointer}
+.rd-w.on::after{content:attr(data-az);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--g1);color:#fff;font-size:14px;font-weight:600;line-height:1;padding:9px 12px;border-radius:12px;z-index:5;pointer-events:none}
+.rd-hint{color:var(--soft);font-size:14px;margin:12px 0 0;text-align:center}
+@media(max-width:760px){.rd-top{grid-template-columns:1fr;gap:18px}.rd-cv{max-width:320px;margin:0 auto;width:100%}.rd-txt p{font-size:18px}}
 .x-lead{color:var(--soft);font-size:17px;max-width:70ch;margin:6px 0 20px}
 .x-rows{display:flex;flex-direction:column;gap:12px}
 .x-row{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:12px;background:var(--pane);border-radius:22px;padding:14px}
@@ -636,7 +647,8 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
   <button role="tab" id="tV" aria-selected="false">Lüğət</button>
  </nav>
  <nav class="tabs tabsX" role="tablist" aria-label="Əlavə" hidden>
-  <button role="tab" id="tX" aria-selected="false">Əlavə</button>
+  <button role="tab" id="tR" aria-selected="false" hidden>Oxu</button>
+  <button role="tab" id="tX" aria-selected="false" hidden>Əlavə</button>
  </nav>
  </div>
  <button class="azx" id="azx" hidden></button>
@@ -766,7 +778,24 @@ function renderGram(){const G=D.grammar||[],z=ZH(),code=D.book.unit.lesson;
 
 /* ---------- additional books: Küçə dili (street language) and Mədəniyyət (culture), one page each per lesson ---------- */
 let EXTRA=null;const WANT_X=location.hash==='#extra';
-function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
+/* reading track (Oxu): one graded text per lesson with its own cover, Dec 2026 */
+let READ=null;const WANT_R=location.hash==='#oxu';
+function loadRead(){fetch('reading/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;READ=j;document.querySelector('.tabsX').hidden=false;$('tR').hidden=false;if(WANT_R&&mode!=='R')setMode('R')}).catch(()=>{})}
+function renderRead(){const book=$('book');if(!READ){book.innerHTML='';return}const R=READ,z=ZH();
+ const marks=R.glossary.map(g=>g[0]).sort((a,b)=>b.length-a.length);
+ const mk=t=>{let h=esc(t);marks.forEach(w=>{const g=R.glossary.find(x=>x[0]===w);h=h.replace(new RegExp('(^|[^\\w>])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])','gi'),(m,a,b)=>`${a}<mark class="rd-w" data-az="${esc(g[1])}" data-lv="${esc(b)}" role="button" tabindex="0">${b}</mark>`)});return h};
+ let h=`<section class="page rp"><div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
+ <div class="rd-top"><div class="rd-cv"><img src="${esc(R.cover)}" alt="${esc(R.title)}"></div><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
+ <div class="rd-txt">${R.paras.map(p=>`<p class="${z?'zhw':''}">${mk(p)}</p>`).join('')}</div>
+ <div class="x-dlg">${R.dialog.map(([w,l])=>`<div class="x-dl" data-lv="${esc(l)}" role="button" tabindex="0"><b>${esc(w)}</b>${xSayBtn(l)}<div><p class="${z?'zhw':''}">${mk(l)}</p></div></div>`).join('')}</div>
+ <p class="rd-hint">${esc(U('Rəngli sözə toxun: tərcüməsini görəcək və tələffüzünü eşidəcəksən.'))}</p></div></div>
+ <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${R.glossary.map(([w,az])=>`<div class="lv-c" data-lv="${esc(w)}" role="button" tabindex="0"><span class="pl">${PLAY}</span><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b><span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${R.quiz.map(([q,o,a],k)=>choice('rq'+k,q,o.map(x=>U(x)),a,k+1)).join('')}</div></section>`;
+ book.innerHTML=h;bindBook();
+ book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on');lvSay(m.dataset.lv,null)};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});
+ book.querySelectorAll('[data-lv]:not(.rd-w)').forEach(c=>{c.onclick=e=>{e.stopPropagation();const btn=c.classList.contains('pl')?c:c.querySelector('.pl');lvSay(c.dataset.lv,btn)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}});
+}
+function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;$('tX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
 function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}
 /* recorded voices (ElevenLabs) for the additional books; device voice only as a last resort */
 function xSay(t,el){const k=EXTRA&&EXTRA.audio&&EXTRA.audio[t];if(!k){lvSay(t,el);return}try{speechSynthesis.cancel()}catch(e){}tr.pause();document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));au.src='a/'+k+'.mp3';el&&el.classList.add('on');au.play().catch(()=>{});au.onended=()=>el&&el.classList.remove('on')}
@@ -1113,14 +1142,14 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
- ['L','B','W','G','V','X'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
+ ['L','B','W','G','V','X','R'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
  /* this lesson's grammar and vocabulary open in the same page, like the book and the workbook */
- if(m==='G'||m==='V'||m==='X'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':m==='V'?'#vocab':'#extra'));(m==='G'?renderGram:m==='V'?renderVocab:renderExtra)();scrollTo(0,0);return}
- if(/^#(grammar|vocab|extra)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
+ if(m==='G'||m==='V'||m==='X'||m==='R'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':m==='V'?'#vocab':m==='R'?'#oxu':'#extra'));(m==='G'?renderGram:m==='V'?renderVocab:m==='R'?renderRead:renderExtra)();scrollTo(0,0);return}
+ if(/^#(grammar|vocab|extra|oxu)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
  document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
-$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');$('tX').onclick=()=>setMode('X');
+$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');$('tX').onclick=()=>setMode('X');$('tR').onclick=()=>setMode('R');
 $('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';$('cPause').classList.toggle('go',paused);if(paused){au.pause();micStop()}};
@@ -1139,7 +1168,7 @@ if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cac
 fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- loadExtra();const want=location.hash.slice(1);setMode(want==='extra'&&EXTRA?'X':want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ loadExtra();loadRead();const want=location.hash.slice(1);setMode(want==='extra'&&EXTRA?'X':want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

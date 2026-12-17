@@ -495,6 +495,22 @@ rt{font:500 .5em/1.1 Inter,-apple-system,sans-serif;color:#6b6472;letter-spacing
 .ctl button.nav{height:auto!important;min-height:46px;padding:5px 6px!important;gap:1px;line-height:1.1}
 .ctl button.nav svg{width:18px;height:18px;flex:none}
 .ctl button:not(.nav){min-height:46px;height:auto!important}
+
+/* book covers in the lesson (Dec 2026): sizes follow the cover's own width, so the level box never sits on the word; Azerbaijani names */
+.cv{container-type:inline-size}
+.cv-lv{flex-direction:column;gap:.12em}
+.cv-lv b{font:inherit;line-height:1}
+.cv-lv small{font:800 .26em/1 'Shantell Sans',sans-serif;letter-spacing:.02em;white-space:nowrap}
+.cv-head{max-width:none!important}
+.cv-en{font-size:clamp(44px,15cqw,94px)}
+.cv-lv{width:clamp(80px,17cqw,132px);font-size:clamp(36px,8cqw,66px)}
+@media(min-width:900px){
+ .cv-head{max-width:62%!important}
+ .cv-en{font-size:clamp(60px,8.4cqw,150px)}
+ .cv-lv{width:clamp(92px,9.6cqw,160px);font-size:clamp(44px,4.8cqw,84px)}
+ .cv-kind{font-size:clamp(24px,2.2cqw,38px)}
+ .cv-foot{font-size:clamp(24px,2.6cqw,40px)}
+}
 </style>
 </head>
 <body class="lesson">
@@ -642,7 +658,9 @@ function renderPages(){const b=D.book;let h=COVER('sb');
  const M=D.meta||{};{const lid=new URLSearchParams(location.search).get('l');if(lid==='u1-3'||lid==='zh1-3')h+=`<div class="u1end"><b>Birinci unit bitdi, təbriklər!</b><p>Pulsuz sınaq dərsləri burada başa çatır. Davam etmək üçün özünə uyğun paketi seç.</p><a href="/qiymətlər">Paketlərə bax</a></div>`}if(M.prev||M.next||M.toc)h+=`<nav class="lnav">${M.prev?`<a href="?l=${esc(M.prev)}${REF?'&ref='+REF:''}#book">← ${esc(M.prevName||'Əvvəlki dərs')}</a>`:'<span></span>'}${M.toc?`<a class="toc" href="${esc(M.toc)}">Mündəricat</a>`:''}${M.next?`<a href="?l=${esc(M.next)}${REF?'&ref='+REF:''}#book">${esc(M.nextName||'Növbəti dərs')} →</a>`:'<span></span>'}</nav>`;
  return h}
 
-const COVER=(k)=>`<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-${(D.meta&&D.meta.level||'A1').toLowerCase()}${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv">${D.meta&&D.meta.level||'A1'}</span></div><p class="cv-kind">${k==='sb'?'Student&#39;s Book':'Workbook'}</p><p class="cv-sub">${k==='sb'?(D.meta&&D.meta.slogan||U('İlk dərsdən ingiliscə danış.')):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${D.meta&&D.meta.levelName||U('Beginner')}</p></div></section>`;
+const CV_LV=['A1','A2','B1','B2','C1','C2'],CV_LVN=['Başlanğıc səviyyə','Elementar səviyyə','Orta səviyyə','Ortadan yuxarı səviyyə','Yüksək səviyyə','Peşəkar səviyyə'],CV_HSK=['HSK 1, 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7+'];
+const COVER=(k)=>{const lv=(D.meta&&D.meta.level||'A1').toUpperCase(),li=Math.max(0,CV_LV.indexOf(lv));
+ return `<section class="page cover" id="cover_${k}"><div class="cv ${k} lv-${lv.toLowerCase()}${ZH()?' zh':''}"><div class="cv-top"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="currentColor"/><rect x="55" y="16" width="12" height="60" rx="6" fill="currentColor" transform="rotate(10 61 76)"/></svg><span>Dilly</span></div><div class="cv-head"><span class="cv-en">${D.meta&&D.meta.cover_word?D.meta.cover_word:'English'}</span><span class="cv-lv"><b>${lv}</b>${ZH()?`<small>${CV_HSK[li]}</small>`:''}</span></div><p class="cv-kind">${k==='sb'?'Dərslik':'İş dəftəri'}</p><p class="cv-sub">${k==='sb'?(D.meta&&D.meta.slogan||U('İlk dərsdən ingiliscə danış.')):U('Hər dərsdən sonra yaz, dinlə və təkrarla.')}</p><div class="cv-pic"><img src="${D.meta&&D.meta.cover_img?D.meta.cover_img:'img/cover_london.webp'}" alt=""></div><p class="cv-foot">${CV_LVN[li]}</p></div></section>`};
 function renderBook(){if(D.pages){$('book').innerHTML=renderPages();rubyfy($('book'));try{bindBook()}catch(e){console.warn(e)}return}const b=D.book;let h=COVER('sb');
  // opener and overview
  h+=`<section class="page opener" id="opener">${IMG(b.opener.img)}<div class="shade"></div><div class="txt"><div class="otags"><span class="otag lv">${esc(U('English A1'))}</span><span class="otag">${esc(U('Unit'))} ${b.unit.n}</span></div><h1>${esc(b.unit.title)}</h1><p>${esc(b.opener.line_en)}</p><p class="az">${esc(b.opener.line_az)}</p></div></section>`;

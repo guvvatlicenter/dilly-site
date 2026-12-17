@@ -592,6 +592,16 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .rp{--pp:clamp(16px,4vw,44px);overflow:hidden}
 .rd-ban{margin:-30px calc(-1 * var(--pp)) 26px;border-bottom:1px solid var(--tint);background:#fff}
 .rd-ban img{display:block;width:100%;height:auto}
+/* live banner: real text + full-size illustration, sharp on any screen (desktop 2600x1050 layout, phone 1200x1800 layout) */
+.rd-live{container-type:inline-size}
+.rb-in{position:relative;width:100%;aspect-ratio:2600/1050;overflow:hidden}
+.rb-w{position:absolute;top:12.69cqw;font:800 8.923cqw/1 'Shantell Sans',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.rb-1{left:3.46cqw}.rb-2{right:3.46cqw}
+.rd-live img.rb-f{position:absolute;left:44.83cqw;top:1.15cqw;height:38.46cqw;width:auto;transform:translateX(-50%)}
+@media(max-width:760px){.rb-in{aspect-ratio:1200/1800}
+ .rb-w{left:0!important;right:0!important;text-align:center;font-size:20cqw}
+ .rb-1{top:12.5cqw}.rb-2{top:29.17cqw}
+ .rd-live img.rb-f{left:14.58cqw;top:41.83cqw;width:70.83cqw;height:auto;transform:none}}
 .rd-pw{margin-top:18px;text-align:center}
 .rd-pb{font:700 16px/1 'Shantell Sans',sans-serif;color:#fff;background:var(--g1);border:0;border-radius:999px;height:48px;padding:0 26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .rd-pt{margin-top:16px;background:var(--pane);border-radius:20px;padding:18px 22px;text-align:left}
@@ -790,7 +800,7 @@ function loadRead(){fetch('reading/'+LESSON+'.json',{cache:'no-cache'}).then(r=>
 function renderRead(){const book=$('book');if(!READ){book.innerHTML='';return}const R=READ,z=ZH();
  const marks=R.glossary.map(g=>g[0]).sort((a,b)=>b.length-a.length);
  const mk=t=>{let h=esc(t);marks.forEach(w=>{const g=R.glossary.find(x=>x[0]===w);h=h.replace(new RegExp('(^|[^\\w>])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![\\w<])','gi'),(m,a,b)=>`${a}<mark class="rd-w" data-az="${esc(g[1])}" data-lv="${esc(b)}" role="button" tabindex="0">${b}</mark>`)});return h};
- let h=`<section class="page rp"><div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div><div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
+ let h=`<section class="page rp">${R.ban&&R.fig?`<div class="rd-ban rd-live" style="background:${esc(R.ban.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(R.ban.c1)}">${esc(R.ban.t1)}</span><span class="rb-w rb-2" style="color:${esc(R.ban.c2)}">${esc(R.ban.t2)}</span><img class="rb-f" src="${esc(R.fig)}" alt=""></div></div>`:`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`}<div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
  <div class="rd-top"><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
  <div class="rd-txt">${R.paras.map(p=>`<p class="${z?'zhw':''}">${mk(p)}</p>`).join('')}</div>
  <p class="rd-hint">${esc(U('Rəngli sözə toxun, tərcüməsini görəcəksən.'))}</p>

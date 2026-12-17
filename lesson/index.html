@@ -765,9 +765,11 @@ function renderGram(){const G=D.grammar||[],z=ZH(),code=D.book.unit.lesson;
  if(wb.length){const t=document.createElement('section');t.className='page lg-wbh';t.innerHTML=`<div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('İş dəftəri'))}</b><small>${esc(U('Qrammatika'))}</small></div><h1>${esc(U('Özünü yoxla'))}</h1>`;book.append(t,...wb)}}
 
 /* ---------- additional books: Küçə dili (street language) and Mədəniyyət (culture), one page each per lesson ---------- */
-let EXTRA=null;
-function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;if(location.hash==='#extra'&&mode!=='X')setMode('X')}).catch(()=>{})}
+let EXTRA=null;const WANT_X=location.hash==='#extra';
+function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
 function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}
+/* recorded voices (ElevenLabs) for the additional books; device voice only as a last resort */
+function xSay(t,el){const k=EXTRA&&EXTRA.audio&&EXTRA.audio[t];if(!k){lvSay(t,el);return}try{speechSynthesis.cancel()}catch(e){}tr.pause();document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));au.src='a/'+k+'.mp3';el&&el.classList.add('on');au.play().catch(()=>{});au.onended=()=>el&&el.classList.remove('on')}
 function renderExtra(){const book=$('book');if(!EXTRA){book.innerHTML='';return}const S=EXTRA.street,C=EXTRA.culture,z=ZH(),py=t=>S.py&&S.py[t]?`<span class="x-py">${esc(S.py[t])}</span>`:'',code=D.book.unit.lesson;
  const tone=t=>`<i class="x-tone ${t==='küçə'?'k':t==='internet'?'i':''}">${esc(t)}</i>`;
  let h=`<section class="page xp"><div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('Küçə dili'))}</b><small>${esc(U('Əlavə kitab'))}</small></div><h1 class="${z?'zhw':''}">${esc(S.title)}</h1><p class="x-lead">${esc(S.lead)}</p>
@@ -781,7 +783,7 @@ function renderExtra(){const book=$('book');if(!EXTRA){book.innerHTML='';return}
  <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${C.words.map(([w,p,az])=>`<div class="lv-c" data-lv="${esc(w)}" role="button" tabindex="0"><span class="pl">${PLAY}</span><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b><span class="lv-p">${esc(p)}</span><span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
  <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${C.quiz.map(([q,o,a],k)=>choice('xc'+k,q,o,a,k+1)).join('')}</div></section>`;
  book.innerHTML=h;bindBook();
- book.querySelectorAll('[data-lv]').forEach(c=>{c.onclick=e=>{e.stopPropagation();const btn=c.classList.contains('pl')?c:c.querySelector('.pl');lvSay(c.dataset.lv,btn)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
+ book.querySelectorAll('[data-lv]').forEach(c=>{c.onclick=e=>{e.stopPropagation();const btn=c.classList.contains('pl')?c:c.querySelector('.pl');xSay(c.dataset.lv,btn)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}

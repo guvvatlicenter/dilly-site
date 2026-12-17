@@ -257,5 +257,41 @@
 1
 ]
 ]
+},
+"audio": {
+"Hey mate, you alright?": "x2abce3966",
+"Can't complain. This is Chloe.": "x4f94c4d6e",
+"Right, gotta go. Catch you later!": "x8ae6a0792",
+"Yeah, not bad. You?": "x8b3503a68",
+"Hiya, Chloe! Good to meet you.": "x7edded7f1",
+"Cheers, see ya!": "x4ea99a27b",
+"Hey! Great to meet you too.": "xdebf6843f",
+"Hello!": "x96c0be17e",
+"Hi!": "xa1739c1bb",
+"Hey!": "xcfc36a2ea",
+"Hiya!": "xb9db14658",
+"Yo!": "xe079f1ff4",
+"How are you?": "x3fa3db0b4",
+"How's it going?": "x8868f53be",
+"What's up?": "x0808c8e5c",
+"You alright?": "x6fcd0c94a",
+"I'm fine, thanks.": "xa3b533289",
+"Not bad, you?": "x205d8bab5",
+"Can't complain.": "xd7fe68c21",
+"Not much, you?": "xd3f7e97d6",
+"Nice to meet you.": "xaad77bdb0",
+"Good to meet you.": "x3c9d53dc3",
+"Great to meet you!": "xbc47d7696",
+"friend": "x6cdf474a8",
+"mate": "x1056046a2",
+"buddy": "xa84603efe",
+"dude": "x7b6b2ba6c",
+"Goodbye!": "x737284cbc",
+"See ya!": "xc93cc84c3",
+"Catch you later!": "x7eba739f6",
+"Cheers!": "xe362da258",
+"small talk": "x73d3f5b60",
+"handshake": "x3ef70f865",
+"first name": "x5963948ea"
 }
 }

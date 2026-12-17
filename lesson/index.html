@@ -534,6 +534,22 @@ html.zh{--acc2:#B3261E;--tchA:#FDE9E7;--tchB:#F6B9B2;--sky:#F6C4BE;--sky2:#FDEDE
 input.gap{vertical-align:middle;margin-top:-4px!important}
 input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 @media(max-width:1199px){.ctl{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%}.ctl .sp2{margin:0!important}}
+
+/* header: the lesson on its own, the four books together (Dec 2026) */
+.tabsx{margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0}
+.tabsx .tabs{margin-left:0}
+.tabs1[hidden],.tabs1:has(#tL[hidden]){display:none}
+.tabs .tlink{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;white-space:nowrap}
+.tabs .tlink:hover,.tabs button:hover{color:var(--ink)}
+.tabs button{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:760px){
+ :root{--top:calc(112px + env(safe-area-inset-top,0px))}
+ .bar{flex-wrap:wrap;align-content:center;row-gap:8px}
+ .tabsx{display:contents}
+ .tabs1{margin-left:auto!important}
+ .tabs4{order:20;flex:1 1 100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ .tabs4 button,.tabs4 .tlink{padding:0 4px!important;font-size:13px;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body class="lesson">
@@ -541,11 +557,17 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  <button class="lbk" id="lBack" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Geri</span></button>
  <a class="logo" href="/" aria-label="Dilly ana səhifə"><svg viewBox="12 10 64 74" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="#14121a"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#14121a" transform="rotate(10 61 76)"/></svg>Dilly</a>
  <span class="crumb" id="crumb">English A1, Unit 1, 1.1</span>
- <nav class="tabs" role="tablist" aria-label="Bölmələr">
+ <div class="tabsx">
+ <nav class="tabs tabs1" role="tablist" aria-label="Dərs">
   <button role="tab" id="tL" aria-selected="true">Dərs</button>
-  <button role="tab" id="tB" aria-selected="false">Kitab</button>
-  <button role="tab" id="tW" aria-selected="false">Workbook</button>
  </nav>
+ <nav class="tabs tabs4" role="tablist" aria-label="Kitablar">
+  <button role="tab" id="tB" aria-selected="false">Dərslik</button>
+  <button role="tab" id="tW" aria-selected="false">İş dəftəri</button>
+  <a class="tlink" id="tG" href="/lesson/qrammatika">Qrammatika</a>
+  <a class="tlink" id="tV" href="/lesson/sozler">Lüğət</a>
+ </nav>
+ </div>
  <button class="azx" id="azx" hidden></button>
  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
@@ -931,7 +953,7 @@ setInterval(()=>{if(document.hidden)return;const live=typeof mode!=='undefined'&
 /* ---------- workbook ---------- */
 function gapLine(t,ids){let k=0;return esc(t).replace(/\{([^}]*)\}/g,()=>`<input class="gap" data-g="${ids}_${k++}" autocomplete="off" autocapitalize="off" aria-label="boşluq">`)}
 function renderWB(){const st=load().wb||{};let h=COVER('wb');
- for(const pg of D.wb){h+=`<section class="page" id="wp_${pg.id}"><div class="ph"><span class="chip">${esc(D.book.unit.lesson)}</span><b>Workbook</b><small>${esc(pg.kicker)}</small></div><h1>${esc(pg.title)}</h1>`;
+ for(const pg of D.wb){h+=`<section class="page" id="wp_${pg.id}"><div class="ph"><span class="chip">${esc(D.book.unit.lesson)}</span><b>İş dəftəri</b><small>${esc(pg.kicker)}</small></div><h1>${esc(pg.title)}</h1>`;
   pg.ex.forEach((e,n)=>{h+=`<div class="ex" id="w_${e.id}">${exh('',n+1,e.en,e.az)}<div class="wbody">${wbBody(e)}</div><div class="score"><button class="btn" type="button" data-wc="${e.id}">Yoxla</button><b id="ws_${e.id}">${st[e.id]!=null?st[e.id]+'%':''}</b></div></div>`});h+='</section>'}
  h+=`<section class="total" id="wtot"></section>`;$('book').innerHTML=h;rubyfy($('book'));
  const bk=$('book');bk.querySelectorAll('[data-wc]').forEach(b=>b.onclick=()=>wbCheck(b.dataset.wc));
@@ -998,7 +1020,7 @@ if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cac
 fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ {const z=ZH();$('tG').href='/lesson/qrammatika?d='+(z?'zh':'en');$('tV').href=(z?'/lesson/hanzi?l=':'/lesson/sozler?l=')+LESSON}const want=location.hash.slice(1);setMode(want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

@@ -2478,9 +2478,9 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 .pv h2,.pv h3,.pv p{margin:0}
 .pv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-bottom:22px}
 .pv-hi h2{font:800 clamp(32px,2.8vw,48px)/1.1 'Shantell Sans',sans-serif;margin-bottom:18px}
-.pv-sum{display:flex;gap:10px;width:min(760px,100%)}
-.pv-s{flex:1;min-width:0}.pv-s.s2{flex:2}
-.pv-s small{display:block;font-size:14px;color:var(--mut);margin:0 0 8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-hi{flex:1 1 560px;min-width:0}.pv-sum{display:flex;flex-wrap:wrap;gap:14px 16px;width:100%;max-width:780px}
+.pv-s{flex:1 1 0;min-width:max-content}.pv-s.s2{flex:2 1 0}
+.pv-s small{display:block;font-size:14px;color:var(--mut);margin:0 0 8px;padding:0 14px;text-align:center;white-space:nowrap}
 .pv-sb{display:block;position:relative;height:46px;border-radius:999px;background:var(--trk);overflow:hidden}
 .pv-sb i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;min-width:46px;display:flex;align-items:center;justify-content:center}
 .pv-sb b{font-size:15px;font-weight:800;line-height:1;white-space:nowrap}
@@ -2594,7 +2594,7 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 @media (max-width:1250px){.pv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pv-me{grid-column:1;grid-row:1}.pv-wk{grid-column:2;grid-row:1}.pv-td{grid-column:1;grid-row:2}.pv-col{grid-column:2;grid-row:2}.pv-rp{grid-column:1;grid-row:3}.pv-cal{grid-column:2;grid-row:3}}
 @media (max-width:860px){.pv{background:#fff;border-radius:28px;padding:22px 16px 26px;margin-bottom:110px}
- .pv-top{flex-direction:column;align-items:stretch}.pv-sum{flex-wrap:wrap}.pv-s{flex:1 1 40%!important}
+ .pv-top{flex-direction:column;align-items:stretch}.pv-s{flex:1 1 40%!important}
  .pv-nums{justify-content:space-between}.pv-nums b{font-size:44px}.pv-nums span{font-size:12px}
  .pv-grid{grid-template-columns:minmax(0,1fr)}.pv-grid>*{grid-column:1!important;grid-row:auto!important}
  .pv-me{min-height:0}.pv-av{width:150px}.pv-row{grid-template-columns:minmax(0,1fr)}

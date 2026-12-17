@@ -4272,7 +4272,7 @@ function calBind(pg){const T=CAL_T[ui]||CAL_T.az;
    dilly-act (per day: t-<course> lesson seconds, m-<course> listening seconds, w words, h hanzi, L-/W- finished lessons and workbooks, ws-/wn- workbook scores),
    dilly-skill-<course> (correct share per skill), dilly-mist-<course> (workbook mistakes), lesson states (lessonDone, wbDone). */
 const PV_T={
- az:{hi:n=>n?'Xoş gəldin, '+n:'Xoş gəldin',sum:z=>['Dərslər','İş dəftəri',z?'Heroqliflər':'Sözlər','Dinləmə'],streak:'Ardıcıl gün',learned:z=>z?'Öyrənilən heroqlif':'Öyrənilən söz',lessons:'Bitən dərs',level:'A1 səviyyəsi',crs:z=>z?'Çin dili':'İngilis dili',
+ az:{title:'İrəliləyiş',hi:n=>n?'Xoş gəldin, '+n:'Xoş gəldin',sum:z=>['Dərslər','İş dəftəri',z?'Heroqliflər':'Sözlər','Dinləmə'],streak:'Ardıcıl gün',learned:z=>z?'Öyrənilən heroqlif':'Öyrənilən söz',lessons:'Bitən dərs',level:'A1 səviyyəsi',crs:z=>z?'Çin dili':'İngilis dili',
   weekT:'Həftəlik fəaliyyət',weekS:'dəqiqə bu həftə',min:'dəq',todayT:'Bu gün',goal:n=>'Gündəlik hədəf '+n+' dəqiqədir',goalOk:'Bugünkü hədəfə çatdın',toLesson:'Dərsə keç',courseT:'A1 kursu',courseS:'36 dərsin neçəsini keçmisən',
   tasksT:'Bugünkü tapşırıqlar',noSched:'Dərs günlərini seçəndə tapşırıqların burada görünəcək.',pickDays:'Günləri seç',noTasks:'Bu gün üçün tapşırıq yoxdur.',
   repT:'Həftəlik hesabatlar',repS:'Hər bazar günü sənin üçün yeni hesabat hazırlanır.',pdf:'PDF yüklə',soon:'Bazar günü hazır olacaq',making:'Hazırlanır',repNone:'İlk hesabatın bu bazar günü hazır olacaq.',
@@ -4282,7 +4282,7 @@ const PV_T={
   r:{title:'Həftəlik hesabat',time:'Dərs vaxtı',les:'Bitən dərs',wb:'Bitən iş dəftəri',words:z=>z?'Yazılan heroqlif':'Təkrarlanan söz',avg:'İş dəftəri nəticəsi',tasks:'Tamamlanan tapşırıq',days:'Gün gün fəaliyyət',mist:'Bu həftənin səhvləri',noMist:'Bu həftə iş dəftərində səhv olmayıb.',skills:'Bacarıqlar',
    note:m=>m>=90?'Əla həftə idi! Bu tempi qoru, nəticələrin özünü çox tezliklə göstərəcək.':m>=30?'Yaxşı həftə idi. Gələn həftə hər gün bir az da vaxt ayırsan, irəliləyişin sürətlənəcək.':'Bu həftə az məşq etmisən. Gündə 15 dəqiqə də kifayətdir, əsas odur ki, ara verməyəsən.',
    file:'Dilly hesabat'}},
- ru:{hi:n=>n?'С возвращением, '+n:'С возвращением',sum:z=>['Уроки','Рабочая тетрадь',z?'Иероглифы':'Слова','Аудирование'],streak:'Дней подряд',learned:z=>z?'Выучено иероглифов':'Выучено слов',lessons:'Пройдено уроков',level:'Уровень A1',crs:z=>z?'Китайский язык':'Английский язык',
+ ru:{title:'Прогресс',hi:n=>n?'С возвращением, '+n:'С возвращением',sum:z=>['Уроки','Рабочая тетрадь',z?'Иероглифы':'Слова','Аудирование'],streak:'Дней подряд',learned:z=>z?'Выучено иероглифов':'Выучено слов',lessons:'Пройдено уроков',level:'Уровень A1',crs:z=>z?'Китайский язык':'Английский язык',
   weekT:'Активность за неделю',weekS:'минут за неделю',min:'мин',todayT:'Сегодня',goal:n=>'Цель на день: '+n+' минут',goalOk:'Цель на сегодня выполнена',toLesson:'К уроку',courseT:'Курс A1',courseS:'Сколько из 36 уроков ты прошёл',
   tasksT:'Задания на сегодня',noSched:'Когда выберешь дни занятий, здесь появятся твои задания.',pickDays:'Выбрать дни',noTasks:'На сегодня заданий нет.',
   repT:'Недельные отчёты',repS:'Каждое воскресенье для тебя готовится новый отчёт.',pdf:'Скачать PDF',soon:'Будет готов в воскресенье',making:'Готовим',repNone:'Первый отчёт будет готов в это воскресенье.',
@@ -4292,7 +4292,7 @@ const PV_T={
   r:{title:'Недельный отчёт',time:'Время занятий',les:'Пройдено уроков',wb:'Рабочих тетрадей',words:z=>z?'Написано иероглифов':'Повторено слов',avg:'Результат тетради',tasks:'Выполнено заданий',days:'Активность по дням',mist:'Ошибки этой недели',noMist:'На этой неделе ошибок в тетради не было.',skills:'Навыки',
    note:m=>m>=90?'Отличная неделя! Сохрани этот темп, и результат появится очень скоро.':m>=30?'Хорошая неделя. Если на следующей неделе добавить немного времени каждый день, прогресс ускорится.':'На этой неделе было мало практики. Достаточно 15 минут в день, главное не делать перерывов.',
    file:'Dilly отчёт'}},
- en:{hi:n=>n?'Welcome back, '+n:'Welcome back',sum:z=>['Lessons','Workbook',z?'Characters':'Words','Listening'],streak:'Day streak',learned:z=>z?'Characters learned':'Words learned',lessons:'Lessons done',level:'Level A1',crs:z=>z?'Chinese':'English',
+ en:{title:'Progress',hi:n=>n?'Welcome back, '+n:'Welcome back',sum:z=>['Lessons','Workbook',z?'Characters':'Words','Listening'],streak:'Day streak',learned:z=>z?'Characters learned':'Words learned',lessons:'Lessons done',level:'Level A1',crs:z=>z?'Chinese':'English',
   weekT:'This week',weekS:'minutes this week',min:'min',todayT:'Today',goal:n=>'Daily goal: '+n+' minutes',goalOk:'You reached today’s goal',toLesson:'Go to lesson',courseT:'A1 course',courseS:'How many of the 36 lessons you finished',
   tasksT:'Today’s tasks',noSched:'Pick your lesson days and your tasks will show up here.',pickDays:'Pick days',noTasks:'No tasks for today.',
   repT:'Weekly reports',repS:'A new report is ready for you every Sunday.',pdf:'Download PDF',soon:'Ready on Sunday',making:'Preparing',repNone:'Your first report will be ready this Sunday.',
@@ -4337,7 +4337,7 @@ function pvHTML(){const T=PV_T[ui]||PV_T.az,CT=CAL_T[ui]||CAL_T.az,z=CK()==='chi
  const calEvs=evs.map(e=>`<div class="pv-ev ${e.e.kind}${e.e.done?' done':''}" style="left:calc(var(--hx) + (100% - var(--hx)) / 7 * ${e.i} + 3px);top:${rowTop[rows.indexOf(e.h)]+(e.n-1)*slot+4}px"><b>${esc(e.e.kind==='lesson'?e.e.title:e.e.title.replace(/^[^:]*:\s*/,''))}</b><span>${esc(e.e.time||'')}</span></div>`).join('');
  const weeks=pvWeeks();
  return `<div class="pv" style="--cc:${CRS().home}">
- <header class="pv-top"><div class="pv-hi"><h2>${esc(T.hi(fn))}</h2>
+ <header class="pv-top"><div class="pv-hi"><h2>${esc(VTX().progT||T.title)}</h2>
   <div class="pv-sum">${sumN.map((n,i)=>`<div class="pv-s s${i}"><small>${esc(n)}</small><span class="pv-sb"><i style="width:${i===3?100:sumP[i]}%"><b>${sumP[i]}%</b></i></span></div>`).join('')}</div></div>
   <div class="pv-nums"><div><b>${pvStreak(A)}</b><span>${esc(T.streak)}</span></div><div><b>${learned}</b><span>${esc(T.learned(z))}</span></div><div><b>${LS.l}</b><span>${esc(T.lessons)}</span></div></div></header>
  <div class="pv-grid">

@@ -551,10 +551,35 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  .tabs4 button,.tabs4 .tlink{padding:0 4px!important;font-size:13px;justify-content:center;text-align:center;overflow:hidden;text-overflow:ellipsis}
 }
 
-#emb{position:fixed;top:var(--top);left:0;right:0;bottom:0;z-index:25;background:#fff}
-#emb iframe{display:block;width:100%;height:100%;border:0}
-body.embm .voc,body.embm .tch{display:none!important}
-body.embm{overflow:hidden}
+
+/* lesson vocabulary and grammar pages */
+.lv-sub{color:var(--soft);margin:4px 0 18px}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lv-c{display:flex;align-items:center;gap:12px;background:var(--pane);border-radius:18px;padding:14px 16px;cursor:pointer}
+.lv-c .pl{width:38px!important;height:38px!important;flex:none}
+.lv-np{width:38px;flex:none}
+.lv-t{display:flex;flex-direction:column;min-width:0}
+.lv-t b{font-size:19px;line-height:1.25}
+.lv-t b.zhw,.lg-side b.zhw{font-family:'Noto Sans SC',sans-serif}
+.lv-p{font-size:14px;color:var(--g1);margin-top:2px}
+.lv-a{font-size:15px;color:var(--soft);margin-top:2px}
+.lg-rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;margin-top:14px}
+.lg-r{background:var(--pane);border-radius:22px;padding:20px}
+.lg-r h3{font-size:22px;margin:0 0 12px}
+.lg-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg-side{background:#fff;border-radius:16px;padding:14px}
+.lg-side small{display:block;font-weight:700;color:var(--mut2);margin-bottom:4px}
+.lg-side.x small{color:var(--g1)}
+.lg-side p{margin:0 0 8px;font-size:15px}
+.lg-side b{display:block;font-size:17px}
+.lg-side em{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:2px}
+.lg-n{margin:12px 2px 0!important;color:var(--soft);font-size:15px}
+.lg-h{font-size:24px;margin:34px 0 14px}
+.lg-u{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px var(--tint);margin-bottom:16px}
+.lg-u iframe{display:block;width:100%;border:0;height:600px}
+@media(max-width:700px){.lg-rules{grid-template-columns:1fr}.lg-two{grid-template-columns:1fr}.lv-grid{grid-template-columns:1fr 1fr}.lv-c{padding:12px;gap:8px}.lv-t b{font-size:16px}}
+.lgm .voc{display:none!important}.lgm .wrap{padding-left:var(--gap,0)!important}
+.lv-np{display:none}
 </style>
 </head>
 <body class="lesson">
@@ -576,7 +601,6 @@ body.embm{overflow:hidden}
  <button class="azx" id="azx" hidden></button>
  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
 </header>
-<div id="emb" hidden><iframe id="embf" title="Dilly"></iframe></div>
 <div class="wrap"><main class="book" id="book"><p style="color:#5d5864">Kitab yüklənir...</p></main></div>
 <aside class="voc" id="voc" aria-label="Qrammatika"></aside>
 <aside class="tch" id="tch" aria-label="Müəllim">
@@ -675,6 +699,27 @@ function vocList(){const v=$('voc');if(!v||!D.grammar||!D.grammar.length){if(v)v
  const gr=G.length?`<section class="gr"><div class="voc-h"><b>${zh?'Qrammatika 语法':'Qrammatika'}</b><span>${G.length} qayda</span></div><div class="gr-l">${G.map(r=>`<article class="gr-i"><h4>${esc(r.t)}</h4><div class="gr-r az"><em>Azərbaycan dili</em><p>${esc(r.az[0])}</p><q>${esc(r.az[1])}</q></div><div class="gr-r x"><em>${XL}</em><p>${esc(r.x[0])}</p>${ex(r.x[1])}</div>${r.n?`<p class="gr-n">${esc(r.n)}</p>`:''}</article>`).join('')}</div></section>`:'';
  v.innerHTML=gr;
  v.querySelectorAll('[data-vsay]').forEach(b=>b.onclick=()=>{v.querySelectorAll('.vw.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');sayOne(b.dataset.vsay,b)})}
+
+/* ---------- this lesson's vocabulary and grammar (Dec 2026) ---------- */
+function lgHead(k){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(U(k))}</b><small>${esc(u.name)}</small></div>`}
+function renderVocab(){const V=D.vocab||[],z=ZH();
+ let h=`<section class="page lvp">${lgHead('Lüğət')}<h1>${esc(D.book.unit.name)}</h1><p class="lv-sub">${esc(U('Bu dərsin sözləri'))}: ${V.length}</p><div class="lv-grid">`;
+ V.forEach(([w,p,az])=>{h+=`<div class="lv-c" data-lv="${esc(w)}" role="button" tabindex="0"><span class="pl">${PLAY}</span><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b>${p?`<span class="lv-p">${esc(p)}</span>`:''}<span class="lv-a">${esc(az)}</span></div></div>`});
+ h+=`</div></section>`;$('book').innerHTML=h;
+ $('book').querySelectorAll('[data-lv]').forEach(c=>{c.onclick=()=>lvSay(c.dataset.lv,c.querySelector('.pl'));c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
+/* the teacher's recorded clip when there is one, otherwise the device voice */
+function lvSay(w,el){if(D.map[w]){sayOne(w,el);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.replace(/[?!.]/g,''));const lang=ZH()?'zh-CN':'en-GB';const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(lang.slice(0,2))&&(ZH()||/GB|US/.test(x.lang)));if(v)u.voice=v;u.lang=v?v.lang:lang;u.rate=.85;el&&el.classList.add('on');u.onend=()=>el&&el.classList.remove('on');speechSynthesis.speak(u)}catch(e){}}
+let GR_IDX=null;
+function grKey(){const lv=(D.meta&&D.meta.level||'A1').toLowerCase();const k=ZH()?(lv==='a1'?'zh':'zh-'+lv):'en';return REF==='ru'&&!ZH()?'en_ru':k}
+async function renderGram(){const G=D.grammar||[],code=D.book.unit.lesson,z=ZH();
+ let h=`<section class="page lgp">${lgHead('Qrammatika')}<h1>${esc(D.book.unit.name)}</h1><div class="lg-rules">`;
+ G.forEach(r=>{h+=`<div class="lg-r"><h3>${esc(r.t)}</h3><div class="lg-two"><div class="lg-side"><small>${esc(U('Azərbaycan dili'))}</small><p>${esc(r.az[0])}</p><b>${esc(r.az[1])}</b></div><div class="lg-side x"><small>${esc(z?'Çin dili':'İngilis dili')}</small><p>${esc(r.x[0])}</p><b class="${z?'zhw':''}">${esc(r.x[1])}</b>${r.x[2]?`<em>${esc(r.x[2])}</em>`:''}</div></div>${r.n?`<p class="lg-n">${esc(r.n)}</p>`:''}</div>`});
+ h+=`</div><div id="lgUnits"></div></section>`;$('book').innerHTML=h;rubyfy($('book'));
+ try{if(!GR_IDX)GR_IDX=await (await fetch('gr/idx.json',{cache:'no-cache'})).json()}catch(e){return}
+ if(mode!=='G')return;const key=grKey(),us=(GR_IDX[key]||[]).filter(u=>u[3].includes(code));if(!us.length)return;
+ const box=$('lgUnits');box.innerHTML=`<h2 class="lg-h">${esc(U('Qrammatika kitabında bu dərsin mövzuları'))}</h2>`+us.map(u=>`<div class="lg-u"><iframe title="${esc(u[1])}" src="/lesson/qrammatika.html?d=${key.replace('_ru','')}&u=${u[0]}${key.endsWith('_ru')?'&ref=ru':''}" loading="lazy"></iframe></div>`).join('');
+ box.querySelectorAll('iframe').forEach(f=>{const fit=()=>{try{const d=f.contentDocument;if(d&&d.body){f.style.height=Math.max(200,d.documentElement.scrollHeight)+'px'}}catch(e){}};
+  f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentDocument.body);f.contentDocument.addEventListener('click',()=>setTimeout(fit,60))}catch(e){}})})}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}
@@ -1003,12 +1048,11 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
  if(ids.length&&done.length===ids.length&&!load().wbDone){save({wbDone:true});dAct('W-'+COURSE)}const el=$('wtot');if(!el)return;el.innerHTML=done.length===ids.length?`<h2 style="font-size:24px">Ev tapşırığı bitdi: ${avg}%</h2><p style="margin:8px 0 0">${avg>=80?'Əla nəticədir! Növbəti dərsə hazırsan: '+U('1.2 How Do You Spell That?')+'':'Səhv etdiyin tapşırıqlara bir də bax və yenidən yoxla. 80% və yuxarı nəticə ilə növbəti dərsə keçmək daha asan olacaq.'}</p>`:`<h2 style="font-size:22px">${done.length} / ${ids.length} tapşırıq yoxlanılıb</h2>`}
 
 /* ---------- modes ---------- */
-function embSrc(m){const z=ZH();return m==='G'?'/lesson/qrammatika.html?d='+(z?'zh':'en'):(z?'/lesson/hanzi.html?l=':'/lesson/sozler.html?l=')+LESSON}
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
  ['L','B','W','G','V'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
- /* grammar book and vocabulary open inside the lesson page, under the same header */
- const em=$('emb');if(m==='G'||m==='V'){document.body.className='book-only embm';const src=embSrc(m);if(em.dataset.src!==src){$('embf').src=src;em.dataset.src=src}em.hidden=false;$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':'#vocab'));return}
- em.hidden=true;if(/^#(grammar|vocab)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
+ /* this lesson's grammar and vocabulary open in the same page, like the book and the workbook */
+ if(m==='G'||m==='V'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':'#vocab'));(m==='G'?renderGram:renderVocab)();scrollTo(0,0);return}
+ if(/^#(grammar|vocab)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
  document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}

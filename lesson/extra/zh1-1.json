@@ -1,0 +1,275 @@
+{
+"street": {
+"title": "嗨，最近怎么样？",
+"lead": "Dərslikdə 你好 və 你好吗 öyrəndin. Pekində gənclər dostları ilə bir az başqa danışır. Bu səhifədə həmin canlı ifadələr var.",
+"rows": [
+[
+"你好",
+"salam",
+[
+[
+"嗨",
+"səmimi",
+"gənclər arasında"
+],
+[
+"哈喽",
+"səmimi",
+"\"hello\" sözündən gəlir"
+]
+]
+],
+[
+"你好吗？",
+"necəsən?",
+[
+[
+"最近怎么样？",
+"səmimi",
+"hər yerdə"
+],
+[
+"吃了吗？",
+"səmimi",
+"yaşlılar, qonşular"
+]
+]
+],
+[
+"很好",
+"çox yaxşı",
+[
+[
+"还行",
+"səmimi",
+"pis deyil"
+],
+[
+"挺好的",
+"səmimi",
+"yaxşıdır"
+],
+[
+"老样子",
+"səmimi",
+"həmişəki kimi"
+]
+]
+],
+[
+"谢谢",
+"sağ ol",
+[
+[
+"谢啦",
+"səmimi",
+"dostlar arasında"
+],
+[
+"多谢",
+"səmimi",
+"hər yerdə"
+]
+]
+],
+[
+"再见",
+"sağ ol (ayrılanda)",
+[
+[
+"拜拜",
+"səmimi",
+"hər yerdə"
+],
+[
+"走了啊",
+"səmimi",
+"\"getdim\" kimi"
+]
+]
+],
+[
+"WeChat",
+"yazışmada",
+[
+[
+"666",
+"internet",
+"\"əla\", \"super\""
+],
+[
+"哈哈哈",
+"internet",
+"gülüş"
+],
+[
+"88",
+"internet",
+"\"bye bye\" səslənir"
+]
+],
+"Onlayn"
+]
+],
+"py": {
+"嗨": "hāi",
+"哈喽": "hālóu",
+"最近怎么样？": "zuìjìn zěnmeyàng",
+"吃了吗？": "chī le ma",
+"还行": "hái xíng",
+"挺好的": "tǐng hǎo de",
+"老样子": "lǎo yàngzi",
+"谢啦": "xiè la",
+"多谢": "duō xiè",
+"拜拜": "bàibai",
+"走了啊": "zǒu le a",
+"666": "liù liù liù",
+"哈哈哈": "hāhāhā",
+"88": "bā bā",
+"你好": "nǐ hǎo",
+"你好吗？": "nǐ hǎo ma",
+"很好": "hěn hǎo",
+"谢谢": "xièxie",
+"再见": "zàijiàn"
+},
+"tips": [
+[
+"你好吗 az işlənir",
+"Dərslikdə öyrəndiyin 你好吗 düzgündür, amma çinlilər dostlarına daha çox 最近怎么样？ deyir."
+],
+[
+"吃了吗 dəvət deyil",
+"\"Yemək yemisən?\" sualı salamdır. Səni yeməyə çağırmırlar, \"吃了\" deyib gülümsəmək kifayətdir."
+],
+[
+"Kimə demək olmaz",
+"哈喽, 拜拜 və 666 dostlar üçündür. Müəllimə 陈老师好 və 再见 demək daha hörmətlidir."
+]
+],
+"dialog": [
+[
+"小雨",
+"嗨，艾丽！最近怎么样？",
+"Salam, Ayli! Necəsən?",
+"hāi, Àilì! zuìjìn zěnmeyàng?"
+],
+[
+"艾丽",
+"还行，你呢？",
+"Pis deyil, bəs sən?",
+"hái xíng, nǐ ne?"
+],
+[
+"小雨",
+"挺好的！这是我朋友李明。",
+"Yaxşıyam! Bu, dostum Li Mindir.",
+"tǐng hǎo de! zhè shì wǒ péngyou Lǐ Míng."
+],
+[
+"李明",
+"哈喽！",
+"Salam!",
+"hālóu!"
+],
+[
+"艾丽",
+"你好你好！",
+"Salam, salam!",
+"nǐ hǎo nǐ hǎo!"
+],
+[
+"小雨",
+"我们走了啊，拜拜！",
+"Biz getdik, hələlik!",
+"wǒmen zǒu le a, bàibai!"
+],
+[
+"艾丽",
+"拜拜！",
+"Hələlik!",
+"bàibai!"
+]
+],
+"quiz": [
+[
+"Dostun soruşur: 最近怎么样？ Ən təbii cavab hansıdır?",
+[
+"还行，你呢？",
+"我是学生。",
+"再见。"
+],
+0
+],
+[
+"Qonşu xala səndən 吃了吗？ soruşur. O nə demək istəyir?",
+[
+"Səni yeməyə çağırır",
+"Salam verir",
+"Ac olub-olmadığını yoxlayır"
+],
+1
+],
+[
+"WeChat-da dostun 666 yazıb. Bu nə deməkdir?",
+[
+"Əla!",
+"Telefon nömrəsi",
+"Sağ ol"
+],
+0
+]
+]
+},
+"culture": {
+"title": "Çin universitetində ilk gün",
+"img": "zh_opener",
+"lead": "Ayli Pekində universitetə yeni gəlib. Çinli tələbələrin ilk həftələri necə keçir?",
+"text": [
+"Çin universitetlərində yeni tələbələr dərsdən əvvəl iki-üç həftə 军训, yəni hərbi təlim keçir. Hamı eyni formada addımlayır, səhər tezdən sıraya düzülür. Xarici tələbələr adətən buna qatılmır.",
+"Tələbələrin çoxu kampusda, 宿舍 adlanan yataqxanada yaşayır. Bir otaqda dörd-altı nəfər qalır və otaq yoldaşları çox vaxt ən yaxın dosta çevrilir.",
+"Yemək üçün 食堂, yəni tələbə yeməkxanası var. Burada bir nahar çox ucuzdur, seçim isə böyükdür: əriştə, düşbərə, düyü, tərəvəz.",
+"Hər qrupun öz WeChat qrupu olur. Elanlar, ev tapşırıqları, hətta zarafatlar da orada paylaşılır."
+],
+"compare": [
+"Bəs Azərbaycanda?",
+"Bizdə tələbələrin çoxu evdə və ya kirayədə yaşayır. Çində isə kampus kiçik bir şəhər kimidir: yataqxana, yeməkxana, mağaza, idman meydançası, hamısı bir yerdədir."
+],
+"words": [
+[
+"宿舍",
+"sùshè",
+"yataqxana"
+],
+[
+"食堂",
+"shítáng",
+"tələbə yeməkxanası"
+],
+[
+"军训",
+"jūnxùn",
+"hərbi təlim"
+]
+],
+"quiz": [
+[
+"Çinli tələbələr dərsdən əvvəl nə keçir?",
+[
+"军训",
+"宿舍",
+"食堂"
+],
+0
+],
+[
+"Tələbə yeməkxanası çincə necədir?",
+[
+"宿舍",
+"食堂",
+"老师"
+],
+1
+]
+]
+}
+}

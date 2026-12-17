@@ -582,6 +582,42 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .book-only .voc{display:none!important}.book-only .wrap{padding-left:var(--gap,0)!important}
 .lv-np{display:none}
 .lg-wbh{padding-bottom:10px}
+
+/* additional books */
+.tabsX .tabs,.tabsX{background:var(--sun2)!important}
+.tabsX button[aria-selected=true]{background:#fff}
+.x-lead{color:var(--soft);font-size:17px;max-width:70ch;margin:6px 0 20px}
+.x-rows{display:flex;flex-direction:column;gap:12px}
+.x-row{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:12px;background:var(--pane);border-radius:22px;padding:14px}
+.x-book{background:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center}
+.x-book small,.x-life>small{font-size:12px;font-weight:700;color:var(--mut2);text-transform:none;margin-bottom:4px}
+.x-life>small{display:block;color:var(--g1);margin:2px 0 8px 4px}
+.x-book b{font-size:19px}.x-book span{color:var(--soft);font-size:14px}
+.x-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.x-chip{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px}
+.x-chip>div{display:flex;flex-direction:column;min-width:0}
+.x-chip b{font-size:17px;line-height:1.25}
+.x-chip span:not(.pl){font-size:12.5px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.x-tone{font-style:normal;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--g1)}
+.x-tone.k{background:var(--ink);color:#fff}.x-tone.i{background:var(--sun2);color:#7a5600}
+.x-py{display:block;font-size:12.5px;color:var(--g1);line-height:1.2}
+.pl.xs{width:34px!important;height:34px!important;flex:none}
+.x-tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:18px}
+.x-tip{background:var(--sun2);border-radius:20px;padding:16px 18px}
+.x-tip b{display:block;font-size:16px;margin-bottom:4px}.x-tip p{margin:0;font-size:15px;color:#4a4334}
+.x-h{font-size:24px;margin:30px 0 12px}
+.x-dlg{display:flex;flex-direction:column;gap:8px}
+.x-dl{display:grid;grid-template-columns:90px 34px minmax(0,1fr);align-items:center;gap:12px;background:var(--pane);border-radius:16px;padding:10px 14px;cursor:pointer}
+.x-dl>b{color:var(--g1);font-size:15px}
+.x-dl p{margin:0;font-size:17px;font-weight:600}.x-dl div>span:last-child{font-size:14px;color:var(--soft)}
+.x-cul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.x-img .pic{aspect-ratio:4/3;border-radius:22px}
+.x-txt p{margin:0 0 14px;font-size:17px;line-height:1.65}
+.x-cmp{background:var(--g1);color:#fff;border-radius:22px;padding:18px 22px;margin-top:18px}
+.x-cmp b{display:block;font-size:19px;margin-bottom:4px}.x-cmp p{margin:0;font-size:16px;opacity:.95}
+.zhw{font-family:'Noto Sans SC','Shantell Sans',sans-serif}
+@media(max-width:760px){.x-row{grid-template-columns:1fr}.x-cul{grid-template-columns:1fr}.x-dl{grid-template-columns:64px 34px minmax(0,1fr);gap:8px;padding:10px}}
+.xp .x-lead,.xp .x-txt p,.xp .x-tip p,.xp .x-cmp p{line-height:1.55!important}
 </style>
 </head>
 <body class="lesson">
@@ -598,6 +634,9 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
   <button role="tab" id="tW" aria-selected="false">İş dəftəri</button>
   <button role="tab" id="tG" aria-selected="false">Qrammatika</button>
   <button role="tab" id="tV" aria-selected="false">Lüğət</button>
+ </nav>
+ <nav class="tabs tabsX" role="tablist" aria-label="Əlavə" hidden>
+  <button role="tab" id="tX" aria-selected="false">Əlavə</button>
  </nav>
  </div>
  <button class="azx" id="azx" hidden></button>
@@ -724,6 +763,25 @@ function renderGram(){const G=D.grammar||[],z=ZH(),code=D.book.unit.lesson;
  const tmp=document.createElement('div');tmp.innerHTML=h;const intro=tmp.firstElementChild;rubyfy(intro);
  book.replaceChildren(intro,...bk);
  if(wb.length){const t=document.createElement('section');t.className='page lg-wbh';t.innerHTML=`<div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('İş dəftəri'))}</b><small>${esc(U('Qrammatika'))}</small></div><h1>${esc(U('Özünü yoxla'))}</h1>`;book.append(t,...wb)}}
+
+/* ---------- additional books: Küçə dili (street language) and Mədəniyyət (culture), one page each per lesson ---------- */
+let EXTRA=null;
+function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;if(location.hash==='#extra'&&mode!=='X')setMode('X')}).catch(()=>{})}
+function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}
+function renderExtra(){const book=$('book');if(!EXTRA){book.innerHTML='';return}const S=EXTRA.street,C=EXTRA.culture,z=ZH(),py=t=>S.py&&S.py[t]?`<span class="x-py">${esc(S.py[t])}</span>`:'',code=D.book.unit.lesson;
+ const tone=t=>`<i class="x-tone ${t==='küçə'?'k':t==='internet'?'i':''}">${esc(t)}</i>`;
+ let h=`<section class="page xp"><div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('Küçə dili'))}</b><small>${esc(U('Əlavə kitab'))}</small></div><h1 class="${z?'zhw':''}">${esc(S.title)}</h1><p class="x-lead">${esc(S.lead)}</p>
+ <div class="x-rows">${S.rows.map(([b,az,life,lab])=>`<div class="x-row"><div class="x-book"><small>${esc(U(lab||'Dərslikdə'))}</small>${py(b)}<b class="${z?'zhw':''}">${esc(b)}</b><span>${esc(az)}</span></div><div class="x-life"><small>${esc(U('Həyatda'))}</small><div class="x-chips">${life.map(([p,t,w])=>`<div class="x-chip">${xSayBtn(p)}<div>${py(p)}<b class="${z?'zhw':''}">${esc(p)}</b><span>${tone(t)}${esc(w)}</span></div></div>`).join('')}</div></div></div>`).join('')}</div>
+ <div class="x-tips">${S.tips.map(([t,x])=>`<div class="x-tip"><b>${esc(t)}</b><p>${esc(x)}</p></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Canlı dialoq'))}</h2><div class="x-dlg">${S.dialog.map(([w,l,az,p])=>`<div class="x-dl" data-lv="${esc(l)}" role="button" tabindex="0"><b class="${z?'zhw':''}">${esc(w)}</b>${xSayBtn(l)}<div>${p?`<span class="x-py">${esc(p)}</span>`:''}<p class="${z?'zhw':''}">${esc(l)}</p><span>${esc(az)}</span></div></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${S.quiz.map(([q,o,a],k)=>choice('xs'+k,q,o,a,k+1)).join('')}</div></section>`;
+ h+=`<section class="page xp xc"><div class="ph"><span class="chip">${esc(code)}</span><b>${esc(U('Mədəniyyət'))}</b><small>${esc(U('Əlavə kitab'))}</small></div><h1>${esc(C.title)}</h1><p class="x-lead">${esc(C.lead)}</p>
+ <div class="x-cul">${C.img?`<div class="x-img">${IMG(C.img)}</div>`:''}<div class="x-txt">${C.text.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div>
+ <div class="x-cmp"><b>${esc(C.compare[0])}</b><p>${esc(C.compare[1])}</p></div>
+ <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${C.words.map(([w,p,az])=>`<div class="lv-c" data-lv="${esc(w)}" role="button" tabindex="0"><span class="pl">${PLAY}</span><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b><span class="lv-p">${esc(p)}</span><span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
+ <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${C.quiz.map(([q,o,a],k)=>choice('xc'+k,q,o,a,k+1)).join('')}</div></section>`;
+ book.innerHTML=h;bindBook();
+ book.querySelectorAll('[data-lv]').forEach(c=>{c.onclick=e=>{e.stopPropagation();const btn=c.classList.contains('pl')?c:c.querySelector('.pl');lvSay(c.dataset.lv,btn)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
 /* ---------- book builders ---------- */
 const pl=(txt,cls)=>`<span class="pl${cls?' '+cls:''}" data-say="${esc(txt)}" role="button" tabindex="0" aria-label="Dinlə: ${esc(txt)}">${PLAY}</span>`;
 function head(kicker){const u=D.book.unit;return `<div class="ph"><span class="chip">${esc(u.lesson)}</span><b>${esc(u.name)}</b><small>${esc(U(kicker))}</small></div>`}
@@ -1053,14 +1111,14 @@ function total2(){const st=load().wb||{},ids=D.wb.flatMap(p=>p.ex.map(e=>e.id)),
 
 /* ---------- modes ---------- */
 function setMode(m){mode=m;run++;micStop();au.pause();tr.pause();mouth(0);waiter=null;asker=null;writer=null;acts([]);dockState(false);recBusy=false;
- ['L','B','W','G','V'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
+ ['L','B','W','G','V','X'].forEach(x=>$('t'+x)&&$('t'+x).setAttribute('aria-selected',x===m));
  /* this lesson's grammar and vocabulary open in the same page, like the book and the workbook */
- if(m==='G'||m==='V'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':'#vocab'));(m==='G'?renderGram:renderVocab)();scrollTo(0,0);return}
- if(/^#(grammar|vocab)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
+ if(m==='G'||m==='V'||m==='X'){document.body.className='book-only lgm';$('start').hidden=true;history.replaceState(null,'',location.pathname+location.search+(m==='G'?'#grammar':m==='V'?'#vocab':'#extra'));(m==='G'?renderGram:m==='V'?renderVocab:renderExtra)();scrollTo(0,0);return}
+ if(/^#(grammar|vocab|extra)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+(m==='W'?'#workbook':m==='B'?'#book':''));
  document.body.className=m==='L'?'lesson':'book-only';
  if(m==='W'){renderWB();scrollTo(0,0);$('start').hidden=true;return}renderBook();
  if(m==='L'){$('start').hidden=false;$('go').textContent=(load().step||0)>2&&!load().lessonDone?'Qaldığın yerdən davam et':'Dərsə başla'}else $('start').hidden=true}
-$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');
+$('tL').onclick=()=>setMode('L');$('tB').onclick=()=>setMode('B');$('tW').onclick=()=>setMode('W');$('tG').onclick=()=>setMode('G');$('tV').onclick=()=>setMode('V');$('tX').onclick=()=>setMode('X');
 $('go').onclick=()=>{$('start').hidden=true;audioCtx();micWarm();try{au.src='data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';au.play().catch(()=>{})}catch(e){}
  const st=load();step=st.lessonDone?0:(st.step||0);let ex=false;try{ex=!!localStorage.getItem('dilly-exact')}catch(e){}if(!ex)while(step>0&&D.lesson[step].t!=='sec')step--;runStep()};
 $('cPause').onclick=()=>{paused=!paused;$('cPause').textContent=paused?'Davam et':'Pauza';$('cPause').classList.toggle('go',paused);if(paused){au.pause();micStop()}};
@@ -1079,7 +1137,7 @@ if(REF){document.documentElement.lang=REF;fetch('ui.'+REF+'.json',{cache:'no-cac
 fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;if(D.meta){document.title=D.meta.title||document.title;if(D.meta.crumb)$('crumb').textContent=D.meta.crumb;document.documentElement.classList.toggle('zh',ZH())}total=D.lesson.filter(s=>s.t==='sec').reduce((a,s)=>a+s.min,0);rig();vocList();
  {const n=(LESSON.match(/(\d+)-(\d+)$/)||[]).slice(1).join('.');if(n&&n!=='1.1'){const st=$('start');st.querySelector('h2').textContent='Dərsə xoş gəldin';const pp=st.querySelector('p');pp.textContent=pp.textContent.replace('1.1',n)}}
  const noVoice=D.lesson.length<3||(!!REF&&!(D.meta&&D.meta.voiced));if(noVoice){$('tL').hidden=true;$('tL').onclick=null}
- const want=location.hash.slice(1);setMode(want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
+ loadExtra();const want=location.hash.slice(1);setMode(want==='extra'&&EXTRA?'X':want==='grammar'?'G':want==='vocab'?'V':want==='workbook'?'W':want==='book'||noVoice?'B':'L');azxInit();if(D.demoTalk)demoTalk()}).catch(e=>{console.error('load',e&&e.stack||e);$('book').innerHTML='<p>Dərs yüklənmədi. Səhifəni yenilə.</p>'});
 }
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};

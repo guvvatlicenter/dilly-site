@@ -1,0 +1,261 @@
+{
+"street": {
+"title": "Hey, what's up?",
+"lead": "Dərslikdə \"Hello, how are you?\" öyrəndin. Londonda və Nyu-Yorkda insanlar dostları ilə bir az başqa danışır. Bu səhifədə həmin canlı ifadələr var.",
+"rows": [
+[
+"Hello! / Hi!",
+"salam",
+[
+[
+"Hey!",
+"səmimi",
+"hər yerdə"
+],
+[
+"Hiya!",
+"səmimi",
+"Britaniya"
+],
+[
+"Yo!",
+"küçə",
+"Amerika"
+]
+]
+],
+[
+"How are you?",
+"necəsən?",
+[
+[
+"How's it going?",
+"səmimi",
+"hər yerdə"
+],
+[
+"What's up?",
+"səmimi",
+"hər yerdə"
+],
+[
+"You alright?",
+"səmimi",
+"Britaniya"
+]
+]
+],
+[
+"I'm fine, thanks.",
+"yaxşıyam, sağ ol",
+[
+[
+"Not bad, you?",
+"səmimi",
+"hər yerdə"
+],
+[
+"Can't complain.",
+"səmimi",
+"hər yerdə"
+],
+[
+"Not much, you?",
+"səmimi",
+"\"What's up?\" sualına cavab"
+]
+]
+],
+[
+"Nice to meet you.",
+"tanış olmağıma şadam",
+[
+[
+"Good to meet you.",
+"səmimi",
+"hər yerdə"
+],
+[
+"Great to meet you!",
+"səmimi",
+"hər yerdə"
+]
+]
+],
+[
+"friend",
+"dost",
+[
+[
+"mate",
+"səmimi",
+"Britaniya, Avstraliya"
+],
+[
+"buddy",
+"səmimi",
+"Amerika"
+],
+[
+"dude",
+"küçə",
+"Amerika"
+]
+]
+],
+[
+"Goodbye!",
+"sağ ol",
+[
+[
+"See ya!",
+"səmimi",
+"hər yerdə"
+],
+[
+"Catch you later!",
+"səmimi",
+"hər yerdə"
+],
+[
+"Cheers!",
+"səmimi",
+"Britaniya, həm də \"sağ ol\""
+]
+]
+]
+],
+"tips": [
+[
+"\"What's up?\" sualına \"I'm fine\" demirlər",
+"Bu sual \"nə var, nə yox?\" deməkdir. Təbii cavab \"Not much, you?\" və ya \"Nothing much\" olur."
+],
+[
+"\"You alright?\" narahatlıq sualı deyil",
+"Britaniyada bu, sadəcə salamdır. \"Yeah, you?\" deyib keçmək kifayətdir."
+],
+[
+"Kimə demək olmaz",
+"\"Yo\", \"dude\" və \"What's up?\" dostlar üçündür. Müəllimə, müdirə və müsahibədə dərslikdəki formadan istifadə et."
+]
+],
+"dialog": [
+[
+"Ryan",
+"Hey mate, you alright?",
+"Salam, dostum, necəsən?"
+],
+[
+"Jack",
+"Yeah, not bad. You?",
+"Pis deyil. Sən necəsən?"
+],
+[
+"Ryan",
+"Can't complain. This is Chloe.",
+"Şikayətim yoxdur. Bu, Kloidir."
+],
+[
+"Jack",
+"Hiya, Chloe! Good to meet you.",
+"Salam, Kloi! Tanış olmağıma şadam."
+],
+[
+"Chloe",
+"Hey! Great to meet you too.",
+"Salam! Mən də şadam."
+],
+[
+"Ryan",
+"Right, gotta go. Catch you later!",
+"Yaxşı, getməliyəm. Sonra görüşərik!"
+],
+[
+"Jack",
+"Cheers, see ya!",
+"Sağ ol, görüşərik!"
+]
+],
+"quiz": [
+[
+"Dostun soruşur: \"What's up?\" Ən təbii cavab hansıdır?",
+[
+"Not much, you?",
+"I'm fine, thank you.",
+"Yes, it is."
+],
+0
+],
+[
+"Londonda həmkarın deyir: \"You alright?\" O nə demək istəyir?",
+[
+"Sənə nəsə olub?",
+"Salam, necəsən?",
+"Hazırsan?"
+],
+1
+],
+[
+"Hansı ifadəni iş müsahibəsində demək olmaz?",
+[
+"Nice to meet you.",
+"Yo, what's up, dude?",
+"Good morning."
+],
+1
+]
+]
+},
+"culture": {
+"title": "İngilislərlə ilk tanışlıq",
+"img": "v_nice",
+"lead": "Emili Londonda yeni işə başlayır. İlk gün həmkarları ilə necə tanış olur?",
+"text": [
+"İngiltərədə ilk tanışlıqda əl sıxırlar, gözə baxıb gülümsəyirlər. Öpüşmək və qucaqlaşmaq yalnız yaxın dostlar arasında olur.",
+"İş yerində hamı bir-birini adla çağırır, hətta müdiri də. Müdir özünü \"Hi, I'm Tom\" deyə təqdim edirsə, ona \"Tom\" demək normaldır.",
+"\"How are you?\" əslində salamın bir hissəsidir. Qarşı tərəf uzun cavab gözləmir, \"Good, thanks. You?\" demək kifayətdir.",
+"Söhbət çox vaxt havadan başlayır: \"Lovely day, isn't it?\" İngilislər üçün bu, buz qırmaq üsuludur."
+],
+"compare": [
+"Bəs Azərbaycanda?",
+"Bizdə ilk tanışlıqda \"Neçə yaşın var?\" və ya \"Evlisən?\" soruşmaq adi haldır. İngilis üçün bu suallar çox şəxsidir. İlk görüşdə yaş, maaş və ailə vəziyyəti haqqında soruşma."
+],
+"words": [
+[
+"small talk",
+"smol tok",
+"qısa, yüngül söhbət"
+],
+[
+"handshake",
+"hendşeyk",
+"əl sıxma"
+],
+[
+"first name",
+"fö:st neym",
+"ad"
+]
+],
+"quiz": [
+[
+"Yeni müdirin özünü \"Hi, I'm Tom Harris\" deyə təqdim etdi. Ona necə müraciət edərsən?",
+[
+"Tom",
+"Mister Tom",
+"Müdir bəy"
+],
+0
+],
+[
+"İngilislə ilk görüşdə hansı sual yerinə düşmür?",
+[
+"Where are you from?",
+"How old are you?",
+"Do you like London?"
+],
+1
+]
+]
+}
+}

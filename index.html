@@ -2792,8 +2792,8 @@ html.wlmode .wlv{display:block;position:absolute;z-index:1;left:50%;top:104px;tr
 html.wlmode .wlbl{display:block;position:absolute;z-index:-1;left:50%;width:100vw;transform:translateX(-50%);top:-230px;bottom:-200px;pointer-events:none}
 .wlbl i,.wlbl b{position:absolute;inset:0;display:block}
 .wlbl i{display:none!important}
-html.wlmode .wlm{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.18) 66%,transparent 80%);mask-image:linear-gradient(to bottom,#000 0,#000 34%,rgba(0,0,0,.55) 52%,rgba(0,0,0,.18) 66%,transparent 80%)}
-html.wlmode .wlp{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 22%,rgba(0,0,0,.55) 47%,rgba(0,0,0,.18) 66%,transparent 85%);mask-image:linear-gradient(to bottom,#000 0,#000 22%,rgba(0,0,0,.55) 47%,rgba(0,0,0,.18) 66%,transparent 85%)}
+/* both devices stay solid; one plum veil over them melts the lower part into the page (nothing shows through the phone) */
+html.wlmode .wlv::after{content:"";position:absolute;z-index:3;top:0;bottom:-2px;left:-14%;right:-14%;pointer-events:none;background:linear-gradient(to bottom,rgba(59,21,57,0) 0,rgba(59,21,57,0) 34%,rgba(59,21,57,.45) 52%,rgba(59,21,57,.82) 66%,#3B1539 80%)}
 /* progressive blur stays inside each screen (clipped by the screen's own rounded edge) */
 .wlm-s::before,.wlm-s::after,.wlp-s::before,.wlp-s::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none}
 .wlm-s::before,.wlp-s::before{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,transparent 34%,#000 52%);mask-image:linear-gradient(to bottom,transparent 34%,#000 52%)}
@@ -2838,7 +2838,7 @@ html.wlmode body .stage .ltop{position:absolute!important;z-index:4;left:0!impor
  html.wlmode .wlbrand{--h:66px;text-align:center}
  html.wlmode .stage .inav{position:relative!important;right:auto!important;top:auto!important;justify-content:center!important}
  html.wlmode .wlv{position:relative;left:auto;top:auto;transform:none;width:min(62vw,250px);margin:22px auto 0}
- html.wlmode .wlm,html.wlmode .wlp{-webkit-mask-image:none;mask-image:none}
+ html.wlmode .wlv::after{display:none}
  .wlm{display:none}
  .wlp{position:relative;right:auto;top:auto;width:100%}
  html.wlmode .wlbl{top:-200px;bottom:-40px}

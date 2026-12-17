@@ -592,7 +592,7 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .rd-cv img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px var(--tint)}
 .rd-body h1{margin-top:0}
 .rd-txt p{font-size:20px;line-height:1.7;margin:0 0 16px;font-weight:500}
-.rd-txt+.x-dlg .x-dl p{font-size:18px}
+.rd-c{cursor:default;justify-content:center;text-align:center}.rd-c .lv-t{align-items:center}
 .rd-w{position:relative;background:var(--tint);color:var(--g1);font-weight:700;border-radius:8px;padding:0 4px;cursor:pointer}
 .rd-w.on::after{content:attr(data-az);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--g1);color:#fff;font-size:14px;font-weight:600;line-height:1;padding:9px 12px;border-radius:12px;z-index:5;pointer-events:none}
 .rd-hint{color:var(--soft);font-size:14px;margin:12px 0 0;text-align:center}
@@ -787,13 +787,12 @@ function renderRead(){const book=$('book');if(!READ){book.innerHTML='';return}co
  let h=`<section class="page rp"><div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U('Oxu'))}</b><small>${esc(R.meta)}</small></div>
  <div class="rd-top"><div class="rd-cv"><img src="${esc(R.cover)}" alt="${esc(R.title)}"></div><div class="rd-body"><h1 class="${z?'zhw':''}">${esc(R.title)}</h1><p class="x-lead">${esc(R.lead)}</p>
  <div class="rd-txt">${R.paras.map(p=>`<p class="${z?'zhw':''}">${mk(p)}</p>`).join('')}</div>
- <div class="x-dlg">${R.dialog.map(([w,l])=>`<div class="x-dl" data-lv="${esc(l)}" role="button" tabindex="0"><b>${esc(w)}</b>${xSayBtn(l)}<div><p class="${z?'zhw':''}">${mk(l)}</p></div></div>`).join('')}</div>
- <p class="rd-hint">${esc(U('Rəngli sözə toxun: tərcüməsini görəcək və tələffüzünü eşidəcəksən.'))}</p></div></div>
- <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${R.glossary.map(([w,az])=>`<div class="lv-c" data-lv="${esc(w)}" role="button" tabindex="0"><span class="pl">${PLAY}</span><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b><span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
+ <p class="rd-hint">${esc(U('Rəngli sözə toxun, tərcüməsini görəcəksən.'))}</p></div></div>
+ <h2 class="x-h">${esc(U('Yeni sözlər'))}</h2><div class="lv-grid">${R.glossary.map(([w,az])=>`<div class="lv-c rd-c"><div class="lv-t"><b class="${z?'zhw':''}">${esc(w)}</b><span class="lv-a">${esc(az)}</span></div></div>`).join('')}</div>
  <h2 class="x-h">${esc(U('Özünü yoxla'))}</h2><div class="its">${R.quiz.map(([q,o,a],k)=>choice('rq'+k,q,o.map(x=>U(x)),a,k+1)).join('')}</div></section>`;
  book.innerHTML=h;bindBook();
- book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on');lvSay(m.dataset.lv,null)};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});
- book.querySelectorAll('[data-lv]:not(.rd-w)').forEach(c=>{c.onclick=e=>{e.stopPropagation();const btn=c.classList.contains('pl')?c:c.querySelector('.pl');lvSay(c.dataset.lv,btn)};c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}});
+ book.querySelectorAll('.rd-w').forEach(m=>{m.onclick=e=>{e.stopPropagation();book.querySelectorAll('.rd-w.on').forEach(x=>x!==m&&x.classList.remove('on'));m.classList.toggle('on')};m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}});
+
 }
 function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;$('tX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
 function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}

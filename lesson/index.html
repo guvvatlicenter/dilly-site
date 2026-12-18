@@ -19,6 +19,10 @@
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 
+/* header logo + "Dilly": the stick's lower end and the letters share one line, the word sits close to the stick */
+.logo{display:block!important;white-space:nowrap;line-height:1!important}
+.logo svg{width:1.336em!important;height:1.43em!important;vertical-align:-.031em;display:inline-block;margin-right:.14em}
+@media (max-width:760px){.logo svg{width:28px!important;height:30px!important;margin-right:0;vertical-align:middle}}
 /* logo + "Dilly" on the cover: the stick's lower end and the letters share one line, the word sits close to the stick */
 .cv-top{display:block!important;white-space:nowrap}
 .cv-top svg{width:1.336em!important;height:1.43em!important;vertical-align:-.031em;display:inline-block;margin-right:.14em}
@@ -706,7 +710,7 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 <body class="lesson">
 <header class="bar">
  <button class="lbk" id="lBack" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Geri</span></button>
- <a class="logo" href="/" aria-label="Dilly ana səhifə"><svg viewBox="12 10 64 74" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="#14121a"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#14121a" transform="rotate(10 61 76)"/></svg>Dilly</a>
+ <a class="logo" href="/" aria-label="Dilly ana səhifə"><svg viewBox="12 10 64 68.5" aria-hidden="true"><circle cx="34" cy="60" r="17" fill="#14121a"/><rect x="55" y="16" width="12" height="60" rx="6" fill="#14121a" transform="rotate(10 61 76)"/></svg>Dilly</a>
  <span class="crumb" id="crumb">English A1, Unit 1, 1.1</span>
  <div class="tabsx">
  <nav class="tabs tabs1" role="tablist" aria-label="Dərs">

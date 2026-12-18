@@ -19,10 +19,10 @@
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Shantell Sans';font-style:normal;font-weight:300 800;font-display:swap;src:url(/fonts/shantell-sans-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
 
-/* header logo + "Dilly": the stick's lower end and the letters share one line, the word sits close to the stick */
-.logo{display:block!important;white-space:nowrap;line-height:1!important}
-.logo svg{width:1.336em!important;height:1.43em!important;vertical-align:-.031em;display:inline-block;margin-right:.14em}
-@media (max-width:760px){.logo svg{width:28px!important;height:30px!important;margin-right:0;vertical-align:middle}}
+/* header logo + "Dilly": the stick's lower end and the letters share one line, the word sits close to the stick, the pair is centred on the bar */
+.logo{display:inline-flex!important;align-items:baseline!important;gap:.12em!important;line-height:1!important;transform:translateY(-4px)}
+.logo svg{width:1.12em!important;height:1.2em!important;display:block}
+@media (max-width:760px){.logo svg{width:28px!important;height:30px!important}.logo{transform:none}}
 /* logo + "Dilly" on the cover: the stick's lower end and the letters share one line, the word sits close to the stick */
 .cv-top{display:block!important;white-space:nowrap}
 .cv-top svg{width:1.336em!important;height:1.43em!important;vertical-align:-.031em;display:inline-block;margin-right:.14em}

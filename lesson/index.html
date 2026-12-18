@@ -705,6 +705,12 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .zhw{font-family:'Noto Sans SC','Shantell Sans',sans-serif}
 @media(max-width:760px){.x-row{grid-template-columns:1fr}.x-cul{grid-template-columns:1fr}.x-dl{grid-template-columns:64px 34px minmax(0,1fr);gap:8px;padding:10px}}
 .xp .x-lead,.xp .x-txt p,.xp .x-tip p,.xp .x-cmp p{line-height:1.55!important}
+
+/* "Davam et" (paused): the word keeps clear space on both sides; its column is a little wider and the word shrinks with the bar */
+.ctl{container-type:inline-size}
+.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr)!important}
+#cPause.go{font-size:clamp(10.5px,calc((100cqw - 24px)*.0577 - 4.6px),12px)!important;padding:0 10px!important;letter-spacing:0}
+@container (max-width:330px){#cAgain{font-size:12px!important}}
 </style>
 </head>
 <body class="lesson">

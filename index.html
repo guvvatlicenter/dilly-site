@@ -1450,25 +1450,6 @@ body{background:transparent!important}
 }
 
 /* ===== English intro film: plays once, then the word "English" flies into the registration card ===== */
-.film{position:fixed;inset:0;z-index:2147482000;background:#160c33;overflow:hidden;opacity:0;transition:opacity .45s ease}
-.film.on{opacity:1}
-.film .fbg,.film .fv{position:absolute;transition:filter 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
-.film .fbg{inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(30px) saturate(1.15) brightness(.82)}
-.film .fv{inset:0;width:100%;height:100%;object-fit:contain}
-@media (min-aspect-ratio:3/2){.film .fv{object-fit:cover}.film .fbg{display:none}}
-.film .fsky{position:absolute;inset:0;background:var(--sky,#A1D7F7);opacity:0;transition:opacity .9s ease .2s}
-.film.out .fv,.film.out .fbg{filter:blur(16px);transform:scale(1.06);opacity:0}
-.film.out .fsky{opacity:1}
-.film .fsub{position:absolute;left:50%;bottom:max(6.5vh,calc(env(safe-area-inset-bottom) + 26px));translate:-50% 0;width:min(88vw,1080px);text-align:center;font:600 clamp(16px,1.6vw,25px)/1.4 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(10,6,24,.35);opacity:0;transition:opacity .22s ease;pointer-events:none;text-wrap:balance}
-.film .fsub.on{opacity:1}
-.film .fsub span{background:rgba(16,10,34,.46);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:.18em .6em;border-radius:.55em;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.75}
-.film .fsub b{font-weight:700}
-.film.out .fsub{opacity:0}
-.film .fbtn{position:absolute;top:max(16px,env(safe-area-inset-top));font:500 15px/1 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;transition:opacity .3s,background .2s}
-.film .fbtn:hover{background:rgba(255,255,255,.26)}
-.film .fskip{right:clamp(16px,2.4vw,34px)}
-.film .fsnd{left:clamp(16px,2.4vw,34px)}
-.film.out .fbtn{opacity:0;pointer-events:none}
 html.resume .wall,html.resume .lroom{visibility:hidden}
 html.resume body{background:#FBF7FA}
 
@@ -5590,7 +5571,7 @@ function wvCopy(animate){const box=wall.querySelector('#wvCopy');if(!box)return;
  const fill=()=>{if(WV.sel===null){box.innerHTML=`<span class="ln"><p class="wv-eye">${esc(v.eye)}</p></span><span class="ln"><h1 class="wv-hi">${esc(v.hi)}</h1></span><span class="ln"><p class="wv-sub">${esc(v.sub)}</p></span>`;wvFit();return}
   const k=WV.keys[WV.sel],open=!!LANG_ROOMS[k]&&(DILLY_DEV||DILLY_OPEN);
   box.innerHTML=`<span class="ln"><h1 class="wv-name">${esc(t.names[k])}</h1></span><span class="ln"><p class="wv-about">${esc((WV_ABOUT[ui]||WV_ABOUT.en)[k])}</p></span><span class="ln"><div class="wv-cta">${open?`<button class="wv-go" id="wvGo" type="button" style="--n:${[...v.go].length}"><span>${esc(v.go)}</span></button>`:`<span class="wv-soon">${esc(v.soon)}</span>`}</div></span>${k==='english'?wvNextHtml():''}`;
-  wvNextWire(box);const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);if(f.dataset.k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)}};wvFit();wvCardFit()};
+  wvNextWire(box);const go=box.querySelector('#wvGo');if(go)go.onclick=()=>{const f=wall.querySelector('.wv-card[data-n="'+WV.sel+'"]');if(f){clearInterval(WV.auto);pickLang(f)}};wvFit();wvCardFit()};
  if(!animate){fill();return}
  box.classList.add('out');setTimeout(()=>{fill();box.classList.remove('out');box.classList.add('pre');void box.offsetWidth;box.classList.remove('pre')},270)}
 addEventListener('resize',()=>{if(wvActive()){const wv=wall.querySelector('#wv');wv.classList.add('still');wvLayoutNow();requestAnimationFrame(()=>wv.classList.remove('still'))}});
@@ -5605,7 +5586,7 @@ const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'))
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
  return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
 function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas('#FFFFFF')},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
- if(k==='english'&&!document.getElementById('film'))playFilm(f);else pickLang(f)})}
+ pickLang(f)})}
 
 /* the next language, shown as "coming soon" so people keep an eye on it */
 const NEXT_T={az:['Tezliklə','Çin dili','Gələndə xəbər ver','Gələndə xəbər verəcəyik'],ru:['Скоро','Китайский язык','Сообщить о запуске','Сообщим о запуске'],en:['Coming soon','Chinese','Tell me when it opens','We will tell you']};
@@ -5614,48 +5595,8 @@ function wvNextHtml(){const t=NEXT_T[ui]||NEXT_T.az,on=nextOn();return `<span cl
 function wvNextWire(box){const b=box.querySelector('#wvNx');if(!b)return;b.onclick=()=>{try{localStorage.setItem('dilly-notify-zh','1')}catch(e){}b.textContent=(NEXT_T[ui]||NEXT_T.az)[3];b.classList.add('on');b.disabled=true}}
 async function notifyFlush(){if(!nextOn())return;try{await API.rpc('notify_lang',{p_lang:'chinese'});localStorage.removeItem('dilly-notify-zh')}catch(e){}}
 
-/* English intro film. Shown once, the first time someone presses the start label on the English card */
-const FILM_SUB={
- az:[[.6,4.3,'Hər səhər dünyanın böyük şəhərləri eyni dildə oyanır.'],[4.55,6.75,'Londonda insanlar avtobusa tələsir,'],[6.8,10.1,'Nyu-Yorkda taksi saxlayır, metroda qatar gözləyir.'],[10.15,13.5,'Biri işdən evə qayıdır, biri kofe içib söhbət edir,'],[13.5,16.45,'biri də dostları ilə şəhərin gecəsini qarşılayır.'],[16.45,19.35,'Bu insanların hamısı eyni dildə danışır.'],[19.4,21.9,'İngilis dili onları bir araya gətirir.'],[21.9,27.1,'İndi dünyanın ən çox danışılan dilini, ingilis dilini danışmaq sırası səndədir.'],[27.25,29.25,'Hazırsansa, getdik!'],[29.25,30.4,'Necə deyərlər...'],[30.4,33.75,'<b>Let’s get started!</b>']],
- en:[[.6,4.3,'Every morning, the great cities of the world wake up in one language.'],[4.55,6.75,'In London, people rush to catch the bus,'],[6.8,10.1,'in New York they hail a taxi, and in the subway they wait for the train.'],[10.15,13.5,'Someone heads home from work, someone chats over a coffee,'],[13.5,16.45,'and someone meets the city night with friends.'],[16.45,19.35,'All these people speak one language.'],[19.4,21.9,'English brings them together.'],[21.9,27.1,'Now it’s your turn to speak the most spoken language in the world, English.'],[27.25,29.25,'If you’re ready, let’s go!'],[29.25,30.4,'As they say...'],[30.4,33.75,'<b>Let’s get started!</b>']],
- ru:[[.7,5.4,'Каждое утро крупнейшие города мира просыпаются на одном языке.'],[5.6,7.65,'В Лондоне люди спешат на автобус,'],[7.7,11.05,'в Нью-Йорке ловят такси, в метро ждут поезд.'],[11.05,15.1,'Кто-то возвращается домой с работы, кто-то беседует за чашкой кофе,'],[15.1,18.1,'а кто-то встречает ночной город с друзьями.'],[18.15,20.9,'Все эти люди говорят на одном языке.'],[20.9,23.05,'Английский объединяет их.'],[23.05,28.3,'Теперь твоя очередь заговорить на самом распространённом языке мира, на английском.'],[28.3,29.95,'Готов? Поехали!'],[29.95,31.05,'Как говорится...'],[31.05,34.0,'<b>Let’s get started!</b>']]};
-const FILM_WORD={az:33.7,ru:33.95};
-const FILM_T={az:['Keç','Səsi aç'],en:['Skip','Sound on'],ru:['Пропустить','Включить звук']};
 /* someone who has signed in on this device before gets the welcome card with log in; a newcomer goes straight to sign up */
 const hadAcct=()=>{try{return !!localStorage.getItem('dilly-last')}catch(e){return false}};
-function playFilm(f){
- const vl=ui==='ru'?'ru':'az',sl=FILM_SUB[ui]?ui:'az',subs=FILM_SUB[sl],tx=FILM_T[ui]||FILM_T.az,q=innerWidth>=1000?'1080':'720';
- const src=`film/en-${vl}-${q}.mp4`;
- const el=document.createElement('div');el.className='film';el.id='film';
- el.innerHTML=`<video class="fbg" muted playsinline preload="auto" poster="film/poster.jpg" src="${src}"></video><video class="fv" playsinline preload="auto" poster="film/poster.jpg" src="${src}"></video><div class="fsky"></div><p class="fsub" aria-live="polite"></p><button class="fbtn fskip" type="button">${esc(tx[0])}</button><button class="fbtn fsnd" type="button" hidden>${esc(tx[1])}</button>`;
- document.body.appendChild(el);document.documentElement.classList.add('filmon');
- const v=el.querySelector('.fv'),bg=el.querySelector('.fbg'),sub=el.querySelector('.fsub'),snd=el.querySelector('.fsnd');
- let done=false,cur=-1;
- requestAnimationFrame(()=>el.classList.add('on'));
- const go=()=>{v.play().catch(()=>{v.muted=true;snd.hidden=false;v.play().catch(()=>{})});bg.play().catch(()=>{})};
- go();
- snd.onclick=()=>{v.muted=false;snd.hidden=true};
- v.addEventListener('timeupdate',()=>{
-  const t=v.currentTime;if(Math.abs(bg.currentTime-t)>.25)bg.currentTime=t;
-  const k=subs.findIndex(c=>t>=c[0]&&t<c[1]);
-  if(k!==cur){cur=k;if(k<0)sub.classList.remove('on');else{sub.innerHTML='<span>'+subs[k][2]+'</span>';sub.classList.add('on')}}
-  if(!done&&t>=FILM_WORD[vl]+2.6)finish()});
- v.addEventListener('ended',finish);
- v.addEventListener('error',finish);
- el.querySelector('.fskip').onclick=finish;
- function finish(){
-  if(done)return;done=true;
-  el.classList.add('out');sub.classList.remove('on');
-  setTimeout(()=>{try{v.pause();bg.pause()}catch(e){}},1100);
-  pickLang(f);
-  const t0=performance.now();
-  (function wait(){
-   const c=document.querySelector('#lroom.on #lcard h2'),now=performance.now();
-   if(c&&!wait.f)wait.f=now;
-   if((c&&now-wait.f>300&&now-t0>1300)||now-t0>4500){el.style.transition='opacity .7s ease';el.style.opacity='0';setTimeout(()=>{el.remove();document.documentElement.classList.remove('filmon')},750);return}
-   requestAnimationFrame(wait)})();
- }
-}
 function pickLang(f){
  if(!DILLY_DEV&&!DILLY_OPEN)return;
  if(f.classList.contains('sel')&&wall.classList.contains('picked'))return;

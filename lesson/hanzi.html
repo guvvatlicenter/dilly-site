@@ -75,7 +75,12 @@ header p{margin:0;opacity:.92;max-width:640px}
  .grid{grid-template-columns:repeat(3,1fr);gap:9px}
  .card{padding:8px 8px 8px;border-radius:18px}
 }
-</style><script>if(self!==top)document.documentElement.classList.add('emb')</script><style>.emb header .top,.emb header a[href="/"],.emb header a[href^="kitab"]{display:none!important}</style></head><body>
+
+/* inside the installed app: no pull-to-refresh jump or rubber band at the page edges */
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
+</style><script>if(self!==top)document.documentElement.classList.add('emb')</script><style>.emb header .top,.emb header a[href="/"],.emb header a[href^="kitab"]{display:none!important}
+.foot{line-height:1.7}
+</style></head><body>
 <header><a href="/">Dilly</a>
 <h1>Heroqlif dəftəri</h1>
 <p>Hər dərsin yeni heroqlifləri. Əvvəl cizgilərin ardıcıllığına bax, sonra barmağınla və ya siçanla özün yaz.</p>

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{background:#3B163A}</style>
+<style>html{background:#3B163A}
+/* inside the installed app: no pull-to-refresh jump or rubber band at the page edges */
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
+</style>
 <script>/* public visitors see the waitlist; only the builder (dev key) sees the app */
 (function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
 </script>
@@ -3057,6 +3060,89 @@ html:not(.stg) .stage>*{visibility:hidden!important}
  .dz .dz-bks{gap:10px;min-height:0}.dz .dz-cv{min-height:150px;padding:12px}.dz .dz-cv em{top:12px;right:12px;font-size:11px;height:22px}
  .dz .dz-lock{min-height:0;padding:36px 22px}
 }
+
+/* ===== phone audit 19 Dec 2026: no cut words, no overlaps, readable header, smooth taps ===== */
+@media(max-width:760px){
+ /* language cards: one whole sentence instead of a cut paragraph, the button stays on one line */
+ .wsp-ab{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+ .wsp-ab .wsp-s2{display:none}
+ .wsp-go{white-space:nowrap;font-size:clamp(14px,4.3vw,17px)!important;padding:.62em 1em .7em!important}
+}
+@media(max-width:860px){
+ /* dashboard header on the course colour: white greeting, right aligned next to the avatar */
+ .dash.v2 .dx-hi{margin-left:auto!important;margin-right:2px!important;text-align:right!important;white-space:nowrap}
+ .dash.v2 .dx-hi b{color:#fff!important}
+ .dash.v2 .dx-hi span{color:rgba(255,255,255,.86)!important;justify-content:flex-end}
+ .dash.v2 .dx-hi span i{background:#FBC84B!important}
+}
+@media(max-width:350px){.dash.v2 .dx-hi span{display:none!important}}
+@media(max-width:760px){.dz .dz-bk>b{font-size:clamp(11.5px,3.6vw,15px)!important;white-space:nowrap}}
+/* small book covers: the level box goes under the course word when the cover is narrow, so they never overlap */
+.dz .dz-cv{container-type:inline-size}
+@container (max-width:150px){
+ .dz .dz-cv em.bk2-lv{position:relative!important;top:auto!important;right:auto!important;display:inline-flex!important;align-self:flex-start!important;width:auto!important;margin-top:6px;z-index:2}
+ .dz .dz-cv .dz-k{display:none!important}
+ .dz .dz-cv b.dz-w.lat{font-size:min(16px,17cqw)!important}
+}
+
+@media(max-width:760px){
+ /* calendar: seven day chips in one row, short names only */
+ .cal-days{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important}
+ .cal-day{height:48px!important;border-radius:14px!important}
+ .cal-day span{display:none!important}
+ .cal-day b{font-size:clamp(12px,3.6vw,15px)!important}
+ .cal-nav b{font-size:14px!important;line-height:1.25}
+ /* progress: no empty block under the summary, labels fit their pills, the today bubble clears the title */
+ .pv-hi{flex:none!important}
+ .pv-sg b{padding:0 4px!important;font-size:12px!important;overflow:visible!important;text-overflow:clip!important}
+ .pv-sg small{font-size:12.5px!important;white-space:nowrap}
+ .pv-bars{margin-top:52px!important}
+ /* lesson rows on home: the subtitle wraps instead of being cut */
+ .dz .dz-lt span{white-space:normal!important;overflow:visible!important;line-height:1.3}
+ /* shelf: the short description shows whole and never runs under the buttons */
+ .sbk-t span{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+ /* media: titles under the posters are readable on the dark page and may take two lines */
+ .mxc-t{white-space:normal!important;overflow:visible!important;line-height:1.25!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important}
+ .dash.v2 .dmain[data-v=media] .mx-h,.dash.v2 .dmain[data-v=media] .mxc-t{color:#fff!important}
+ .dash.v2 .dmain[data-v=media] .mxc-m,.dash.v2 .dmain[data-v=media] .mxc-m span{color:rgba(255,255,255,.7)!important}
+ /* toast sits above the bottom bar, never on top of it */
+ .dtoast{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important;max-width:calc(100vw - 48px);text-align:center;white-space:normal}
+}
+
+/* phone audit 2, small phones (320 to 360) */
+@media (max-width:400px){
+ .wlcd{gap:6px}
+ .wlcd div{flex:1 1 0;min-width:0;width:auto!important;max-width:84px}
+}
+@media (max-width:360px){
+ .wsb b{font-size:clamp(13px,4.35vw,15px);letter-spacing:-.005em}
+}
+@media (max-width:760px){
+ .mxc-m span:first-child{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ .mxc-m{align-items:flex-start}
+ .mxc-m span:last-child{flex:none}
+}
+
+@media (max-width:400px){
+ .dz .dz-lvh{flex-wrap:wrap;row-gap:10px}
+ .dz .dz-lvh em{flex:none}
+ .dz .dz-st b{font-size:clamp(26px,9.2vw,34px)}
+ .dz .dz-st{padding-left:12px!important;padding-right:12px!important}
+ .dz .dz-st>:not(b),.dz .dz-st>:not(b) *{font-size:12.5px!important}
+ .pv-cal .pv-ch{flex-wrap:wrap;row-gap:10px}
+ .pv-mo{flex:none;white-space:nowrap}
+ .pv-pdf{flex:none;white-space:nowrap;padding:0 12px!important;font-size:14px!important}
+ .pv-sum small{padding:0 8px!important;font-size:13px!important;white-space:nowrap}
+}
+
+@media (max-width:360px){
+ .wlcd b{font-size:22px!important}
+ .wlcd span{font-size:10.5px!important}
+ .wv-top{padding-left:12px!important;padding-right:12px!important}
+ .wv-inav{gap:0!important;flex:none}
+ .wv-inav button,#wback{font-size:12px!important;padding:0 4px!important;white-space:nowrap}
+ .wv-tr{gap:2px!important}
+}
 </style>
 </head>
 <body>
@@ -4240,7 +4326,7 @@ const CAL_CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function calHTML(){const T=CAL_T[ui]||CAL_T.az,S=calSched(),plan=calPlan(S),now=new Date(),today=calYmd(now);if(!CAL.d)CAL.d=today;const cur=calParse(CAL.d);
  const sub=S?T.sub(S.days.slice().sort().map(i=>T.ds[i]).join(', '),S.time):T.none;
  let label='';if(CAL.mode==='day')label=T.dateL(cur.getDate(),T.mg[cur.getMonth()],T.df[calWd(cur)]);
- else if(CAL.mode==='week'){const m=new Date(cur);m.setDate(cur.getDate()-calWd(cur));const e=new Date(m);e.setDate(m.getDate()+6);label=m.getDate()+' '+T.mg[m.getMonth()]+'  '+e.getDate()+' '+T.mg[e.getMonth()]+' '+e.getFullYear();label=label.replace('  ',' / ')}
+ else if(CAL.mode==='week'){const m=new Date(cur);m.setDate(cur.getDate()-calWd(cur));const e=new Date(m);e.setDate(m.getDate()+6);label=m.getDate()+' '+T.mg[m.getMonth()]+'  '+e.getDate()+' '+T.mg[e.getMonth()]+' '+e.getFullYear();label=m.getMonth()===e.getMonth()?m.getDate()+' / '+e.getDate()+' '+T.mg[e.getMonth()]+' '+e.getFullYear():label.replace('  ',' / ')}
  else if(CAL.mode==='month')label=T.mo[cur.getMonth()]+' '+cur.getFullYear();else label=String(cur.getFullYear());
  const setup=(!S||CAL.edit)?calSetup(S,T):'';
  let body='';
@@ -5584,7 +5670,7 @@ const ZH_WORD='<svg class="zhw" viewBox="0 0 224 112" role="img" aria-label="中
 /* someone using the site in English is not offered English: only Chinese is shown */
 const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
- return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${esc(ab[k]||'')}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
+ return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${(()=>{const a=ab[k]||'',i=a.search(/[.!?](\s|$)/);return i>0&&i<a.length-2?`<span class="wsp-s1">${esc(a.slice(0,i+1))}</span><span class="wsp-s2"> ${esc(a.slice(i+2))}</span>`:esc(a)})()}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
 function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas('#FFFFFF')},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
  pickLang(f)})}
 

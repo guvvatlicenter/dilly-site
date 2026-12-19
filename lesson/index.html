@@ -26,6 +26,9 @@
 /* logo + "Dilly" on the cover: the stick's lower end and the letters share one line, the word sits close to the stick */
 .cv-top{display:block!important;white-space:nowrap}
 .cv-top svg{width:1.336em!important;height:1.43em!important;vertical-align:-.031em;display:inline-block;margin-right:.14em}
+
+/* inside the installed app: no pull-to-refresh jump or rubber band at the page edges */
+@media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
 </style><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Dilly lesson 1.1. Left: the electronic textbook, built from u1-1.json. Right: the talking teacher.
@@ -711,6 +714,12 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
 .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr)!important}
 #cPause.go{font-size:clamp(10.5px,calc((100cqw - 24px)*.0577 - 4.6px),12px)!important;padding:0 10px!important;letter-spacing:0}
 @container (max-width:330px){#cAgain{font-size:12px!important}}
+
+/* phone audit 19 Dec: long tab names get the room they need, no clipping */
+@media (max-width:760px){
+ .tabs4,.tabsS:not([hidden]){grid-template-columns:repeat(4,auto)!important}
+ .tabs4 button,.tabs4 .tlink,.tabsS button{font-size:clamp(12px,3.55vw,13.5px)!important;padding:0 6px!important;letter-spacing:0;text-overflow:clip}
+}
 </style>
 </head>
 <body class="lesson">

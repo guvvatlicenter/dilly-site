@@ -4640,6 +4640,8 @@ function dGo(v){if(v==='teachers')v='home';const d=document.getElementById('dash
 }
 /* Multimedia: own covers, YouTube player inside the site */
 const MX_I='lesson/img/';
+/* main character face focus per lesson image (same data as lesson/index.html FOC) */
+const MX_FOC={f_formal:"52% 26%",f_informal:"76% 25%",i_friend:"53% 17%",i_megan:"51% 20%",i_teacher:"56% 18%",opener:"70% 15%",ov_12:"69% 23%",ov_13:"56% 35%",p_emily:"52% 29%",p_jack:"47% 29%",p_megan:"57% 33%",real_life:"66% 34%",scene_orbit:"51% 28%",u12_card:"56% 21%",u12_form:"40% 22%",u12_numbers:"45% 21%",u12_opener:"50% 4%",u12_partner:"77% 22%",u13_game:"55% 23%",u13_jobs:"55% 41%",u13_opener:"65% 28%",u13_ryan:"52% 21%",u13_selfie:"52% 20%",v_bye:"76% 34%",v_ga:"59% 21%",v_ge:"49% 26%",v_gm:"47% 16%",v_hello:"51% 27%",v_hi:"46% 27%",v_how:"56% 18%",v_nice:"66% 17%",zh12_form:"55% 25%",zh12_office:"51% 25%",zh12_opener:"66% 11%",zh12_phone:"53% 26%",zh12_ye:"70% 21%",zh13_board:"58% 20%",zh13_opener:"50% 85%",zh13_shui:"83% 31%",zh_formal:"59% 21%",zh_informal:"55% 23%",zh_opener:"68% 25%",zh_ov12:"50% 21%",zh_ov13:"32% 32%",zh_real_life:"49% 18%",zh_scene:"53% 30%",zi_class:"56% 21%",zi_friend:"54% 27%",zi_mom:"69% 36%",zp_aili:"51% 27%",zp_chen:"53% 31%",zp_xiaoyu:"47% 30%",zv_hai:"52% 23%",zv_hao:"51% 21%",zv_nihao:"54% 22%",zv_renshi:"51% 19%",zv_wan:"55% 29%",zv_xiawu:"55% 24%",zv_zaijian:"57% 29%",zv_zao:"53% 22%"};
 const MXD=[
  // [ytId,title,by,tab,cat,dur,kids,art,note{az,ru,en}]
  ['yCjJyiqpAuU','Twinkle, Twinkle, Little Star','Super Simple Songs','s','kids','2:34',1,'',{az:'Yavaş temp, sadə sözlər',ru:'Медленный темп, простые слова',en:'Slow tempo, simple words'}],
@@ -4718,7 +4720,7 @@ function mxKid(){return dAge()<13}
 function mxList(tab){const k=mxKid();return mxData().filter(x=>x[3]===tab&&(!k||x[6]))}
 function mxCol(x){const p=MXP[x[4]]||MXP.pop;const i=mxData().filter(y=>y[4]===x[4]).indexOf(x);return p[(i<0?0:i)%p.length]}
 function mxPoster(x){const t=MXT[mxL()],[a,b]=mxCol(x);
- return `<span class="mxa${x[7]?' img':''}" style="--a:${a};--b:${b}">${x[7]?`<img src="${MX_I+x[7]}.webp" alt="" loading="lazy">`:''}<span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(x[1])}</b><span class="mxa-k">${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</span></span>`}
+ return `<span class="mxa${x[7]?' img':''}" style="--a:${a};--b:${b}">${x[7]?`<img src="${MX_I+x[7]}.webp" alt="" loading="lazy"${MX_FOC[x[7]]?` style="object-position:${MX_FOC[x[7]]}"`:''}>`:''}<span class="mxa-top"><span class="mxa-logo">${DI.mark}Dilly</span><em class="mxa-lv">A1</em></span><b class="mxa-t">${esc(x[1])}</b><span class="mxa-k">${esc(x[3]==='s'?t.kind.s:t.kind[x[4]])}</span></span>`}
 function mxPage(){const t=MXT[mxL()],L=mxL();DV.mxTab=DV.mxTab||'s';DV.mxCat=DV.mxCat||'all';
  const tab=DV.mxTab,list=mxList(tab),cats=[...new Set(list.map(x=>x[4]))];if(DV.mxCat!=='all'&&!cats.includes(DV.mxCat))DV.mxCat='all';
  const shown=DV.mxCat==='all'?list:list.filter(x=>x[4]===DV.mxCat);
@@ -4727,7 +4729,7 @@ function mxPage(){const t=MXT[mxL()],L=mxL();DV.mxTab=DV.mxTab||'s';DV.mxCat=DV.
  if(tab==='p')return `<div class="mx">${bar}<div class="mx-soon"><b>${esc(t.tabs.p)}</b><p>${esc(t.soon)}</p></div></div>`;
  return `<div class="mx">
  <div class="mx-bar"><div class="mx-seg" role="tablist">${['s','v','p'].map(k=>`<button type="button" role="tab" class="${k===tab?'on':''}" data-mxt="${k}">${esc(t.tabs[k])}</button>`).join('')}</div></div>
- <div class="mx-hero">${heroes.map((h,i)=>{const x=mxData().find(y=>y[0]===h[0]);const[a,b]=mxCol(x);return `<button type="button" class="mxh${i?' b':''}${h[1]?' img':''}" data-mx="${esc(x[0])}" style="--a:${a};--b:${b}">${h[1]?`<img src="${MX_I+h[1]}.webp" alt="">`:`<span class="mxh-word">${esc(x[1])}</span>`}<span class="mxh-tx"><small>${esc(t.kick[h[2]])}</small><b>${esc(x[1])}</b><span>${esc(h[3][L]||h[3].az)}</span><em>${DI.play}${esc(tab==='s'?t.listen:t.watch)}</em></span></button>`}).join('')}</div>
+ <div class="mx-hero">${heroes.map((h,i)=>{const x=mxData().find(y=>y[0]===h[0]);const[a,b]=mxCol(x);return `<button type="button" class="mxh${i?' b':''}${h[1]?' img':''}" data-mx="${esc(x[0])}" style="--a:${a};--b:${b}">${h[1]?`<img src="${MX_I+h[1]}.webp" alt=""${MX_FOC[h[1]]?` style="object-position:${MX_FOC[h[1]]}"`:''}>`:`<span class="mxh-word">${esc(x[1])}</span>`}<span class="mxh-tx"><small>${esc(t.kick[h[2]])}</small><b>${esc(x[1])}</b><span>${esc(h[3][L]||h[3].az)}</span><em>${DI.play}${esc(tab==='s'?t.listen:t.watch)}</em></span></button>`}).join('')}</div>
  <div class="mx-chips">${['all',...cats].map(c=>`<button type="button" class="${c===DV.mxCat?'on':''}" data-mxc="${c}">${esc(c==='all'?t.all:t.cats[c])}</button>`).join('')}</div>
  <h3 class="mx-h">${esc(DV.mxCat==='all'?t.pick:t.cats[DV.mxCat])}</h3>
  <div class="mx-grid">${tab==='s'&&DV.mxCat==='all'&&mxData()===MXD?mxOwnCards():''}${shown.map(x=>`<button type="button" class="mxc" data-mx="${esc(x[0])}">${mxPoster(x)}<span class="mxc-t">${esc(x[1])}</span><span class="mxc-m"><span>${esc(x[2])}</span>${x[5]?`<span>${esc(x[5])}</span>`:''}</span></button>`).join('')}</div>

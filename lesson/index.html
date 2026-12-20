@@ -111,7 +111,7 @@ h1,h2,h3{font-family:'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-ser
 .gimg figcaption{padding:10px 4px 0;font-weight:600}.gimg figcaption span{display:block;font-weight:400;opacity:.75;font-size:.92em}
 .gpics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.gpics .gimg{margin:0}
 /* opener */
-.opener{padding:0;overflow:hidden;position:relative;min-height:520px;display:flex;align-items:flex-end;background:#2b1a3a}
+.opener{padding:0;overflow:hidden;position:relative;min-height:max(520px,30vw);display:flex;align-items:flex-end;background:#2b1a3a}
 .opener .pic{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}.opener .pic img{object-position:72% center}
 .opener .shade{position:absolute;inset:0;background:linear-gradient(100deg,var(--g1) 0%,var(--g1) 52%,var(--g3) 100%);-webkit-mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%);mask-image:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55) 62%,#000 86%)}
 .opener .txt{position:relative;padding:32px clamp(18px,4vw,44px);color:#fff}
@@ -840,7 +840,9 @@ function azxInit(){const b=$('azx');if(!b||!AZX_OK||!(D.meta&&D.meta.azx))return
   document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};m.querySelector('.n').onclick=()=>m.remove();
   m.querySelector('.y').onclick=()=>{try{localStorage.setItem('dilly-azx-'+LESSON,'1');const L=JSON.parse(localStorage.getItem('dilly-coin-spend')||'[]');L.push({k:'azx',l:LESSON,c:20,t:Date.now()});localStorage.setItem('dilly-coin-spend',JSON.stringify(L))}catch(e){}go(true)}}}
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
-const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" srcset="img/${n}.webp?v=2 720w, img/m/${n}.webp?v=1 1440w, img/hd/${n}.webp?v=1 2880w" sizes="auto, (max-width: 760px) 100vw, 70vw" alt="" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset');this.src='img/${n}.webp?v=2'}else this.remove()"></div>`:'';
+/* main character face focus per image: crops always keep the face in view */
+const FOC={f_formal:"52% 26%",f_informal:"76% 25%",i_friend:"53% 17%",i_megan:"51% 20%",i_teacher:"56% 18%",opener:"70% 15%",ov_12:"69% 23%",ov_13:"56% 35%",p_emily:"52% 29%",p_jack:"47% 29%",p_megan:"57% 33%",real_life:"66% 34%",scene_orbit:"51% 28%",u12_card:"56% 21%",u12_form:"40% 22%",u12_numbers:"45% 21%",u12_opener:"50% 4%",u12_partner:"77% 22%",u13_game:"55% 23%",u13_jobs:"55% 41%",u13_opener:"65% 28%",u13_ryan:"52% 21%",u13_selfie:"52% 20%",v_bye:"76% 34%",v_ga:"59% 21%",v_ge:"49% 26%",v_gm:"47% 16%",v_hello:"51% 27%",v_hi:"46% 27%",v_how:"56% 18%",v_nice:"66% 17%",zh12_form:"55% 25%",zh12_office:"51% 25%",zh12_opener:"66% 11%",zh12_phone:"53% 26%",zh12_ye:"70% 21%",zh13_board:"58% 20%",zh13_opener:"50% 85%",zh13_shui:"83% 31%",zh_formal:"59% 21%",zh_informal:"55% 23%",zh_opener:"68% 25%",zh_ov12:"50% 21%",zh_ov13:"32% 32%",zh_real_life:"49% 18%",zh_scene:"53% 30%",zi_class:"56% 21%",zi_friend:"54% 27%",zi_mom:"69% 36%",zp_aili:"51% 27%",zp_chen:"53% 31%",zp_xiaoyu:"47% 30%",zv_hai:"52% 23%",zv_hao:"51% 21%",zv_nihao:"54% 22%",zv_renshi:"51% 19%",zv_wan:"55% 29%",zv_xiawu:"55% 24%",zv_zaijian:"57% 29%",zv_zao:"53% 22%"};
+const IMG=n=>n?`<div class="pic"><img${FOC[n]?` style="object-position:${FOC[n]}"`:''} src="img/${n}.webp?v=2" srcset="img/${n}.webp?v=2 720w, img/m/${n}.webp?v=1 1440w, img/hd/${n}.webp?v=1 2880w" sizes="auto, (max-width: 760px) 100vw, 70vw" alt="" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset');this.src='img/${n}.webp?v=2'}else this.remove()"></div>`:'';
 
 /* ---------- audio ---------- */
 const au=new Audio(),tr=new Audio();au.preload=tr.preload='auto';

@@ -840,7 +840,7 @@ function azxInit(){const b=$('azx');if(!b||!AZX_OK||!(D.meta&&D.meta.azx))return
   document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};m.querySelector('.n').onclick=()=>m.remove();
   m.querySelector('.y').onclick=()=>{try{localStorage.setItem('dilly-azx-'+LESSON,'1');const L=JSON.parse(localStorage.getItem('dilly-coin-spend')||'[]');L.push({k:'azx',l:LESSON,c:20,t:Date.now()});localStorage.setItem('dilly-coin-spend',JSON.stringify(L))}catch(e){}go(true)}}}
 const KEY=LESSON==='u1-1'?'dilly-u11v2':'dilly-'+LESSON+'-v1';const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},save=o=>{try{localStorage.setItem(KEY,JSON.stringify(Object.assign(load(),o)))}catch(e){}};
-const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" alt="" loading="lazy" onerror="this.remove()"></div>`:'';
+const IMG=n=>n?`<div class="pic"><img src="img/${n}.webp?v=2" srcset="img/${n}.webp?v=2 720w, img/m/${n}.webp?v=1 1440w, img/hd/${n}.webp?v=1 2880w" sizes="auto, (max-width: 760px) 100vw, 70vw" alt="" loading="lazy" decoding="async" onerror="if(this.srcset){this.removeAttribute('srcset');this.src='img/${n}.webp?v=2'}else this.remove()"></div>`:'';
 
 /* ---------- audio ---------- */
 const au=new Audio(),tr=new Audio();au.preload=tr.preload='auto';

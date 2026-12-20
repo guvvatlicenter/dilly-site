@@ -62,7 +62,7 @@ document.getElementById('t').textContent=T.title;
 document.getElementById('gl').href='qrammatika?d='+DK;
 {const lvs=Object.keys(DATA).filter(x=>x===d||x.startsWith(d+'-'));if(lvs.length>1){const nav=document.createElement('div');nav.className='lvs';nav.innerHTML=lvs.map(x=>{const n=x===d?'A1':x.split('-')[1].toUpperCase();return `<a class="${x===DK?'on':''}" href="?d=${d}${x===d?'':'&lv='+x.split('-')[1]}">${n}</a>`}).join('');document.querySelector('header p').after(nav)}}
 const REFS={en:[['az','Azərbaycanca'],['ru','Русский']],zh:[['az','Azərbaycanca'],['ru','Русский'],['en','English']]}[d];
-const HAS={ru:/^(u([1-9]|1[0-2])-[123]|zh1-[123])$/,en:/^zh1-[123]$/};
+const HAS={ru:/^(u([1-9]|1[0-2])-[123]|zh([1-9]|1[0-2])-[123])$/,en:/^zh([1-9]|1[0-2])-[123]$/};
 let ref='az';try{ref=localStorage.getItem('dilly-ref')||'az'}catch(_){}if(!REFS.some(r=>r[0]===ref))ref='az';
 {const UIX={ru:{gl:'Грамматика',lead:"Student's Book и Workbook. Открой урок и переключись на Workbook во вкладке сверху."},en:{gl:'Grammar book',lead:"Student's Book and Workbook. Open a lesson and switch to the Workbook in the tab at the top."}}[ref];
  if(UIX){const g=document.getElementById('gl'),l=document.getElementById('lead');if(g)g.textContent=UIX.gl;if(l)l.textContent=UIX.lead;document.documentElement.lang=ref}}

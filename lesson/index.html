@@ -812,7 +812,7 @@ function rubyfy(root){if(!ZH()||!D.py)return;const keys=Object.keys(D.py).sort((
   if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));n.parentNode.replaceChild(f,n)}}
 const joinW=ws=>ZH()?ws.join(''):ws.join(' ').replace(/ ([?.!,])/g,'$1');
 const REF=(()=>{try{const q=new URLSearchParams(location.search).get('ref');if(q==='az')return '';const v=q||localStorage.getItem('dilly-ref')||'';
- const ok={ru:/^(u([1-9]|1[0-2])-[123]|zh1-[123])$/,en:/^zh1-[123]$/};return ok[v]&&ok[v].test(LESSON)?v:''}catch(e){return ''}})();
+ const ok={ru:/^(u([1-9]|1[0-2])-[123]|zh([1-9]|1[0-2])-[123])$/,en:/^zh([1-9]|1[0-2])-[123]$/};return ok[v]&&ok[v].test(LESSON)?v:''}catch(e){return ''}})();
 const AZX_OK=/^zh(b2|c1|c2)-/.test(LESSON),AZX=(()=>{try{return AZX_OK&&localStorage.getItem('dilly-azx-'+LESSON)==='1'&&localStorage.getItem('dilly-azx-on-'+LESSON)==='1'}catch(e){return false}})();
 function azxInit(){const b=$('azx');if(!b||!AZX_OK||!(D.meta&&D.meta.azx))return;let paid=false;try{paid=localStorage.getItem('dilly-azx-'+LESSON)==='1'}catch(e){}
  b.hidden=false;b.innerHTML=AZX?'中文':'<span class="l">Azərbaycanca</span><span class="s">AZ</span>'+(paid?'':'<small>20 coin</small>');b.title=AZX?'Çincəyə qayıt':'İzahları Azərbaycanca göstər';

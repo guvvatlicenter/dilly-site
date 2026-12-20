@@ -537,6 +537,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lf input{width:100%;box-sizing:border-box;font:500 16px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#221e28;background:#fff;border:1.5px solid #d9e7ee;border-radius:12px;padding:14px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
 .lf input:focus{border-color:#69CBEE;box-shadow:0 0 0 4px rgba(105,203,238,.25)}
 .lrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lph .lphr,.lpw .lpwr{display:flex;gap:8px;align-items:stretch}
+.lph select{flex:0 0 auto;font:600 15px 'Shantell Sans',-apple-system,Inter,sans-serif;color:#221e28;background:#fff;border:1.5px solid #d9e7ee;border-radius:12px;padding:0 10px;outline:none}
+.lph select:focus{border-color:#69CBEE;box-shadow:0 0 0 4px rgba(105,203,238,.25)}
+.lph input,.lpw input{flex:1 1 auto;min-width:0}
+.lpwr{position:relative}.lpw input{padding-right:96px!important}
+.leye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f3eef5;color:#3B163A;font:600 13px 'Shantell Sans',-apple-system,Inter,sans-serif;border-radius:9px;padding:8px 12px;cursor:pointer}
+.lxl{display:flex;flex-direction:column;gap:12px;margin:6px 0 12px}
+.lxb{display:flex;align-items:center;justify-content:center;min-height:62px;border-radius:16px;border:2px solid #e8dfe9;background:#fff;color:#221e28;font:600 19px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;cursor:pointer;transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.lxb:hover{transform:translateY(-1px);border-color:#3B163A}
+.dmenu [data-xl].on{font-weight:700}
+.lxb.on{background:#3B163A;color:#fff;border-color:#3B163A;box-shadow:0 10px 24px -10px rgba(59,22,58,.6)}
+
 .lmini{background:none;border:0;padding:0;font:600 14px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;color:#5a5560;cursor:pointer;margin-bottom:18px}
 .lmini:hover{color:#2A0F29}
 .lfg{display:block;margin:-4px 0 18px auto}
@@ -3519,7 +3531,7 @@ const UI={
 /* Registration (sign-up, email code, login, one-time server test) is built but switched off for now. Set REG_ENABLED=true to bring it back. */
 const REG_ENABLED=false;
 /* AUTH_OFF=true: "Öyrənməyə başla" opens the course straight away, no sign-up or login card. Set to false to bring the sign-up card back. */
-const AUTH_OFF=true;
+const AUTH_OFF=false;
 if(!AUTH_OFF){try{localStorage.removeItem('dilly-guest')}catch(e){}}
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 NPC.english.reg={s:'Before you explore London, let’s make your resident card.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
@@ -3647,8 +3659,8 @@ const PV={
  notify_lang(a){const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile){d.users[me].profile.notify=[a.p_lang];this._save(d)}return null},
  register_basic(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
-  const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);this._age(a);
-  d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first.trim(),last:a.p_last.trim(),birth:a.p_birth,gender:a.p_gender,ui:a.p_ui,langs:[a.p_lang]},tests:{}};this._save(d);return {ok:true,existing:false}},
+  const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,consent:a.p_consent});if(v)throw new Error(v);if(!/^\+[1-9]\d{7,14}$/.test(a.p_phone||''))throw new Error('bad_phone');this._age(a);
+  d.users[me]={...(d.users[me]||{}),profile:{first:a.p_first.trim(),last:a.p_last.trim(),birth:a.p_birth,gender:a.p_gender,ui:a.p_ui,langs:[a.p_lang],phone:a.p_phone},tests:{}};this._save(d);return {ok:true,existing:false}},
  register_profile(a){
   const d=this._db(),me=this._me();if(d.users[me]&&d.users[me].profile)return {ok:true,existing:true};
   const v=checkFields({first:a.p_first,last:a.p_last,birth:a.p_birth,fin:a.p_fin,doc:a.p_doc,consent:a.p_consent});if(v)throw new Error(v);
@@ -4049,52 +4061,52 @@ const WALL_T={
 /* language rooms: clicking a poster with a room opens it on its own light background */
 const LANG_ROOMS={english:{bg:'#0245EC'},chinese:{bg:'#E62727'}};
 const AUTH_T={
- az:{lang:{english:'İngilis dili'},hi:'Xoş gəldin',aT:'Özün haqqında',cT:'Hesab məlumatları',pass2:'Şifrəni təkrar yaz',passNote:'Ən azı 8 simvol, içində həm hərf, həm rəqəm olsun.',
+ az:{lang:{english:'İngilis dili'},phone:'Telefon nömrəsi',show:'Göstər',hide:'Gizlət',xT:'Dərsləri hansı dildə izah edək?',xS:'Müəllim, tapşırıqlar və bütün sayt bu dildə olacaq. Sonra profil menyusundan dəyişə bilərsən.',xEn:'İngilis dilini hələlik Azərbaycan və rus dilində izah edirik.',hi:'Xoş gəldin',aT:'Özün haqqında',cT:'Hesab məlumatları',pass2:'Şifrəni təkrar yaz',passNote:'Ən azı 8 simvol, içində həm hərf, həm rəqəm olsun.',
   consent:'Şəxsi məlumatlarımın Dilly tərəfindən emalına razıyam. 18 yaşım yoxdursa, valideynim bundan xəbərdardır və razıdır.',send:'Kodu göndər',
   dT:'E-poçtunu təsdiqlə',sent:e=>e+' ünvanına 6 rəqəmli kod göndərdik. Kodu bura yaz.',code:'Kod',verify:'Təsdiqlə',resend:'Kodu yenidən göndər',wait:n=>n+' saniyədən sonra yenidən göndərə bilərsən',
   fT:'Şifrəni yenilə',fNote:'E-poçtunu yaz, sənə kod göndərək.',newPass:'Yeni şifrə',busy:'Bir saniyə...',
   inT:n=>'Salam, '+n+'!',inSub:'Hesabın hazırdır. İngilis dili kursun burada açılacaq.',out:'Hesabdan çıx',
   pvNote:'Önizləmə rejimi: bu səhifə serverə qoşula bilmir, məlumatlar yalnız bu brauzerdə qalır. Təsdiq kodu: 000000',
-  e:{bad_first:'Adı düzgün yaz, 2 ilə 40 hərf arası.',bad_last:'Soyadı düzgün yaz, 2 ilə 40 hərf arası.',bad_birth:'Doğum tarixini düzgün seç.',no_consent:'Davam etmək üçün razılığı təsdiqlə.',
+  e:{bad_first:'Adı düzgün yaz, 2 ilə 40 hərf arası.',bad_phone:'Telefon nömrəsini düzgün yaz.',bad_last:'Soyadı düzgün yaz, 2 ilə 40 hərf arası.',bad_birth:'Doğum tarixini düzgün seç.',no_consent:'Davam etmək üçün razılığı təsdiqlə.',
    otp_bad:'Kod yanlışdır və ya vaxtı keçib.',email_bad:'E-poçt ünvanını düzgün yaz.',send_fail:'Kodu göndərmək alınmadı. Bir az sonra yenidən yoxla.',
    weak_pass:'Şifrə ən azı 8 simvol olmalıdır, içində həm hərf, həm rəqəm olsun.',pass_mismatch:'Şifrələr eyni deyil.',login_bad:'E-poçt və ya şifrə yanlışdır.',
    email_taken:'Bu e-poçtla artıq hesab var. Daxil ol və ya şifrəni yenilə.',generic:'Xəta baş verdi, yenidən yoxla.'},sub:'Dərslərə başlamaq üçün hesabına daxil ol. Hesabın yoxdursa, qeydiyyatdan keç.',login:'Daxil ol',reg:'Qeydiyyatdan keç',
   email:'E-poçt',pass:'Şifrə',forgot:'Şifrəni unutmusan?',noAcc:'Hesabın yoxdur?',haveAcc:'Hesabın var?',lT:'Hesabına daxil ol',rT:'Qeydiyyat',
   rSub:'Bir şəxs yalnız bir hesab aça bilər. Adını və soyadını düzgün yaz.',first:'Ad',last:'Soyad',birth:'Doğum tarixi',next:'Davam et',back:'Geri',
   pv:'Bu önizləmədir, giriş hələ işləmir.'},
- ru:{lang:{english:'Английский язык'},hi:'Добро пожаловать',aT:'О себе',cT:'Данные аккаунта',pass2:'Повтори пароль',passNote:'Не меньше 8 символов, обязательно буквы и цифры.',
+ ru:{lang:{english:'Английский язык'},phone:'Номер телефона',show:'Показать',hide:'Скрыть',xT:'На каком языке объяснять уроки?',xS:'Учитель, задания и весь сайт будут на этом языке. Потом это можно изменить в меню профиля.',xEn:'Английский пока объясняем на азербайджанском и русском.',hi:'Добро пожаловать',aT:'О себе',cT:'Данные аккаунта',pass2:'Повтори пароль',passNote:'Не меньше 8 символов, обязательно буквы и цифры.',
   consent:'Я согласен(на) на обработку моих персональных данных Dilly. Если мне нет 18 лет, мои родители знают об этом и согласны.',send:'Отправить код',
   dT:'Подтверди почту',sent:e=>'Мы отправили 6-значный код на '+e+'. Введи его здесь.',code:'Код',verify:'Подтвердить',resend:'Отправить код ещё раз',wait:n=>'Повторно можно отправить через '+n+' с',
   fT:'Новый пароль',fNote:'Введи почту, и мы отправим код.',newPass:'Новый пароль',busy:'Секунду...',
   inT:n=>'Привет, '+n+'!',inSub:'Твой аккаунт готов. Курс английского откроется здесь.',out:'Выйти',
   pvNote:'Режим предпросмотра: страница не может подключиться к серверу, данные остаются только в этом браузере. Код подтверждения: 000000',
-  e:{bad_first:'Напиши имя правильно, от 2 до 40 букв.',bad_last:'Напиши фамилию правильно, от 2 до 40 букв.',bad_birth:'Выбери правильную дату рождения.',no_consent:'Чтобы продолжить, подтверди согласие.',
+  e:{bad_first:'Напиши имя правильно, от 2 до 40 букв.',bad_phone:'Напиши номер телефона правильно.',bad_last:'Напиши фамилию правильно, от 2 до 40 букв.',bad_birth:'Выбери правильную дату рождения.',no_consent:'Чтобы продолжить, подтверди согласие.',
    otp_bad:'Код неверный или устарел.',email_bad:'Напиши почту правильно.',send_fail:'Не удалось отправить код. Попробуй чуть позже.',
    weak_pass:'Пароль должен быть не короче 8 символов, с буквами и цифрами.',pass_mismatch:'Пароли не совпадают.',login_bad:'Неверная почта или пароль.',
    email_taken:'С этой почтой уже есть аккаунт. Войди или восстанови пароль.',generic:'Произошла ошибка, попробуй ещё раз.'},sub:'Чтобы начать занятия, войди в аккаунт. Если аккаунта нет, зарегистрируйся.',login:'Войти',reg:'Зарегистрироваться',
   email:'Эл. почта',pass:'Пароль',forgot:'Забыл(а) пароль?',noAcc:'Нет аккаунта?',haveAcc:'Уже есть аккаунт?',lT:'Вход в аккаунт',rT:'Регистрация',
   rSub:'Один человек может открыть только один аккаунт. Укажи настоящие имя и фамилию.',first:'Имя',last:'Фамилия',birth:'Дата рождения',next:'Продолжить',back:'Назад',
   pv:'Это предпросмотр, вход пока не работает.'},
- en:{lang:{english:'English'},hi:'Welcome',aT:'About you',cT:'Account details',pass2:'Repeat the password',passNote:'At least 8 characters, with both letters and numbers.',
+ en:{lang:{english:'English'},phone:'Phone number',show:'Show',hide:'Hide',xT:'Which language should we explain lessons in?',xS:'Your teacher, tasks and the whole site will be in this language. You can change it later in the profile menu.',xEn:'For now English is explained in Azerbaijani and Russian.',hi:'Welcome',aT:'About you',cT:'Account details',pass2:'Repeat the password',passNote:'At least 8 characters, with both letters and numbers.',
   consent:'I agree to Dilly processing my personal data. If I am under 18, my parent knows and agrees.',send:'Send code',
   dT:'Confirm your email',sent:e=>'We sent a 6-digit code to '+e+'. Enter it here.',code:'Code',verify:'Confirm',resend:'Send the code again',wait:n=>'You can resend in '+n+' s',
   fT:'Reset your password',fNote:'Enter your email and we will send you a code.',newPass:'New password',busy:'One moment...',
   inT:n=>'Hi, '+n+'!',inSub:'Your account is ready. Your English course will open here.',out:'Log out',
   pvNote:'Preview mode: this page cannot reach the server, data stays in this browser only. Confirmation code: 000000',
-  e:{bad_first:'Please enter a valid first name, 2 to 40 letters.',bad_last:'Please enter a valid last name, 2 to 40 letters.',bad_birth:'Please choose a valid date of birth.',no_consent:'Please confirm your consent to continue.',
+  e:{bad_first:'Please enter a valid first name, 2 to 40 letters.',bad_phone:'Please enter a valid phone number.',bad_last:'Please enter a valid last name, 2 to 40 letters.',bad_birth:'Please choose a valid date of birth.',no_consent:'Please confirm your consent to continue.',
    otp_bad:'The code is wrong or has expired.',email_bad:'Please enter a valid email.',send_fail:'Could not send the code. Please try again a bit later.',
    weak_pass:'The password needs at least 8 characters, with letters and numbers.',pass_mismatch:'The passwords do not match.',login_bad:'Wrong email or password.',
    email_taken:'An account with this email already exists. Log in or reset your password.',generic:'Something went wrong, please try again.'},sub:'Log in to start your lessons. No account yet? Sign up.',login:'Log in',reg:'Sign up',
   email:'Email',pass:'Password',forgot:'Forgot your password?',noAcc:'No account?',haveAcc:'Already have an account?',lT:'Log in to your account',rT:'Sign up',
   rSub:'Each person can open only one account. Please use your real first and last name.',first:'First name',last:'Last name',birth:'Date of birth',next:'Continue',back:'Back',
   pv:'This is a preview, login does not work yet.'},
- zh:{lang:{english:'英语'},hi:'欢迎',aT:'关于你',cT:'账户信息',pass2:'再次输入密码',passNote:'至少 8 个字符，需同时包含字母和数字。',
+ zh:{lang:{english:'英语'},phone:'手机号码',show:'显示',hide:'隐藏',xT:'用哪种语言讲解课程？',xS:'老师、练习和整个网站都会使用这种语言。之后可以在个人菜单中更改。',xEn:'英语课程目前用阿塞拜疆语和俄语讲解。',hi:'欢迎',aT:'关于你',cT:'账户信息',pass2:'再次输入密码',passNote:'至少 8 个字符，需同时包含字母和数字。',
   consent:'我同意 Dilly 处理我的个人信息。如果我未满 18 岁，我的父母知情并同意。',send:'发送验证码',
   dT:'验证你的邮箱',sent:e=>'我们已向 '+e+' 发送了 6 位验证码，请在这里输入。',code:'验证码',verify:'确认',resend:'重新发送验证码',wait:n=>n+' 秒后可重新发送',
   fT:'重置密码',fNote:'输入你的邮箱，我们会给你发送验证码。',newPass:'新密码',busy:'请稍候……',
   inT:n=>n+'，你好！',inSub:'你的账户已准备好，英语课程将在这里打开。',out:'退出登录',
   pvNote:'预览模式：此页面无法连接服务器，数据只保存在当前浏览器中。验证码：000000',
-  e:{bad_first:'请输入有效的名字，2 到 40 个字。',bad_last:'请输入有效的姓氏，2 到 40 个字。',bad_birth:'请选择有效的出生日期。',no_consent:'请确认同意后继续。',
+  e:{bad_first:'请输入有效的名字，2 到 40 个字。',bad_phone:'请输入有效的手机号码。',bad_last:'请输入有效的姓氏，2 到 40 个字。',bad_birth:'请选择有效的出生日期。',no_consent:'请确认同意后继续。',
    otp_bad:'验证码错误或已过期。',email_bad:'请输入有效的邮箱。',send_fail:'验证码发送失败，请稍后再试。',
    weak_pass:'密码至少需要 8 个字符，并包含字母和数字。',pass_mismatch:'两次输入的密码不一致。',login_bad:'邮箱或密码错误。',
    email_taken:'该邮箱已注册账户。请登录或重置密码。',generic:'出了点问题，请再试一次。'},sub:'登录后即可开始上课。还没有账户？请注册。',login:'登录',reg:'注册',
@@ -4121,8 +4133,8 @@ const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_
 const GO_RETURN='https://spsnnnoanxiidwisuqor.supabase.co/functions/v1/google-return';
 const GOOGLE_ID='202323662892-280k1r004ehkrihv1ontkuf74lau94f8.apps.googleusercontent.com';
 const GO_T={az:['və ya e-poçtla','Google ilə daxil olmaq alınmadı. Bir daha yoxla və ya e-poçtla davam et.','Google ilə davam edəndə şəxsi məlumatlarının Dilly tərəfindən emalına razılıq verirsən. 18 yaşın yoxdursa, valideynin bundan xəbərdar olmalı və razılıq verməlidir.','Cinsini seç, bələdçin səni qarşılasın.','Doğum tarixini yaz','Dilly Hall-da hər kəs öz yaşıdları ilə danışır. Bunu yalnız bir dəfə soruşuruq.'],ru:['или по почте','Не получилось войти через Google. Попробуй ещё раз или продолжи по почте.','Продолжая через Google, ты соглашаешься на обработку персональных данных Dilly. Если тебе нет 18 лет, родители должны об этом знать и быть согласны.','Осталось выбрать пол.','Укажи дату рождения','В Dilly Hall каждый говорит со своими ровесниками. Мы спрашиваем это только один раз.'],en:['or with your email','Google sign-in did not work. Try again or continue with your email.','By continuing with Google you agree to Dilly processing your personal data. If you are under 18, your parent must know and agree.','One last thing: choose your gender.','Enter your date of birth','In Dilly Hall everyone talks with people their own age. We ask this only once.'],zh:['或使用邮箱','Google 登录失败。请重试或使用邮箱继续。','使用 Google 继续即表示你同意 Dilly 处理你的个人信息。未满 18 岁者须经父母知情并同意。','最后一步：请选择性别。','请填写出生日期','在 Dilly Hall，大家与同龄人交流。我们只询问一次。']};
-const goOn=()=>!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
-const goHtml=()=>(API.mode==='preview'&&!goOn())?`<div class="lgo"><button type="button" class="lgofake" id="aGoFake"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span>Google</span></button><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" ${AU.goErr?'':'hidden'}>${AU.goErr?esc((GO_T[ui]||GO_T.az)[1]):''}</p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
+const goOn=()=>false&&!!GOOGLE_ID&&API.mode==='live'&&!/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+const goHtml=()=>'';const goHtmlOld=()=>(API.mode==='preview'&&!goOn())?`<div class="lgo"><button type="button" class="lgofake" id="aGoFake"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg><span>Google</span></button><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:goOn()?`<div class="lgo"><div id="aGo"></div><p class="lerr" id="aGoE" role="alert" ${AU.goErr?'':'hidden'}>${AU.goErr?esc((GO_T[ui]||GO_T.az)[1]):''}</p><p class="lgc">${esc((GO_T[ui]||GO_T.az)[2])}</p><p class="lor">${esc((GO_T[ui]||GO_T.az)[0])}</p></div>`:'';
 let goLib=null;
 function goLoad(){return goLib||(goLib=new Promise((ok,no)=>{if(window.google&&google.accounts&&google.accounts.id)return ok();const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=()=>{goLib=null;x.remove();no(new Error('gsi'))};document.head.appendChild(x)}))}
 async function goMount(kind){const fk=document.getElementById('aGoFake');if(fk)fk.onclick=()=>{LS.set('dilly-pv-session',{email:'google.preview@gmail.com'});authAbout({g:['Tural','Qüvvətli']},fk)};if(!goOn())return;const el=document.getElementById('aGo');
@@ -4151,7 +4163,7 @@ function lcard(h){const c=document.getElementById('lcard');if(!c)return null;c.i
 const lfld=(id,label,attrs,val)=>`<label class="lf"><span>${esc(label)}</span><input id="${id}" ${attrs} value="${esc(val||'')}"></label>`;
 function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=k==='bad_gender'?(SEX_T[ui]||SEX_T.az)[3]:aT().e[k]||aT().e.generic;e.hidden=false}}
 function aBusy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=aT().busy}else if(b.dataset.t)b.textContent=b.dataset.t}
-const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
+const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_phone','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
  if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:'',last_name:'',gender:'m',age_group:'adult',guest:true};try{localStorage.setItem('dilly-guest','1')}catch(e){}personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
@@ -4178,16 +4190,46 @@ function authLogin(msg){const a=aT();
   if(!p){AU.verified=true;return authReg()}
   try{await API.rpc('register_basic',{p_first:p.first_name,p_last:p.last_name,p_birth:p.birth_date,p_ui:ui,p_lang:AU.k,p_consent:true})}catch(x){}
   authIn(p)}}
-function authReg(){const a=aT(),f=AU.form;
- lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(AU.verified?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>${AU.verified?'':goHtml()}
+/* sign-up on one card: name, surname, email, phone, password. Google sign-in was removed (21 Dec). */
+const PH_CC=[['+994','AZ'],['+7','RU/KZ'],['+90','TR'],['+995','GE'],['+380','UA'],['+998','UZ'],['+49','DE'],['+44','GB'],['+1','US']];
+const phoneNorm=(cc,n)=>{const d=String(n||'').replace(/\D/g,'').replace(/^0+/,'');return cc+d};
+const phoneOk=v=>/^\+[1-9]\d{7,14}$/.test(v)&&(!v.startsWith('+994')||v.length===13);
+const eyeBtn=id=>`<button type="button" class="leye" data-eye="${id}">${esc(aT().show)}</button>`;
+function eyeBind(c){(c||document).querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.dataset.eye);if(!i)return;const sh=i.type==='password';i.type=sh?'text':'password';b.textContent=sh?aT().hide:aT().show})}
+function authReg(){const a=aT(),f=AU.form,v=AU.verified;if(!f.cc)f.cc='+994';
+ const cc=PH_CC.map(([c,n])=>`<option value="${c}" ${c===f.cc?'selected':''}>${c} ${n}</option>`).join('');
+ const c=lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(v?a.aT:a.rT)}</h2><p class="lsub">${esc(a.rSub)}</p>
   <form id="aF" novalidate><div class="lrow">${lfld('a_first',a.first,'autocomplete="given-name" maxlength="40"',f.first)}${lfld('a_last',a.last,'autocomplete="family-name" maxlength="40"',f.last)}</div>
-  ${AU.verified?`<label class="lchk"><input type="checkbox" id="a_ok" ${f.consent?'checked':''}><span>${esc(a.consent)}</span></label>`:''}<p class="lerr" id="aE" hidden></p>
-  <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.next)}</button></div></form>
-  ${AU.verified?'':`<p class="lswitch">${esc(a.haveAcc)} <button type="button" id="aSw">${esc(a.login)}</button></p>`}`);
- if(!AU.verified)goMount('signup_with');aBack.onclick=async()=>{if(AU.verified){await API.signOut();AU.verified=false;return authGate()}hadAcct()?authGate():leaveLang()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
- aF.onsubmit=e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();
-  const v=checkFields({first:f.first,last:f.last});if(v)return aErr('aE',v);
-  if(AU.verified){f.consent=a_ok.checked;if(!f.consent)return aErr('aE','no_consent');return authAbout({},e.submitter)}authAccount()}}
+  ${v?'':lfld('a_email',a.email,'type="email" autocomplete="email" inputmode="email"',AU.email)}
+  <label class="lf lph"><span>${esc(a.phone)}</span><span class="lphr"><select id="a_cc" aria-label="${esc(a.phone)}">${cc}</select><input id="a_ph" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="${f.cc==='+994'?'50 123 45 67':''}" value="${esc(f.ph||'')}"></span></label>
+  ${v?'':`<label class="lf lpw"><span>${esc(a.pass)}</span><span class="lpwr"><input id="a_pass" type="password" autocomplete="new-password">${eyeBtn('a_pass')}</span></label><p class="lhint">${esc(a.passNote)}</p>`}
+  <label class="lchk"><input type="checkbox" id="a_ok" ${f.consent?'checked':''}><span>${esc(a.consent)}</span></label>
+  <p class="lerr" id="aE" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(v?a.next:a.send)}</button></div></form>
+  ${v?'':`<p class="lswitch">${esc(a.haveAcc)} <button type="button" id="aSw">${esc(a.login)}</button></p>`}`);
+ if(c)c.classList.add('lreg');eyeBind(c);
+ a_cc.onchange=()=>{f.cc=a_cc.value;a_ph.placeholder=f.cc==='+994'?'50 123 45 67':''};
+ aBack.onclick=async()=>{if(v){await API.signOut();AU.verified=false;return authGate()}hadAcct()?authGate():leaveLang()};const sw=document.getElementById('aSw');if(sw)sw.onclick=()=>authLogin();
+ aF.onsubmit=async e=>{e.preventDefault();f.first=a_first.value.trim();f.last=a_last.value.trim();f.cc=a_cc.value;f.ph=a_ph.value.trim();f.consent=a_ok.checked;
+  let k=checkFields({first:f.first,last:f.last});if(k)return aErr('aE',k);
+  if(!v){AU.email=a_email.value.trim().toLowerCase();if(!emailOk(AU.email))return aErr('aE','email_bad')}
+  f.phone=phoneNorm(f.cc,f.ph);if(!phoneOk(f.phone))return aErr('aE','bad_phone');
+  if(v){if(!f.consent)return aErr('aE','no_consent');return authExplain(e.submitter)}
+  const p1=a_pass.value;k=checkFields({pass:p1,consent:f.consent});if(k)return aErr('aE',k);
+  const b=e.submitter;aBusy(b,true);try{await API.signUp(AU.email,p1);AU.flow='signup';authCode()}catch(x){aBusy(b,false);const kk=aKey(x.message);aErr('aE',kk==='generic'?'send_fail':kk)}}}
+/* the language the lessons are explained in; choosing it switches the whole site at once */
+const EXPL=[['az','Azərbaycan dili'],['ru','Русский язык'],['en','English']];
+const XPL_T={az:'Dərslərin dili',ru:'Язык уроков',en:'Lesson language',zh:'讲解语言'};
+function relabelWall(){const t=WALL_T[ui]||WALL_T.az,n=({az:['Qiymətlər','Haqqında','Əlaqə'],en:['Pricing','About','Contact'],ru:['Цены','О нас','Контакты']})[ui];
+ document.querySelectorAll('.wv-inav button').forEach((b,i)=>{if(n&&n[i])b.textContent=n[i]});const w=document.getElementById('wback');if(w&&t.change)w.textContent=t.change;
+ document.querySelectorAll('.lback').forEach(b=>b.textContent={az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}
+function authExplain(from){const a=aT(),ok=AU.k==='chinese'?['az','ru','en']:['az','ru'];paint(PAL.gold,from);
+ const c=lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.xT)}</h2><p class="lsub">${esc(a.xS)}</p>
+  <div class="lxl">${EXPL.filter(([k])=>ok.includes(k)).map(([k,n])=>`<button type="button" class="lxb${k===ui?' on':''}" data-x="${k}" lang="${k}"><b>${esc(n)}</b></button>`).join('')}</div>
+  ${AU.k==='chinese'?'':`<p class="lhint">${esc(a.xEn)}</p>`}`);
+ if(c)c.classList.add('lxpl');
+ aBack.onclick=()=>authReg();
+ c.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{const l=b.dataset.x;AU.form.expl=l;c.querySelectorAll('[data-x]').forEach(x=>x.classList.toggle('on',x===b));
+  if(l!==ui){setUI(l);relabelWall()}setTimeout(()=>authAbout({},b),reduce?0:260)})}
 function authAccount(){const a=aT(),f=AU.form;
  lcard(`<button class="lmini" type="button" id="aBack">${esc(a.back)}</button><h2>${esc(a.cT)}</h2>
   <form id="aF" novalidate>${lfld('a_email',a.email,'type="email" autocomplete="email" inputmode="email"',AU.email)}
@@ -4212,16 +4254,16 @@ function authCode(){const a=aT(),rec=AU.flow==='recovery';let left=60;
   <p class="lerr" id="aE" hidden></p><div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.verify)}</button><button class="lbtn sec" type="button" id="aRs" disabled>${esc(a.wait(left))}</button></div></form>`);
  const rs=document.getElementById('aRs');const tick=setInterval(()=>{if(!document.body.contains(rs))return clearInterval(tick);left--;if(left<=0){clearInterval(tick);rs.disabled=false;rs.textContent=a.resend}else rs.textContent=a.wait(left)},1000);
  rs.onclick=async()=>{aBusy(rs,true);try{await API.resend(AU.email,rec?'recovery':'signup');authCode()}catch(x){aBusy(rs,false);aErr('aE','send_fail')}};
- aBack.onclick=()=>rec?authForgot():authAccount();a_code.oninput=()=>{a_code.value=a_code.value.replace(/\D/g,'').slice(0,6)};
+ aBack.onclick=()=>rec?authForgot():authReg();a_code.oninput=()=>{a_code.value=a_code.value.replace(/\D/g,'').slice(0,6)};
  aF.onsubmit=async e=>{e.preventDefault();const b=e.submitter,code=a_code.value;if(!/^\d{6}$/.test(code))return aErr('aE','otp_bad');if(DG())DG().unlock();
   let p1;if(rec){p1=a_pass.value;const v=checkFields({pass:p1,pass2:a_pass2.value});if(v)return aErr('aE',v)}
   aBusy(b,true);try{await API.verify(AU.email,code,rec?'recovery':'signup')}catch(x){aBusy(b,false);return aErr('aE','otp_bad')}
   if(rec){try{await API.setPass(p1)}catch(x){aBusy(b,false);return aErr('aE','weak_pass')}}
   let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}
-  if(p)return authIn(p);AU.verified=true;if(!AU.form.first)return authReg();authAbout({},b)}}
+  if(p)return authIn(p);AU.verified=true;if(!AU.form.first||!AU.form.phone)return authReg();authExplain(b)}}
 async function authFinish(b){const f=AU.form;aBusy(b,true);
- try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent,p_gender:f.sex||null,p_parent:f.parent||''})}
- catch(x){aBusy(b,false);const m=String(x.message||''),k=aKey(m);if(['bad_first','bad_last'].includes(k)){authReg();return aErr('aE',k)}return aboutErr(m,k)}
+ try{await API.rpc('register_basic',{p_first:f.first,p_last:f.last,p_birth:f.birth,p_ui:ui,p_lang:AU.k,p_consent:!!f.consent,p_gender:f.sex||null,p_parent:f.parent||'',p_phone:f.phone||''})}
+ catch(x){aBusy(b,false);const m=String(x.message||''),k=aKey(m);if(['bad_first','bad_last','bad_phone'].includes(k)){authReg();return aErr('aE',k)}return aboutErr(m,k)}
  await notifyFlush();let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}AU.form={};AU.verified=false;AU.fresh=true;authIn(p||{first_name:f.first,gender:f.sex})}
 /* step 4 for everyone (email and Google): date of birth, gender, and a parent's email for 6 to 12 year olds */
 const ABOUT_T={
@@ -4245,7 +4287,7 @@ function authAbout(o,from){o=o||{};const a=aT(),t=ABOUT_T[ui]||ABOUT_T.az,f=AU.f
  const kid=()=>{const d=a_d.value,m=a_m.value,y=a_y.value;if(!d||!m||!y){aKid.hidden=true;return}const g=ageOf(`${y}-${m}-${d}`);aKid.hidden=!(g>=6&&g<13)};
  [a_d,a_m,a_y].forEach(x=>x.onchange=()=>{aE.hidden=true;kid()});kid();
  aF.querySelectorAll('[name=sex]').forEach(r=>r.onchange=()=>{a_sex.classList.remove('bad');aE.hidden=true});
- aBack.onclick=async()=>{if(o.g){await API.signOut();paint((LANG_ROOMS[AU.k]||LANG_ROOMS.english).bg,aBack);return authGate()}paint((LANG_ROOMS[AU.k]||LANG_ROOMS.english).bg,aBack);authReg()};
+ aBack.onclick=async()=>{if(o.g){await API.signOut();paint((LANG_ROOMS[AU.k]||LANG_ROOMS.english).bg,aBack);return authGate()}authExplain(aBack)};
  aF.onsubmit=async e=>{e.preventDefault();const d=a_d.value,m=a_m.value,y=a_y.value;if(!d||!m||!y)return aErrT(t.miss);
   const b=`${y}-${m}-${d}`,dt=new Date(b+'T00:00:00');if(dt.getMonth()+1!==+m)return aErrT(t.miss);
   const g=ageOf(b);if(g<6)return aErrT(t.young);
@@ -5498,9 +5540,13 @@ function showDash(p){
  d.querySelectorAll('[data-ob]').forEach(b=>b.onclick=()=>openBook(b.dataset.ob));
  d.querySelectorAll('[data-soon]').forEach(b=>b.onclick=()=>dToast(t.soon));
  const menu=(btn)=>{let m=document.getElementById('dMenu');if(m){m.remove();return}m=document.createElement('div');m.className='dmenu';m.id='dMenu';
-  m.innerHTML=`<button type="button" id="dPrice">${esc(t.subs||'Abunəlik və qiymətlər')}</button><button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
+  m.innerHTML=`<button type="button" id="dPrice">${esc(t.subs||'Abunəlik və qiymətlər')}</button><button type="button" id="dExp">${esc(XPL_T[ui]||XPL_T.az)}: ${esc((EXPL.find(x=>x[0]===ui)||EXPL[0])[1])}</button><button type="button" id="dNew">${esc(t.newLang)}</button><button type="button" id="dOut">${esc(t.out)}</button><button type="button" id="dDel" class="dng">${esc((DEL_T[ui]||DEL_T.az).btn)}</button>`;d.appendChild(m);
   const r=btn.getBoundingClientRect();m.style.left=Math.max(8,Math.min(r.right-210,innerWidth-220))+'px';m.style.top=(r.bottom+16+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-8):r.bottom+8)+'px';
   dPrice.onclick=()=>{location.href='/qiymətlər'};dNew.onclick=()=>{hideDash();leaveLang()};dOut.onclick=async()=>{hideDash();try{await API.signOut()}catch(x){}PROFILE=null;personReset();authGate()};dDel.onclick=()=>{m.remove();delAsk()};
+  dExp.onclick=()=>{const ok=CK()==='chinese'?['az','ru','en']:['az','ru'];m.innerHTML=EXPL.filter(x=>ok.includes(x[0])).map(([k,n])=>`<button type="button" data-xl="${k}" lang="${k}" class="${k===ui?'on':''}">${esc(n)}</button>`).join('');
+   m.querySelectorAll('[data-xl]').forEach(x=>x.onclick=async()=>{const l=x.dataset.xl;m.remove();if(l===ui)return;setUI(l);
+    try{if(API.mode==='live')await API.rpc('set_ui_lang',{p_ui:l})}catch(e){}
+    try{const g=JSON.parse(localStorage.getItem('dilly-last')||'{}');g.ui=l;localStorage.setItem('dilly-last',JSON.stringify(g))}catch(e){}location.reload()})};
   setTimeout(()=>document.addEventListener('pointerdown',function f(ev){if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',f)}}),0)};
  dMore.onclick=()=>menu(dMore);dAv.onclick=()=>menu(dAv);dLang.onclick=()=>{hideDash();leaveLang()};
  dAvSync();PL.lang=AU.k||'english';plBanner();

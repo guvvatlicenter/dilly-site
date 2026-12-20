@@ -747,6 +747,24 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  .start>div p{font-size:14px!important;line-height:1.45!important;margin-bottom:12px!important}
  .start>div .btn{height:42px!important}
 }
+
+/* header on tablets and small laptops: when the tabs no longer fit in one row (long Russian or English names), they move to a second row, then each group gets its own row */
+html.hwrap{--top:calc(112px + env(safe-area-inset-top,0px))}
+html.hwrap2{--top:calc(156px + env(safe-area-inset-top,0px))}
+html.hwrap .bar{flex-wrap:wrap;align-content:center;row-gap:8px}
+html.hwrap .tabsx{display:contents}
+html.hwrap .tabs1{margin-left:auto!important}
+html.hwrap .bar::after{content:'';order:19;flex:0 0 100%;height:0}
+html.hwrap .tabs4,html.hwrap .tabsS:not([hidden]){order:20;flex:0 1 auto;min-width:0}
+html.hwrap .tabsS:not([hidden]){order:21}
+html.hwrap2 .tabs4,html.hwrap2 .tabsS:not([hidden]){flex:1 1 100%;display:grid!important;grid-template-columns:repeat(4,auto);gap:2px}
+html.hwrap2 .tabs4 button,html.hwrap2 .tabsS button{justify-content:center}
+
+/* phones: a long tab name (Рабочая тетрадь) breaks into two short lines instead of being cut */
+@media (max-width:760px) and (min-height:501px), (max-width:760px) and (orientation:portrait){
+ .tabs4 button,.tabs4 .tlink,.tabsS button{white-space:normal!important;line-height:1.05;text-align:center}
+}
+@media (max-width:350px) and (orientation:portrait){.tabs4 button,.tabs4 .tlink,.tabsS button{padding:0 3px!important}}
 </style>
 </head>
 <body class="lesson">
@@ -904,7 +922,7 @@ let EXTRA=null;const WANT_X=location.hash==='#extra';
 /* skill tracks (Dec 2026): Dinləmə, Danışma, Oxu, Yazı. One page each per lesson, own illustrated banner. */
 var SK_DIR={H:'listening',S:'speaking',R:'reading',Y:'writing'};var SK_HASH={H:'dinleme',S:'danisma',R:'oxu',Y:'yazi'};
 var SK={H:null,S:null,R:null,Y:null};var WANT_SK=Object.keys(SK_HASH).find(k=>location.hash==='#'+SK_HASH[k]);
-function loadSkills(){Object.keys(SK_DIR).forEach(k=>fetch(SK_DIR[k]+'/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SK[k]=j;document.querySelector('.tabsS').hidden=false;$('t'+k).hidden=false;if(WANT_SK===k&&mode!==k)setMode(k)}).catch(()=>{}))}
+function loadSkills(){Object.keys(SK_DIR).forEach(k=>fetch(SK_DIR[k]+'/'+LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SK[k]=j;document.querySelector('.tabsS').hidden=false;$('t'+k).hidden=false;if(WANT_SK===k&&mode!==k)setMode(k)}).catch(()=>{}))}
 function skBan(R){const B=R.ban||{},w=(t,p)=>p?`<i>${esc(t)}</i><small class="rb-p">${esc(p)}</small>`:esc(t);return R.ban&&R.fig?`<div class="rd-ban rd-live${B.zh?' rb-zh':''}" style="background:${esc(B.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(B.c1)}">${w(B.t1,B.p1)}</span><span class="rb-w rb-2" style="color:${esc(B.c2)}">${w(B.t2,B.p2)}</span><img class="rb-f" src="${esc(R.fig)}" alt=""></div></div>`:R.cover?`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`:''}
 function skHead(R,k){return `<div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U(k))}</b><small>${esc(R.meta||'')}</small></div>`}
 /* the illustration stands in the middle of the gap between the two words (desktop layout) */
@@ -997,7 +1015,7 @@ function renderWrite(){const book=$('book'),R=SK.Y;if(!R){book.innerHTML='';retu
   const sc=out.filter(x=>x[0]).length/out.length;res.hidden=false;res.innerHTML=`<p class="wr-sc">${Math.round(sc*100)}%</p>`+out.map(([p,m])=>`<p class="${p?'ok':'no'}">${esc(m)}</p>`).join('');
   try{dSkill(COURSE,'wr',sc);dAct('wr-'+COURSE)}catch(e){}};
  skStop=()=>{}}
-function loadExtra(){fetch('extra/'+LESSON+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;$('tX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
+function loadExtra(){fetch('extra/'+LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;EXTRA=j;document.querySelector('.tabsX').hidden=false;$('tX').hidden=false;if(WANT_X&&mode!=='X')setMode('X')}).catch(()=>{})}
 function xSayBtn(t){return `<span class="pl xs" data-lv="${esc(t)}" role="button" tabindex="0" aria-label="Dinlə">${PLAY}</span>`}
 /* recorded voices (ElevenLabs) for the additional books; device voice only as a last resort */
 function xSay(t,el){const k=EXTRA&&EXTRA.audio&&EXTRA.audio[t];if(!k){lvSay(t,el);return}try{speechSynthesis.cancel()}catch(e){}tr.pause();document.querySelectorAll('.pl.on').forEach(x=>x.classList.remove('on'));au.src='a/'+k+'.mp3';el&&el.classList.add('on');au.play().catch(()=>{});au.onended=()=>el&&el.classList.remove('on')}
@@ -1375,6 +1393,14 @@ fetch(LESSON+(AZX?'.az':(REF?'.'+REF:''))+'.json',{cache:'no-cache'}).then(r=>r.
 
 {const b=document.getElementById('lBack');if(b)b.onclick=()=>{let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='/'};
  const t=document.getElementById('tch');if(t&&'ResizeObserver' in window){const set=()=>document.documentElement.style.setProperty('--dockh',(getComputedStyle(t).display!=='none'?t.offsetHeight:0)+'px');new ResizeObserver(set).observe(t);set()}}
+
+/* fit the header: one row if everything fits, otherwise two or three rows (phones have their own layout) */
+(function(){const H=document.documentElement,PH=matchMedia('(max-width:760px) and (min-height:501px), (max-width:760px) and (orientation:portrait), (orientation:landscape) and (max-height:500px) and (max-width:900px)');
+ const over=()=>{const b=document.querySelector('.bar');if(!b)return false;if(b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1)return true;return [...b.querySelectorAll('.tabs:not([hidden]) button:not([hidden]),.tabs:not([hidden]) .tlink')].some(x=>x.offsetParent&&x.scrollWidth>x.clientWidth+1)};
+ let busy=false;const fit=()=>{if(busy)return;busy=true;H.classList.remove('hwrap','hwrap2');if(!PH.matches&&over()){H.classList.add('hwrap');if(over())H.classList.add('hwrap2')}busy=false};
+ let raf=0;const q=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fit)};
+ addEventListener('resize',q);PH.addEventListener&&PH.addEventListener('change',q);document.fonts&&document.fonts.ready.then(q);
+ const hd=document.querySelector('header');hd&&new MutationObserver(q).observe(hd,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});q()})();
 </script>
 </body>
 </html>

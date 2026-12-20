@@ -2737,6 +2737,11 @@ html.wlmode .big{width:min(36vmin,190px)!important;left:calc(min(36vmin,190px) *
 /* ===== book covers v2 (Dec 2026) ===== */
 .dxbk.bk2{padding:10px 12px 12px}
 .bk2-top{display:block;text-align:center;white-space:nowrap;line-height:1;--h:20px;position:relative;z-index:2}
+/* flat Dilly logo on covers (never 3D, never plum): same colour as the "Dilly" word */
+.bk2-top svg.dlg,.pvr-brand svg.dlg{height:var(--h);width:calc(var(--h) * .957);display:inline-block;vertical-align:0;color:#fff;overflow:visible}
+.dxbk.bk2.lt .bk2-top svg.dlg,.dxbk.bk2.lt .bk2-top b,.dz .dz-cv.c2 .bk2-top svg.dlg,.dz .dz-cv.c2 .bk2-top b{color:#14121A!important}
+.pvr-brand svg.dlg,.pvr-brand b{color:#14121A!important}
+
 .dxbk .bk2-top img,.dxbk.wb .bk2-top img{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;height:var(--h)!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;filter:none!important;opacity:1!important;display:inline-block!important;vertical-align:calc(var(--h) * -.0583)!important;object-fit:contain!important}
 .bk2-top b{font:800 calc(var(--h) * .73)/1 'Shantell Sans',sans-serif;margin-left:calc(var(--h) * .06);color:#fff}
 .dxbk.bk2.lt .bk2-top b{color:#3B163A}
@@ -4560,7 +4565,7 @@ function pvReportHTML(mon){const T=PV_T[ui]||PV_T.az,R=T.r,CT=CAL_T[ui]||CAL_T.a
  const les=W.reduce((s,x)=>s+x.L,0),wb=W.reduce((s,x)=>s+x.W,0),wd=W.reduce((s,x)=>s+(z?x.h:x.w),0),wsn=W.reduce((s,x)=>s+x.wn,0),avg=wsn?Math.round(W.reduce((s,x)=>s+x.ws,0)/wsn)+'%':'0%',tdn=W.reduce((s,x)=>s+x.td,0),tnn=W.reduce((s,x)=>s+x.tn,0);
  const e=new Date(mon);e.setDate(mon.getDate()+6);const a=calYmd(mon),b=calYmd(e),M=pvMist().filter(m=>m.d>=a&&m.d<=b),SK=pvSkills();
  const st=[[R.time,min+' '+T.min],[R.les,les],[R.wb,wb],[R.words(z),wd],[R.avg,avg],[R.tasks,tdn+' / '+tnn]];
- return `<div class="pvr" style="--cc:${CRS().home}"><div class="pvr-hd"><span class="pvr-brand"><img src="/img/logo3d-tp.webp" alt=""><b>Dilly</b></span><span class="pvr-crs">${esc(T.crs(z))}, A1</span></div>
+ return `<div class="pvr" style="--cc:${CRS().home}"><div class="pvr-hd"><span class="pvr-brand"><svg class="dlg" viewBox="19 11 67 70" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="currentColor"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="currentColor" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></span><span class="pvr-crs">${esc(T.crs(z))}, A1</span></div>
  <div class="pvr-ti"><h1>${esc(R.title)}</h1><p>${esc([P.first_name,P.last_name].filter(Boolean).join(' '))}${P.first_name?'<br>':''}${esc(pvRange(mon,CT))}</p></div>
  <div class="pvr-st">${st.map(([k,v],i)=>`<div class="pvr-s s${i}"><small>${esc(k)}</small><b>${esc(String(v))}</b></div>`).join('')}</div>
  <div class="pvr-two"><div class="pvr-box"><h2>${esc(R.days)}</h2><div class="pvr-bars">${W.map(x=>`<div class="pvr-bar"><em>${x.min}</em><div><i style="height:${x.min?Math.max(6,Math.round(x.min/mx*100)):0}%"></i></div><span>${esc(CT.ds[x.i])}</span></div>`).join('')}</div></div>
@@ -5415,7 +5420,7 @@ function bkCover(o,lv){const zh=CK()==='chinese',k={book:'sb',workbook:'wb',gram
  const art=k==='gr'?`<span class="bkc-tags">${(zh?['的','了','吗','很','过','在']:['am','is','are','the','-ing','did']).map(x=>`<i>${x}</i>`).join('')}</span>`
   :k==='vc'?`<span class="bkc-words">${['hello','coffee','friend','London','swim','happy'].map(x=>`<i>${x}</i>`).join('')}</span>`
   :k==='hz'?`<span class="bkc-zi">字</span>`:`<img src="${CRS().img}" alt="">`;
- return `<div class="dxbk bkc bk2 ${k}${light?' lt':''}" aria-hidden="true"><span class="bk2-top"><img src="/img/${light?'logo3d-tp':'logo3d-t'}.webp" alt=""><b>Dilly</b></span><span class="dxbk-en${zh?'':' lat'}">${zh?ZH_WORD:CRS().word}</span><span class="dxbk-lv bk2-lv"><b>${BK_LV[i].toUpperCase()}</b>${zh?`<small>${BK_HSK[i]}</small>`:''}</span><span class="dxbk-k">${esc(T[k])}</span>${art}<span class="dxbk-b">${esc(T.lv[i])}</span></div>`}
+ return `<div class="dxbk bkc bk2 ${k}${light?' lt':''}" aria-hidden="true"><span class="bk2-top"><svg class="dlg" viewBox="19 11 67 70" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="currentColor"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="currentColor" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></span><span class="dxbk-en${zh?'':' lat'}">${zh?ZH_WORD:CRS().word}</span><span class="dxbk-lv bk2-lv"><b>${BK_LV[i].toUpperCase()}</b>${zh?`<small>${BK_HSK[i]}</small>`:''}</span><span class="dxbk-k">${esc(T[k])}</span>${art}<span class="dxbk-b">${esc(T.lv[i])}</span></div>`}
 function dxCover(k,a){return `<button type="button" class="dxbk ${k}" data-go="${k==='sb'?'book':'workbook'}" aria-label="${esc(k==='sb'?a.sb:a.wb)}"><span class="dxbk-logo">Dilly</span><span class="dxbk-en">${CK()==='chinese'?ZH_WORD:CRS().word}</span><span class="dxbk-lv">A1</span><span class="dxbk-k">${esc(k==='sb'?a.sb:a.wb)}</span><img src="${CRS().img}" alt=""><span class="dxbk-b">${CRS().lv}</span></button>`}
 function dxHomeOld(a,fn){return ''}
 /* My World home, premium layout (Dec 2026): one 12 column grid, two rows that share the screen height */
@@ -5435,7 +5440,7 @@ function dxHome(a,fn){const L=dxLesson(),W=dxWeek(),tot=W.reduce((s,x)=>s+x.m,0)
  const learned=(()=>{try{return hzCount(z?'dilly-hz':'dilly-vocab')}catch(e){return 0}})();
  const lv=z?['HSK 1, 2','HSK 3','HSK 4','HSK 5','HSK 6','HSK 7+']:T.lvEn;
  const ar=`<span class="dz-circ">${DI.arrow}</span>`;
- const BT=BK_T[ui]||BK_T.az,cover=(k,word,lab,cls,attr)=>`<button type="button" class="dz-bk" ${attr}><span class="dz-cv ${cls}"><span class="bk2-top"><img src="/img/${cls==='c2'?'logo3d-tp':'logo3d-t'}.webp" alt=""><b>Dilly</b></span><b class="dz-w ${z?'':'lat'}">${word}</b><em class="bk2-lv"><b>A1</b>${z?'<small>HSK 1, 2</small>':''}</em><span class="dz-k">${esc(BT[k])}</span><img class="dz-art2" src="${z?'city/zh-line.png':'city/en-line.png'}" alt=""><span class="dz-lvn">${esc(BT.lv[0])}</span></span><b>${esc(lab)}</b></button>`;
+ const BT=BK_T[ui]||BK_T.az,cover=(k,word,lab,cls,attr)=>`<button type="button" class="dz-bk" ${attr}><span class="dz-cv ${cls}"><span class="bk2-top"><svg class="dlg" viewBox="19 11 67 70" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="currentColor"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="currentColor" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></span><b class="dz-w ${z?'':'lat'}">${word}</b><em class="bk2-lv"><b>A1</b>${z?'<small>HSK 1, 2</small>':''}</em><span class="dz-k">${esc(BT[k])}</span><img class="dz-art2" src="${z?'city/zh-line.png':'city/en-line.png'}" alt=""><span class="dz-lvn">${esc(BT.lv[0])}</span></span><b>${esc(lab)}</b></button>`;
  return `<div class="dx-home dz" style="--cc:${cc}">
  <div class="plbn" id="plBn" hidden></div>
  <section class="dz-card dz-hero dz5 ${z?'zh':'en'}"><img class="dz-art" src="${z?'city/zh-line.png':'city/en-line.png'}" alt="">

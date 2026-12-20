@@ -941,6 +941,14 @@ body{background:transparent!important}
 .shf .sbk-t .sbk-pv{padding:5px 12px;font-size:12px}.shf .sbk-t .sbk-op{padding:7px 14px;font-size:12px}
 .sbk.on .sbk-t b{color:var(--sec)}
 .plank.low{margin-top:-6px}
+.shf2 .shf-l{padding-bottom:4px}
+.shf2-lab{margin:26px 0 0;font-weight:700;font-size:14px;color:#A0968B}
+.shf2-row{display:flex;align-items:flex-end;gap:clamp(18px,2.4vw,34px);padding:18px 6px 0;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.shf2-row::-webkit-scrollbar{display:none}
+.shf2-row .b3{flex:none}
+.shf2-row .b3.off .dxbk{filter:grayscale(.85) brightness(.95);opacity:.55}
+.shf2 .plank{margin-top:-4px}
+@media (max-width:760px){.shf2-row .b3{zoom:.78}.shf2-lab{margin-top:20px}}
 @media (min-width:861px) and (max-width:1180px), (orientation:landscape) and (max-height:500px) and (max-width:1180px){
  .shf-hero{grid-template-columns:1fr auto;grid-template-areas:"l c" "r c";row-gap:18px}
  .shf-l{grid-area:l;padding-bottom:0;align-self:end}.shf-c{grid-area:c;align-self:end}.shf-r{grid-area:r;margin-bottom:26px;max-width:none}
@@ -5309,24 +5317,21 @@ function dxWeek(){/* minutes per weekday; days after today stay empty */
  const now=new Date(),wd=(now.getDay()+6)%7,mon=new Date(now);mon.setDate(now.getDate()-wd);const A=pvAll();
  return [0,1,2,3,4,5,6].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return {m:i<=wd?pvMin(pvDay(A,calYmd(d)).sec):0,date:d.getDate(),past:i<wd,today:i===wd}})}
 /* ---------- books shelf (minimal bookshelf) and page-turning preview ---------- */
-const SH_T={az:{feat:'Seçilmiş kitab',shelf:'Rəfdəki kitablar',pv:'Önizlə',count:n=>n+' kitab, A1 səviyyəsi',hint:'Kitaba bas, vərəqlərini çevir',pages:(a,b)=>a+' / '+b,close:'Bağla',lessons:'dərs',units:'Mündəricat',notes:'Qeydlər'},
- ru:{feat:'Выбранная книга',shelf:'На полке',pv:'Просмотр',count:n=>n+' книги, уровень A1',hint:'Нажми на книгу и листай страницы',pages:(a,b)=>a+' / '+b,close:'Закрыть',lessons:'уроков',units:'Содержание',notes:'Заметки'},
- en:{feat:'Selected book',shelf:'On the shelf',pv:'Preview',count:n=>n+' books, level A1',hint:'Tap a book to turn its pages',pages:(a,b)=>a+' / '+b,close:'Close',lessons:'lessons',units:'Contents',notes:'Notes'}};
+const SH_T={az:{mine:'Sənin kitabların',next:'Öyrəndikcə açılacaq kitablar',feat:'Seçilmiş kitab',shelf:'Rəfdəki kitablar',pv:'Önizlə',count:n=>n+' kitab, A1 səviyyəsi',hint:'Kitaba bas, vərəqlərini çevir',pages:(a,b)=>a+' / '+b,close:'Bağla',lessons:'dərs',units:'Mündəricat',notes:'Qeydlər'},
+ ru:{mine:'Твои книги',next:'Книги, которые откроются по мере учёбы',feat:'Выбранная книга',shelf:'На полке',pv:'Просмотр',count:n=>n+' книги, уровень A1',hint:'Нажми на книгу и листай страницы',pages:(a,b)=>a+' / '+b,close:'Закрыть',lessons:'уроков',units:'Содержание',notes:'Заметки'},
+ en:{mine:'Your books',next:'Books that open as you learn',feat:'Selected book',shelf:'On the shelf',pv:'Preview',count:n=>n+' books, level A1',hint:'Tap a book to turn its pages',pages:(a,b)=>a+' / '+b,close:'Close',lessons:'lessons',units:'Contents',notes:'Notes'}};
 let SH_SEL=0;
 function openBook(o){location.href=o==='hanzi'?'lesson/hanzi':o==='vocab'?'lesson/sozler':o==='grammar'?'lesson/qrammatika?d='+(CK()==='chinese'?'zh':'en'):lessonUrl(o)}
-function shelfHTML(t){const s=SH_T[ui]||SH_T.az,B=t.books,f=B[SH_SEL]||B[0];
- return `<div class="shf">
- <div class="shf-hero">
-  <div class="shf-l"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p><span class="shf-n">${esc(s.count(B.length))}</span><span class="shf-hint">${esc(s.hint)}</span></div>
-  <div class="shf-c"><button type="button" class="b3 b3x" data-pv="${SH_SEL}" aria-label="${esc(s.pv+': '+f[0])}">${bkCover(f[3])}</button></div>
-  <div class="shf-r"><small>${esc(s.feat)}</small><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p><div class="shf-btn"><button type="button" class="shf-pv" data-pv="${SH_SEL}">${esc(s.pv)}</button><button type="button" class="shf-op" data-open="${f[3]}">${esc(t.open)}</button></div></div>
- </div>
+function shelfHTML(t){const s=SH_T[ui]||SH_T.az,B=t.books,T=BK_T[ui]||BK_T.az,zh=CK()==='chinese',open=zh?['a2','b1','b2']:[];
+ /* top shelf: the books every learner gets at sign-up; lower shelf: level books that open as they learn. Covers only, no preview */
+ return `<div class="shf shf2">
+ <div class="shf-l"><h2>${esc(t.booksT)}</h2><p>${esc(t.booksS)}</p></div>
+ <p class="shf2-lab">${esc(s.mine)}</p>
+ <div class="shf2-row">${B.map(b=>`<button type="button" class="b3" data-open="${b[3]}" aria-label="${esc(t.open+': '+b[0])}">${bkCover(b[3])}</button>`).join('')}</div>
  <div class="plank"></div>
- <div class="shf-row"><span class="shf-lab">${esc(s.shelf)}</span>
-  ${B.map((b,i)=>`<div class="sbk${i===SH_SEL?' on':''}"><button type="button" class="b3" data-pv="${i}" aria-label="${esc(s.pv+': '+b[0])}">${bkCover(b[3])}</button><div class="sbk-t"><b>${esc(b[0])}</b><span>${esc(b[1])}</span><div><button type="button" class="sbk-pv" data-pv="${i}">${esc(s.pv)}</button><button type="button" class="sbk-op" data-open="${b[3]}">${esc(t.open)}</button></div></div></div>`).join('')}
- </div>
- <div class="plank low"></div>
- ${(()=>{const T=BK_T[ui]||BK_T.az,zh=CK()==='chinese',open=zh?['a1','a2','b1','b2']:['a1'];return `<div class="shf-lvs"><div class="shf-l"><h2>${esc(T.lvT)}</h2><p>${esc(T.lvS)}</p></div><div class="shf-lvr">${BK_LV.map((l,i)=>`<button type="button" class="b3 shf-lvb${open.includes(l)?'':' off'}" data-lvbook="${l}" aria-label="${esc(T.sb+' '+l.toUpperCase())}">${bkCover('book',l)}</button>`).join('')}</div></div>`})()}
+ <p class="shf2-lab">${esc(s.next)}</p>
+ <div class="shf2-row">${BK_LV.filter(l=>l!=='a1').map(l=>`<button type="button" class="b3${open.includes(l)?'':' off'}" data-lvbook="${l}" aria-label="${esc(T.sb+' '+l.toUpperCase())}">${bkCover('book',l)}</button>`).join('')}</div>
+ <div class="plank"></div>
 </div>`}
 function shelfBind(pg,t){pg.querySelectorAll('[data-lvbook]').forEach(b=>b.onclick=()=>{if(b.classList.contains('off')){dToast((BK_T[ui]||BK_T.az).soon);return}const l=b.dataset.lvbook,zh=CK()==='chinese';location.href='lesson/kitab?d='+(zh?'zh':'en')+(l!=='a1'?'&lv='+l:'')});pg.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pv;if(i!==SH_SEL&&b.closest('.sbk')){SH_SEL=i;dGo('books')}openPreview(t.books[i])})}
 /* preview: a real book whose pages turn (StPageFlip, MIT) */

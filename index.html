@@ -2977,7 +2977,9 @@ html:not(.stg) .stage>*{visibility:hidden!important}
 .dz .dz-week div{height:60px;border-radius:14px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .dz .dz-week small{font-size:11px;color:var(--mut);font-weight:600}
 .dz .dz-week b{font-size:17px}
-.dz .dz-week .on{background:var(--ink);color:#fff}.dz .dz-week .on small{color:rgba(255,255,255,.7)}
+.dz .dz-week .on{background:var(--ink);color:#fff}
+/* black buttons on the home screen take the course colour (English blue, Chinese red); text stays white */
+.dz .dz-l.now em,.dz .dz-week .on,.dz .dz-lvh em{background:var(--cc,#14121a)!important}.dz .dz-week .on small{color:rgba(255,255,255,.7)}
 .dz .dz-blk{background:#fff;border-radius:20px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;color:inherit;border:0;width:100%}
 .dz .dz-blk+.dz-blk{margin-top:12px}
 .dz .dz-blk.first{margin-top:auto}

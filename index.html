@@ -11,13 +11,15 @@
 (function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
 </script>
 <script>/* signed-in reload: paint the workspace frame at once instead of flashing the intro */
-try{var K=Object.keys(localStorage),S=localStorage.getItem('dilly-auth')||K.some(function(x){return /^sb-.+-auth-token$/.test(x)})||sessionStorage.getItem('dilly-pv-session');if(S&&!document.documentElement.classList.contains('wlmode')&&!/^#(gcred=|gerr)/.test(location.hash)){var H=document.documentElement;H.classList.add('boot');var P='';try{P=decodeURIComponent(location.pathname)}catch(e){}if(/dilly-d(ü|u)nyas(ı|i)/.test(P+location.hash))H.classList.add('boot-hall');setTimeout(function(){H.classList.remove('boot','boot-hall')},3500)}}catch(e){}</script>
+try{var K=Object.keys(localStorage),S=localStorage.getItem('dilly-auth')||K.some(function(x){return /^sb-.+-auth-token$/.test(x)})||sessionStorage.getItem('dilly-pv-session');if(S&&!document.documentElement.classList.contains('wlmode')&&!/^#(gcred=|gerr)/.test(location.hash)){var H=document.documentElement;H.classList.add('boot');try{var g=JSON.parse(localStorage.getItem('dilly-last')||'{}'),C={english:'#0245EC',chinese:'#E62727'}[g.k];if(C){H.style.setProperty('--bootc',C);H.style.background=C}}catch(e){};var P='';try{P=decodeURIComponent(location.pathname)}catch(e){}if(/dilly-d(ü|u)nyas(ı|i)/.test(P+location.hash))H.classList.add('boot-hall');setTimeout(function(){H.classList.remove('boot','boot-hall')},3500)}}catch(e){}</script>
 <style>
 html.boot body,html.boot{background:linear-gradient(100deg,#3B163A,#3B163A 58%,#2A0F29) fixed!important}
+/* the frame takes the colour of the course the learner was in (English blue, Chinese red), not the plum of Dilly World */
+html.boot:not(.boot-hall)[style*='--bootc'] body,html.boot:not(.boot-hall)[style*='--bootc']{background:var(--bootc)!important}
 html.boot body::after{content:"";position:fixed;inset:88px 12px 12px;border-radius:36px;background:#fff;z-index:0}
 html.boot.boot-hall body,html.boot.boot-hall{background:#fff!important}
 html.boot.boot-hall body::after{background:linear-gradient(100deg,#3B163A,#3B163A 58%,#2A0F29)}
-@media (max-width:860px) and (min-height:501px), (max-width:860px) and (orientation:portrait){html.boot body,html.boot{background:#fff!important}html.boot body::after{display:none}}
+@media (max-width:860px) and (min-height:501px), (max-width:860px) and (orientation:portrait){html.boot body,html.boot,html.boot:not(.boot-hall)[style*='--bootc'] body,html.boot:not(.boot-hall)[style*='--bootc']{background:#fff!important}html.boot body::after{display:none}}
 html.boot body>*{visibility:hidden!important}
 html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible!important}
 </style>
@@ -25,7 +27,7 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
-<meta name="theme-color" content="#3B163A">
+<meta name="theme-color" content="#3B163A"><script>try{var _c=document.documentElement.classList.contains('boot')&&!document.documentElement.classList.contains('boot-hall')&&document.documentElement.style.getPropertyValue('--bootc');if(_c)document.querySelector('meta[name=theme-color]').setAttribute('content',_c)}catch(e){}</script>
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light only">
 <link rel="manifest" href="/manifest.webmanifest">

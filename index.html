@@ -1739,11 +1739,11 @@ html.resume body{background:#FBF7FA}
 /* phone */
 @media (max-width:860px) and (min-height:501px), (max-width:860px) and (orientation:portrait){
  .dx-top{height:auto;padding:calc(68px + env(safe-area-inset-top,0px)) 16px 6px}
- .dx-logo,.dx-more{display:none}
+ .dx-logo{display:none}
  .dx-me{margin-left:0;width:100%}
- .dx-me .dav{order:1}
  .dx-hi{display:block;text-align:left;order:2;margin-right:auto}
- .dx-me .dx-bell{order:3}
+ .dx-me .dx-more{order:3;width:42px;height:42px}
+ .dx-me .dav{order:4}
  .dx-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;justify-content:space-between;height:62px;padding:6px;border-radius:22px;box-shadow:0 18px 40px -16px rgba(20,18,26,.55)}
  .dx-nav .dnb{height:50px;min-width:46px;border-radius:16px;justify-content:center;padding:0}
  .dx-nav .dnb.on{padding:0 14px}
@@ -2384,8 +2384,9 @@ html{transition:--sec .55s ease}
  .dash.v2 .dx-lang{color:#fff!important;font-weight:800!important}
  .dash.v2 .dx-lang svg{color:#fff!important;stroke:#fff!important}
  .dx-me .dx-hi{order:1}
- .dx-me .dav{order:2}
- .dx-me .dx-bell{order:3}
+ .dx-me .dx-more{order:2}
+ .dash.v2 .dx-top .dx-me .dx-more{background:rgba(255,255,255,.22)!important;color:#fff!important}
+ .dx-me .dav{order:3}
 }
 
 /* contact page */
@@ -4331,7 +4332,12 @@ const DASH_T={
   la:[['At the airport','Short dialogue','03:10'],['Meeting a new classmate','Short dialogue','02:45'],['Song: Hello, hello','Practise with a song','02:20']],
   subs:'Subscription and pricing',newLang:'Learn a new language',out:'Sign out',soon:'This section opens soon',reply:'Your question reached Emma. Live answers start when lessons open.',lockMsg:'Opens after the previous unit'}
 };
-const DI={
+/* the learner's current level in the top bar (placement result if there is one, otherwise A1) */
+const XSET_T={az:'Ayarlar',ru:'Настройки',en:'Settings',zh:'设置'};
+function lvlTxt(){const k=CK()==='chinese'?'chinese':'english',t=(PROFILE&&PROFILE.tests&&PROFILE.tests[k])||{};
+ const L=String(t.level||'A1').toUpperCase().replace(/[^A-C12]/g,'').slice(0,2)||'A1';
+ return ({az:L+' səviyyəsi',ru:'Уровень '+L,en:'Level '+L,zh:L+' 级'})[ui]||L+' səviyyəsi'}
+const DI={gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-6h4v6"/></svg>',
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 5h14v10H10l-5 4z"/></svg>',
@@ -5527,8 +5533,8 @@ function showDash(p){
  d.innerHTML=`<div class="dx">
  <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
   <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
-  <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(fn?a.hi(fn):a.hi('').replace(/,\s*$/,'!'))}</b><span><i></i>${esc(a.prog(pct))}</span></div>
-   <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dnb dx-bell" data-n="bell" type="button" aria-label="notifications">${DI.bell}</button><button class="dx-more" id="dMore" type="button" aria-label="menu">${DI.dots}</button></div>
+  <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(fn?a.hi(fn):a.hi('').replace(/,\s*$/,'!'))}</b><span><i></i>${esc(lvlTxt())}</span></div>
+   <button class="dx-more" id="dMore" type="button" aria-label="${esc(XSET_T[ui]||XSET_T.az)}">${DI.gear}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></div>
  </header>
  <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;
  document.body.appendChild(d);setCanvas('#FFFFFF');requestAnimationFrame(()=>d.classList.add('on'));

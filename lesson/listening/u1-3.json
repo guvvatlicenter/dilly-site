@@ -1,0 +1,144 @@
+{
+ "fig": "listening/u1-3f.webp",
+ "ban": {
+  "t1": "WHO'S",
+  "t2": "THAT?",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#FFDE00"
+ },
+ "level": "A1.3",
+ "title": "Who's That?",
+ "lead": "Emily və Cek komandanın şəklinə baxırlar. Əvvəlcə sözlərə bax, sonra dialoqu dinlə və suallara cavab ver.",
+ "audio": "listening/u1-3.mp3?v=1",
+ "lines": [
+  [
+   "Emily",
+   "Jack, who's that?",
+   0.35
+  ],
+  [
+   "Jack",
+   "That's Ryan. He's my friend.",
+   2.66
+  ],
+  [
+   "Emily",
+   "Is he a developer?",
+   5.53
+  ],
+  [
+   "Jack",
+   "No, he isn't. He's a student.",
+   7.48
+  ],
+  [
+   "Emily",
+   "Is he from London?",
+   10.47
+  ],
+  [
+   "Jack",
+   "Yes, he is. And this is Megan. She's our team lead.",
+   12.5
+  ],
+  [
+   "Emily",
+   "Is she from London too?",
+   17.17
+  ],
+  [
+   "Jack",
+   "No, she isn't. She's from New York.",
+   19.44
+  ],
+  [
+   "Emily",
+   "And her surname is Clarke, right?",
+   22.51
+  ],
+  [
+   "Jack",
+   "Yes, it is!",
+   25.47
+  ]
+ ],
+ "meta": "10 cümlə, 26 saniyə",
+ "glossary": [
+  [
+   "Who's that?",
+   "O kimdir?",
+   "huz zet"
+  ],
+  [
+   "friend",
+   "dost",
+   "frend"
+  ],
+  [
+   "developer",
+   "proqramçı",
+   "divelopər"
+  ],
+  [
+   "student",
+   "tələbə",
+   "styudənt"
+  ],
+  [
+   "team lead",
+   "komanda rəhbəri",
+   "tim lid"
+  ],
+  [
+   "right?",
+   "elə deyil?",
+   "rayt"
+  ]
+ ],
+ "quiz": [
+  [
+   "Ryan is Jack's ___.",
+   [
+    "brother",
+    "friend",
+    "team lead"
+   ],
+   1
+  ],
+  [
+   "Ryan is a developer.",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   1
+  ],
+  [
+   "Ryan is from London.",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ],
+  [
+   "Megan is from ___.",
+   [
+    "London",
+    "Manchester",
+    "New York"
+   ],
+   2
+  ],
+  [
+   "Megan's surname is ___.",
+   [
+    "Clarke",
+    "Brooks",
+    "Wilson"
+   ],
+   0
+  ]
+ ]
+}

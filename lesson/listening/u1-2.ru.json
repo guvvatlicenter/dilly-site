@@ -1,0 +1,139 @@
+{
+ "fig": "listening/u1-2f.webp",
+ "ban": {
+  "t1": "YOUR NEW",
+  "t2": "ACCOUNT!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#CDFF9B"
+ },
+ "level": "A1.2",
+ "title": "Your New Account",
+ "lead": "Джэк создает для Эмили аккаунт в OrbitChat. Сначала посмотри на слова, потом послушай диалог и ответь на вопросы.",
+ "audio": "listening/u1-2.mp3?v=1",
+ "lines": [
+  [
+   "Jack",
+   "Hi, Emily! Let's make your OrbitChat account.",
+   0.35
+  ],
+  [
+   "Emily",
+   "Great, thank you!",
+   3.97
+  ],
+  [
+   "Jack",
+   "What's your surname?",
+   6.14
+  ],
+  [
+   "Emily",
+   "It's Brooks. B-R-double O-K-S.",
+   8.17
+  ],
+  [
+   "Jack",
+   "And what's your email?",
+   13.28
+  ],
+  [
+   "Emily",
+   "It's emily.brooks@orbit.co.uk.",
+   15.18
+  ],
+  [
+   "Jack",
+   "What's your phone number?",
+   19.51
+  ],
+  [
+   "Emily",
+   "It's 07700 900418.",
+   21.54
+  ],
+  [
+   "Jack",
+   "Perfect. Your account is ready!",
+   26.58
+  ]
+ ],
+ "meta": "9 предложений, 29 секунд",
+ "glossary": [
+  [
+   "account",
+   "аккаунт",
+   "экаунт"
+  ],
+  [
+   "surname",
+   "фамилия",
+   "сэ:нейм"
+  ],
+  [
+   "double",
+   "двойная (две одинаковые буквы)",
+   "дабл"
+  ],
+  [
+   "email",
+   "электронная почта",
+   "и:мейл"
+  ],
+  [
+   "phone number",
+   "номер телефона",
+   "фоун намбэ"
+  ],
+  [
+   "ready",
+   "готов",
+   "рэди"
+  ]
+ ],
+ "quiz": [
+  [
+   "Jack makes an account on ___.",
+   [
+    "OrbitChat",
+    "Spotify",
+    "Instagram"
+   ],
+   0
+  ],
+  [
+   "Emily: \"B-R-___-K-S.\"",
+   [
+    "O",
+    "double O",
+    "double K"
+   ],
+   1
+  ],
+  [
+   "Emily's email is at orbit.co.uk.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ],
+  [
+   "Emily's phone number is ___.",
+   [
+    "07700 900418",
+    "07700 418900",
+    "05500 900418"
+   ],
+   0
+  ],
+  [
+   "В конце аккаунт Эмили готов.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ]
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "fig": "writing/zh1-2f.webp",
+ "ban": {
+  "t1": "老师",
+  "t2": "好！",
+  "p1": "lǎoshī",
+  "p2": "hǎo",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#14121A",
+  "zh": true
+ },
+ "level": "A1.2",
+ "title": "老师好！",
+ "sub": "Lǎoshī hǎo!",
+ "lead": "The international student office wants your details on WeChat. Write a short message to the teacher.",
+ "task": "Your message needs four things: say hello (老师好！), write your surname and name, where you're from and your phone number.",
+ "phrases": [
+  [
+   "老师好！",
+   "Hello, teacher!",
+   "Lǎoshī hǎo!"
+  ],
+  [
+   "我姓 ...，叫 ...",
+   "My surname is ..., my name is ...",
+   "Wǒ xìng ..., jiào ..."
+  ],
+  [
+   "我是 ... 人",
+   "I'm from ...",
+   "Wǒ shì ... rén"
+  ],
+  [
+   "我的手机号是 ...",
+   "My number is ...",
+   "Wǒ de shǒujī hào shì ..."
+  ],
+  [
+   "谢谢！",
+   "Thank you!",
+   "Xièxie!"
+  ]
+ ],
+ "model": "老师好！我姓阿利耶娃，叫艾丽。我是阿塞拜疆人。我的手机号是186 1234 5678。谢谢！",
+ "modelPy": "Lǎoshī hǎo! Wǒ xìng Ālìyēwá, jiào Àilì. Wǒ shì Āsàibàijiāng rén. Wǒ de shǒujī hào shì yāo bā liù, yāo èr sān sì, wǔ liù qī bā. Xièxie!",
+ "ph": "老师好！...",
+ "minWords": 12,
+ "checks": [
+  [
+   "老师好|你好|您好",
+   "You said hello.",
+   "Say hello: 老师好！"
+  ],
+  [
+   "我姓\\s*\\S",
+   "You wrote your surname.",
+   "Write your surname: 我姓 ..."
+  ],
+  [
+   "我是\\s*\\S{1,8}人",
+   "You wrote where you're from.",
+   "Write where you're from: 我是 ... 人"
+  ],
+  [
+   "手机号[^0-9]{0,4}[0-9]",
+   "You wrote your number.",
+   "Write your number: 我的手机号是 ..."
+  ]
+ ],
+ "meta": "4–5 sentences, 12–30 characters"
+}

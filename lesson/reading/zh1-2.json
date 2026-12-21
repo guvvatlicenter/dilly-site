@@ -1,0 +1,109 @@
+{
+ "fig": "reading/zh1-2f.webp",
+ "ban": {
+  "t1": "学生",
+  "t2": "卡！",
+  "p1": "xuésheng",
+  "p2": "kǎ",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#04123F",
+  "zh": true
+ },
+ "level": "A1.2",
+ "title": "我的学生卡",
+ "sub": "Wǒ de xuésheng kǎ",
+ "lead": "Ayli tələbə kartını göstərir. Mətni oxu, sonra suallara cavab ver.",
+ "paras": [
+  "你好！我叫艾丽。我姓阿利耶娃，我的中文名字是艾丽。我是阿塞拜疆人，我是学生。这是我的学生卡。我的手机号是186 1234 5678。王小雨是我的朋友。她姓王，叫小雨。她也是学生。"
+ ],
+ "py": [
+  "Nǐ hǎo! Wǒ jiào Àilì. Wǒ xìng Ālìyēwá, wǒ de Zhōngwén míngzi shì Àilì. Wǒ shì Āsàibàijiāng rén, wǒ shì xuésheng. Zhè shì wǒ de xuésheng kǎ. Wǒ de shǒujī hào shì yāo bā liù, yāo èr sān sì, wǔ liù qī bā. Wáng Xiǎoyǔ shì wǒ de péngyou. Tā xìng Wáng, jiào Xiǎoyǔ. Tā yě shì xuésheng."
+ ],
+ "pron": [
+  "Ni hao! Vo cyao Ayli. Vo sin Aliyeva, vo dı Conven minzı şı Ayli. Vo şı Asaybaycyan jın, vo şı süeşın. Cı şı vo dı süeşın ka. Vo dı şouci xao şı yao ba lyu, yao er san sı, u lyu çi ba. Van Syaoyu şı vo dı pınyou. Ta sin Van, cyao Syaoyu. Ta ye şı süeşın."
+ ],
+ "meta": "64 heroqlif, təxminən 2 dəqiqə",
+ "glossary": [
+  [
+   "姓",
+   "soyadı ...-dır",
+   "sin",
+   "xìng"
+  ],
+  [
+   "中文名字",
+   "çincə ad",
+   "Conven minzı",
+   "Zhōngwén míngzi"
+  ],
+  [
+   "学生卡",
+   "tələbə kartı",
+   "süeşın ka",
+   "xuésheng kǎ"
+  ],
+  [
+   "手机号",
+   "mobil nömrə",
+   "şouci xao",
+   "shǒujī hào"
+  ],
+  [
+   "朋友",
+   "dost",
+   "pınyou",
+   "péngyou"
+  ],
+  [
+   "也",
+   "də, da",
+   "ye",
+   "yě"
+  ]
+ ],
+ "quiz": [
+  [
+   "艾丽姓王。",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   1
+  ],
+  [
+   "艾丽的中文名字是艾丽。",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ],
+  [
+   "艾丽是 ___ 人。",
+   [
+    "中国",
+    "阿塞拜疆",
+    "上海"
+   ],
+   1
+  ],
+  [
+   "王小雨姓 ___。",
+   [
+    "王",
+    "小",
+    "雨"
+   ],
+   0
+  ],
+  [
+   "王小雨也是学生。",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ]
+ ]
+}

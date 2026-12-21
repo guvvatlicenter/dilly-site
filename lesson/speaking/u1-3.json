@@ -1,0 +1,108 @@
+{
+ "fig": "speaking/u1-3f.webp",
+ "ban": {
+  "t1": "SHE'S MY",
+  "t2": "FRIEND!",
+  "c1": "#FFFFFF",
+  "c2": "#04123F",
+  "bg": "#FF6332"
+ },
+ "level": "A1.3",
+ "title": "She's My Friend!",
+ "lead": "Bir dostunu komandaya təqdim et: onun adını, haradan olduğunu və peşəsini de. He və she-ni düz seç.",
+ "model": {
+  "audio": "speaking/u1-3.mp3?v=1",
+  "text": "This is Chloe. She's my best friend. She's from Manchester. She's a nurse. Her cat is Pixel!",
+  "pron": "Zis iz Klouyi. Şiz may best frend. Şiz from Mençestər. Şiz ə nörs. Hör ket iz Piksəl!"
+ },
+ "frames": [
+  [
+   "This is ___.",
+   "Zis iz ___.",
+   "Bu ___-dır."
+  ],
+  [
+   "He's / She's my friend.",
+   "Hiz / Şiz may frend.",
+   "O mənim dostumdur."
+  ],
+  [
+   "He's / She's from ___.",
+   "Hiz / Şiz from ___.",
+   "O ___ şəhərindəndir."
+  ],
+  [
+   "He's / She's a ___.",
+   "Hiz / Şiz ə ___.",
+   "O ___-dır (peşə)."
+  ],
+  [
+   "His / Her name is ___.",
+   "Hiz / Hör neym iz ___.",
+   "Onun adı ___-dır."
+  ]
+ ],
+ "wordsTitle": "He və she",
+ "words": [
+  [
+   "he",
+   "o (kişi)",
+   "hi"
+  ],
+  [
+   "she",
+   "o (qadın)",
+   "şi"
+  ],
+  [
+   "his",
+   "onun (kişinin)",
+   "hiz"
+  ],
+  [
+   "her",
+   "onun (qadının)",
+   "hör"
+  ],
+  [
+   "friend",
+   "dost",
+   "frend"
+  ],
+  [
+   "best friend",
+   "ən yaxın dost",
+   "best frend"
+  ]
+ ],
+ "task": "Bir dostunu düşün. Mikrofon düyməsini bas və onu ingiliscə təqdim et: adı, haradan olduğu və peşəsi. Bitirəndə yenidən bas və öz səsinə qulaq as.",
+ "checks": [
+  "Dostunu təqdim etdin: This is ...",
+  "He və ya she işlətdin",
+  "Haradan olduğunu dedin: He's / She's from ...",
+  "Peşəsini dedin: He's / She's a ...",
+  "His və ya her işlətdin"
+ ],
+ "cardsLead": "Kartdakı insanı təqdim et: he və ya she ilə danış, sonra cavaba bax.",
+ "cards": [
+  [
+   "Jack",
+   "London",
+   "developer",
+   "This is Jack. He's my friend. He's from London. He's a developer."
+  ],
+  [
+   "Megan",
+   "New York",
+   "team lead",
+   "This is Megan. She's our team lead. She's from New York. Her surname is Clarke."
+  ],
+  [
+   "Ryan",
+   "London",
+   "student",
+   "This is Ryan. He's Jack's friend. He's from London. He's a student."
+  ]
+ ],
+ "meta": "5 cümlə, 1 dəqiqə"
+}

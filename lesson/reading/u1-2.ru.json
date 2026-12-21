@@ -1,0 +1,96 @@
+{
+ "fig": "reading/u1-2f.webp",
+ "ban": {
+  "t1": "MY NEW",
+  "t2": "CARD!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#FFFFFF"
+ },
+ "level": "A1.2",
+ "title": "My New Card",
+ "lead": "У Эмили новая рабочая карта Orbit. Прочитай текст и ответь на вопросы.",
+ "paras": [
+  "Hi! I'm Emily Brooks. How do you spell Brooks? B-R-double O-K-S. This is my new Orbit card. My email is emily.brooks@orbit.co.uk. My phone number is 07700 900418. Megan Clarke is my team leader. Clarke is C-L-A-R-K-E. Jack Wilson is my new friend. Wilson is W-I-L-S-O-N. Email me or call me!"
+ ],
+ "pron": [
+  "Хай! Айм Эмили Брукс. Хау ду ю спэл Брукс? Би:, а:, дабл оу, кей, эс. Ðис из май нью: О:бит ка:д. Май и:мейл из эмили дот брукс эт о:бит коу дот ю:кей. Май фоун намбэ из оу, сэвэн, сэвэн, оу, оу, найн, оу, оу, фо:, уан, эйт. Мэгэн Кла:к из май ти:м ли:дэ. Кла:к из си:, эл, эй, а:, кей, и:. Джэк Уилсэн из май нью: фрэнд. Уилсэн из дабл ю:, ай, эл, эс, оу, эн. И:мейл ми о: ко:л ми!"
+ ],
+ "meta": "50 слов, около 2 минут",
+ "glossary": [
+  [
+   "How do you spell ...?",
+   "как пишется ... по буквам?",
+   "хау ду ю спэл"
+  ],
+  [
+   "card",
+   "карта, пропуск",
+   "ка:д"
+  ],
+  [
+   "team leader",
+   "руководитель команды",
+   "ти:м ли:дэ"
+  ],
+  [
+   "new",
+   "новый",
+   "нью:"
+  ],
+  [
+   "friend",
+   "друг",
+   "фрэнд"
+  ],
+  [
+   "call",
+   "звонить",
+   "ко:л"
+  ]
+ ],
+ "quiz": [
+  [
+   "Brooks has a double O.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ],
+  [
+   "Megan's surname is Wilson.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   1
+  ],
+  [
+   "Clarke is C-L-A-R-K-E.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ],
+  [
+   "Jack Wilson is Emily's new ___.",
+   [
+    "team leader",
+    "friend",
+    "card"
+   ],
+   1
+  ],
+  [
+   "Emily's email is ___.",
+   [
+    "emily.brooks@orbit.co.uk",
+    "brooks.emily@orbit.co.uk",
+    "emily@brooks.co.uk"
+   ],
+   0
+  ]
+ ]
+}

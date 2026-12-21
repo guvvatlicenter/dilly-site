@@ -1,0 +1,72 @@
+{
+ "fig": "writing/zh1-3f.webp",
+ "ban": {
+  "t1": "我的",
+  "t2": "名片！",
+  "p1": "wǒ de",
+  "p2": "míngpiàn",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#14121A",
+  "zh": true
+ },
+ "level": "A1.3",
+ "title": "我的名片",
+ "sub": "Wǒ de míngpiàn",
+ "lead": "Özünə çincə vizit kartı hazırla. Kartda adın, ölkən, peşən və telefonun olsun.",
+ "task": "Kartında dörd şey olsun: adın (我叫 ...), haradan olduğun (我是 ... 人), peşən (我是 ...) və telefon nömrən.",
+ "phrases": [
+  [
+   "这是我的名片。",
+   "Bu mənim vizit kartımdır.",
+   "Zhè shì wǒ de míngpiàn."
+  ],
+  [
+   "我叫 ...",
+   "Mənim adım ...",
+   "Wǒ jiào ..."
+  ],
+  [
+   "我是 ... 人",
+   "Mən ...-lıyam",
+   "Wǒ shì ... rén"
+  ],
+  [
+   "我是学生 / 老师 / 医生",
+   "Mən tələbə / müəllim / həkiməm",
+   "Wǒ shì xuésheng / lǎoshī / yīshēng"
+  ],
+  [
+   "我的手机号是 ...",
+   "Mənim nömrəm ...",
+   "Wǒ de shǒujī hào shì ..."
+  ]
+ ],
+ "model": "这是我的名片。我叫艾丽。我是阿塞拜疆人。我是学生。我的手机号是186 1234 5678。",
+ "modelPy": "Zhè shì wǒ de míngpiàn. Wǒ jiào Àilì. Wǒ shì Āsàibàijiāng rén. Wǒ shì xuésheng. Wǒ de shǒujī hào shì yāo bā liù, yāo èr sān sì, wǔ liù qī bā.",
+ "ph": "这是我的名片。...",
+ "minWords": 12,
+ "checks": [
+  [
+   "我叫\\s*\\S",
+   "Adını yazmısan.",
+   "Adını yaz: 我叫 ..."
+  ],
+  [
+   "我是\\s*\\S{1,8}人",
+   "Haradan olduğunu yazmısan.",
+   "Haradan olduğunu yaz: 我是 ... 人"
+  ],
+  [
+   "我是\\s*(学生|老师|医生|护士|司机|经理|工程师|设计师|职员)",
+   "Peşəni yazmısan.",
+   "Peşəni yaz: 我是 ..."
+  ],
+  [
+   "手机号[^0-9]{0,4}[0-9]",
+   "Nömrəni yazmısan.",
+   "Nömrəni yaz: 我的手机号是 ..."
+  ]
+ ],
+ "meta": "4–5 cümlə, 12–30 heroqlif"
+}

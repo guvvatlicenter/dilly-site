@@ -1,0 +1,108 @@
+{
+ "fig": "speaking/u1-3f.webp",
+ "ban": {
+  "t1": "SHE'S MY",
+  "t2": "FRIEND!",
+  "c1": "#FFFFFF",
+  "c2": "#04123F",
+  "bg": "#FF6332"
+ },
+ "level": "A1.3",
+ "title": "She's My Friend!",
+ "lead": "Представь команде своего друга: скажи, как его зовут, откуда он и кем работает. Правильно выбирай he и she.",
+ "model": {
+  "audio": "speaking/u1-3.mp3?v=1",
+  "text": "This is Chloe. She's my best friend. She's from Manchester. She's a nurse. Her cat is Pixel!",
+  "pron": "Ðис из Клоуи. Ши:з май бэст фрэнд. Ши:з фром Манчестэ. Ши:з э нэ:с. Хэ: кэт из Пиксэл!"
+ },
+ "frames": [
+  [
+   "This is ___.",
+   "Ðис из ___.",
+   "Это ___."
+  ],
+  [
+   "He's / She's my friend.",
+   "Хи:з / Ши:з май фрэнд.",
+   "Он / она мой друг."
+  ],
+  [
+   "He's / She's from ___.",
+   "Хи:з / Ши:з фром ___.",
+   "Он / она из ___."
+  ],
+  [
+   "He's / She's a ___.",
+   "Хи:з / Ши:з э ___.",
+   "Он / она ___ (профессия)."
+  ],
+  [
+   "His / Her name is ___.",
+   "Хиз / Хэ: нейм из ___.",
+   "Его / ее зовут ___."
+  ]
+ ],
+ "wordsTitle": "He и she",
+ "words": [
+  [
+   "he",
+   "он",
+   "хи:"
+  ],
+  [
+   "she",
+   "она",
+   "ши:"
+  ],
+  [
+   "his",
+   "его",
+   "хиз"
+  ],
+  [
+   "her",
+   "ее",
+   "хэ:"
+  ],
+  [
+   "friend",
+   "друг",
+   "фрэнд"
+  ],
+  [
+   "best friend",
+   "лучший друг",
+   "бэст фрэнд"
+  ]
+ ],
+ "task": "Подумай о друге. Нажми на кнопку микрофона и представь его по-английски: имя, откуда он и кем работает. Когда закончишь, нажми еще раз и послушай себя.",
+ "checks": [
+  "Ты представил друга: This is ...",
+  "Ты использовал he или she",
+  "Ты сказал, откуда он: He's / She's from ...",
+  "Ты назвал профессию: He's / She's a ...",
+  "Ты использовал his или her"
+ ],
+ "cardsLead": "Представь человека с карточки: говори через he или she, потом посмотри ответ.",
+ "cards": [
+  [
+   "Jack",
+   "London",
+   "developer",
+   "This is Jack. He's my friend. He's from London. He's a developer."
+  ],
+  [
+   "Megan",
+   "New York",
+   "team lead",
+   "This is Megan. She's our team lead. She's from New York. Her surname is Clarke."
+  ],
+  [
+   "Ryan",
+   "London",
+   "student",
+   "This is Ryan. He's Jack's friend. He's from London. He's a student."
+  ]
+ ],
+ "meta": "5 предложений, 1 минута"
+}

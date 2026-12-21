@@ -1,0 +1,124 @@
+{
+ "fig": "speaking/zh1-2f.webp",
+ "ban": {
+  "t1": "你叫什么",
+  "t2": "名字？",
+  "p1": "nǐ jiào shénme",
+  "p2": "míngzi",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#3B163A",
+  "zh": true
+ },
+ "level": "A1.2",
+ "title": "你叫什么名字？",
+ "sub": "Nǐ jiào shénme míngzi?",
+ "lead": "Meet a new classmate: say your surname, your name, where you are from and your phone number, then ask their name.",
+ "model": {
+  "audio": "speaking/zh1-2.mp3?v=1",
+  "text": "你好！我姓阿利耶娃，叫艾丽。我是阿塞拜疆人。我的手机号是186 1234 5678。你呢？你叫什么名字？",
+  "py": "Nǐ hǎo! Wǒ xìng Ālìyēwá, jiào Àilì. Wǒ shì Āsàibàijiāng rén. Wǒ de shǒujī hào shì yāo bā liù, yāo èr sān sì, wǔ liù qī bā. Nǐ ne? Nǐ jiào shénme míngzi?",
+  "pron": ""
+ },
+ "frames": [
+  [
+   "我姓 ___。",
+   "",
+   "My surname is ___.",
+   "Wǒ xìng ___."
+  ],
+  [
+   "我叫 ___。",
+   "",
+   "My name is ___.",
+   "Wǒ jiào ___."
+  ],
+  [
+   "我是 ___ 人。",
+   "",
+   "I'm from ___.",
+   "Wǒ shì ___ rén."
+  ],
+  [
+   "我的手机号是 ___。",
+   "",
+   "My number is ___.",
+   "Wǒ de shǒujī hào shì ___."
+  ],
+  [
+   "你呢？你叫什么名字？",
+   "",
+   "And you? What's your name?",
+   "Nǐ ne? Nǐ jiào shénme míngzi?"
+  ]
+ ],
+ "wordsTitle": "Numbers",
+ "words": [
+  [
+   "零",
+   "zero",
+   "",
+   "líng"
+  ],
+  [
+   "一 / 幺",
+   "one (yāo in numbers)",
+   "",
+   "yī / yāo"
+  ],
+  [
+   "二",
+   "two",
+   "",
+   "èr"
+  ],
+  [
+   "三",
+   "three",
+   "",
+   "sān"
+  ],
+  [
+   "六",
+   "six",
+   "",
+   "liù"
+  ],
+  [
+   "八",
+   "eight",
+   "",
+   "bā"
+  ]
+ ],
+ "task": "Tap the microphone button and introduce yourself in Chinese: your surname, name, where you are from and your phone number, then ask 你呢？ In phone numbers, say 1 as yāo.",
+ "checks": [
+  "You said your surname: 我姓 ...",
+  "You said your name: 我叫 ...",
+  "You said where you're from: 我是 ... 人",
+  "You said your number: 我的手机号是 ...",
+  "You finished with: 你呢？"
+ ],
+ "cardsLead": "You're the person on the card. Say their surname, name, city and number, then check the answer.",
+ "cards": [
+  [
+   "王小雨 Wáng Xiǎoyǔ",
+   "上海 Shànghǎi",
+   "139 0000 1111",
+   "我姓王，叫小雨。我是上海人。我的手机号是139 0000 1111。你呢？"
+  ],
+  [
+   "李明 Lǐ Míng",
+   "西安 Xī'ān",
+   "186 2222 3333",
+   "我姓李，叫李明。我是西安人。我的手机号是186 2222 3333。你呢？"
+  ],
+  [
+   "陈老师 Chén lǎoshī",
+   "北京 Běijīng",
+   "135 6666 8888",
+   "我姓陈。我是北京人。我的手机号是135 6666 8888。你呢？"
+  ]
+ ],
+ "meta": "6 sentences, 1 minute"
+}

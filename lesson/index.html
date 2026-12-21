@@ -656,6 +656,11 @@ input.gap:focus,input.tx:focus{border-color:var(--g1)!important}
  .rb-w{left:0!important;right:0!important;text-align:center;font-size:20cqw}
  .rb-1{top:12.5cqw}.rb-2{top:29.17cqw}
  .rd-live img.rb-f{left:14.58cqw;top:41.83cqw;width:70.83cqw;height:auto;transform:none}}
+/* a banner without a figure: shorter, the two words sit in the middle line */
+.rb-nofig .rb-in{aspect-ratio:2600/720}
+.rb-nofig .rb-w{top:50%;transform:translateY(-50%)}
+@media (max-width:760px) and (min-height:501px), (max-width:760px) and (orientation:portrait){.rb-nofig .rb-in{aspect-ratio:1200/760}
+ .rb-nofig .rb-w{transform:none}.rb-nofig .rb-1{top:12cqw}.rb-nofig .rb-2{top:34cqw}}
 /* Chinese banners: big hanzi with pinyin underneath */
 .rb-zh .rb-w{display:flex;flex-direction:column;align-items:center;top:10.4cqw;font-family:'Noto Sans SC',sans-serif;font-weight:900;letter-spacing:0}
 .rb-w i{font-style:normal}
@@ -927,11 +932,11 @@ var SK={H:null,S:null,R:null,Y:null};var WANT_SK=Object.keys(SK_HASH).find(k=>lo
 /* Dinləmə, Danışma, Oxu, Yazı are for Premium subscribers only (Dec 2026). Standard learners never see the tabs. */
 async function skillsIfPremium(){try{if(!sb)return;const {data}=await sb.rpc('my_profile');if(data&&data.plan==='premium')loadSkills()}catch(e){}}
 function loadSkills(){Object.keys(SK_DIR).forEach(k=>fetch(SK_DIR[k]+'/'+LESSON+(REF?'.'+REF:'')+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;SK[k]=j;document.querySelector('.tabsS').hidden=false;$('t'+k).hidden=false;if(WANT_SK===k&&mode!==k)setMode(k)}).catch(()=>{}))}
-function skBan(R){const B=R.ban||{},w=(t,p)=>p?`<i>${esc(t)}</i><small class="rb-p">${esc(p)}</small>`:esc(t);return R.ban&&R.fig?`<div class="rd-ban rd-live${B.zh?' rb-zh':''}" style="background:${esc(B.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(B.c1)}">${w(B.t1,B.p1)}</span><span class="rb-w rb-2" style="color:${esc(B.c2)}">${w(B.t2,B.p2)}</span><img class="rb-f" src="${esc(R.fig)}" alt=""></div></div>`:R.cover?`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`:''}
+function skBan(R){const B=R.ban||{},w=(t,p)=>p?`<i>${esc(t)}</i><small class="rb-p">${esc(p)}</small>`:esc(t);return R.ban?`<div class="rd-ban rd-live${B.zh?' rb-zh':''}${R.fig?'':' rb-nofig'}" style="background:${esc(B.bg||'#fff')}" role="img" aria-label="${esc(R.title)}"><div class="rb-in"><span class="rb-w rb-1" style="color:${esc(B.c1)}">${w(B.t1,B.p1)}</span><span class="rb-w rb-2" style="color:${esc(B.c2)}">${w(B.t2,B.p2)}</span>${R.fig?`<img class="rb-f" src="${esc(R.fig)}" alt="">`:''}</div></div>`:R.cover?`<div class="rd-ban"><picture><source media="(max-width:760px)" srcset="${esc(R.cover)}"><img src="${esc(R.wide||R.cover)}" alt="${esc(R.title)}"></picture></div>`:''}
 function skHead(R,k){return `<div class="ph"><span class="chip">${esc(R.level)}</span><b>${esc(U(k))}</b><small>${esc(R.meta||'')}</small></div>`}
 /* the illustration stands in the middle of the gap between the two words (desktop layout) */
 function skInk(f){if(f._ink)return f._ink;try{const W=128,H=Math.round(W*f.naturalHeight/f.naturalWidth),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(f,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let l=W,r=0;for(let y=0;y<H;y++)for(let k=0;k<W;k++)if(d[(y*W+k)*4+3]>40){if(k<l)l=k;if(k>r)r=k}if(r>l)f._ink=[l/W,(r+1)/W]}catch(e){}return f._ink||[.06,.94]}
-function skFit(){const b=$('book').querySelector('.rb-in');if(!b)return;const w1=b.querySelector('.rb-1'),w2=b.querySelector('.rb-2'),f=b.querySelector('.rb-f');
+function skFit(){const b=$('book').querySelector('.rb-in');if(!b)return;const w1=b.querySelector('.rb-1'),w2=b.querySelector('.rb-2'),f=b.querySelector('.rb-f');if(!f||!w1||!w2)return;
  const go=()=>{if(matchMedia('(max-width:760px) and (min-height:501px), (max-width:760px) and (orientation:portrait)').matches||!f.naturalWidth)return;w1.style.left=w2.style.left='';w2.style.right='';const r=b.getBoundingClientRect();if(!r.width)return;
   const P=x=>x/r.width*100,aw=P(w1.getBoundingClientRect().width),cw=P(w2.getBoundingClientRect().width),fw=38.46*f.naturalWidth/f.naturalHeight,[il,ir]=skInk(f),iw=fw*(ir-il),g=1.2,tot=aw+g+iw+g+cw;
   if(tot<=93.1){const st=(100-tot)/2,inkL=st+aw+g;w1.style.left=st+'cqw';w2.style.left=(inkL+iw+g)+'cqw';w2.style.right='auto';b.style.setProperty('--fx',(inkL-fw*il+fw/2)+'cqw')}
@@ -980,10 +985,10 @@ function renderSpeak(){const book=$('book'),R=SK.S;if(!R){book.innerHTML='';retu
  let h=`<section class="page rp sk-s">${skBan(R)}${skHead(R,'Danışma')}<h1 class="${z?'zhw':''}">${esc(R.title)}</h1>${R.sub?`<p class="rd-sub">${esc(R.sub)}</p>`:''}<p class="x-lead">${esc(R.lead)}</p>
  <h2 class="x-h">${esc(U('Nümunəni dinlə'))}</h2><div class="sp-m"><button class="lp-b sp-mb" type="button" aria-label="${esc(U('Dinlə'))}">${PLAY}</button><div><p class="sp-en ${z?'zhw':''}">${esc(R.model.text)}</p>${R.model.py?`<p class="rd-py sp-py">${esc(R.model.py)}</p>`:''}<p class="sp-pr">${esc(R.model.pron)}</p></div></div>
  <h2 class="x-h">${esc(U('Cümlə qəlibləri'))}</h2><div class="sp-fr">${R.frames.map(([en,pr,az,py])=>`<div class="sp-f"><b class="${z?'zhw':''}">${esc(en)}</b>${py?`<span class="rd-py">${esc(py)}</span>`:''}<span class="rd-pr">${esc(pr)}</span><span class="lv-a">${esc(az)}</span></div>`).join('')}</div>
- <h2 class="x-h">${esc(U('Peşələr'))}</h2>${skCards(R.words,z)}
+ <h2 class="x-h">${esc(U(R.wordsTitle||'Peşələr'))}</h2>${skCards(R.words,z)}
  <h2 class="x-h">${esc(U('Səsini yaz'))}</h2><div class="sp-rec"><p class="sp-task">${esc(R.task)}</p><button class="sp-mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>${esc(U('Yazmağa başla'))}</span></button><p class="sp-st"></p><audio class="sp-au" controls hidden></audio>
  <div class="sp-ck"><b>${esc(U('Danışanda yoxla'))}</b>${R.checks.map(c=>`<p>${esc(c)}</p>`).join('')}</div></div>
- <h2 class="x-h">${esc(U('Kartlarla məşq'))}</h2><p class="lv-sub">${esc(U('Kartdakı insan sənsən. Onun adından özünü təqdim et, sonra cavaba bax.'))}</p><div class="sp-cards">${R.cards.map(([n,c,j,a])=>`<div class="sp-card"><b class="${z?'zhw':''}">${esc(n)}</b><span class="${z?'zhw':''}">${esc(c)}</span><span class="${z?'zhw':''}">${esc(j)}</span><button class="sp-ab" type="button">${esc(U('Cavaba bax'))}</button><p class="sp-ans ${z?'zhw':''}" hidden>${esc(a)}</p></div>`).join('')}</div></section>`;
+ <h2 class="x-h">${esc(U('Kartlarla məşq'))}</h2><p class="lv-sub">${esc(U(R.cardsLead||'Kartdakı insan sənsən. Onun adından özünü təqdim et, sonra cavaba bax.'))}</p><div class="sp-cards">${R.cards.map(([n,c,j,a])=>`<div class="sp-card"><b class="${z?'zhw':''}">${esc(n)}</b><span class="${z?'zhw':''}">${esc(c)}</span><span class="${z?'zhw':''}">${esc(j)}</span><button class="sp-ab" type="button">${esc(U('Cavaba bax'))}</button><p class="sp-ans ${z?'zhw':''}" hidden>${esc(a)}</p></div>`).join('')}</div></section>`;
  book.innerHTML=h;skFit();
  const M=new Audio(R.model.audio),mb=book.querySelector('.sp-mb'),PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.5" fill="currentColor"/></svg>';
  M.onplay=()=>{mb.innerHTML=PAUSE};M.onpause=M.onended=()=>{mb.innerHTML=PLAY};mb.onclick=()=>{au.pause();M.paused?M.play().catch(()=>{}):M.pause()};

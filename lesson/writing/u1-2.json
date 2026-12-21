@@ -1,0 +1,65 @@
+{
+ "fig": "writing/u1-2f.webp",
+ "ban": {
+  "t1": "HELLO,",
+  "t2": "OFFICE!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#F0C986"
+ },
+ "level": "A1.2",
+ "title": "Hello, Office!",
+ "lead": "Orbit ofisi yeni işçilərdən əlaqə məlumatı istəyir. Ofisə qısa mesaj yaz.",
+ "task": "Mesajında dörd şey olsun: salam ver, adını və soyadını yaz, e-poçtunu yaz, telefon nömrəni yaz.",
+ "phrases": [
+  [
+   "Hello!",
+   "Salam!"
+  ],
+  [
+   "My name's ...",
+   "Mənim adım ..."
+  ],
+  [
+   "My surname is ...",
+   "Mənim soyadım ..."
+  ],
+  [
+   "My email is ...",
+   "Mənim e-poçtum ..."
+  ],
+  [
+   "My phone number is ...",
+   "Mənim telefon nömrəm ..."
+  ],
+  [
+   "Thank you!",
+   "Təşəkkür edirəm!"
+  ]
+ ],
+ "model": "Hello! My name's Emily Brooks. My email is emily.brooks@orbit.co.uk. My phone number is 07700 900418. Thank you!",
+ "minWords": 12,
+ "checks": [
+  [
+   "\\b(hi|hello)\\b",
+   "Salam var.",
+   "Salam ver: Hi! və ya Hello!"
+  ],
+  [
+   "my name'?s\\s+[a-z]|my name is\\s+[a-z]|\\bi'm\\s+[a-z]",
+   "Adını yazmısan.",
+   "Adını yaz: My name's ..."
+  ],
+  [
+   "\\S+@\\S+\\.\\S+",
+   "E-poçtunu yazmısan.",
+   "E-poçtunu yaz: My email is ...@..."
+  ],
+  [
+   "phone number is\\s*\\+?[0-9]|\\b[0-9][0-9 ]{6,}",
+   "Telefon nömrəsi var.",
+   "Telefon nömrəni yaz: My phone number is ..."
+  ]
+ ],
+ "meta": "4–5 cümlə, 12–30 söz"
+}

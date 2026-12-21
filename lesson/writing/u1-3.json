@@ -1,0 +1,61 @@
+{
+ "fig": "writing/u1-3f.webp",
+ "ban": {
+  "t1": "MEET",
+  "t2": "CHLOE!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#F0C986"
+ },
+ "level": "A1.3",
+ "title": "Meet Chloe!",
+ "lead": "OrbitChat-da \"Dostunu təqdim et\" günüdür. Dostun haqqında qısa post yaz.",
+ "task": "Postunda dörd şey olsun: dostunun adı (This is ...), haradan olduğu, peşəsi və onun sevimli tətbiqi (His / Her favourite app is ...).",
+ "phrases": [
+  [
+   "This is my friend ...",
+   "Bu mənim dostum ...-dır"
+  ],
+  [
+   "He's / She's from ...",
+   "O ...-dandır"
+  ],
+  [
+   "He's / She's a ...",
+   "O ...-dır (peşə)"
+  ],
+  [
+   "His / Her favourite app is ...",
+   "Onun sevimli tətbiqi ...-dır"
+  ],
+  [
+   "He isn't / She isn't ...",
+   "O ... deyil"
+  ]
+ ],
+ "model": "This is my friend Chloe. She's from Manchester. She's a nurse. She isn't at Orbit. Her favourite app is Instagram.",
+ "minWords": 15,
+ "checks": [
+  [
+   "this is\\s+(my\\s+)?(friend\\s+)?[a-z]",
+   "Dostunu təqdim etmisən.",
+   "Dostunu təqdim et: This is ..."
+  ],
+  [
+   "\\b(he's|she's|he is|she is)\\s+from\\s+[a-z]",
+   "Haradan olduğunu yazmısan.",
+   "Haradan olduğunu yaz: He's / She's from ..."
+  ],
+  [
+   "\\b(he's|she's|he is|she is)\\s+an?\\s+[a-z]",
+   "Peşəsini yazmısan.",
+   "Peşəsini yaz: He's / She's a ..."
+  ],
+  [
+   "\\b(his|her)\\s+[a-z]",
+   "His və ya her var.",
+   "His və ya her işlət: Her favourite app is ..."
+  ]
+ ],
+ "meta": "4–5 cümlə, 15–30 söz"
+}

@@ -1,0 +1,124 @@
+{
+ "fig": "speaking/zh1-3f.webp",
+ "ban": {
+  "t1": "这是",
+  "t2": "我的朋友！",
+  "p1": "zhè shì",
+  "p2": "wǒ de péngyou",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#3B163A",
+  "zh": true
+ },
+ "level": "A1.3",
+ "title": "这是我的朋友！",
+ "sub": "Zhè shì wǒ de péngyou!",
+ "lead": "Bir dostunu sinif yoldaşlarına təqdim et: onun adını, haradan olduğunu və peşəsini de.",
+ "model": {
+  "audio": "speaking/zh1-3.mp3?v=1",
+  "text": "这是王小雨。她是我的同屋。她是上海人。她是学生。她不是北京人。",
+  "py": "Zhè shì Wáng Xiǎoyǔ. Tā shì wǒ de tóngwū. Tā shì Shànghǎi rén. Tā shì xuésheng. Tā bú shì Běijīng rén.",
+  "pron": "Cı şı Van Syaoyu. Ta şı vo dı tonu. Ta şı Şanhay jın. Ta şı süeşın. Ta bu şı Beycin jın."
+ },
+ "frames": [
+  [
+   "这是 ___。",
+   "Cı şı ___.",
+   "Bu ___-dır.",
+   "Zhè shì ___."
+  ],
+  [
+   "他 / 她是我的朋友。",
+   "Ta şı vo dı pınyou.",
+   "O mənim dostumdur.",
+   "Tā shì wǒ de péngyou."
+  ],
+  [
+   "他 / 她是 ___ 人。",
+   "Ta şı ___ jın.",
+   "O ___-lıdır.",
+   "Tā shì ___ rén."
+  ],
+  [
+   "他 / 她是 ___。",
+   "Ta şı ___.",
+   "O ___-dır (peşə).",
+   "Tā shì ___."
+  ],
+  [
+   "他 / 她不是 ___。",
+   "Ta bu şı ___.",
+   "O ___ deyil.",
+   "Tā bú shì ___."
+  ]
+ ],
+ "wordsTitle": "Ölkələr",
+ "words": [
+  [
+   "中国人",
+   "çinli",
+   "Conqo jın",
+   "Zhōngguó rén"
+  ],
+  [
+   "阿塞拜疆人",
+   "azərbaycanlı",
+   "Asaybaycyan jın",
+   "Āsàibàijiāng rén"
+  ],
+  [
+   "俄罗斯人",
+   "rus",
+   "Eluosı jın",
+   "Éluósī rén"
+  ],
+  [
+   "土耳其人",
+   "türk",
+   "Tuerçi jın",
+   "Tǔ'ěrqí rén"
+  ],
+  [
+   "英国人",
+   "ingilis",
+   "İnquo jın",
+   "Yīngguó rén"
+  ],
+  [
+   "美国人",
+   "amerikalı",
+   "Meyquo jın",
+   "Měiguó rén"
+  ]
+ ],
+ "task": "Bir dostunu düşün. Mikrofon düyməsini bas və onu çincə təqdim et: adı, haradan olduğu və peşəsi. 他 və 她 eyni oxunur: tā.",
+ "checks": [
+  "Dostunu təqdim etdin: 这是 ...",
+  "他 və ya 她 işlətdin",
+  "Haradan olduğunu dedin: 他 / 她是 ... 人",
+  "Peşəsini dedin: 他 / 她是 ...",
+  "不是 ilə bir inkar cümləsi dedin"
+ ],
+ "cardsLead": "Kartdakı insanı təqdim et: 他 və ya 她 ilə danış, sonra cavaba bax.",
+ "cards": [
+  [
+   "李明 Lǐ Míng",
+   "西安 Xī'ān",
+   "医生 yīshēng",
+   "这是李明。他是小雨的朋友。他是西安人。他是医生。"
+  ],
+  [
+   "陈老师 Chén lǎoshī",
+   "北京 Běijīng",
+   "老师 lǎoshī",
+   "这是陈老师。她是我们的中文老师。她是北京人。"
+  ],
+  [
+   "穆拉德 Mùlādé",
+   "巴库 Bākù",
+   "医生 yīshēng",
+   "这是穆拉德。他是我的朋友。他是巴库人。他是医生。"
+  ]
+ ],
+ "meta": "5 cümlə, 1 dəqiqə"
+}

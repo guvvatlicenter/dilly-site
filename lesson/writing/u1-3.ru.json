@@ -1,0 +1,61 @@
+{
+ "fig": "writing/u1-3f.webp",
+ "ban": {
+  "t1": "MEET",
+  "t2": "CHLOE!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#F0C986"
+ },
+ "level": "A1.3",
+ "title": "Meet Chloe!",
+ "lead": "В OrbitChat день «Расскажи о друге». Напиши короткий пост о своем друге.",
+ "task": "В посте должно быть четыре вещи: имя друга (This is ...), откуда он, кем работает и его любимое приложение (His / Her favourite app is ...).",
+ "phrases": [
+  [
+   "This is my friend ...",
+   "Это мой друг ..."
+  ],
+  [
+   "He's / She's from ...",
+   "Он / она из ..."
+  ],
+  [
+   "He's / She's a ...",
+   "Он / она ... (профессия)"
+  ],
+  [
+   "His / Her favourite app is ...",
+   "Его / ее любимое приложение ..."
+  ],
+  [
+   "He isn't / She isn't ...",
+   "Он / она не ..."
+  ]
+ ],
+ "model": "This is my friend Chloe. She's from Manchester. She's a nurse. She isn't at Orbit. Her favourite app is Instagram.",
+ "minWords": 15,
+ "checks": [
+  [
+   "this is\\s+(my\\s+)?(friend\\s+)?[a-z]",
+   "Ты представил друга.",
+   "Представь друга: This is ..."
+  ],
+  [
+   "\\b(he's|she's|he is|she is)\\s+from\\s+[a-z]",
+   "Ты написал, откуда он.",
+   "Напиши, откуда он: He's / She's from ..."
+  ],
+  [
+   "\\b(he's|she's|he is|she is)\\s+an?\\s+[a-z]",
+   "Ты написал профессию.",
+   "Напиши профессию: He's / She's a ..."
+  ],
+  [
+   "\\b(his|her)\\s+[a-z]",
+   "His или her есть.",
+   "Используй his или her: Her favourite app is ..."
+  ]
+ ],
+ "meta": "4–5 предложений, 15–30 слов"
+}

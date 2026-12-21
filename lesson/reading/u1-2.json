@@ -1,0 +1,96 @@
+{
+ "fig": "reading/u1-2f.webp",
+ "ban": {
+  "t1": "MY NEW",
+  "t2": "CARD!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#FFFFFF"
+ },
+ "level": "A1.2",
+ "title": "My New Card",
+ "lead": "Emily-nin Orbit-də yeni iş kartı var. Mətni oxu, sonra suallara cavab ver.",
+ "paras": [
+  "Hi! I'm Emily Brooks. How do you spell Brooks? B-R-double O-K-S. This is my new Orbit card. My email is emily.brooks@orbit.co.uk. My phone number is 07700 900418. Megan Clarke is my team leader. Clarke is C-L-A-R-K-E. Jack Wilson is my new friend. Wilson is W-I-L-S-O-N. Email me or call me!"
+ ],
+ "pron": [
+  "Hay! Aym Emili Bruks. Hau du yu spel Bruks? Bi, ar, dabl ou, key, es. Zis iz may nyu Orbit kard. May imeyl iz emili dot bruks ət orbit dot kou dot yu-key. May foun nambər iz ou, seven, seven, ou, ou, nayn, ou, ou, for, van, eyt. Meqən Klark iz may tim lidər. Klark iz si, el, ey, ar, key, i. Cek Vilsən iz may nyu frend. Vilsən iz dabl-yu, ay, el, es, ou, en. Imeyl mi or kol mi!"
+ ],
+ "meta": "50 söz, təxminən 2 dəqiqə",
+ "glossary": [
+  [
+   "How do you spell ...?",
+   "... necə hərf-hərf yazılır?",
+   "hau du yu spel"
+  ],
+  [
+   "card",
+   "kart",
+   "kard"
+  ],
+  [
+   "team leader",
+   "komanda rəhbəri",
+   "tim lidər"
+  ],
+  [
+   "new",
+   "yeni",
+   "nyu"
+  ],
+  [
+   "friend",
+   "dost",
+   "frend"
+  ],
+  [
+   "call",
+   "zəng etmək",
+   "kol"
+  ]
+ ],
+ "quiz": [
+  [
+   "Brooks has a double O.",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ],
+  [
+   "Megan's surname is Wilson.",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   1
+  ],
+  [
+   "Clarke is C-L-A-R-K-E.",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ],
+  [
+   "Jack Wilson is Emily's new ___.",
+   [
+    "team leader",
+    "friend",
+    "card"
+   ],
+   1
+  ],
+  [
+   "Emily's email is ___.",
+   [
+    "emily.brooks@orbit.co.uk",
+    "brooks.emily@orbit.co.uk",
+    "emily@brooks.co.uk"
+   ],
+   0
+  ]
+ ]
+}

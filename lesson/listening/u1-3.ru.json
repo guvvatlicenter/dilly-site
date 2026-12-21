@@ -1,0 +1,144 @@
+{
+ "fig": "listening/u1-3f.webp",
+ "ban": {
+  "t1": "WHO'S",
+  "t2": "THAT?",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#FFDE00"
+ },
+ "level": "A1.3",
+ "title": "Who's That?",
+ "lead": "Эмили и Джэк смотрят на фото команды. Сначала посмотри на слова, потом послушай диалог и ответь на вопросы.",
+ "audio": "listening/u1-3.mp3?v=1",
+ "lines": [
+  [
+   "Emily",
+   "Jack, who's that?",
+   0.35
+  ],
+  [
+   "Jack",
+   "That's Ryan. He's my friend.",
+   2.66
+  ],
+  [
+   "Emily",
+   "Is he a developer?",
+   5.53
+  ],
+  [
+   "Jack",
+   "No, he isn't. He's a student.",
+   7.48
+  ],
+  [
+   "Emily",
+   "Is he from London?",
+   10.47
+  ],
+  [
+   "Jack",
+   "Yes, he is. And this is Megan. She's our team lead.",
+   12.5
+  ],
+  [
+   "Emily",
+   "Is she from London too?",
+   17.17
+  ],
+  [
+   "Jack",
+   "No, she isn't. She's from New York.",
+   19.44
+  ],
+  [
+   "Emily",
+   "And her surname is Clarke, right?",
+   22.51
+  ],
+  [
+   "Jack",
+   "Yes, it is!",
+   25.47
+  ]
+ ],
+ "meta": "10 предложений, 26 секунд",
+ "glossary": [
+  [
+   "Who's that?",
+   "Кто это?",
+   "ху:з ðэт"
+  ],
+  [
+   "friend",
+   "друг",
+   "фрэнд"
+  ],
+  [
+   "developer",
+   "разработчик",
+   "дивэлопэ"
+  ],
+  [
+   "student",
+   "студент",
+   "стью:дэнт"
+  ],
+  [
+   "team lead",
+   "руководитель команды",
+   "ти:м ли:д"
+  ],
+  [
+   "right?",
+   "правильно?",
+   "райт"
+  ]
+ ],
+ "quiz": [
+  [
+   "Ryan is Jack's ___.",
+   [
+    "brother",
+    "friend",
+    "team lead"
+   ],
+   1
+  ],
+  [
+   "Ryan is a developer.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   1
+  ],
+  [
+   "Ryan is from London.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ],
+  [
+   "Megan is from ___.",
+   [
+    "London",
+    "Manchester",
+    "New York"
+   ],
+   2
+  ],
+  [
+   "Megan's surname is ___.",
+   [
+    "Clarke",
+    "Brooks",
+    "Wilson"
+   ],
+   0
+  ]
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "fig": "speaking/u1-2f.webp",
+ "ban": {
+  "t1": "SPELL",
+  "t2": "YOUR NAME!",
+  "c1": "#FFFFFF",
+  "c2": "#04123F",
+  "bg": "#FF6332"
+ },
+ "level": "A1.2",
+ "title": "Spell Your Name!",
+ "lead": "Офис Orbit по телефону уточняет данные новых сотрудников. Назови имя, продиктуй фамилию по буквам, скажи свою почту и номер телефона.",
+ "model": {
+  "audio": "speaking/u1-2.mp3?v=1",
+  "text": "Hi! My name's Emily Brooks. That's B-R-double O-K-S. My email is emily.brooks@orbit.co.uk. My phone number is 07700 900418.",
+  "pron": "Хай! Май неймз Эмили Брукс. Ðэтс би:, а:, дабл оу, кей, эс. Май и:мейл из эмили дот брукс эт о:бит коу дот ю:кей. Май фоун намбэ из оу, сэвэн, сэвэн, оу, оу, найн, оу, оу, фо:, уан, эйт."
+ },
+ "frames": [
+  [
+   "My name's ___.",
+   "Май неймз ___.",
+   "Меня зовут ___."
+  ],
+  [
+   "That's ___ (letters).",
+   "Ðэтс ___.",
+   "По буквам: ___."
+  ],
+  [
+   "My email is ___.",
+   "Май и:мейл из ___.",
+   "Моя почта ___."
+  ],
+  [
+   "My phone number is ___.",
+   "Май фоун намбэ из ___.",
+   "Мой номер телефона ___."
+  ]
+ ],
+ "wordsTitle": "Почта и буквы",
+ "words": [
+  [
+   "@",
+   "читается «эт»",
+   "эт"
+  ],
+  [
+   ".",
+   "читается «дот»",
+   "дот"
+  ],
+  [
+   "double O",
+   "двойная O",
+   "дабл оу"
+  ],
+  [
+   "E",
+   "читается «и:»",
+   "и:"
+  ],
+  [
+   "I",
+   "читается «ай»",
+   "ай"
+  ],
+  [
+   "J",
+   "читается «джей»",
+   "джей"
+  ]
+ ],
+ "task": "Нажми на кнопку микрофона: назови имя, продиктуй фамилию по буквам, потом скажи почту и номер телефона. Когда закончишь, нажми еще раз и послушай себя.",
+ "checks": [
+  "Ты назвал имя: My name's ...",
+  "Ты продиктовал фамилию по буквам",
+  "Двойную букву ты назвал через «double» (например, double O)",
+  "Почту ты сказал через «at» и «dot»",
+  "Ты назвал номер телефона, 0 как «oh»"
+ ],
+ "cardsLead": "Ты человек на карточке. Говори от его имени: имя, фамилия по буквам, почта и номер. Потом посмотри ответ.",
+ "cards": [
+  [
+   "Anna Lee",
+   "anna.lee@orbit.co.uk",
+   "07700 900123",
+   "Hi! My name's Anna Lee. That's L-double E. My email is anna.lee@orbit.co.uk. My phone number is 07700 900123."
+  ],
+  [
+   "Tom Hall",
+   "tom.hall@mail.com",
+   "07700 900555",
+   "Hi! My name's Tom Hall. That's H-A-double L. My email is tom.hall@mail.com. My phone number is 07700 900555."
+  ],
+  [
+   "Olga Kozlova",
+   "olga@mail.ru",
+   "+7 916 123 45 67",
+   "Hi! My name's Olga Kozlova. That's K-O-Z-L-O-V-A. My email is olga@mail.ru. My phone number is plus seven, nine one six, one two three, four five, six seven."
+  ]
+ ],
+ "meta": "8 предложений, 1 минута"
+}

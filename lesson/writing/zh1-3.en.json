@@ -1,0 +1,72 @@
+{
+ "fig": "writing/zh1-3f.webp",
+ "ban": {
+  "t1": "我的",
+  "t2": "名片！",
+  "p1": "wǒ de",
+  "p2": "míngpiàn",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#14121A",
+  "zh": true
+ },
+ "level": "A1.3",
+ "title": "我的名片",
+ "sub": "Wǒ de míngpiàn",
+ "lead": "Make your own business card in Chinese: your name, country, job and phone number.",
+ "task": "Your card needs four things: your name (我叫 ...), where you're from (我是 ... 人), your job (我是 ...) and your phone number.",
+ "phrases": [
+  [
+   "这是我的名片。",
+   "This is my business card.",
+   "Zhè shì wǒ de míngpiàn."
+  ],
+  [
+   "我叫 ...",
+   "My name is ...",
+   "Wǒ jiào ..."
+  ],
+  [
+   "我是 ... 人",
+   "I'm from ...",
+   "Wǒ shì ... rén"
+  ],
+  [
+   "我是学生 / 老师 / 医生",
+   "I'm a student / teacher / doctor",
+   "Wǒ shì xuésheng / lǎoshī / yīshēng"
+  ],
+  [
+   "我的手机号是 ...",
+   "My number is ...",
+   "Wǒ de shǒujī hào shì ..."
+  ]
+ ],
+ "model": "这是我的名片。我叫艾丽。我是阿塞拜疆人。我是学生。我的手机号是186 1234 5678。",
+ "modelPy": "Zhè shì wǒ de míngpiàn. Wǒ jiào Àilì. Wǒ shì Āsàibàijiāng rén. Wǒ shì xuésheng. Wǒ de shǒujī hào shì yāo bā liù, yāo èr sān sì, wǔ liù qī bā.",
+ "ph": "这是我的名片。...",
+ "minWords": 12,
+ "checks": [
+  [
+   "我叫\\s*\\S",
+   "You wrote your name.",
+   "Write your name: 我叫 ..."
+  ],
+  [
+   "我是\\s*\\S{1,8}人",
+   "You wrote where you're from.",
+   "Write where you're from: 我是 ... 人"
+  ],
+  [
+   "我是\\s*(学生|老师|医生|护士|司机|经理|工程师|设计师|职员)",
+   "You wrote your job.",
+   "Write your job: 我是 ..."
+  ],
+  [
+   "手机号[^0-9]{0,4}[0-9]",
+   "You wrote your number.",
+   "Write your number: 我的手机号是 ..."
+  ]
+ ],
+ "meta": "4–5 sentences, 12–30 characters"
+}

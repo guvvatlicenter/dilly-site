@@ -1,0 +1,124 @@
+{
+ "fig": "speaking/zh1-3f.webp",
+ "ban": {
+  "t1": "这是",
+  "t2": "我的朋友！",
+  "p1": "zhè shì",
+  "p2": "wǒ de péngyou",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#3B163A",
+  "zh": true
+ },
+ "level": "A1.3",
+ "title": "这是我的朋友！",
+ "sub": "Zhè shì wǒ de péngyou!",
+ "lead": "Introduce a friend to your classmates: say their name, where they are from and what they do.",
+ "model": {
+  "audio": "speaking/zh1-3.mp3?v=1",
+  "text": "这是王小雨。她是我的同屋。她是上海人。她是学生。她不是北京人。",
+  "py": "Zhè shì Wáng Xiǎoyǔ. Tā shì wǒ de tóngwū. Tā shì Shànghǎi rén. Tā shì xuésheng. Tā bú shì Běijīng rén.",
+  "pron": ""
+ },
+ "frames": [
+  [
+   "这是 ___。",
+   "",
+   "This is ___.",
+   "Zhè shì ___."
+  ],
+  [
+   "他 / 她是我的朋友。",
+   "",
+   "He / she is my friend.",
+   "Tā shì wǒ de péngyou."
+  ],
+  [
+   "他 / 她是 ___ 人。",
+   "",
+   "He / she is from ___.",
+   "Tā shì ___ rén."
+  ],
+  [
+   "他 / 她是 ___。",
+   "",
+   "He / she is a ___ (job).",
+   "Tā shì ___."
+  ],
+  [
+   "他 / 她不是 ___。",
+   "",
+   "He / she isn't ___.",
+   "Tā bú shì ___."
+  ]
+ ],
+ "wordsTitle": "Countries",
+ "words": [
+  [
+   "中国人",
+   "Chinese",
+   "",
+   "Zhōngguó rén"
+  ],
+  [
+   "阿塞拜疆人",
+   "Azerbaijani",
+   "",
+   "Āsàibàijiāng rén"
+  ],
+  [
+   "俄罗斯人",
+   "Russian",
+   "",
+   "Éluósī rén"
+  ],
+  [
+   "土耳其人",
+   "Turkish",
+   "",
+   "Tǔ'ěrqí rén"
+  ],
+  [
+   "英国人",
+   "British",
+   "",
+   "Yīngguó rén"
+  ],
+  [
+   "美国人",
+   "American",
+   "",
+   "Měiguó rén"
+  ]
+ ],
+ "task": "Think of a friend. Tap the microphone button and introduce them in Chinese: name, where they are from and their job. 他 and 她 sound the same: tā.",
+ "checks": [
+  "You introduced your friend: 这是 ...",
+  "You used 他 or 她",
+  "You said where they're from: 他 / 她是 ... 人",
+  "You said their job: 他 / 她是 ...",
+  "You said one sentence with 不是"
+ ],
+ "cardsLead": "Introduce the person on the card using 他 or 她, then check the answer.",
+ "cards": [
+  [
+   "李明 Lǐ Míng",
+   "西安 Xī'ān",
+   "医生 yīshēng",
+   "这是李明。他是小雨的朋友。他是西安人。他是医生。"
+  ],
+  [
+   "陈老师 Chén lǎoshī",
+   "北京 Běijīng",
+   "老师 lǎoshī",
+   "这是陈老师。她是我们的中文老师。她是北京人。"
+  ],
+  [
+   "穆拉德 Mùlādé",
+   "巴库 Bākù",
+   "医生 yīshēng",
+   "这是穆拉德。他是我的朋友。他是巴库人。他是医生。"
+  ]
+ ],
+ "meta": "5 sentences, 1 minute"
+}

@@ -1,0 +1,96 @@
+{
+ "fig": "reading/u1-3f.webp",
+ "ban": {
+  "t1": "MEET THE",
+  "t2": "TEAM!",
+  "c1": "#0245EC",
+  "c2": "#E62727",
+  "bg": "#FFFFFF"
+ },
+ "level": "A1.3",
+ "title": "Meet the Team",
+ "lead": "Эмили пишет в OrbitChat о своей команде. Прочитай текст и ответь на вопросы.",
+ "paras": [
+  "This is my team at Orbit. Megan is our team lead. She's from New York. Her office is in London now. Jack is a developer. He's from London. His favourite app is Spotify. Ryan isn't at Orbit. He's Jack's friend, and he's a student. And me? I'm Emily. I'm a designer, and I'm from Manchester. It's a great team!"
+ ],
+ "pron": [
+  "Ðис из май ти:м эт О:бит. Мэгэн из ауэ ти:м ли:д. Ши:з фром Нью: Йо:к. Хэ: офис из ин Ландэн нау. Джэк из э дивэлопэ. Хи:з фром Ландэн. Хиз фейвэрит эп из Спотифай. Райэн изэнт эт О:бит. Хи:з Джэкс фрэнд, энд хи:з э стью:дэнт. Энд ми:? Айм Эмили. Айм э дизайнэ, энд айм фром Манчестэ. Итс э грейт ти:м!"
+ ],
+ "meta": "59 слов, около 2 минут",
+ "glossary": [
+  [
+   "team",
+   "команда",
+   "ти:м"
+  ],
+  [
+   "team lead",
+   "руководитель команды",
+   "ти:м ли:д"
+  ],
+  [
+   "office",
+   "офис",
+   "офис"
+  ],
+  [
+   "developer",
+   "разработчик",
+   "дивэлопэ"
+  ],
+  [
+   "favourite",
+   "любимый",
+   "фейвэрит"
+  ],
+  [
+   "great",
+   "отличный",
+   "грейт"
+  ]
+ ],
+ "quiz": [
+  [
+   "Megan is the team lead.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   0
+  ],
+  [
+   "Jack is from New York.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   1
+  ],
+  [
+   "Ryan is at Orbit.",
+   [
+    "Верно",
+    "Неверно"
+   ],
+   1
+  ],
+  [
+   "Jack's favourite app is ___.",
+   [
+    "OrbitChat",
+    "Spotify",
+    "Instagram"
+   ],
+   1
+  ],
+  [
+   "Emily is a ___.",
+   [
+    "developer",
+    "student",
+    "designer"
+   ],
+   2
+  ]
+ ]
+}

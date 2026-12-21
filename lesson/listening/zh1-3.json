@@ -1,0 +1,158 @@
+{
+ "fig": "listening/zh1-3f.webp",
+ "ban": {
+  "t1": "他们",
+  "t2": "是谁？",
+  "p1": "tāmen",
+  "p2": "shì shéi",
+  "c1": "#E62727",
+  "c2": "#FEC40B",
+  "bg": "#203D43",
+  "zh": true
+ },
+ "level": "A1.3",
+ "title": "他们是谁？",
+ "sub": "Tāmen shì shéi?",
+ "lead": "Syaoyu Aylinin telefonunda Bakıdakı dostlarının şəklini görür. Əvvəlcə sözlərə bax, sonra dialoqu dinlə və suallara cavab ver.",
+ "audio": "listening/zh1-3.mp3?v=1",
+ "lines": [
+  [
+   "王小雨",
+   "艾丽，他们是谁？",
+   0.35,
+   "Àilì, tāmen shì shéi?"
+  ],
+  [
+   "艾丽",
+   "他们是我的朋友。",
+   2.98,
+   "Tāmen shì wǒ de péngyou."
+  ],
+  [
+   "王小雨",
+   "他是谁？",
+   5.37,
+   "Tā shì shéi?"
+  ],
+  [
+   "艾丽",
+   "他叫穆拉德。他是阿塞拜疆人。",
+   7.88,
+   "Tā jiào Mùlādé. Tā shì Āsàibàijiāng rén."
+  ],
+  [
+   "王小雨",
+   "他是学生吗？",
+   11.83,
+   "Tā shì xuésheng ma?"
+  ],
+  [
+   "艾丽",
+   "不是，他是医生。",
+   14.19,
+   "Bú shì, tā shì yīshēng."
+  ],
+  [
+   "王小雨",
+   "她呢？她也是阿塞拜疆人吗？",
+   16.78,
+   "Tā ne? Tā yě shì Āsàibàijiāng rén ma?"
+  ],
+  [
+   "艾丽",
+   "不是，她是俄罗斯人。她叫安娜，她是老师。",
+   20.94,
+   "Bú shì, tā shì Éluósī rén. Tā jiào Ānnà, tā shì lǎoshī."
+  ],
+  [
+   "王小雨",
+   "他们是你的好朋友！",
+   25.42,
+   "Tāmen shì nǐ de hǎo péngyou!"
+  ]
+ ],
+ "meta": "9 cümlə, 27 saniyə",
+ "glossary": [
+  [
+   "谁",
+   "kim",
+   "şey",
+   "shéi"
+  ],
+  [
+   "他们",
+   "onlar",
+   "tamın",
+   "tāmen"
+  ],
+  [
+   "他 / 她",
+   "o (kişi / qadın)",
+   "ta",
+   "tā"
+  ],
+  [
+   "医生",
+   "həkim",
+   "işın",
+   "yīshēng"
+  ],
+  [
+   "俄罗斯人",
+   "rus",
+   "Eluosı jın",
+   "Éluósī rén"
+  ],
+  [
+   "好朋友",
+   "yaxın dost",
+   "hao pınyou",
+   "hǎo péngyou"
+  ]
+ ],
+ "quiz": [
+  [
+   "他们是艾丽的 ___。",
+   [
+    "老师",
+    "朋友",
+    "学生"
+   ],
+   1
+  ],
+  [
+   "穆拉德是阿塞拜疆人。",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   0
+  ],
+  [
+   "穆拉德是学生。",
+   [
+    "Doğru",
+    "Yanlış"
+   ],
+   1
+  ],
+  [
+   "安娜是 ___ 人。",
+   [
+    "中国",
+    "阿塞拜疆",
+    "俄罗斯"
+   ],
+   2
+  ],
+  [
+   "安娜是 ___。",
+   [
+    "医生",
+    "老师",
+    "学生"
+   ],
+   1
+  ]
+ ]
+}

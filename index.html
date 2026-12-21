@@ -1742,8 +1742,8 @@ html.resume body{background:#FBF7FA}
  .dx-logo{display:none}
  .dx-me{margin-left:0;width:100%}
  .dx-hi{display:block;text-align:left;order:2;margin-right:auto}
- .dx-me .dx-more{order:3;width:42px;height:42px}
- .dx-me .dav{order:4}
+ .dx-me .dav{order:3}
+ .dx-me .dx-more{order:4;width:42px;height:42px}
  .dx-nav{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;justify-content:space-between;height:62px;padding:6px;border-radius:22px;box-shadow:0 18px 40px -16px rgba(20,18,26,.55)}
  .dx-nav .dnb{height:50px;min-width:46px;border-radius:16px;justify-content:center;padding:0}
  .dx-nav .dnb.on{padding:0 14px}
@@ -2384,9 +2384,9 @@ html{transition:--sec .55s ease}
  .dash.v2 .dx-lang{color:#fff!important;font-weight:800!important}
  .dash.v2 .dx-lang svg{color:#fff!important;stroke:#fff!important}
  .dx-me .dx-hi{order:1}
- .dx-me .dx-more{order:2}
+ .dx-me .dx-more{order:3}
  .dash.v2 .dx-top .dx-me .dx-more{background:rgba(255,255,255,.22)!important;color:#fff!important}
- .dx-me .dav{order:3}
+ .dx-me .dav{order:2}
 }
 
 /* contact page */
@@ -5534,7 +5534,7 @@ function showDash(p){
  <header class="dx-top"><div class="dx-logo">${DI.mark}</div>
   <nav class="dx-nav" aria-label="My World">${[['home',DI.home],['clubs',DI.cal],['books',DI.book],['media',DI.music],['progress',DI.chart]].map(([n,ic])=>`<button class="dnb${n==='home'?' on':''}" data-n="${n}" type="button" aria-label="${esc(vt.nav[n])}">${ic}<span>${esc(vt.nav[n])}</span></button>`).join('')}</nav>
   <div class="dx-me"><button type="button" class="dx-lang" id="dLang" style="background:${CRS().home}" aria-label="${esc(t.newLang)}">${CK()==='chinese'?ZH_WORD:'English'}</button><div class="dx-hi"><b>${esc(fn?a.hi(fn):a.hi('').replace(/,\s*$/,'!'))}</b><span><i></i>${esc(lvlTxt())}</span></div>
-   <button class="dx-more" id="dMore" type="button" aria-label="${esc(XSET_T[ui]||XSET_T.az)}">${DI.gear}</button><button class="dav" id="dAv" type="button">${esc(ini)}</button></div>
+   <button class="dav" id="dAv" type="button">${esc(ini)}</button><button class="dx-more" id="dMore" type="button" aria-label="${esc(XSET_T[ui]||XSET_T.az)}">${DI.gear}</button></div>
  </header>
  <main class="dmain" data-v="home">${dxHome(a,fn)}</main></div>`;
  document.body.appendChild(d);setCanvas('#FFFFFF');requestAnimationFrame(()=>d.classList.add('on'));

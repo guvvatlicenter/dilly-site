@@ -632,7 +632,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wv-logo svg{display:block;overflow:visible;height:var(--lh)}
 .wv-mk{width:calc(var(--lh)*94/82)}
 .wv-wm{width:calc(var(--lh)*124/82)}
-.wv-wm text{font:400 64px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;letter-spacing:-1.6px;fill:#fff}
+.wv-wm text{font:700 64px 'Shantell Sans','Noto Sans SC',-apple-system,Inter,sans-serif;letter-spacing:-2.7px;fill:#fff}
 .wv-wm tspan{fill-opacity:0;transition:fill-opacity .16s ease}
 .wv-wm tspan.on{fill-opacity:1}
 .wv-logo.hold .wv-mk{visibility:hidden}
@@ -5684,7 +5684,7 @@ function showWall(opt){opt=opt||{};setCanvas('#3B163A');
  const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
  wall.innerHTML=`<div class="wallin wv split" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
-  <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="dilly"><text x="7" y="80">${'dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
+  <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="Dilly"><text x="7" y="80">${'Dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
    <div class="wv-tr"><nav class="wv-inav">${(({az:['Qiymətlər','Haqqında','Əlaqə'],en:['Pricing','About','Contact'],ru:['Цены','О нас','Контакты']})[ui]||['Pricing','About','Contact']).map((n,i)=>`<button type="button" data-p="${['price','about','contact'][i]}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
   ${wsplitHtml()}
   <div class="wv-copy pre" id="wvCopy"></div>

@@ -8,7 +8,7 @@
 @media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
 </style>
 <script>/* public visitors see the waitlist; only the builder (dev key) sees the app */
-(function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
+(function(){var d=false;try{var q=new URLSearchParams(location.search).get('dev');if((function(s){var x=2166136261;for(var i=0;i<s.length;i++)x=Math.imul(x^s.charCodeAt(i),16777619)>>>0;return x.toString(36)})(q||'')==='1b6yib9')localStorage.setItem('dilly-dev','1');if(q==='off')localStorage.removeItem('dilly-dev');d=localStorage.getItem('dilly-dev')==='1';var bx=new URLSearchParams(location.search).get('bax');if(d&&bx==='1')localStorage.setItem('dilly-boss','1');if(!d||bx==='0')localStorage.removeItem('dilly-boss');if(!d)localStorage.removeItem('dilly-guest')}catch(e){}if(!d)document.documentElement.classList.add('wlmode')})();
 </script>
 <script>/* signed-in reload: paint the workspace frame at once instead of flashing the intro */
 try{var K=Object.keys(localStorage),S=localStorage.getItem('dilly-auth')||K.some(function(x){return /^sb-.+-auth-token$/.test(x)})||sessionStorage.getItem('dilly-pv-session');if(S&&!document.documentElement.classList.contains('wlmode')&&!/^#(gcred=|gerr)/.test(location.hash)){var H=document.documentElement;H.classList.add('boot');try{var g=JSON.parse(localStorage.getItem('dilly-last')||'{}'),C={english:'#0245EC',chinese:'#E62727'}[g.k];if(C){H.style.setProperty('--bootc',C);H.style.background=C}}catch(e){};var P='';try{P=decodeURIComponent(location.pathname)}catch(e){}if(/dilly-d(ü|u)nyas(ı|i)/.test(P+location.hash))H.classList.add('boot-hall');setTimeout(function(){H.classList.remove('boot','boot-hall')},3500)}}catch(e){}</script>
@@ -3538,7 +3538,9 @@ const UI={
 /* Registration (sign-up, email code, login, one-time server test) is built but switched off for now. Set REG_ENABLED=true to bring it back. */
 const REG_ENABLED=false;
 /* AUTH_OFF=true: "Öyrənməyə başla" opens the course straight away, no sign-up or login card. Set to false to bring the sign-up card back. */
-const AUTH_OFF=false;
+/* owner view (?dev=KEY&bax=1, off with &bax=0): for the builder only, "Öyrənməyə başla" opens the course with no sign-up card and every locked part open */
+const BOSS=(()=>{try{return localStorage.getItem('dilly-dev')==='1'&&localStorage.getItem('dilly-boss')==='1'}catch(e){return false}})();
+const AUTH_OFF=BOSS;
 if(!AUTH_OFF){try{localStorage.removeItem('dilly-guest')}catch(e){}}
 const SB_URL='https://spsnnnoanxiidwisuqor.supabase.co',SB_KEY='sb_publishable_lPIRRIvp3g1RsyC-eRMIyQ_D8xxucnh';
 NPC.english.reg={s:'Before you explore London, let’s make your resident card.',az:'Şəhəri gəzməzdən əvvəl sənə sakin kartı hazırlayaq. Bunun üçün bir neçə məlumat lazımdır.',ru:'Прежде чем гулять по городу, оформим тебе карту жителя. Для этого понадобится несколько данных.'};
@@ -4172,7 +4174,7 @@ function aErr(id,k){const e=document.getElementById(id);if(e){e.textContent=k===
 function aBusy(b,on){if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=aT().busy}else if(b.dataset.t)b.textContent=b.dataset.t}
 const aKey=m=>{m=String(m||'');for(const k of ['bad_first','bad_last','bad_phone','bad_birth','bad_gender','no_consent','otp_bad','email_bad','send_fail','weak_pass','pass_mismatch','login_bad','email_taken','not_confirmed'])if(m.includes(k))return k;return 'generic'};
 async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s=await API.session()}catch(e){}
- if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:'',last_name:'',gender:'m',age_group:'adult',guest:true};try{localStorage.setItem('dilly-guest','1')}catch(e){}personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
+ if(AUTH_OFF){if(s){try{p=await API.rpc('my_profile',{})}catch(e){}}if(p)return authIn(p);const g={first_name:BOSS?'Tural':'',last_name:BOSS?'Qüvvətli':'',gender:'m',age_group:'adult',guest:true};try{localStorage.setItem('dilly-guest','1')}catch(e){}personReset(g);PROFILE=g;AU.fresh=false;document.documentElement.classList.remove('resume');return showDash(g)}
  if(s){try{p=await API.rpc('my_profile',{})}catch(e){}if(p)return authIn(p);
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
   if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}

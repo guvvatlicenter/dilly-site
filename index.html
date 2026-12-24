@@ -3265,7 +3265,7 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
 .wn-lang button.on{background:#3B163A;color:#fff}
 .wn-c{flex:none;position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:clamp(12px,3vh,36px) 20px 0}
 .wn-pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(59,22,58,.12);font:600 13.5px/1 'Shantell Sans',sans-serif;color:#3B163A}
-.wn-h{margin:clamp(10px,1.6vh,16px) 0 0;font:800 clamp(30px,min(3.5vw,6.4vh),60px)/1.08 'Shantell Sans',sans-serif;letter-spacing:-.015em;color:#14121A}
+.wn-h{margin:clamp(8px,2vh,22px) 0 0;font:800 clamp(30px,min(3.5vw,6.4vh),60px)/1.08 'Shantell Sans',sans-serif;letter-spacing:-.015em;color:#14121A}
 .wn-h span,.wn-h em{display:block;font-style:normal}
 .wn-h em{color:#3B163A}
 .wn-s{margin:clamp(8px,1.6vh,16px) auto 0;max-width:36em;font:500 clamp(14.5px,min(1.1vw,2vh),18px)/1.5 'Shantell Sans',sans-serif;color:#4A4350;text-wrap:balance}
@@ -3354,7 +3354,6 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   <div class="wn" id="wl">
   <header class="wn-top"><nav class="wn-nav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav><div class="wn-logo" aria-label="Dilly"><svg viewBox="18 8 70 76" aria-hidden="true"><circle cx="40" cy="60" r="20"/><rect x="61.5" y="12" width="12" height="68" rx="6" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></div><div class="wn-lang" role="group" aria-label="Dil"><button type="button" data-l="az" class="on">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
   <div class="wn-c">
-  <span class="wn-pill" id="wnPill">Gözləmə siyahısı açıqdır</span>
   <h1 class="wn-h"><span id="wnH1">Azərbaycanın ilk professional</span> <em id="wnH2">dil öyrənmə platforması</em></h1>
   <p class="wn-s" id="wnS">İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.</p>
   <div class="wn-card">
@@ -6127,7 +6126,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  const box=document.getElementById('wl');if(!box)return;
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));
  const $=id=>document.getElementById(id),N=$('wlN'),P=$('wlP'),E=$('wlE'),B=$('wlB');
- const paint=()=>{const t=W[L],u=W2[L];$('wnPill').textContent=u.pill;$('wnH1').textContent=u.h1;$('wnH2').textContent=u.h2;$('wnS').textContent=u.s;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;N.placeholder=t.n;P.placeholder=t.p;B.textContent=t.b;['K1','K2','K3','K3s','K4','K4s'].forEach(k=>$('wn'+k).textContent=u[k]);box.querySelectorAll('.wn-nav button,.wn-nav2 button').forEach(b=>b.textContent=u.nav[b.dataset.p]);box.querySelectorAll('.wn-lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));dline();if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};
+ const paint=()=>{const t=W[L],u=W2[L];$('wnH1').textContent=u.h1;$('wnH2').textContent=u.h2;$('wnS').textContent=u.s;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;N.placeholder=t.n;P.placeholder=t.p;B.textContent=t.b;['K1','K2','K3','K3s','K4','K4s'].forEach(k=>$('wn'+k).textContent=u[k]);box.querySelectorAll('.wn-nav button,.wn-nav2 button').forEach(b=>b.textContent=u.nav[b.dataset.p]);box.querySelectorAll('.wn-lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));dline();if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};
  /* the language and page buttons in the new header hand the click to the original ones, so the rest of the site follows */
  box.querySelectorAll('.wn-lang button').forEach(b=>b.addEventListener('click',()=>{const o=document.querySelector('.ltop [data-l="'+b.dataset.l+'"]');if(o)o.click()}));
  box.querySelectorAll('.wn-nav button,.wn-nav2 button').forEach(b=>b.addEventListener('click',()=>{const o=document.querySelector('.inav [data-p="'+b.dataset.p+'"]');if(o)o.click()}));

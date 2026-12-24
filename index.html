@@ -3244,40 +3244,40 @@ html:not(.stg) .stage>*{visibility:hidden!important}
  #hall .hworld{font-size:26px!important;margin-bottom:4px!important}
  #hall .htop{padding-top:10px!important;padding-bottom:6px!important;height:auto!important;min-height:0!important}
 }
-/* ===== waitlist v4 (24 Dec 2026): white to plum fade, centred form, phone and floating cards ===== */
+/* ===== waitlist v5 (24 Dec 2026): one screen, white to plum fade, iPhone 17 Pro, glass cards ===== */
 .wn{display:none}
 html.wlmode .mesh,html.wlmode .edgefade,html.wlmode #stage .big,html.wlmode #stage .lpick,html.wlmode #stage .ltop,html.wlmode #stage .inav{display:none!important}
-html.wlmode body{background:#3B163A}
-html.wlmode #stage{display:block!important;position:relative!important;height:auto!important;min-height:100vh;min-height:100svh;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#fff 0%,#fff 30%,#F6F0F5 44%,#E4D3E1 56%,#B48DAF 70%,#6E3D69 84%,#3B163A 100%)!important;animation:none!important}
+html.wlmode,html.wlmode body{height:100%;overflow:hidden;overscroll-behavior:none;background:#3B163A}
+html.wlmode #stage{display:block!important;position:relative!important;height:100vh!important;height:100svh!important;min-height:0!important;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#fff 0%,#fff 30%,#F6F0F5 44%,#E4D3E1 56%,#B48DAF 70%,#6E3D69 84%,#3B163A 100%)!important;animation:none!important}
 html.wlmode #stage .wn{width:100%!important;max-width:none!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;margin:0!important}
-html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:relative;min-height:100vh;min-height:100svh;font-family:'Shantell Sans','Noto Sans SC',-apple-system,sans-serif;color:#14121A;text-align:center}
+html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:relative;height:100vh;height:100svh;overflow:hidden;font-family:'Shantell Sans','Noto Sans SC',-apple-system,sans-serif;color:#14121A;text-align:center}
 .wn button{font-family:inherit}
-.wn-top{position:relative;z-index:5;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) clamp(20px,4vw,64px) 0}
+.wn [hidden]{display:none!important}
+.wn-top{flex:none;position:relative;z-index:5;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + clamp(14px,2.6vh,26px)) clamp(20px,4vw,64px) 0}
 .wn-logo{grid-column:2;font:700 32px/1 'Shantell Sans',sans-serif;letter-spacing:-1.3px;color:#3B163A;white-space:nowrap}
 .wn-logo svg{display:inline-block;width:1.317em;height:1.43em;vertical-align:-.076em;fill:#3B163A;overflow:visible}
 .wn-logo b{font-weight:700;margin-left:.12em}
 .wn-nav{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:clamp(18px,2vw,32px)}
-.wn-nav button,.wn-lang button{all:unset;cursor:pointer;font:600 15px/1 'Shantell Sans',sans-serif;color:#3B163A}
+.wn-nav button,.wn-lang button,.wn-mnav button{all:unset;cursor:pointer;font:600 15px/1 'Shantell Sans',sans-serif;color:#3B163A}
 .wn-nav button:hover{opacity:.7}
 .wn-lang{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(59,22,58,.06)}
 .wn-lang button{display:flex;align-items:center;justify-content:center;min-width:40px;height:32px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-size:13.5px;font-weight:700;color:rgba(59,22,58,.6);transition:background .2s,color .2s}
 .wn-lang button.on{background:#3B163A;color:#fff}
-.wn-c{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:clamp(18px,3.4vh,40px) 20px 0}
+.wn-c{flex:none;position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:clamp(12px,3vh,36px) 20px 0}
 .wn-pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(59,22,58,.12);font:600 13.5px/1 'Shantell Sans',sans-serif;color:#3B163A}
-.wn-h{margin:16px 0 0;font:800 clamp(34px,3.5vw,60px)/1.08 'Shantell Sans',sans-serif;letter-spacing:-.015em;color:#14121A}
+.wn-h{margin:clamp(10px,1.6vh,16px) 0 0;font:800 clamp(30px,min(3.5vw,6.4vh),60px)/1.08 'Shantell Sans',sans-serif;letter-spacing:-.015em;color:#14121A}
 .wn-h span,.wn-h em{display:block;font-style:normal}
 .wn-h em{color:#3B163A}
-.wn-s{margin:16px auto 0;max-width:36em;font:500 clamp(15px,1.1vw,18px)/1.5 'Shantell Sans',sans-serif;color:#4A4350;text-wrap:balance}
-.wn-card{width:min(470px,100%);box-sizing:border-box;margin-top:clamp(20px,3.4vh,32px);padding:14px;border-radius:28px;background:rgba(255,255,255,.66);border:1px solid rgba(59,22,58,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.wn-f{display:flex;flex-direction:column;gap:10px;margin:0}
+.wn-s{margin:clamp(8px,1.6vh,16px) auto 0;max-width:36em;font:500 clamp(14.5px,min(1.1vw,2vh),18px)/1.5 'Shantell Sans',sans-serif;color:#4A4350;text-wrap:balance}
+.wn-card{width:min(470px,100%);box-sizing:border-box;margin-top:clamp(14px,2.8vh,30px);padding:clamp(10px,1.4vh,14px);border-radius:28px;background:rgba(255,255,255,.66);border:1px solid rgba(59,22,58,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wn-f{display:flex;flex-direction:column;gap:clamp(7px,1.1vh,10px);margin:0}
 .wn-in{display:block}
-.wn [hidden]{display:none!important}
 .wn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wn-f input:not(.wl-hp){all:unset;box-sizing:border-box;display:block;width:100%;height:54px;padding:0 20px;border-radius:18px;background:#fff;border:1.5px solid rgba(59,22,58,.1);font:600 16.5px/1 'Shantell Sans',sans-serif;color:#14121A;text-align:left;transition:border-color .2s}
+.wn-f input:not(.wl-hp){all:unset;box-sizing:border-box;display:block;width:100%;height:clamp(46px,6vh,54px);padding:0 20px;border-radius:18px;background:#fff;border:1.5px solid rgba(59,22,58,.1);font:600 16.5px/1 'Shantell Sans',sans-serif;color:#14121A;text-align:left;transition:border-color .2s}
 .wn-f input::placeholder{color:rgba(20,18,26,.4);opacity:1}
 .wn-f input:focus{border-color:#3B163A}
 .wn-f input.bad{border-color:#E62727}
-.wn-f button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:2px;border-radius:999px;background:#3B163A;color:#fff;font:700 17.5px/1 'Shantell Sans',sans-serif;cursor:pointer;transition:transform .15s,background .2s}
+.wn-f button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:clamp(48px,6.2vh,56px);margin-top:2px;border-radius:999px;background:#3B163A;color:#fff;font:700 17.5px/1 'Shantell Sans',sans-serif;cursor:pointer;transition:transform .15s,background .2s}
 .wn-f button:hover{background:#4E1F4C}
 .wn-f button:active{transform:scale(.98)}
 .wn-f button[disabled]{opacity:.6}
@@ -3285,72 +3285,57 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
 .wn-ok{padding:18px 14px 16px}
 .wn-ok b{display:block;font:800 23px/1.2 'Shantell Sans',sans-serif;color:#3B163A;margin-bottom:8px}
 .wn-ok p{margin:0;font:500 15px/1.5 'Shantell Sans',sans-serif;color:#4A4350}
-.wn-d{margin:14px 0 0;font:600 14px/1.4 'Shantell Sans',sans-serif;color:#5B4459}
-/* the scene: phone in the middle, cards floating around it */
-.wn-sc{position:relative;z-index:3;flex:1 0 auto;width:100%;min-height:clamp(250px,34vh,380px);margin-top:clamp(22px,4vh,40px);pointer-events:none}
-.wn-ph{position:absolute;left:50%;top:0;width:clamp(250px,19vw,320px);aspect-ratio:390/844;transform:translateX(-50%);box-sizing:border-box;padding:11px;border-radius:52px;background:#14121A}
-.wn-ph::before{content:"";position:absolute;inset:3px;border-radius:49px;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
-.wn-isl{position:absolute;z-index:3;left:50%;top:22px;width:31%;height:27px;transform:translateX(-50%);border-radius:999px;background:#000}
-.wn-bar{position:absolute;z-index:2;left:11px;right:11px;top:11px;height:calc((100% - 22px) * 47 / 844);display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 11%;box-sizing:border-box;border-radius:41px 41px 0 0;background:#fff;color:#14121A}
-.wn-bar b{font:700 14px/1 'Shantell Sans',sans-serif}
-.wn-bar span{display:flex;gap:6px;align-items:center}
-.wn-bar svg{height:10px;width:auto;fill:currentColor}
-.wn-bar svg+svg{height:11px}
-.wn-scr{position:absolute;left:11px;right:11px;bottom:11px;top:calc(11px + (100% - 22px) * 47 / 844);overflow:hidden;border-radius:0 0 41px 41px;background:#fff}
-.wn-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease}
-.wn-scr img.on{opacity:1}
-.wn-k{position:absolute;display:flex;align-items:center;gap:12px;width:auto;white-space:nowrap;box-sizing:border-box;padding:12px 16px 12px 12px;border-radius:22px;background:rgba(255,255,255,.9);border:1px solid #fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:left}
-.wn-k b{display:block;font:700 15px/1.25 'Shantell Sans','Noto Sans SC',sans-serif;color:#14121A}
-.wn-k small{display:block;margin-top:3px;font:500 12.5px/1.3 'Shantell Sans',sans-serif;color:#6B5B69}
-.wn-bd{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:#fff;font:800 16px/1 'Shantell Sans','Noto Sans SC',sans-serif}
-.wn-k1{right:calc(50% + clamp(200px,16vw,280px));top:-14px;transform:rotate(-8deg)}
-.wn-k2{left:calc(50% + clamp(200px,16vw,280px));top:-14px;transform:rotate(8deg)}
-.wn-k3{right:calc(50% + clamp(84px,6.4vw,120px));top:96px}
-.wn-k4{left:calc(50% + clamp(84px,6.4vw,120px));top:150px}
+.wn-d{margin:clamp(8px,1.4vh,14px) 0 0;font:600 14px/1.4 'Shantell Sans',sans-serif;color:#5B4459}
 .wn-mnav{display:none}
-@media (min-width:1700px){.wn-k1{right:calc(50% + 21vw);top:6%}.wn-k2{left:calc(50% + 21vw);top:6%}}
-@media (min-width:761px) and (max-height:820px){
- .wn-top{padding-top:18px}
- .wn-c{padding-top:14px}
- .wn-h{font-size:clamp(34px,3.2vw,48px);margin-top:12px}
- .wn-s{margin-top:10px;font-size:15.5px}
- .wn-card{margin-top:16px;padding:12px}
- .wn-f{gap:8px}
- .wn-f input:not(.wl-hp){height:48px}
- .wn-f button{height:50px}
- .wn-d{margin-top:10px}
- .wn-sc{margin-top:18px}
- .wn-k3{top:78px}.wn-k4{top:118px}
-}
-@media (min-width:1900px) and (min-height:1040px){html.wlmode #stage .wn{zoom:1.2;min-height:calc(100svh / 1.2)}}
-@media (min-width:2300px) and (min-height:1250px){html.wlmode #stage .wn{zoom:1.42;min-height:calc(100svh / 1.42)}}
-/* phones and small tablets */
+/* the scene fills what is left of the screen; the phone runs off the bottom edge */
+.wn-sc{position:relative;z-index:3;flex:1 1 0;min-height:0;width:100%;margin-top:clamp(16px,3.4vh,40px);pointer-events:none}
+.wn-ph{position:absolute;left:50%;top:0;width:clamp(240px,min(19vw,34vh),330px);aspect-ratio:1062/2178;transform:translateX(-50%)}
+.wn-ph img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.wn-ph img.on{opacity:1}
+.wn-k{position:absolute;display:flex;align-items:center;gap:12px;white-space:nowrap;box-sizing:border-box;padding:11px 18px 11px 11px;border-radius:22px;text-align:left;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+/* frosted white glass, dark words (lower cards) */
+.wn-k{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.58));border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 24px 40px -22px rgba(42,12,40,.55)}
+.wn-k b{display:block;font:700 15px/1.25 'Shantell Sans','Noto Sans SC',sans-serif;color:#14121A}
+.wn-k small{display:block;margin-top:3px;font:500 12.5px/1.3 'Shantell Sans',sans-serif;color:#5E4E5C}
+/* tinted plum glass, white words (tilted upper cards) */
+.wn-kd{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.08) 55%,rgba(255,255,255,.16));border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.08),0 24px 40px -22px rgba(42,12,40,.55)}
+.wn-kd::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(110,61,105,.28);z-index:-1}
+.wn-kd b{color:#fff}
+.wn-kd small{color:rgba(255,255,255,.82)}
+.wn-bd{flex:none;display:block;width:46px;height:46px;border-radius:14px;object-fit:cover}
+.wn-k1{right:calc(50% + clamp(200px,16vw,290px));top:-10px;transform:rotate(-8deg)}
+.wn-k2{left:calc(50% + clamp(200px,16vw,290px));top:-10px;transform:rotate(8deg)}
+.wn-k3{right:calc(50% + clamp(90px,6.6vw,124px));top:clamp(70px,11vh,110px)}
+.wn-k4{left:calc(50% + clamp(90px,6.6vw,124px));top:clamp(112px,17vh,168px)}
+@media (min-width:1700px){.wn-k1{right:calc(50% + 20vw);top:4%}.wn-k2{left:calc(50% + 20vw);top:4%}}
+@media (min-width:761px) and (max-height:760px){.wn-k3,.wn-k4{display:none}}
+@media (min-width:1900px) and (min-height:1040px){html.wlmode #stage .wn{zoom:1.2;height:calc(100svh / 1.2)}}
+@media (min-width:2300px) and (min-height:1250px){html.wlmode #stage .wn{zoom:1.42;height:calc(100svh / 1.42)}}
+/* phones and small tablets: everything on one screen, the phone peeks in from the bottom */
 @media (max-width:760px){
- .wn-top{grid-template-columns:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0}
- .wn-logo{grid-column:1;font-size:27px}
+ .wn-top{grid-template-columns:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0}
+ .wn-logo{grid-column:1;font-size:25px}
  .wn-nav{display:none}
- .wn-lang button{min-width:36px;height:30px;font-size:12.5px}
- .wn-c{padding:26px 16px 0}
- .wn-h{font-size:29px;margin-top:14px}
- .wn-s{font-size:15px;margin-top:12px}
- .wn-card{border-radius:26px;padding:12px}
- .wn-sc{min-height:440px;margin-top:26px}
- .wn-ph{width:236px;border-radius:42px;padding:9px}
- .wn-ph::before{border-radius:39px}
- .wn-isl{top:17px;height:21px}
- .wn-bar{left:9px;right:9px;top:9px;border-radius:33px 33px 0 0}
- .wn-bar b{font-size:12px}
- .wn-scr{left:9px;right:9px;bottom:9px;border-radius:0 0 33px 33px}
- .wn-k{width:auto;max-width:250px;white-space:nowrap;padding:9px 14px 9px 9px;gap:10px;border-radius:18px}
- .wn-k b{font-size:13px}.wn-k small{font-size:11px}
- .wn-bd{width:36px;height:36px;border-radius:11px;font-size:13.5px}
- .wn-k1{right:auto;left:6px;top:8px;transform-origin:0 50%;transform:rotate(-7deg) scale(.88)}
- .wn-k2{left:auto;right:6px;top:92px;transform-origin:100% 50%;transform:rotate(7deg) scale(.88)}
- .wn-k3{right:auto;left:10px;top:250px}
- .wn-k4{left:auto;right:10px;top:322px}
- .wn-sc{min-height:430px;overflow:hidden}
- .wn-mnav{display:flex;justify-content:center;gap:26px;margin-top:14px}
- .wn-mnav button{all:unset;cursor:pointer;font:600 14.5px/1 'Shantell Sans',sans-serif;color:#3B163A;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(59,22,58,.3)}
+ .wn-lang button{min-width:34px;height:28px;font-size:12px}
+ .wn-c{padding:clamp(10px,2.2vh,22px) 16px 0}
+ .wn-pill{height:26px;font-size:12.5px;padding:0 12px}
+ .wn-h{font-size:clamp(23px,min(7.2vw,3.6vh),30px);margin-top:10px}
+ .wn-s{font-size:clamp(13px,min(3.8vw,1.9vh),15px);margin-top:8px}
+ .wn-card{border-radius:24px;padding:10px;margin-top:clamp(10px,2vh,18px)}
+ .wn-f{gap:7px}
+ .wn-f input:not(.wl-hp){height:clamp(42px,5.8vh,50px);font-size:16px;border-radius:15px}
+ .wn-f button{height:clamp(44px,6vh,52px);font-size:16.5px}
+ .wn-d{font-size:12.5px;margin-top:8px}
+ .wn-mnav{display:flex;justify-content:center;gap:22px;margin-top:6px}
+ .wn-mnav button{font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(59,22,58,.3)}
+ .wn-sc{margin-top:clamp(10px,2vh,18px)}
+ .wn-ph{width:min(58vw,236px)}
+ .wn-k{padding:8px 12px 8px 8px;gap:9px;border-radius:17px}
+ .wn-k b{font-size:12.5px}.wn-k small{font-size:10.5px}
+ .wn-bd{width:34px;height:34px;border-radius:10px}
+ .wn-k1{right:auto;left:8px;top:8px;transform-origin:0 50%;transform:rotate(-7deg)}
+ .wn-k2{left:auto;right:8px;top:62px;transform-origin:100% 50%;transform:rotate(7deg)}
+ .wn-k3,.wn-k4{display:none}
 }
 </style>
 </head>
@@ -3382,11 +3367,11 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   <nav class="wn-mnav wn-nav2" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
   </div>
   <div class="wn-sc" aria-hidden="true">
-  <div class="wn-ph"><i class="wn-isl"></i><div class="wn-bar"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="16" height="7.6" rx="1.8"/><rect x="23.6" y="4" width="1.8" height="4" rx=".9" opacity=".45"/></svg></span></div><div class="wn-scr"><img class="on" src="/img/wn_ph_en.webp?v=1" alt=""><img src="/img/wn_ph_zh.webp?v=1" alt=""></div></div>
-  <div class="wn-k wn-k1"><span class="wn-bd" style="background:#0245EC">EN</span><div><b>Hello! Nice to meet you.</b><small id="wnK1">İngilis dili, 1.1 dərsi</small></div></div>
-  <div class="wn-k wn-k2"><span class="wn-bd" style="background:#E62727">中</span><div><b lang="zh">你好！很高兴认识你。</b><small id="wnK2">Çin dili, 1.1 dərsi</small></div></div>
-  <div class="wn-k wn-k3"><span class="wn-bd" style="background:#3B163A">A1</span><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
-  <div class="wn-k wn-k4"><span class="wn-bd" style="background:#FEC40B;color:#3B163A">15</span><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
+  <div class="wn-ph"><img class="on" src="/img/wn_ip_en.webp?v=1" alt=""><img src="/img/wn_ip_zh.webp?v=1" alt=""></div>
+  <div class="wn-k wn-k1 wn-kd"><img class="wn-bd" src="/img/wn_t_en.webp?v=1" alt=""><div><b>Hello! Nice to meet you.</b><small id="wnK1">İngilis dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k2 wn-kd"><img class="wn-bd" src="/img/wn_t_zh.webp?v=1" alt=""><div><b lang="zh">你好！很高兴认识你。</b><small id="wnK2">Çin dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k3"><img class="wn-bd" src="/img/wn_t_words.webp?v=1" alt=""><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
+  <div class="wn-k wn-k4"><img class="wn-bd" src="/img/wn_t_gift.webp?v=1" alt=""><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
   </div>
   </div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
@@ -6169,7 +6154,7 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  if(top)top.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&W[b.dataset.l]){L=b.dataset.l;document.documentElement.lang=L;paint()}});
  paint();
  setInterval(dline,60000);
- const flip=()=>box.querySelectorAll('.wn-scr img').forEach(im=>im.classList.toggle('on'));setInterval(flip,5000);
+ const flip=()=>box.querySelectorAll('.wn-ph img').forEach(im=>im.classList.toggle('on'));setInterval(flip,5000);
 })();
 </script>
 <script>/* sideways phone: the floating Dilly World pill steps aside while the page is scrolled */document.addEventListener('scroll',e=>{const d=e.target;if(!d||!d.classList||!d.classList.contains('dash'))return;document.documentElement.classList.toggle('lp-sc',LP()&&d.scrollTop>40)},{capture:true,passive:true});</script></body>

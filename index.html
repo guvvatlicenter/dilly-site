@@ -3285,7 +3285,8 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
 .wn-ok{padding:18px 14px 16px}
 .wn-ok b{display:block;font:800 23px/1.2 'Shantell Sans',sans-serif;color:#3B163A;margin-bottom:8px}
 .wn-ok p{margin:0;font:500 15px/1.5 'Shantell Sans',sans-serif;color:#4A4350}
-.wn-d{margin:clamp(8px,1.4vh,14px) 0 0;font:600 14px/1.4 'Shantell Sans',sans-serif;color:#5B4459}
+.wn-d{margin:clamp(10px,1.6vh,16px) 0 0;font:600 clamp(15px,min(1.15vw,2.1vh),19px)/1.35 'Shantell Sans',sans-serif;color:#4A2F47}
+.wn-d b{display:block;font:800 clamp(22px,min(1.9vw,3.4vh),32px)/1.15 'Shantell Sans',sans-serif;color:#3B163A;margin-bottom:2px}
 .wn-mnav{display:none}
 /* the scene fills what is left of the screen; the phone runs off the bottom edge */
 .wn-sc{position:relative;z-index:3;flex:1 1 0;min-height:0;width:100%;margin-top:clamp(16px,3.4vh,40px);pointer-events:none}
@@ -3325,7 +3326,8 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
  .wn-f{gap:7px}
  .wn-f input:not(.wl-hp){height:clamp(42px,5.8vh,50px);font-size:16px;border-radius:15px}
  .wn-f button{height:clamp(44px,6vh,52px);font-size:16.5px}
- .wn-d{font-size:12.5px;margin-top:8px}
+ .wn-d{font-size:13px;margin-top:8px}
+ .wn-d b{font-size:clamp(18px,min(5.4vw,2.7vh),22px)}
  .wn-mnav{display:flex;justify-content:center;gap:22px;margin-top:6px}
  .wn-mnav button{font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(59,22,58,.3)}
  .wn-sc{margin-top:clamp(10px,2vh,18px)}
@@ -3362,7 +3364,7 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   <input class="wl-hp" id="wlHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="wn-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button></form>
   <div class="wn-ok" id="wlOk" hidden><b></b><p></p></div>
   </div>
-  <p class="wn-d" id="wnD">15 yanvarda açılırıq. Açılışa 21 gün qaldı.</p>
+  <p class="wn-d" id="wnD"><b>15 yanvarda başlayırıq.</b> Başlamağa 21 gün qaldı.</p>
   <nav class="wn-mnav wn-nav2" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
   </div>
   <div class="wn-sc" aria-hidden="true">
@@ -6118,10 +6120,10 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
   en:{k:'<span class="wcal"><span class="wcal-m">January 2027</span><span class="wcal-d">15</span><span class="wcal-g">we start</span></span>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>a special gift and a big discount</b> on launch day.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',eS:'Too many tries. Please wait a few minutes and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
   ru:{k:'<span class="wcal"><span class="wcal-m">Январь 2027</span><span class="wcal-d">15</span><span class="wcal-g">стартуем</span></span>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>особый подарок и большую скидку</b> в день запуска.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',eS:'Слишком много попыток. Подожди несколько минут и попробуй снова.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
  const W2={
-  az:{pill:'Gözləmə siyahısı açıqdır',h1:'Azərbaycanın ilk professional',h2:'dil öyrənmə platforması',s:'İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.',d:n=>n>0?'15 yanvarda açılırıq. Açılışa '+n+' gün qaldı.':'Dilly bu gün açılır!',K1:'İngilis dili, 1.1 dərsi',K2:'Çin dili, 1.1 dərsi',K3:'Bu gün 12 yeni söz öyrəndin',K3s:'Söz dəftərinə əlavə olundu',K4:'Açılış günü hədiyyə',K4s:'Siyahıdakılar üçün böyük endirim',nav:{about:'Haqqında',contact:'Əlaqə'}},
-  en:{pill:'The waitlist is open',h1:'Azerbaijan’s first professional',h2:'language learning platform',s:'Learn English and Chinese by speaking from the very first lesson. Join the waitlist and get a special gift and a big discount on launch day.',d:n=>n>0?'We launch on January 15. '+(n===1?'1 day':n+' days')+' to go.':'Dilly launches today!',K1:'English, lesson 1.1',K2:'Chinese, lesson 1.1',K3:'12 new words learned today',K3s:'Added to your word book',K4:'A gift on launch day',K4s:'A big discount for everyone on the list',nav:{about:'About',contact:'Contact'}},
-  ru:{pill:'Лист ожидания открыт',h1:'Первая в Азербайджане',h2:'профессиональная языковая платформа',s:'Учи английский и китайский и говори с первого урока. Запишись в лист ожидания и получи особый подарок и большую скидку в день запуска.',d:n=>n>0?'Запуск 15 января. До запуска '+(n%10===1&&n%100!==11?'остался '+n+' день':'осталось '+n+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?' дня':' дней'))+'.':'Dilly запускается сегодня!',K1:'Английский, урок 1.1',K2:'Китайский, урок 1.1',K3:'Сегодня 12 новых слов',K3s:'Добавлены в словарь',K4:'Подарок в день запуска',K4s:'Большая скидка для всех из списка',nav:{about:'О нас',contact:'Контакты'}}};
- function dline(){const n=Math.max(0,Math.ceil((Date.parse('2027-01-15T00:00:00+04:00')-Date.now())/864e5)),el=document.getElementById('wnD');if(el)el.textContent=W2[L].d(n)}
+  az:{pill:'Gözləmə siyahısı açıqdır',h1:'Azərbaycanın ilk professional',h2:'dil öyrənmə platforması',s:'İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.',d:n=>n>0?'<b>15 yanvarda başlayırıq.</b> Başlamağa '+n+' gün qaldı.':'<b>Dilly bu gün başlayır!</b>',K1:'İngilis dili, 1.1 dərsi',K2:'Çin dili, 1.1 dərsi',K3:'Bu gün 12 yeni söz öyrəndin',K3s:'Söz dəftərinə əlavə olundu',K4:'Açılış günü hədiyyə',K4s:'Siyahıdakılar üçün böyük endirim',nav:{about:'Haqqında',contact:'Əlaqə'}},
+  en:{pill:'The waitlist is open',h1:'Azerbaijan’s first professional',h2:'language learning platform',s:'Learn English and Chinese by speaking from the very first lesson. Join the waitlist and get a special gift and a big discount on launch day.',d:n=>n>0?'<b>We start on January 15.</b> '+(n===1?'1 day':n+' days')+' to go.':'<b>Dilly starts today!</b>',K1:'English, lesson 1.1',K2:'Chinese, lesson 1.1',K3:'12 new words learned today',K3s:'Added to your word book',K4:'A gift on launch day',K4s:'A big discount for everyone on the list',nav:{about:'About',contact:'Contact'}},
+  ru:{pill:'Лист ожидания открыт',h1:'Первая в Азербайджане',h2:'профессиональная языковая платформа',s:'Учи английский и китайский и говори с первого урока. Запишись в лист ожидания и получи особый подарок и большую скидку в день запуска.',d:n=>n>0?'<b>Стартуем 15 января.</b> До старта '+(n%10===1&&n%100!==11?'остался '+n+' день':'осталось '+n+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?' дня':' дней'))+'.':'<b>Dilly стартует сегодня!</b>',K1:'Английский, урок 1.1',K2:'Китайский, урок 1.1',K3:'Сегодня 12 новых слов',K3s:'Добавлены в словарь',K4:'Подарок в день запуска',K4s:'Большая скидка для всех из списка',nav:{about:'О нас',contact:'Контакты'}}};
+ function dline(){const n=Math.max(0,Math.ceil((Date.parse('2027-01-15T00:00:00+04:00')-Date.now())/864e5)),el=document.getElementById('wnD');if(el)el.innerHTML=W2[L].d(n)}
  let L='az',done=null;
  const box=document.getElementById('wl');if(!box)return;
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));

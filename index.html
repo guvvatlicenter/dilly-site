@@ -3253,8 +3253,9 @@ html.wlmode #stage .wn{width:100%!important;max-width:none!important;left:auto!i
 html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:relative;height:100vh;height:100svh;overflow:hidden;font-family:'Shantell Sans','Noto Sans SC',-apple-system,sans-serif;color:#14121A;text-align:center}
 .wn button{font-family:inherit}
 .wn [hidden]{display:none!important}
-.wn-top{flex:none;position:relative;z-index:5;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + clamp(14px,2.6vh,26px)) clamp(20px,4vw,64px) 0}
-.wn-logo{grid-column:2;font:700 32px/1 'Shantell Sans',sans-serif;letter-spacing:-1.3px;color:#3B163A;white-space:nowrap}
+.wn-top{flex:none;position:relative;z-index:5;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + clamp(20px,3.2vh,32px)) clamp(20px,4vw,64px) 0}
+.wn-logo{grid-column:2;position:relative;top:-.27em;font:700 32px/1 'Shantell Sans',sans-serif;letter-spacing:-1.3px;color:#3B163A;white-space:nowrap}
+/* the word Dilly sits on the same line as the menu and the language buttons; the stick rises above it like a tall letter */
 .wn-logo svg{display:inline-block;width:1.317em;height:1.43em;vertical-align:-.076em;fill:#3B163A;overflow:visible}
 .wn-logo b{font-weight:700;margin-left:.12em}
 .wn-nav{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:clamp(18px,2vw,32px)}

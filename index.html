@@ -3342,6 +3342,70 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
  .wn-k2{left:auto;right:14px;top:62px;transform-origin:100% 50%;transform:rotate(7deg)}
  .wn-k3,.wn-k4{display:none}
 }
+/* ===== waitlist v6 (25 Dec 2026): one flat colour, Emily and Aysel 3D heads beside the form, like the Hi I'm Emily / Aysel videos ===== */
+html.wlmode{--wb:#04123F;--wt:#fff;--wa:#FEC40B}
+html.wlmode,html.wlmode body{background:var(--wb)}
+html.wlmode #stage{background:var(--wb)!important}
+html.wlmode .wn{color:var(--wt)}
+html.wlmode .wn-sc{display:none!important}
+html.wlmode .wn-top{padding-top:calc(env(safe-area-inset-top,0px) + clamp(18px,3vh,30px))}
+html.wlmode .wn-logo{top:0;font-size:31px;line-height:1;letter-spacing:-1.2px;color:var(--wt)}
+html.wlmode .wn-logo svg{display:inline-block;width:2.06em;height:1.8em;vertical-align:-.153em;fill:none;margin-right:-.12em}
+html.wlmode .wn-logo b{margin:0}
+html.wlmode .wn-nav button,html.wlmode .wn-mnav button{color:rgba(255,255,255,.86)}
+html.wlmode .wn-nav button:hover{opacity:1;color:#fff}
+html.wlmode .wn-lang{background:rgba(255,255,255,.09)}
+html.wlmode .wn-lang button{color:rgba(255,255,255,.7)}
+html.wlmode .wn-lang button.on{background:#fff;color:var(--wb)}
+html.wlmode .wn-c{flex:1 1 auto;justify-content:center;padding:0 20px clamp(48px,7vh,72px)}
+html.wlmode .wn-h{margin:0;max-width:16.2em;font-size:clamp(34px,min(4.3vw,7.4vh),76px);line-height:1.04;letter-spacing:-.02em;color:var(--wt);text-wrap:balance}
+html.wlmode .wn-h em{color:var(--wa)}
+html.wlmode .wn-mid{position:relative;display:flex;flex-direction:column;align-items:center;width:min(500px,100%)}
+html.wlmode .wn-s{margin-top:clamp(12px,2.2vh,22px);max-width:30em;color:rgba(255,255,255,.8)}
+html.wlmode .wn-card{width:min(440px,100%);margin-top:clamp(16px,3vh,30px);padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.wlmode .wn-f input:not(.wl-hp){border:0;border-radius:999px;padding:0 24px;height:clamp(48px,6.2vh,56px);background:#fff;color:#14121A;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .2s}
+html.wlmode .wn-f input:focus{box-shadow:inset 0 0 0 2px var(--wa)}
+html.wlmode .wn-f input.bad{box-shadow:inset 0 0 0 2px #E62727}
+html.wlmode .wn-f button{margin-top:4px;height:clamp(50px,6.4vh,58px);background:var(--wa);color:var(--wb);font-weight:800}
+html.wlmode .wn-f button:hover{background:#FFD23D}
+html.wlmode .wn-e{color:#FF8A8A;margin:0 18px}
+html.wlmode .wn-ok{padding:22px 18px;border-radius:28px;background:#fff}
+html.wlmode .wn-ok b{color:var(--wb)}
+html.wlmode .wn-ok p{color:#3B3F55}
+html.wlmode .wn-d{margin-top:clamp(14px,2.4vh,24px);color:rgba(255,255,255,.72)}
+html.wlmode .wn-d b{color:#fff}
+html.wlmode .wn-url{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(14px,2.6vh,26px));margin:0;font:600 14px/1 'Shantell Sans',sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.62);pointer-events:none}
+/* the heads stand on both sides of the form, under the headline */
+html.wlmode .wn-hds{position:absolute;inset:0;pointer-events:none}
+html.wlmode .wn-hd{position:absolute;top:clamp(-14px,-1vh,0px);display:block;width:auto;max-width:none;user-select:none;-webkit-user-drag:none;opacity:0;animation:wnHd .9s cubic-bezier(.2,.7,.2,1) .15s forwards}
+html.wlmode .wn-hd-en{--hr:-4deg;height:clamp(240px,min(46vh,25vw),560px);right:calc(100% + clamp(10px,2vw,48px))}
+html.wlmode .wn-hd-zh{--hr:4deg;height:calc(clamp(240px,min(46vh,25vw),560px) * 1.1);left:calc(100% + clamp(10px,2vw,48px));animation-delay:.3s}
+@keyframes wnHd{from{opacity:0;transform:translateY(26px) rotate(var(--hr))}to{opacity:1;transform:translateY(0) rotate(var(--hr))}}
+@media (prefers-reduced-motion:reduce){html.wlmode .wn-hd{animation:none;opacity:1;transform:rotate(var(--hr))}}
+@media (max-width:1100px) and (min-width:761px){
+ html.wlmode .wn-hd-en{height:min(34vh,24vw);right:calc(100% - 10px)}
+ html.wlmode .wn-hd-zh{height:calc(min(34vh,24vw) * 1.1);left:calc(100% - 10px)}
+}
+/* phones: the two heads side by side above the headline, everything on one screen */
+@media (max-width:760px){
+ html.wlmode .wn-logo{font-size:22px}
+ html.wlmode .wn-c{justify-content:flex-start;padding:clamp(4px,1.2vh,14px) 18px 40px}
+ html.wlmode .wn-mid{display:contents}
+ html.wlmode .wn-hds{position:relative;inset:auto;order:-1;display:flex;justify-content:center;align-items:flex-end;width:100%;height:clamp(150px,24vh,230px);margin-bottom:clamp(6px,1.4vh,14px)}
+ html.wlmode .wn-hd{position:relative;top:auto;right:auto;left:auto;animation-name:wnHdM}
+ html.wlmode .wn-hd-en{height:94%;margin-right:-4%;z-index:1}
+ html.wlmode .wn-hd-zh{height:100%;margin-left:-4%}
+ html.wlmode .wn-h{font-size:clamp(25px,min(7.6vw,3.9vh),34px)}
+ html.wlmode .wn-s{margin-top:8px;font-size:clamp(13px,min(3.8vw,1.9vh),15px)}
+ html.wlmode .wn-card{margin-top:clamp(12px,2vh,18px)}
+ html.wlmode .wn-f input:not(.wl-hp){height:clamp(44px,5.8vh,50px)}
+ html.wlmode .wn-f button{height:clamp(46px,6vh,52px)}
+ html.wlmode .wn-d{margin-top:10px}
+ html.wlmode .wn-mnav{margin-top:8px}
+ html.wlmode .wn-mnav button{text-decoration-color:rgba(255,255,255,.35)}
+ html.wlmode .wn-url{font-size:12.5px}
+}
+@keyframes wnHdM{from{opacity:0;transform:translateY(18px) rotate(var(--hr))}to{opacity:1;transform:translateY(0) rotate(var(--hr))}}
 </style>
 </head>
 <body>
@@ -3357,9 +3421,11 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   </div>
   <div class="ltop" role="group" aria-label="Dil"><button type="button" data-l="az" lang="az" class="on">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button></div>
   <div class="wn" id="wl">
-  <header class="wn-top"><nav class="wn-nav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav><div class="wn-logo" aria-label="Dilly"><svg viewBox="18 8 70 76" aria-hidden="true"><circle cx="40" cy="60" r="20"/><rect x="61.5" y="12" width="12" height="68" rx="6" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></div><div class="wn-lang" role="group" aria-label="Dil"><button type="button" data-l="az" class="on">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
+  <header class="wn-top"><nav class="wn-nav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav><div class="wn-logo" aria-label="Dilly"><svg viewBox="2 5 94 82" aria-hidden="true"><image href="/img/logo3d-ball.webp" x="12" y="32" width="58" height="58"/><g transform="rotate(10 67.5 80)"><image href="/img/logo3d-arm.webp" x="55.5" y="4" width="26" height="88"/></g></svg><b>Dilly</b></div><div class="wn-lang" role="group" aria-label="Dil"><button type="button" data-l="az" class="on">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
   <div class="wn-c">
   <h1 class="wn-h"><span id="wnH1">Azərbaycanın ilk professional</span> <em id="wnH2">dil öyrənmə platforması</em></h1>
+  <div class="wn-mid">
+  <div class="wn-hds" aria-hidden="true"><img class="wn-hd wn-hd-en" src="/img/wl6_emily_700.webp?v=1" srcset="/img/wl6_emily_700.webp?v=1 700w, /img/wl6_emily_1400.webp?v=1 1400w" sizes="(max-width:760px) 44vw, 30vw" alt="" decoding="async" fetchpriority="high"><img class="wn-hd wn-hd-zh" src="/img/wl6_aysel_700.webp?v=1" srcset="/img/wl6_aysel_700.webp?v=1 700w, /img/wl6_aysel_1400.webp?v=1 1400w" sizes="(max-width:760px) 40vw, 28vw" alt="" decoding="async" fetchpriority="high"></div>
   <p class="wn-s" id="wnS">İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.</p>
   <div class="wn-card">
   <form class="wn-f" id="wlF" novalidate><label class="wn-in"><span class="wn-sr" id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder="Ad və soyad"></label>
@@ -3369,13 +3435,15 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   </div>
   <p class="wn-d" id="wnD"><b>15 yanvarda başlayırıq.</b> Başlamağa 21 gün qaldı.</p>
   <nav class="wn-mnav wn-nav2" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
+    </div>
   </div>
+  <p class="wn-url">www.dilly.az</p>
   <div class="wn-sc" aria-hidden="true">
-  <div class="wn-ph"><img class="on" src="/img/wn_ip_en.webp?v=1" alt=""><img src="/img/wn_ip_zh.webp?v=1" alt=""></div>
-  <div class="wn-k wn-k1 wn-kd"><img class="wn-bd" src="/img/wn_t_en.webp?v=2" alt=""><div><b>Hello! Nice to meet you.</b><small id="wnK1">İngilis dili, 1.1 dərsi</small></div></div>
-  <div class="wn-k wn-k2 wn-kd"><img class="wn-bd" src="/img/wn_t_zh.webp?v=2" alt=""><div><b lang="zh">你好！很高兴认识你。</b><small id="wnK2">Çin dili, 1.1 dərsi</small></div></div>
-  <div class="wn-k wn-k3"><img class="wn-bd" src="/img/wn_t_words.webp?v=2" alt=""><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
-  <div class="wn-k wn-k4"><img class="wn-bd" src="/img/wn_t_gift.webp?v=1" alt=""><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
+  <div class="wn-ph"></div>
+  <div class="wn-k wn-k1 wn-kd"><div><b>Hello! Nice to meet you.</b><small id="wnK1">İngilis dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k2 wn-kd"><div><b lang="zh">你好！很高兴认识你。</b><small id="wnK2">Çin dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k3"><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
+  <div class="wn-k wn-k4"><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
   </div>
   </div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>

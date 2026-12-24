@@ -3244,6 +3244,114 @@ html:not(.stg) .stage>*{visibility:hidden!important}
  #hall .hworld{font-size:26px!important;margin-bottom:4px!important}
  #hall .htop{padding-top:10px!important;padding-bottom:6px!important;height:auto!important;min-height:0!important}
 }
+/* ===== waitlist v4 (24 Dec 2026): white to plum fade, centred form, phone and floating cards ===== */
+.wn{display:none}
+html.wlmode .mesh,html.wlmode .edgefade,html.wlmode #stage .big,html.wlmode #stage .lpick,html.wlmode #stage .ltop,html.wlmode #stage .inav{display:none!important}
+html.wlmode body{background:#3B163A}
+html.wlmode #stage{display:block!important;position:relative!important;height:auto!important;min-height:100vh;min-height:100svh;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#fff 0%,#fff 30%,#F6F0F5 44%,#E4D3E1 56%,#B48DAF 70%,#6E3D69 84%,#3B163A 100%)!important;animation:none!important}
+html.wlmode #stage .wn{width:100%!important;max-width:none!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;margin:0!important}
+html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:relative;min-height:100vh;min-height:100svh;font-family:'Shantell Sans','Noto Sans SC',-apple-system,sans-serif;color:#14121A;text-align:center}
+.wn button{font-family:inherit}
+.wn-top{position:relative;z-index:5;width:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 26px) clamp(20px,4vw,64px) 0}
+.wn-logo{grid-column:2;font:700 32px/1 'Shantell Sans',sans-serif;letter-spacing:-1.3px;color:#3B163A;white-space:nowrap}
+.wn-logo svg{display:inline-block;width:1.317em;height:1.43em;vertical-align:-.076em;fill:#3B163A;overflow:visible}
+.wn-logo b{font-weight:700;margin-left:.12em}
+.wn-nav{grid-column:1;grid-row:1;justify-self:start;display:flex;gap:clamp(18px,2vw,32px)}
+.wn-nav button,.wn-lang button{all:unset;cursor:pointer;font:600 15px/1 'Shantell Sans',sans-serif;color:#3B163A}
+.wn-nav button:hover{opacity:.7}
+.wn-lang{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(59,22,58,.06)}
+.wn-lang button{display:flex;align-items:center;justify-content:center;min-width:40px;height:32px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-size:13.5px;font-weight:700;color:rgba(59,22,58,.6);transition:background .2s,color .2s}
+.wn-lang button.on{background:#3B163A;color:#fff}
+.wn-c{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;padding:clamp(18px,3.4vh,40px) 20px 0}
+.wn-pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(59,22,58,.12);font:600 13.5px/1 'Shantell Sans',sans-serif;color:#3B163A}
+.wn-h{margin:16px 0 0;font:800 clamp(34px,3.5vw,60px)/1.08 'Shantell Sans',sans-serif;letter-spacing:-.015em;color:#14121A}
+.wn-h span,.wn-h em{display:block;font-style:normal}
+.wn-h em{color:#3B163A}
+.wn-s{margin:16px auto 0;max-width:36em;font:500 clamp(15px,1.1vw,18px)/1.5 'Shantell Sans',sans-serif;color:#4A4350;text-wrap:balance}
+.wn-card{width:min(470px,100%);box-sizing:border-box;margin-top:clamp(20px,3.4vh,32px);padding:14px;border-radius:28px;background:rgba(255,255,255,.66);border:1px solid rgba(59,22,58,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.wn-f{display:flex;flex-direction:column;gap:10px;margin:0}
+.wn-in{display:block}
+.wn [hidden]{display:none!important}
+.wn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wn-f input:not(.wl-hp){all:unset;box-sizing:border-box;display:block;width:100%;height:54px;padding:0 20px;border-radius:18px;background:#fff;border:1.5px solid rgba(59,22,58,.1);font:600 16.5px/1 'Shantell Sans',sans-serif;color:#14121A;text-align:left;transition:border-color .2s}
+.wn-f input::placeholder{color:rgba(20,18,26,.4);opacity:1}
+.wn-f input:focus{border-color:#3B163A}
+.wn-f input.bad{border-color:#E62727}
+.wn-f button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:2px;border-radius:999px;background:#3B163A;color:#fff;font:700 17.5px/1 'Shantell Sans',sans-serif;cursor:pointer;transition:transform .15s,background .2s}
+.wn-f button:hover{background:#4E1F4C}
+.wn-f button:active{transform:scale(.98)}
+.wn-f button[disabled]{opacity:.6}
+.wn-e{margin:0 6px;font:600 13.5px/1.35 'Shantell Sans',sans-serif;color:#C81E1E;text-align:left}
+.wn-ok{padding:18px 14px 16px}
+.wn-ok b{display:block;font:800 23px/1.2 'Shantell Sans',sans-serif;color:#3B163A;margin-bottom:8px}
+.wn-ok p{margin:0;font:500 15px/1.5 'Shantell Sans',sans-serif;color:#4A4350}
+.wn-d{margin:14px 0 0;font:600 14px/1.4 'Shantell Sans',sans-serif;color:#5B4459}
+/* the scene: phone in the middle, cards floating around it */
+.wn-sc{position:relative;z-index:3;flex:1 0 auto;width:100%;min-height:clamp(250px,34vh,380px);margin-top:clamp(22px,4vh,40px);pointer-events:none}
+.wn-ph{position:absolute;left:50%;top:0;width:clamp(250px,19vw,320px);aspect-ratio:390/844;transform:translateX(-50%);box-sizing:border-box;padding:11px;border-radius:52px;background:#14121A}
+.wn-ph::before{content:"";position:absolute;inset:3px;border-radius:49px;border:1.5px solid rgba(255,255,255,.14);pointer-events:none}
+.wn-isl{position:absolute;z-index:3;left:50%;top:22px;width:31%;height:27px;transform:translateX(-50%);border-radius:999px;background:#000}
+.wn-bar{position:absolute;z-index:2;left:11px;right:11px;top:11px;height:calc((100% - 22px) * 47 / 844);display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 11%;box-sizing:border-box;border-radius:41px 41px 0 0;background:#fff;color:#14121A}
+.wn-bar b{font:700 14px/1 'Shantell Sans',sans-serif}
+.wn-bar span{display:flex;gap:6px;align-items:center}
+.wn-bar svg{height:10px;width:auto;fill:currentColor}
+.wn-bar svg+svg{height:11px}
+.wn-scr{position:absolute;left:11px;right:11px;bottom:11px;top:calc(11px + (100% - 22px) * 47 / 844);overflow:hidden;border-radius:0 0 41px 41px;background:#fff}
+.wn-scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .9s ease}
+.wn-scr img.on{opacity:1}
+.wn-k{position:absolute;display:flex;align-items:center;gap:12px;width:auto;white-space:nowrap;box-sizing:border-box;padding:12px 16px 12px 12px;border-radius:22px;background:rgba(255,255,255,.9);border:1px solid #fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);text-align:left}
+.wn-k b{display:block;font:700 15px/1.25 'Shantell Sans','Noto Sans SC',sans-serif;color:#14121A}
+.wn-k small{display:block;margin-top:3px;font:500 12.5px/1.3 'Shantell Sans',sans-serif;color:#6B5B69}
+.wn-bd{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:#fff;font:800 16px/1 'Shantell Sans','Noto Sans SC',sans-serif}
+.wn-k1{right:calc(50% + clamp(200px,16vw,280px));top:-14px;transform:rotate(-8deg)}
+.wn-k2{left:calc(50% + clamp(200px,16vw,280px));top:-14px;transform:rotate(8deg)}
+.wn-k3{right:calc(50% + clamp(84px,6.4vw,120px));top:96px}
+.wn-k4{left:calc(50% + clamp(84px,6.4vw,120px));top:150px}
+.wn-mnav{display:none}
+@media (min-width:1700px){.wn-k1{right:calc(50% + 21vw);top:6%}.wn-k2{left:calc(50% + 21vw);top:6%}}
+@media (min-width:761px) and (max-height:820px){
+ .wn-top{padding-top:18px}
+ .wn-c{padding-top:14px}
+ .wn-h{font-size:clamp(34px,3.2vw,48px);margin-top:12px}
+ .wn-s{margin-top:10px;font-size:15.5px}
+ .wn-card{margin-top:16px;padding:12px}
+ .wn-f{gap:8px}
+ .wn-f input:not(.wl-hp){height:48px}
+ .wn-f button{height:50px}
+ .wn-d{margin-top:10px}
+ .wn-sc{margin-top:18px}
+ .wn-k3{top:78px}.wn-k4{top:118px}
+}
+@media (min-width:1900px) and (min-height:1040px){html.wlmode #stage .wn{zoom:1.2;min-height:calc(100svh / 1.2)}}
+@media (min-width:2300px) and (min-height:1250px){html.wlmode #stage .wn{zoom:1.42;min-height:calc(100svh / 1.42)}}
+/* phones and small tablets */
+@media (max-width:760px){
+ .wn-top{grid-template-columns:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0}
+ .wn-logo{grid-column:1;font-size:27px}
+ .wn-nav{display:none}
+ .wn-lang button{min-width:36px;height:30px;font-size:12.5px}
+ .wn-c{padding:26px 16px 0}
+ .wn-h{font-size:29px;margin-top:14px}
+ .wn-s{font-size:15px;margin-top:12px}
+ .wn-card{border-radius:26px;padding:12px}
+ .wn-sc{min-height:440px;margin-top:26px}
+ .wn-ph{width:236px;border-radius:42px;padding:9px}
+ .wn-ph::before{border-radius:39px}
+ .wn-isl{top:17px;height:21px}
+ .wn-bar{left:9px;right:9px;top:9px;border-radius:33px 33px 0 0}
+ .wn-bar b{font-size:12px}
+ .wn-scr{left:9px;right:9px;bottom:9px;border-radius:0 0 33px 33px}
+ .wn-k{width:auto;max-width:250px;white-space:nowrap;padding:9px 14px 9px 9px;gap:10px;border-radius:18px}
+ .wn-k b{font-size:13px}.wn-k small{font-size:11px}
+ .wn-bd{width:36px;height:36px;border-radius:11px;font-size:13.5px}
+ .wn-k1{right:auto;left:6px;top:8px;transform-origin:0 50%;transform:rotate(-7deg) scale(.88)}
+ .wn-k2{left:auto;right:6px;top:92px;transform-origin:100% 50%;transform:rotate(7deg) scale(.88)}
+ .wn-k3{right:auto;left:10px;top:250px}
+ .wn-k4{left:auto;right:10px;top:322px}
+ .wn-sc{min-height:430px;overflow:hidden}
+ .wn-mnav{display:flex;justify-content:center;gap:26px;margin-top:14px}
+ .wn-mnav button{all:unset;cursor:pointer;font:600 14.5px/1 'Shantell Sans',sans-serif;color:#3B163A;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(59,22,58,.3)}
+}
 </style>
 </head>
 <body>
@@ -3258,13 +3366,29 @@ html:not(.stg) .stage>*{visibility:hidden!important}
     </svg>
   </div>
   <div class="ltop" role="group" aria-label="Dil"><button type="button" data-l="az" lang="az" class="on">AZ</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="ru" lang="ru">RU</button></div>
-  <div class="wlbrand" aria-label="Dilly"><img src="/img/logo3d-plum.webp" alt=""><b>Dilly</b></div>
-  <div class="wlv" aria-hidden="true"><div class="wlm"><div class="wlm-s"><img class="on" src="/img/wl_mon_en.webp?v=2" alt=""><img src="/img/wl_mon_zh.webp?v=2" alt=""></div></div><div class="wlp"><div class="wlp-s"><img src="/img/wl_ph_en.webp?v=2" alt=""><img class="on" src="/img/wl_ph_zh.webp?v=2" alt=""></div></div></div>
-  <div class="wl" id="wl"><div class="wlbl" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><h1 class="wl-h">Azərbaycanın ilk professional dil öyrənmə platforması</h1><span class="wl-k"><span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span></span><div class="wlcd" id="wlCd"><div><b>0</b><span>gün</span></div><div><b>0</b><span>saat</span></div><div><b>0</b><span>dəqiqə</span></div><div><b>0</b><span>saniyə</span></div></div><p class="wl-s">Gözləmə siyahısına qoşul, açılış günü <b>özəl hədiyyə və böyük endirim</b> qazan.</p><p class="wl-x">Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.</p>
-  <form class="wl-f" id="wlF" novalidate><div class="wl-row"><label><span id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder=""></label>
-  <label><span id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22"></label></div>
-  <input class="wl-hp" id="wlHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="wl-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button><small id="wlNote" hidden></small></form>
-  <div class="wl-ok" id="wlOk" hidden><b></b><p></p></div></div>
+  <div class="wn" id="wl">
+  <header class="wn-top"><nav class="wn-nav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav><div class="wn-logo" aria-label="Dilly"><svg viewBox="18 8 70 76" aria-hidden="true"><circle cx="40" cy="60" r="20"/><rect x="61.5" y="12" width="12" height="68" rx="6" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></div><div class="wn-lang" role="group" aria-label="Dil"><button type="button" data-l="az" class="on">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></header>
+  <div class="wn-c">
+  <span class="wn-pill" id="wnPill">Gözləmə siyahısı açıqdır</span>
+  <h1 class="wn-h"><span id="wnH1">Azərbaycanın ilk professional</span> <em id="wnH2">dil öyrənmə platforması</em></h1>
+  <p class="wn-s" id="wnS">İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.</p>
+  <div class="wn-card">
+  <form class="wn-f" id="wlF" novalidate><label class="wn-in"><span class="wn-sr" id="wlNl">Ad və soyad</span><input id="wlN" name="name" autocomplete="name" autocapitalize="words" maxlength="120" placeholder="Ad və soyad"></label>
+  <label class="wn-in"><span class="wn-sr" id="wlPl">Telefon nömrəsi</span><input id="wlP" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="Telefon nömrəsi"></label>
+  <input class="wl-hp" id="wlHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="wn-e" id="wlE" role="alert" hidden></p><button type="submit" id="wlB">Siyahıya qoşul</button></form>
+  <div class="wn-ok" id="wlOk" hidden><b></b><p></p></div>
+  </div>
+  <p class="wn-d" id="wnD">15 yanvarda açılırıq. Açılışa 21 gün qaldı.</p>
+  <nav class="wn-mnav wn-nav2" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
+  </div>
+  <div class="wn-sc" aria-hidden="true">
+  <div class="wn-ph"><i class="wn-isl"></i><div class="wn-bar"><b>9:41</b><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="16" height="7.6" rx="1.8"/><rect x="23.6" y="4" width="1.8" height="4" rx=".9" opacity=".45"/></svg></span></div><div class="wn-scr"><img class="on" src="/img/wn_ph_en.webp?v=1" alt=""><img src="/img/wn_ph_zh.webp?v=1" alt=""></div></div>
+  <div class="wn-k wn-k1"><span class="wn-bd" style="background:#0245EC">EN</span><div><b>Hello! Nice to meet you.</b><small id="wnK1">İngilis dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k2"><span class="wn-bd" style="background:#E62727">中</span><div><b lang="zh">你好！很高兴认识你。</b><small id="wnK2">Çin dili, 1.1 dərsi</small></div></div>
+  <div class="wn-k wn-k3"><span class="wn-bd" style="background:#3B163A">A1</span><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
+  <div class="wn-k wn-k4"><span class="wn-bd" style="background:#FEC40B;color:#3B163A">15</span><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
+  </div>
+  </div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
   <nav class="inav" aria-label="Dilly"><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
 </section><script>document.documentElement.classList.add('stg')</script>
@@ -6009,11 +6133,19 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
   az:{k:'<span class="wcal"><span class="wcal-m">Yanvar 2027</span><span class="wcal-d">15</span><span class="wcal-g">başlayırıq</span></span>',h:'Azərbaycanın ilk professional dil öyrənmə platforması',cd:['gün','saat','dəqiqə','saniyə'],ce:'İngilis dili',cz:'Çin dili',s:'Gözləmə siyahısına qoşul, açılış günü <b>özəl hədiyyə və böyük endirim</b> qazan.',x:'Siyahıdakı hər kəs Dilly açılan gün bütün planları yarı qiymətə alacaq.',n:'Ad və soyad',p:'Telefon nömrəsi',b:'Siyahıya qoşul',note:'Açılış günü ilk sənə xəbər verəcəyik.',eN:'Adını və soyadını yaz.',eP:'Telefon nömrəsini tam yaz.',eX:'Alınmadı. İnterneti yoxla və bir daha bas.',eS:'Çox tez-tez cəhd olundu. Bir neçə dəqiqədən sonra yenidən yoxla.',ok:n=>'Siyahıdasan, '+n+'!',ex:'Sən artıq siyahıdasan!',okP:'15 yanvarda ilk sənə xəbər verəcəyik. 50% endirim sənin üçün saxlanılıb.',ph:''},
   en:{k:'<span class="wcal"><span class="wcal-m">January 2027</span><span class="wcal-d">15</span><span class="wcal-g">we start</span></span>',h:'Azerbaijan’s first professional language learning platform',cd:['days','hours','minutes','seconds'],ce:'English',cz:'Chinese',s:'Join the waitlist and get <b>a special gift and a big discount</b> on launch day.',x:'Everyone on the list gets every Dilly plan at half price on launch day.',n:'Full name',p:'Phone number',b:'Join the waitlist',note:'We will tell you first when we launch.',eN:'Please write your first and last name.',eP:'Please enter your full phone number.',eX:'Something went wrong. Check your connection and try again.',eS:'Too many tries. Please wait a few minutes and try again.',ok:n=>'You are on the list, '+n+'!',ex:'You are already on the list!',okP:'We will tell you first on January 15. Your 50% discount is saved.',ph:''},
   ru:{k:'<span class="wcal"><span class="wcal-m">Январь 2027</span><span class="wcal-d">15</span><span class="wcal-g">стартуем</span></span>',h:'Первая профессиональная платформа для изучения языков в Азербайджане',cd:['дней','часов','минут','секунд'],ce:'Английский',cz:'Китайский',s:'Запишись в лист ожидания и получи <b>особый подарок и большую скидку</b> в день запуска.',x:'Все из списка получат любой тариф Dilly за полцены в день запуска.',n:'Имя и фамилия',p:'Номер телефона',b:'Записаться',note:'Сообщим тебе первым, когда запустимся.',eN:'Напиши имя и фамилию.',eP:'Введи номер телефона полностью.',eX:'Не получилось. Проверь интернет и попробуй ещё раз.',eS:'Слишком много попыток. Подожди несколько минут и попробуй снова.',ok:n=>'Ты в списке, '+n+'!',ex:'Ты уже в списке!',okP:'15 января сообщим тебе первым. Твоя скидка 50% сохранена.',ph:''}};
+ const W2={
+  az:{pill:'Gözləmə siyahısı açıqdır',h1:'Azərbaycanın ilk professional',h2:'dil öyrənmə platforması',s:'İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Gözləmə siyahısına qoşul, açılış günü özəl hədiyyə və böyük endirim qazan.',d:n=>n>0?'15 yanvarda açılırıq. Açılışa '+n+' gün qaldı.':'Dilly bu gün açılır!',K1:'İngilis dili, 1.1 dərsi',K2:'Çin dili, 1.1 dərsi',K3:'Bu gün 12 yeni söz öyrəndin',K3s:'Söz dəftərinə əlavə olundu',K4:'Açılış günü hədiyyə',K4s:'Siyahıdakılar üçün böyük endirim',nav:{about:'Haqqında',contact:'Əlaqə'}},
+  en:{pill:'The waitlist is open',h1:'Azerbaijan’s first professional',h2:'language learning platform',s:'Learn English and Chinese by speaking from the very first lesson. Join the waitlist and get a special gift and a big discount on launch day.',d:n=>n>0?'We launch on January 15. '+(n===1?'1 day':n+' days')+' to go.':'Dilly launches today!',K1:'English, lesson 1.1',K2:'Chinese, lesson 1.1',K3:'12 new words learned today',K3s:'Added to your word book',K4:'A gift on launch day',K4s:'A big discount for everyone on the list',nav:{about:'About',contact:'Contact'}},
+  ru:{pill:'Лист ожидания открыт',h1:'Первая в Азербайджане',h2:'профессиональная языковая платформа',s:'Учи английский и китайский и говори с первого урока. Запишись в лист ожидания и получи особый подарок и большую скидку в день запуска.',d:n=>n>0?'Запуск 15 января. До запуска '+(n%10===1&&n%100!==11?'остался '+n+' день':'осталось '+n+(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?' дня':' дней'))+'.':'Dilly запускается сегодня!',K1:'Английский, урок 1.1',K2:'Китайский, урок 1.1',K3:'Сегодня 12 новых слов',K3s:'Добавлены в словарь',K4:'Подарок в день запуска',K4s:'Большая скидка для всех из списка',nav:{about:'О нас',contact:'Контакты'}}};
+ function dline(){const n=Math.max(0,Math.ceil((Date.parse('2027-01-15T00:00:00+04:00')-Date.now())/864e5)),el=document.getElementById('wnD');if(el)el.textContent=W2[L].d(n)}
  let L='az',done=null;
  const box=document.getElementById('wl');if(!box)return;
  ['pointerdown','keydown','click'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation()));
  const $=id=>document.getElementById(id),N=$('wlN'),P=$('wlP'),E=$('wlE'),B=$('wlB');
- const paint=()=>{const t=W[L];box.querySelector('.wl-k').innerHTML=t.k;box.querySelectorAll('#wlCd span').forEach((x,i)=>x.textContent=t.cd[i]);box.querySelector('.wl-h').textContent=t.h;box.querySelector('.wl-s').innerHTML=t.s;box.querySelector('.wl-x').textContent=t.x;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;B.textContent=t.b;$('wlNote').textContent=t.note;N.placeholder=t.ph;if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};
+ const paint=()=>{const t=W[L],u=W2[L];$('wnPill').textContent=u.pill;$('wnH1').textContent=u.h1;$('wnH2').textContent=u.h2;$('wnS').textContent=u.s;$('wlNl').textContent=t.n;$('wlPl').textContent=t.p;N.placeholder=t.n;P.placeholder=t.p;B.textContent=t.b;['K1','K2','K3','K3s','K4','K4s'].forEach(k=>$('wn'+k).textContent=u[k]);box.querySelectorAll('.wn-nav button,.wn-nav2 button').forEach(b=>b.textContent=u.nav[b.dataset.p]);box.querySelectorAll('.wn-lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));dline();if(!E.hidden&&E.dataset.k)E.textContent=t[E.dataset.k];if(done)showOk(done)};
+ /* the language and page buttons in the new header hand the click to the original ones, so the rest of the site follows */
+ box.querySelectorAll('.wn-lang button').forEach(b=>b.addEventListener('click',()=>{const o=document.querySelector('.ltop [data-l="'+b.dataset.l+'"]');if(o)o.click()}));
+ box.querySelectorAll('.wn-nav button,.wn-nav2 button').forEach(b=>b.addEventListener('click',()=>{const o=document.querySelector('.inav [data-p="'+b.dataset.p+'"]');if(o)o.click()}));
  const digits=v=>v.replace(/\D/g,'');
  const fmt=v=>{let d=digits(v);if(!d)return '';if(/^0\d/.test(d)){d=d.slice(0,10);const p=[d.slice(0,3),d.slice(3,6),d.slice(6,8),d.slice(8,10)].filter(Boolean);return p.join(' ')}if(d.startsWith('994')){const r=d.slice(3,12);const parts=[r.slice(0,2),r.slice(2,5),r.slice(5,7),r.slice(7,9)].filter(Boolean);return '+994'+(parts.length?' '+parts.join(' '):' ')}return (v.trim().startsWith('+')?'+':'')+d.slice(0,15)};
  /* local numbers (050 ..., or 9 digits) become +994 when sent */
@@ -6036,15 +6168,8 @@ addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!ip.hidden)hide()});
  const top=document.querySelector('.ltop');
  if(top)top.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&W[b.dataset.l]){L=b.dataset.l;document.documentElement.lang=L;paint()}});
  paint();
- /* countdown to the launch, Baku time */
- const T0=Date.parse('2027-01-15T00:00:00+04:00'),cd=[...document.querySelectorAll('#wlCd b')];
- const tick=()=>{let r=Math.max(0,Math.floor((T0-Date.now())/1000));const v=[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60];v.forEach((n,i)=>{const t=i?String(n).padStart(2,'0'):String(n);if(cd[i].textContent!==t)cd[i].textContent=t})};
- tick();setInterval(tick,1000);
- /* the screens fade out exactly where the words begin, on every screen size */
- const vv=document.querySelector('.wlv'),kk=box.querySelector('.wl-h');
- const fade=()=>{if(!vv||!kk||(innerWidth<=860&&!LP()))return;const v=vv.getBoundingClientRect(),k=kk.getBoundingClientRect();if(!v.height)return;const fe=Math.max(v.height*.3,Math.min(k.top-v.top-28,v.height+40)),fl=Math.min(Math.max(fe*.42,160),340);vv.style.setProperty('--fe',fe+'px');vv.style.setProperty('--fl',fl+'px')};
- fade();addEventListener('resize',fade);document.fonts&&document.fonts.ready.then(fade);setTimeout(fade,600);
- const flip=()=>document.querySelectorAll('.wlm-s,.wlp-s').forEach(w=>w.querySelectorAll('img').forEach(im=>im.classList.toggle('on')));setInterval(flip,5000);
+ setInterval(dline,60000);
+ const flip=()=>box.querySelectorAll('.wn-scr img').forEach(im=>im.classList.toggle('on'));setInterval(flip,5000);
 })();
 </script>
 <script>/* sideways phone: the floating Dilly World pill steps aside while the page is scrolled */document.addEventListener('scroll',e=>{const d=e.target;if(!d||!d.classList||!d.classList.contains('dash'))return;document.documentElement.classList.toggle('lp-sc',LP()&&d.scrollTop>40)},{capture:true,passive:true});</script></body>

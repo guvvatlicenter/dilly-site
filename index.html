@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>function LP(){return matchMedia('(orientation:landscape) and (max-height:500px)').matches}</script>
 <style>html{background:#7A3276}
+/* the start page (everyone except waitlist visitors and signed-in reloads) is light from the first frame */
+html:not(.wlmode):not(.boot){background:#EFEAEE}
+@media (max-width:760px),(orientation:landscape) and (max-height:500px){html:not(.wlmode):not(.boot){background:#fff}}
 /* inside the installed app: no pull-to-refresh jump or rubber band at the page edges */
 @media (display-mode:standalone){html,body{overscroll-behavior-y:none}}
 </style>
@@ -27,7 +30,7 @@ html.boot body>#dash,html.boot body>#hall,html.boot body>#wsw{visibility:visible
 
 <meta name="description" content="Dilly: dil öyrənmək üçün virtual məkan. İngilis, çin, alman, fransız, rus və ispan dili.">
 <link rel="icon" href="/favicon-v3.svg" type="image/svg+xml">
-<meta name="theme-color" content="#7A3276"><script>try{var _c=document.documentElement.classList.contains('boot')&&!document.documentElement.classList.contains('boot-hall')&&document.documentElement.style.getPropertyValue('--bootc');if(_c)document.querySelector('meta[name=theme-color]').setAttribute('content',_c)}catch(e){}</script>
+<meta name="theme-color" content="#7A3276"><script>try{var _c=document.documentElement.classList.contains('boot')&&!document.documentElement.classList.contains('boot-hall')&&document.documentElement.style.getPropertyValue('--bootc');var _h=document.documentElement.classList;if(!_c&&!_h.contains('wlmode')&&!_h.contains('boot'))_c=matchMedia('(max-width:760px),(orientation:landscape) and (max-height:500px)').matches?'#FFFFFF':'#EFEAEE';if(_c)document.querySelector('meta[name=theme-color]').setAttribute('content',_c)}catch(e){}</script>
 <meta name="color-scheme" content="only light">
 <meta name="supported-color-schemes" content="light only">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -3342,6 +3345,103 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
  .wn-k2{left:auto;right:14px;top:62px;transform-origin:100% 50%;transform:rotate(7deg)}
  .wn-k3,.wn-k4{display:none}
 }
+/* ===== start page v2 (31 Dec 2026): white sheet, headline, English and Chinese cards ===== */
+.hm{display:none}
+html:not(.wlmode) .stage{background:#EFEAEE!important}
+html:not(.wlmode) .stage>:not(.hm){display:none!important}
+html:not(.wlmode) .stage .hm{display:flex}
+.hm{position:absolute;inset:14px;border-radius:30px;background:#fff;flex-direction:column;align-items:center;overflow:hidden;color:#22121F;font-family:'Shantell Sans','Noto Sans SC',-apple-system,sans-serif}
+.hm-top{flex:none;width:100%;display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,2.6vh,40px) clamp(22px,3vw,72px) 0}
+.hm-logo{position:relative;top:-.2em;font:700 clamp(30px,2.1vh,40px)/1 'Shantell Sans',sans-serif;letter-spacing:-.04em;color:#7A3276;white-space:nowrap}
+.hm-logo svg{display:inline-block;width:1.317em;height:1.43em;vertical-align:-.076em;fill:#7A3276;overflow:visible}
+.hm-logo b{font-weight:700;margin-left:.12em}
+.hm-nav{display:flex;align-items:center;gap:clamp(18px,2.2vw,44px)}
+.hm-nav>button{all:unset;cursor:pointer;font:600 clamp(15px,1.15vh,20px)/1 'Shantell Sans',sans-serif;color:#22121F}
+.hm-nav>button:hover{color:#7A3276}
+.hm-lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:#F4EEF3}
+.hm-lang button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:38px;height:30px;border-radius:999px;font:700 13px/1 'Shantell Sans',sans-serif;color:rgba(122,50,118,.72)}
+.hm-lang button.on{background:#7A3276;color:#fff}
+.hm-nav>.hm-in{display:flex;align-items:center;justify-content:center;height:38px;padding:0 20px;border-radius:999px;font-weight:700;font-size:clamp(14px,1.1vh,19px);color:#7A3276;background:#F4EEF3}
+.hm-nav>.hm-in:hover{background:#EBD8E9}
+.hm-main{flex:1 1 0;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vh,30px) 20px clamp(20px,4vh,56px)}
+.hm-h{margin:0;text-align:center;font:700 min(4.7vw,7.4vh,140px)/1.04 'Shantell Sans',sans-serif;letter-spacing:-.035em;color:#22121F}
+.hm-h span{display:block}
+html[lang=ru] .hm-h{font-size:min(3.9vw,7vh,132px)}
+.hm-sc{flex:none;position:relative;--cw:min(18vw,31vh,620px);width:calc(var(--cw) * 2.2);height:calc(var(--cw) * 1.42);margin:clamp(10px,2.4vh,30px) 0 clamp(8px,1.8vh,22px);cursor:pointer}
+.hm-card{position:absolute;top:calc(var(--cw) * .1);width:var(--cw);aspect-ratio:4/5;border-radius:calc(var(--cw) * .085);overflow:hidden;box-shadow:0 calc(var(--cw) * .1) calc(var(--cw) * .14) calc(var(--cw) * -.07) rgba(34,18,31,.38);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.hm-card img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);max-width:none;pointer-events:none;user-select:none}
+.hm-card h2{position:absolute;left:0;right:0;top:calc(var(--cw) * .085);margin:0;text-align:center;font:700 calc(var(--cw) * .118)/1 'Shantell Sans',sans-serif;letter-spacing:-.02em;color:#fff}
+.hm-en{left:calc(var(--cw) * .14);background:#0245EC;transform:rotate(-7deg);z-index:1}
+.hm-en img{height:80%;left:52%}
+.hm-zh{right:calc(var(--cw) * .14);background:#E62727;transform:rotate(7deg) translateY(calc(var(--cw) * .04));z-index:2}
+.hm-zh img{width:96%}
+@media (hover:hover){
+ .hm-sc:hover .hm-en{transform:rotate(-9deg) translate(calc(var(--cw) * -.05),calc(var(--cw) * -.02))}
+ .hm-sc:hover .hm-zh{transform:rotate(9deg) translate(calc(var(--cw) * .05),calc(var(--cw) * .02))}
+}
+.hm-b{position:absolute;z-index:3;padding:calc(var(--cw) * .032) calc(var(--cw) * .058);border-radius:calc(var(--cw) * .07);font:700 calc(var(--cw) * .07)/1 'Shantell Sans','Noto Sans SC','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:#fff;white-space:nowrap}
+.hm-b::after{content:"";position:absolute;bottom:calc(var(--cw) * -.03);width:calc(var(--cw) * .07);height:calc(var(--cw) * .07);background:inherit;border-radius:2px;transform:rotate(45deg)}
+.hm-b1{background:#0245EC;left:calc(var(--cw) * -.06);top:calc(var(--cw) * .02);transform:rotate(-4deg)}
+.hm-b1::after{left:28%}
+.hm-b2{background:#E62727;right:calc(var(--cw) * -.07);top:calc(var(--cw) * .1);transform:rotate(5deg)}
+.hm-b2::after{right:28%}
+.hm-p{margin:0;max-width:30em;text-align:center;font:500 clamp(14px,min(1.15vw,2vh),max(18px,1.4vh))/1.55 'Shantell Sans',sans-serif;color:rgba(34,18,31,.72);text-wrap:balance}
+.hm-cta{display:flex;align-items:center;gap:10px;margin-top:clamp(14px,2.4vh,30px)}
+.hm-go,.hm-more{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:clamp(44px,5.6vh,max(52px,4vh));padding:0 clamp(22px,2vw,38px);border-radius:999px;font:700 clamp(14px,1.05vw,max(16px,1.25vh))/1 'Shantell Sans',sans-serif}
+.hm-go{background:#7A3276;color:#fff}
+.hm-go:hover{background:#692B65}
+.hm-more{color:#22121F}
+.hm-more:hover{background:#F7EEF6}
+.hm button:focus-visible{outline:3px solid #7A3276;outline-offset:3px}
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ .hm-h{font-size:min(6vw,7.4vh)}
+ html[lang=ru] .hm-h{font-size:min(5vw,7.4vh)}
+ .hm-sc{--cw:min(32vw,31vh)}
+ .hm-p{font-size:17px}
+}
+@media (max-width:760px) and (min-height:501px),(max-width:760px) and (orientation:portrait){
+ html:not(.wlmode) .stage{background:#fff!important}
+ .hm{inset:0;border-radius:0}
+ .hm-top{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0}
+ .hm-logo{font-size:25px}
+ .hm-nav{gap:8px}
+ .hm-nav>button{display:none}
+ .hm-nav>.hm-in{height:36px;padding:0 14px;font-size:13px}
+ .hm-lang button{min-width:32px;height:28px;font-size:12px}
+ .hm-main{padding-bottom:calc(env(safe-area-inset-bottom,0px) + clamp(14px,3vh,28px))}
+ .hm-h{font-size:min(8.4vw,5.4vh,46px);letter-spacing:-.03em;text-wrap:balance}
+ html[lang=ru] .hm-h{font-size:min(7.3vw,4.7vh,40px)}
+ .hm-h span{display:inline}
+ .hm-sc{--cw:min(40vw,30vh)}
+ .hm-b1{left:calc(var(--cw) * .04)}
+ .hm-b2{right:calc(var(--cw) * .04)}
+ .hm-b{font-size:calc(var(--cw) * .085)}
+ .hm-p{font-size:clamp(13.5px,1.9vh,15.5px);line-height:1.5;max-width:22em}
+ .hm-cta{flex-direction:column;width:100%;max-width:340px;gap:4px}
+ .hm-go,.hm-more{width:100%;height:clamp(44px,6.2vh,52px);font-size:16px}
+}
+@media (max-width:349px){.hm-nav>.hm-in{padding:0 10px;font-size:12px}.hm-lang button{min-width:27px}.hm-logo{font-size:21px}}
+/* sideways phone: words on the left, cards on the right */
+@media (orientation:landscape) and (max-height:500px){
+ html:not(.wlmode) .stage{background:#fff!important}
+ .hm{inset:0;border-radius:0}
+ .hm-top{padding:12px calc(env(safe-area-inset-right,0px) + 22px) 0 calc(env(safe-area-inset-left,0px) + 22px)}
+ .hm-logo{font-size:23px}
+ .hm-nav{gap:16px}
+ .hm-nav>button{font-size:13.5px}
+ .hm-nav>.hm-in{height:34px;padding:0 14px;font-size:13px}
+ .hm-lang button{min-width:32px;height:26px;font-size:12px}
+ .hm-main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(16px,3vw,40px);padding:0 calc(env(safe-area-inset-right,0px) + 30px) calc(env(safe-area-inset-bottom,0px) + 10px) calc(env(safe-area-inset-left,0px) + 30px)}
+ .hm-h{grid-column:1;grid-row:1;align-self:end;font-size:min(3.7vw,8.4vh);text-wrap:balance}
+ .hm-h span{display:inline}
+ html[lang=ru] .hm-h{font-size:min(3.4vw,8vh)}
+ .hm-sc{--cw:min(50vh,21vw);grid-column:2;grid-row:1/5;align-self:center;margin:0}
+ .hm-p{grid-column:1;grid-row:2;justify-self:center;margin-top:10px;font-size:13.5px;line-height:1.45}
+ .hm-cta{grid-column:1;grid-row:3;justify-self:center;margin-top:12px}
+ .hm-go,.hm-more{height:40px;padding:0 20px;font-size:14px}
+}
+/* the course page opened from the start page is white under its cards, so nothing flashes */
+.wv.split.fromhome{background:#fff}
 </style>
 </head>
 <body>
@@ -3377,6 +3477,16 @@ html.wlmode .wn{display:flex;flex-direction:column;align-items:center;position:r
   <div class="wn-k wn-k3"><img class="wn-bd" src="/img/wn_t_words.webp?v=2" alt=""><div><b id="wnK3">Bu gün 12 yeni söz öyrəndin</b><small id="wnK3s">Söz dəftərinə əlavə olundu</small></div></div>
   <div class="wn-k wn-k4"><img class="wn-bd" src="/img/wn_t_gift.webp?v=1" alt=""><div><b id="wnK4">Açılış günü hədiyyə</b><small id="wnK4s">Siyahıdakılar üçün böyük endirim</small></div></div>
   </div>
+  </div>
+  <div class="hm" id="hm">
+   <header class="hm-top"><div class="hm-logo" aria-label="Dilly"><svg viewBox="18 8 70 76" aria-hidden="true"><circle cx="40" cy="60" r="20"/><rect x="61.5" y="12" width="12" height="68" rx="6" transform="rotate(10 67.5 80)"/></svg><b>Dilly</b></div>
+    <nav class="hm-nav" aria-label="Dilly"><button type="button" data-p="about">Haqqında</button><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="contact">Əlaqə</button><div class="hm-lang" role="group" aria-label="Dil"><button type="button" data-l="az" class="on">AZ</button><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div><button type="button" class="hm-in" id="hmIn">Daxil ol</button></nav></header>
+   <div class="hm-main">
+    <h1 class="hm-h"><span id="hmH1">Azərbaycanın ilk professional</span> <span id="hmH2">dil öyrənmə platforması</span></h1>
+    <div class="hm-sc" id="hmSc"><div class="hm-card hm-en"><h2 id="hmEn">İngilis dili</h2><img src="/city/en-line.png" alt="" loading="lazy" draggable="false"></div><div class="hm-card hm-zh"><h2 id="hmZh">Çin dili</h2><img src="/city/zh-line.png" alt="" loading="lazy" draggable="false"></div><span class="hm-b hm-b1" lang="en">Hello!</span><span class="hm-b hm-b2" lang="zh">你好!</span></div>
+    <p class="hm-p" id="hmP">İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Hər dərsdə dinləyir, danışır, oxuyur və yazırsan.</p>
+    <div class="hm-cta"><button type="button" class="hm-go" id="hmGo">Öyrənməyə başla</button><button type="button" class="hm-more" id="hmMore">Ətraflı</button></div>
+   </div>
   </div>
   <div class="lpick"><p id="ihello" lang="az">Dilly-yə xoş gəlmisən</p><button type="button" id="ibegin" data-l="az" lang="az">Başla</button></div>
   <nav class="inav" aria-label="Dilly"><button type="button" data-p="price">Qiymətlər</button><button type="button" data-p="about">Haqqında</button><button type="button" data-p="contact">Əlaqə</button></nav>
@@ -3521,8 +3631,7 @@ function paint(c,from){const de=document.documentElement;if(de.dataset.paint===c
  o.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:540,easing:'cubic-bezier(.65,0,.25,1)'}).onfinish=()=>{apply();o.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).onfinish=()=>o.remove()}}
 function setCanvas(c){document.documentElement.dataset.paint=c;document.documentElement.style.setProperty('--pagec',c);document.documentElement.style.background=c;const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
 function replay(){
-  setCanvas('#7A3276');
-  endScene();hideAcct();hideCity();hideWall();opened=false;busy=false;
+  endScene();hideAcct();hideCity();hideWall();setCanvas(homeC());opened=false;busy=false;
   stage.hidden=false;stage.className='stage';const bg=document.getElementById('big');if(bg)bg.style.cssText='';const am=document.getElementById('arm');if(am)am.setAttribute('transform','rotate(10 67.5 80)');void stage.offsetWidth;
   app.classList.remove('on','inside');track.innerHTML='';
   document.getElementById('load').classList.remove('show');
@@ -4245,9 +4354,9 @@ function enterLang(f,k){
  room.innerHTML=`<div class="lpost"><p class="lnative" lang="${(WV_CITY[k]||['en'])[0]}">${k==='chinese'?ZH_WORD:esc(WV_NATIVE[k]||'')}</p><img class="lline" src="${ROOM_ART[k]?ROOM_ART[k]+'-line.png':'city/'+(WV_CITY[k]||['en'])[0]+'-line.png'}" alt="${esc(t.names[k])}"></div>
   <div class="lauth"><button class="wback lback" type="button">${esc({az:'Geri',ru:'Назад',en:'Back'}[ui]||'Geri')}</button><div class="lcard" id="lcard"></div></div>`;
  setTimeout(()=>{if(!wall.classList.contains('inroom'))return;wall.appendChild(room);authGate(k);requestAnimationFrame(()=>room.classList.add('on'))},reduce?0:450);
- room.querySelector('.lback').onclick=()=>leaveLang();
+ room.querySelector('.lback').onclick=()=>AU.home?homeBack():leaveLang();
 }
-const AU={k:'english',form:{},email:'',flow:'',verified:false,fresh:false,goErr:false};
+const AU={home:false,k:'english',form:{},email:'',flow:'',verified:false,fresh:false,goErr:false};
 const SEX_T={az:['Cins','Qadın','Kişi','Cinsini seç: qadın və ya kişi.'],ru:['Пол','Женский','Мужской','Выбери пол: женский или мужской.'],en:['Gender','Female','Male','Please choose: female or male.'],zh:['性别','女','男','请选择性别：女或男。']};
 const lsex=v=>{const x=SEX_T[ui]||SEX_T.az;return `<fieldset class="lsex" id="a_sex"><legend>${esc(x[0])}</legend><div>${[['f',x[1]],['m',x[2]]].map(([k,n])=>`<label><input type="radio" name="sex" value="${k}" ${v===k?'checked':''}>${esc(n)}</label>`).join('')}</div></fieldset>`};
 /* Google sign-in. GOOGLE_ID is the public "Web application" client ID from Google Cloud; while it is empty the button is not shown.
@@ -4292,6 +4401,7 @@ async function authGate(k){AU.k=k||AU.k;await API.init();let s=null,p=null;try{s
   if(API.mode==='live'){let u=null;try{u=await API.sb.auth.getUser()}catch(e){}if(u&&u.error&&[401,403,404].includes(u.error.status)){try{await API.sb.auth.signOut({scope:'local'})}catch(e){}PROFILE=null;s=null}}
   if(s){const m=goUser(s);if(m){const n=String(m.full_name||m.name||'').trim().split(/\s+/);return goSex(n.shift()||'',n.join(' '))}AU.verified=true;return authReg(AU.k)}}
  if(AU.goErr){AU.verified=false;return authReg(AU.k)}
+ if(AU.home&&!s)return authLogin();
  if(!hadAcct()){AU.verified=false;return authReg()}
  const a=aT();lcard(`<h2>${esc(a.hi)}</h2><p class="lsub">${esc(a.sub)}</p>
   <div class="lbtns"><button class="lbtn pri" id="aLogin" type="button">${esc(a.login)}</button><button class="lbtn sec" id="aReg" type="button">${esc(a.reg)}</button></div>`);
@@ -4302,7 +4412,7 @@ function authLogin(msg){const a=aT();
   <button class="lmini lfg" type="button" id="aFg">${esc(a.forgot)}</button><p class="lerr" id="aE" hidden></p>
   <div class="lbtns"><button class="lbtn pri" type="submit">${esc(a.login)}</button></div></form>
   <p class="lswitch">${esc(a.noAcc)} <button type="button" id="aSw">${esc(a.reg)}</button></p>`);
- goMount('signin_with');aBack.onclick=()=>authGate();aSw.onclick=()=>{AU.verified=false;authReg()};aFg.onclick=()=>authForgot();
+ goMount('signin_with');aBack.onclick=()=>AU.home?homeBack():authGate();aSw.onclick=()=>{AU.verified=false;if(AU.home){AU.home=false;return leaveLang()}authReg()};aFg.onclick=()=>authForgot();
  aF.onsubmit=async e=>{e.preventDefault();AU.email=a_email.value.trim().toLowerCase();const pass=a_pass.value;
   if(!emailOk(AU.email))return aErr('aE','email_bad');const b=e.submitter;aBusy(b,true);
   if(DG())DG().unlock();try{await API.login(AU.email,pass)}catch(x){aBusy(b,false);const k=aKey(x.message);
@@ -4310,6 +4420,8 @@ function authLogin(msg){const a=aT();
    return aErr('aE',k==='generic'?'login_bad':k)}
   let p=null;try{p=await API.rpc('my_profile',{})}catch(x){}
   if(!p){AU.verified=true;return authReg()}
+  /* signed in from the start page without choosing a course: open the one they already learn */
+  if(AU.home&&Array.isArray(p.learn_langs)&&p.learn_langs.length&&!p.learn_langs.includes(AU.k))AU.k=p.learn_langs[0];
   try{await API.rpc('register_basic',{p_first:p.first_name,p_last:p.last_name,p_birth:p.birth_date,p_ui:ui,p_lang:AU.k,p_consent:true})}catch(x){}
   authIn(p)}}
 /* sign-up on one card: name, surname, email, phone, password. Google sign-in was removed (21 Dec). */
@@ -5716,7 +5828,7 @@ function dPlay(on){DS.playing=on;clearInterval(DS.timer);const b=document.getEle
  if(on)DS.timer=setInterval(()=>{DS.t++;if(DS.t>=DS.dur){DS.t=DS.dur;dPlay(false)}dTime()},1000);dList()}
 function dToast(s){let x=document.getElementById('dToast');if(!x){x=document.createElement('div');x.className='dtoast';x.id='dToast';document.body.appendChild(x)}x.textContent=s;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),2200)}
 function hideDash(){clearTimeout(window.__dset);document.documentElement.classList.remove('dsettled');if(typeof hideHall==='function')hideHall();{const w=document.getElementById('wsw');if(w)w.remove()}dPlay(false);const d=document.getElementById('dash');if(d)d.remove();const m=document.getElementById('dMenu');if(m)m.remove();setCanvas(LANG_ROOMS[AU.k]?LANG_ROOMS[AU.k].bg:'#ffffff');routeClear()}
-function authIn(p){personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
+function authIn(p){AU.home=false;personReset(p);PROFILE=p;try{localStorage.setItem('dilly-last',JSON.stringify({ui,k:AU.k}))}catch(e){}document.documentElement.classList.remove('resume');plGate(p)}
 function flipCard(c){c.classList.remove('in');void c.offsetWidth;c.classList.add('in')}
 function leaveLang(){setCanvas(document.getElementById('wsplit')?'#FFFFFF':WV.sel!==null?WV_CITY[WV.keys[WV.sel]][3]:'#7A3276');const r=document.getElementById('lroom');if(r)r.remove();wall.classList.remove('inroom','picked');wall.style.backgroundColor='';wall.querySelectorAll('.frame').forEach(x=>x.classList.remove('sel'));if(wall.querySelector('#wv'))wvAuto()}
 const WALL_LANGS=[['english','poster_en.jpg','en'],['chinese','poster_zh.jpg','zh'],['german','poster_de.jpg'],['french','poster_fr.jpg'],['russian','poster_ru.jpg','ru'],['spanish','poster_es.jpg']];
@@ -5791,11 +5903,11 @@ function wvJump(c,p,g,delay){/* a card that wraps round fades out on the left an
   requestAnimationFrame(()=>{c.classList.remove('gone');c.style.transform=''})},delay||330)}
 function wvDots(){const a=WV.sel!==null?WV.sel:WV.rot%WV.keys.length;wall.querySelectorAll('.wv-dots i').forEach((d,j)=>d.classList.toggle('on',j===a))}
 function wvLayoutNow(){const g=wvSlots(),o=wvOrder();wvFit();wvCardFit();wall.querySelectorAll('.wv-card').forEach(c=>{const n=+c.dataset.n;if(n===WV.sel&&n!==WV.pin){wvPlace(c,-1,g);c.classList.add('gone')}else wvPlace(c,o.indexOf(n),g)})}
-function showWall(opt){opt=opt||{};setCanvas('#7A3276');
+function showWall(opt){opt=opt||{};if(!opt.login)setCanvas(opt.home?'#FFFFFF':'#7A3276');
  const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az;
  const langs=WALL_LANGS.filter(x=>splitKeys().includes(x[0]));WV.keys=langs.map(x=>x[0]);WV.sel=null;WV.rot=0;WV.pin=ui!=='en'&&WV.keys.indexOf('english')>=0?WV.keys.indexOf('english'):null;wvNorm(1);WV.busy=false;WV.quiet=0;clearInterval(WV.auto);
  const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
- wall.innerHTML=`<div class="wallin wv split" id="wv">
+ wall.innerHTML=`<div class="wallin wv split${opt.home?' fromhome':''}" id="wv">
   <div class="wv-bg" id="wvBg"><div class="wv-grad"><div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="edgefade" aria-hidden="true"></div></div></div><div class="wv-shade"></div>
   <header class="wv-top"><div class="wv-logo hold" id="wvLogo"><svg class="wv-mk" viewBox="2 5 94 82" aria-hidden="true"><circle cx="40" cy="60" r="20" fill="#fff"/><rect x="61.5" y="12" width="12" height="68" rx="6" fill="#fff" transform="rotate(10 67.5 80)"/></svg><svg class="wv-wm" viewBox="0 5 124 82" aria-label="Dilly"><text x="7" y="80">${'Dilly'.split('').map(c=>'<tspan>'+c+'</tspan>').join('')}</text></svg></div>
    <div class="wv-tr"><nav class="wv-inav">${(({az:['Qiymətlər','Haqqında','Əlaqə'],en:['Pricing','About','Contact'],ru:['Цены','О нас','Контакты']})[ui]||['Pricing','About','Contact']).map((n,i)=>`<button type="button" data-p="${['price','about','contact'][i]}">${esc(n)}</button>`).join('')}</nav><button class="wback" id="wback" type="button">${esc(t.change)}</button></div></header>
@@ -5822,8 +5934,8 @@ function showWall(opt){opt=opt||{};setCanvas('#7A3276');
   if(wall.querySelector('#wsplit'))requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.add('navy')));
   fly.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${r1.left-r0.left}px,${r1.top-r0.top}px) scale(${r1.width/r0.width})`}],{duration:flyMs,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'})
    .onfinish=()=>{logo.classList.remove('hold');fly.remove();wvType(true)};
- }else{logo.classList.remove('hold');setTimeout(()=>wvType(true),300)}
- stage.hidden=true;
+ }else{logo.classList.remove('hold');opt.home?wvType(true,1):setTimeout(()=>wvType(true),300)}
+ if(opt.home&&!reduce&&wall.animate){if(opt.login)wall.style.opacity='0';else wall.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease'});setTimeout(()=>{wall.style.opacity='';if(!wall.hidden&&!WV.back)stage.hidden=true},opt.login?560:340)}else stage.hidden=true;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{wall.classList.add('on');wv.classList.remove('still');
   setTimeout(()=>wall.querySelector('#wvCopy').classList.remove('pre'),flyMs?flyMs*.55:150);
   const t0=flyMs?flyMs*.7:250;
@@ -5841,27 +5953,7 @@ function showWall(opt){opt=opt||{};setCanvas('#7A3276');
  WV.keys.forEach((k,n)=>{if(n<3)wvPreload(n)});
 }
 function flyMark(svg){return svg.outerHTML.replace(/ id="[^"]*"/g,'').replace('<image','<circle cx=\"40\" cy=\"60\" r=\"20\" fill=\"#fff\"/><rect x=\"61.5\" y=\"12\" width=\"12\" height=\"68\" rx=\"6\" fill=\"#fff\" transform=\"rotate(10 67.5 80)\"/><image')}
-function wvBack(){if(!wvActive()||WV.back)return;WV.back=true;WV.busy=true;clearInterval(WV.auto);wvTick(true);
- const wv=wall.querySelector('#wv'),logo=wall.querySelector('#wvLogo'),mk=logo.querySelector('.wv-mk');
- wvType(false);const sp=wall.querySelector('#wsplit');if(sp)sp.classList.add('out');
- wall.querySelector('#wvCopy').classList.add('out');wv.classList.remove('ready','city');
- wall.querySelectorAll('.wv-bgl').forEach(l=>l.classList.remove('on'));
- const W=innerWidth;wall.querySelectorAll('.wv-card').forEach((c,i)=>{c.style.transition=`opacity .45s ease ${i*35}ms, transform .7s cubic-bezier(.7,0,.3,1) ${i*35}ms`;c.style.transform=`translateX(${W*.6}px)`;c.classList.add('gone')});
- const wb=wall.querySelector('#wback');if(wb)wb.style.opacity='0';const wn=wall.querySelector('.wv-inav');if(wn)wn.style.opacity='0';
- setTimeout(()=>{
-  const H=innerHeight,bw=Math.min(.606*Math.min(W,H),424),bh=bw*82/94,r1={left:(W-bw)/2,top:(H-bh)/2,width:bw};
-  const r0=mk.getBoundingClientRect(),src=document.querySelector('#big svg');
-  const fly=document.createElement('div');fly.className='wv-fly';fly.innerHTML=src?flyMark(src):mk.outerHTML.replace(/ id="[^"]*"/g,'');
-  Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px'});if(sp){fly.classList.add('navy');sp.classList.add('shrink');requestAnimationFrame(()=>requestAnimationFrame(()=>fly.classList.remove('navy')))}document.body.appendChild(fly);logo.classList.add('hold');
-  const D=reduce?0:820;
-  const a=fly.animate([{transform:`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`},{transform:'translate(0,0) scale(1)'}],{duration:D,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
-  a.onfinish=()=>{const times=[...wall.querySelectorAll('.wv-grad .mesh i')].map(m=>{try{return m.getAnimations()[0].currentTime}catch(e){return null}});
-   WV.back=false;replay();
-   const big=document.getElementById('big');if(big){big.style.animation='none';big.style.opacity='1'}
-   [...stage.querySelectorAll('.mesh i')].forEach((m,j)=>{try{const an=m.getAnimations()[0];if(an&&times[j]!=null)an.currentTime=times[j]}catch(e){}});
-   requestAnimationFrame(()=>fly.remove())};
- },sp?440:260);
-}
+function wvBack(){if(!wvActive()||WV.back)return;wvTick(true);homeBack()}
 function wvAuto(){clearInterval(WV.auto);if(WV.keys.length<2||document.querySelector('#wv.split'))return;WV.auto=setInterval(()=>{if(!wvActive()||WV.busy||WV.hover||document.hidden||document.documentElement.classList.contains('ipopen')||Date.now()<WV.quiet)return;wvRotate(1,true)},WV_AUTO)}
 function wvHush(){WV.quiet=Date.now()+9000}
 function wvStep(d){wvHush();const L=WV.keys.length;if(WV.sel===null)return wvRotate(d);wvSelect((WV.sel+d+L)%L,d)}
@@ -5925,7 +6017,7 @@ const ZH_WORD='<svg class="zhw" viewBox="0 0 224 112" role="img" aria-label="中
 const splitKeys=()=>['english','chinese'].filter(k=>!(k==='english'&&ui==='en'));
 function wsplitHtml(){const t=WALL_T[ui]||WALL_T.az,v=WV_T[ui]||WV_T.az,ab=WV_ABOUT[ui]||WV_ABOUT.az,ks=splitKeys();
  return `<div class="wsplit pre${ks.length<2?' one':''}" id="wsplit">${ks.map(k=>`<section class="wsp" data-k="${k}" style="--c:${SPLIT_COL[k]}"><div class="wsp-art"><img src="city/${WV_CITY[k][0]}-line.png" alt="" draggable="false"></div><div class="wsp-copy"><h2>${esc(t.names[k])}</h2><p class="wsp-ab">${(()=>{const a=ab[k]||'',i=a.search(/[.!?](\s|$)/);return i>0&&i<a.length-2?`<span class="wsp-s1">${esc(a.slice(0,i+1))}</span><span class="wsp-s2"> ${esc(a.slice(i+2))}</span>`:esc(a)})()}</p><button type="button" class="wsp-go" data-k="${k}">${esc(v.go||'Öyrənməyə başla')}</button></div></section>`).join('')}</div>`}
-function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit'))setCanvas('#FFFFFF')},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
+function wsplitWire(){setTimeout(()=>{if(document.getElementById('wsplit')&&!AU.home)setCanvas('#FFFFFF')},650);wall.querySelectorAll('.wsp-go').forEach(b=>b.onclick=()=>{const k=b.dataset.k,f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(!f)return;clearInterval(WV.auto);WV.from=b;
  pickLang(f)})}
 
 /* the next language, shown as "coming soon" so people keep an eye on it */
@@ -6040,6 +6132,33 @@ document.getElementById('back').addEventListener('click',showWorlds);
 document.getElementById('home').addEventListener('click',showWorlds);
 
 
+/* start page v2: the buttons on the white sheet. Language, about and contact hand the click to the original hidden buttons, like the waitlist header does */
+function homeC(){return matchMedia('(max-width:760px),(orientation:landscape) and (max-height:500px)').matches?'#FFFFFF':'#EFEAEE'}
+const HM_T={
+ az:{h1:'Azərbaycanın ilk professional',h2:'dil öyrənmə platforması',en:'İngilis dili',zh:'Çin dili',p:'İngilis və Çin dilini ilk dərsdən danışaraq öyrən. Hər dərsdə dinləyir, danışır, oxuyur və yazırsan.',go:'Öyrənməyə başla',more:'Ətraflı',in:'Daxil ol',nav:{about:'Haqqında',price:'Qiymətlər',contact:'Əlaqə'}},
+ en:{h1:'Azerbaijan’s first professional',h2:'language learning platform',en:'English',zh:'Chinese',p:'Learn English and Chinese by speaking from the very first lesson. In every lesson you listen, speak, read and write.',go:'Start learning',more:'Learn more',in:'Log in',nav:{about:'About',price:'Pricing',contact:'Contact'}},
+ ru:{h1:'Первая в Азербайджане',h2:'профессиональная языковая платформа',en:'Английский',zh:'Китайский',p:'Учи английский и китайский и говори с первого урока. На каждом уроке ты слушаешь, говоришь, читаешь и пишешь.',go:'Начни учиться',more:'Подробнее',in:'Войти',nav:{about:'О нас',price:'Цены',contact:'Контакты'}}};
+let homeL='az';
+function homeLang(l){if(!HM_T[l])l='az';homeL=l;const t=HM_T[l],o=document.querySelector('.ltop [data-l="'+l+'"]');if(o&&!o.classList.contains('on'))o.click();
+ document.documentElement.lang=l;[['hmH1','h1'],['hmH2','h2'],['hmEn','en'],['hmZh','zh'],['hmP','p'],['hmGo','go'],['hmMore','more'],['hmIn','in']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.textContent=t[k]});
+ document.querySelectorAll('.hm-nav [data-p]').forEach(b=>b.textContent=t.nav[b.dataset.p]);document.querySelectorAll('.hm-lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l))}
+/* leave the start page: to the course choice, or straight to the sign-in card */
+function homeGo(login,from){
+ if(opened||WAITLIST)return;opened=true;EV.forEach(ev=>removeEventListener(ev,open));
+ setUI(homeL);app.classList.add('on','guest');try{API.init()}catch(e){}
+ AU.home=!!login;if(!login)sayHello(homeL);
+ showWall({home:true,login:!!login});
+ if(login){let k='';try{k=(JSON.parse(localStorage.getItem('dilly-last')||'{}')||{}).k||''}catch(e){}if(!splitKeys().includes(k))k=splitKeys()[0];
+  const f=wall.querySelector('.wv-card[data-k="'+k+'"]');if(f){clearInterval(WV.auto);WV.from=from||null;pickLang(f)}}}
+/* and back to it: the page underneath is ready, the one on top fades away */
+function homeBack(){if(WV.back||wall.hidden)return;WV.back=true;clearInterval(WV.auto);AU.home=false;if(ui!==homeL)homeLang(ui);
+ stage.hidden=false;stage.className='stage';
+ const end=()=>{WV.back=false;replay()};if(reduce||!wall.animate)return end();
+ const a=wall.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease',fill:'forwards'});a.onfinish=()=>{end();a.cancel()}}
+(function(){const g=id=>document.getElementById(id);if(!g('hm')||WAITLIST)return;
+ g('hmGo').onclick=()=>homeGo(false);g('hmSc').onclick=()=>homeGo(false);g('hmIn').onclick=()=>homeGo(true,g('hmIn'));g('hmMore').onclick=()=>window.dillyPage&&dillyPage.show('about',homeL);
+ document.querySelectorAll('.hm-lang button').forEach(b=>b.onclick=()=>homeLang(b.dataset.l));
+ document.querySelectorAll('.hm-nav [data-p]').forEach(b=>b.onclick=()=>{if(b.dataset.p==='price'){location.href='/qiymətlər';return}if(window.dillyPage)dillyPage.show(b.dataset.p,homeL)})})();
 /* someone who is already signed in skips the intro and goes straight to their workspace */
 const RESUME=(()=>{try{return !WAITLIST&&!GRET0&&(DILLY_DEV||DILLY_OPEN||REG_ENABLED)&&((!!localStorage.getItem('dilly-auth')||Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k)))||!!sessionStorage.getItem('dilly-pv-session'))}catch(e){return false}})();
 if(RESUME)(async()=>{let g={};try{g=JSON.parse(localStorage.getItem('dilly-last')||'{}')||{}}catch(e){}
